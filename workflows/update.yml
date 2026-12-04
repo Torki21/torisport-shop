@@ -1,0 +1,26 @@
+name: Update producten
+
+on:
+  schedule:
+    - cron: "7 * * * *"      # elk uur
+  workflow_dispatch:          # ook handmatig te starten
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python fetch_products.py
+      - name: Opslaan als er iets veranderd is
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add products.json
+          git diff --cached --quiet || (git commit -m "Update producten" && git push)
