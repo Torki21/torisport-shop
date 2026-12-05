@@ -114,6 +114,7 @@
   .b-tra { background:var(--blue); color:#fff; }
   .b-mach { background:var(--ink); color:#fff; }
   .b-bal { background:#4d7c0f; color:#fff; }
+  .b-sna { background:#0e7490; color:#fff; }
 
   /* ---------- takken (startpagina) ---------- */
   .takken { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:16px; padding:34px 0 10px; }
@@ -241,9 +242,9 @@
   .beperkt{font-size:12px;color:#9a3412;font-weight:700}
   @media (min-width:1280px){
     header.top .rechts > .knop[data-advies]{display:none}
-    .zoekwrap{width:190px} .nav-item{padding:9px 9px}
+    .zoekwrap{width:160px} .nav-item{padding:9px 8px;font-size:13px}
   }
-  @media (min-width:1280px) and (max-width:1439px){ .zoekwrap{width:150px} .nav-item{padding:9px 7px} header.top .wrap.rij{gap:10px} }
+  @media (min-width:1280px) and (max-width:1439px){ .zoekwrap{width:120px} .nav-item{padding:9px 5px;font-size:12.5px} header.top .wrap.rij{gap:8px} }
   @media (max-width:760px){ #accountknop{display:none} header.top .rechts{gap:6px} }
 </style>
 </head>
@@ -389,6 +390,7 @@
           <option>Trainersmateriaal</option>
           <option>Bespanmachines</option>
           <option>Ballenmachines</option>
+          <option>Snaren &amp; accessoires</option>
         </select>
       </div>
       <div class="twee">
@@ -474,6 +476,7 @@
     { naam: "Terreinmateriaal",  cls: "b-ter",  tekst: "Netten, palen, lijnen, scoreborden en banken.",  product: true },
     { naam: "Trainersmateriaal", cls: "b-tra",  tekst: "Ballenmanden, radars en opwarmingsmateriaal.",   product: true },
     { naam: "Ballen",           cls: "b-bal",  tekst: "Tennisballen per merk, type en verpakking.",     product: true },
+    { naam: "Snaren & accessoires", cls: "b-sna", tekst: "Snaren op spoel of per set, tubings, dempers en tape.", product: true },
     { naam: "Bespanmachines",    cls: "b-mach", tekst: "Machines voor clubs en winkels. Vraag advies.",   product: true },
     { naam: "Ballenmachines",    cls: "b-mach", tekst: "Ballenmachines voor training. Vraag advies.",     product: true }
   ];
@@ -482,6 +485,7 @@
     { naam: "Terreinmateriaal",  cats: ["Terreinmateriaal"],  tekst: "Alles voor op en rond de baan." },
     { naam: "Trainersmateriaal", cats: ["Trainersmateriaal"], tekst: "Materiaal voor trainers en lessen." },
     { naam: "Ballen",            cats: ["Ballen"], tekst: "Tennisballen voor clubs en trainers." },
+    { naam: "Snaren & accessoires", kort: "Snaren", cats: ["Snaren & accessoires"], tekst: "Snaren, tubings, dempers en tape voor clubs en bespanners." },
     { naam: "Machines",          cats: ["Bespanmachines", "Ballenmachines"], tekst: "Bespan- en ballenmachines. Vraag advies of een offerte." }
   ];
   var PER = CFG.PER_PAGINA;
@@ -614,7 +618,7 @@
     var nav = $("hoofdnav"); nav.innerHTML = "";
     MENU.forEach(function (m) {
       if (!itemsVan(m).length) return;
-      var b = el("button", "nav-item", m.naam + " ▾"); b.type = "button";
+      var b = el("button", "nav-item", (m.kort || m.naam) + " ▾"); b.type = "button";
       b.setAttribute("aria-haspopup", "true"); b.setAttribute("aria-expanded", "false");
       b.onclick = function (e) { e.stopPropagation(); openMega(m, b); };
       b.addEventListener("mouseenter", function () { if (window.matchMedia("(hover: hover)").matches) openMega(m, b); });
