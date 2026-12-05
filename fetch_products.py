@@ -14,13 +14,14 @@ SHOP = "https://www.tennispro.nl"        # of https://www.tennispro.fr (menu en 
 MARGE = 1.0                              # B2B-opslag: 1.10 = 10% bovenop de prijs van het hoofdkantoor
 HEADERS = {"User-Agent": "Mozilla/5.0 (franchise-sync)"}
 
-# (tak, subcategorie, zoekwoorden in de collectienaam). Volgorde = voorrang: een artikel dat in meerdere
-# collecties zit, krijgt de eerste tak/subcategorie die past. De namen volgen het menu van het hoofdkantoor.
+# (tak, subcategorie, zoekwoorden). De zoekwoorden worden gezocht in naam + type + labels + adres van elk artikel.
+# Volgorde = voorrang: een artikel krijgt de eerste tak/subcategorie die past. Ballen krijgen apart hun tak
+# (zie BAL_WOORDEN), de subcategorieën van Ballen staan in REGELS.
 REGELS = [
     ("Bespanmachines", None, ["bespanmachine", "machine à corder", "machines à corder", "stringing machine"]),
     ("Ballenmachines", None, ["ballenmachine", "lance-balles", "lance balles", "lanceur", "ball machine"]),
     ("Terreinmateriaal", "Borstels & borstelnetten", ["borstel", "brosse"]),
-    ("Terreinmateriaal", "Netten & palen", ["netten", "palen", "poteaux", "filets", "sleepnet"]),
+    ("Terreinmateriaal", "Netten & palen", ["netten", "tennisnet", "palen", "poteaux", "filets", "sleepnet"]),
     ("Terreinmateriaal", "Lijnen", ["lijnen", "lignes"]),
     ("Terreinmateriaal", "Scoreborden", ["scorebord", "tableau"]),
     ("Terreinmateriaal", "Stoelen & banken", ["stoelen", "banken", "chaises", "bancs"]),
@@ -28,13 +29,14 @@ REGELS = [
     ("Trainersmateriaal", "Radars", ["radar"]),
     ("Trainersmateriaal", "Opwarming & pedagogisch", ["opwarming", "pedagogisch", "échauffement", "pédagogique"]),
     ("Ballen", "Gravelballen", ["gravel", "terre battue"]),
-    ("Ballen", "Drukloos", ["drukloos", "sans pression"]),
+    ("Ballen", "Drukloos", ["drukloos", "drukloze", "pressureless", "sans pression"]),
     ("Ballen", "Stage 1, 2 en 3", ["stage", "foam", "mousse", "jumbo"]),
     ("Ballen", "Overig", ["tennisballen", "balles de tennis", "tennisballs"]),
     ("Terreinmateriaal", "Overig", ["kort materiaal", "matériel de court", "terreinmateriaal"]),
     ("Trainersmateriaal", "Overig", ["trainingsmateriaal", "matériel d'entraînement"]),
 ]
-UITSLUITEN = ["padel", "pickleball", "badminton", "squash"]   # collecties met deze woorden worden overgeslagen
+UITSLUITEN = ["padel", "pickleball", "badminton", "squash"]   # artikelen met deze woorden worden overgeslagen
+BAL_WOORDEN = ["tennisbal", "balles de tennis", "tennis ball", "tennisball"]
 
 # Handles vast toevoegen of corrigeren als de automatische keuze niet klopt, bv.:
 #   ("Terreinmateriaal", "Netten & palen"): ["tennisnetten-en-palen"],
@@ -122,117 +124,124 @@ def vraag(pad, **params):
     return r.json()
 
 
-def alle_collecties():
+def alle_producten():
+    """Haalt de volledige productlijst op (/products.json, pagina per pagina)."""
     resultaat, pagina = [], 1
     while True:
-        cols = vraag("/collections.json", limit=250, page=pagina).get("collections", [])
-        if not cols:
+        lijst = vraag("/products.json", limit=250, page=pagina).get("products", [])
+        if not lijst:
             break
-        resultaat.extend(cols)
-        if len(cols) < 250:
+        resultaat.extend(lijst)
+        print(f"  pagina {pagina}: {len(lijst)} producten (samen {len(resultaat)})", flush=True)
+        if len(lijst) < 250:
             break
         pagina += 1
     return resultaat
 
 
-def haal_collectie(handle):
-    resultaat, pagina = [], 1
-    while True:
-        producten = vraag(f"/collections/{handle}/products.json", limit=250, page=pagina).get("products", [])
-        if not producten:
-            break
-        resultaat.extend(producten)
-        if len(producten) < 250:
-            break
-        pagina += 1
-    return resultaat
+def zoektekst(p):
+    return " ".join([p.get("title") or "", p.get("product_type") or "", " ".join(p.get("tags") or []),
+                     p.get("handle") or ""]).lower()
 
 
-def kies_collecties():
-    """Geeft een lijst (tak, subcategorie, handle) in volgorde van voorrang."""
-    gevonden, gebruikt = [], set()
-    for (tak, sub), handles in EXTRA_HANDLES.items():
-        for h in handles:
-            gevonden.append((tak, sub, h))
-            gebruikt.add(h)
-    cols = alle_collecties()
+def deel_in(p):
+    """Geeft (tak, subcategorie) of None als het artikel niet in onze assortiment past."""
+    t = zoektekst(p)
+    if any(x in t for x in UITSLUITEN):
+        return None
+    is_bal = any(w in t for w in BAL_WOORDEN)
     for tak, sub, woorden in REGELS:
-        for c in cols:
-            if c["handle"] in gebruikt or c.get("products_count", 1) == 0:
+        if tak == "Ballen":
+            if not is_bal:
                 continue
-            naam = f"{c.get('title', '')} {c['handle']}".lower()
-            if any(x in naam for x in UITSLUITEN):
-                continue
-            if any(w in naam for w in woorden):
-                gevonden.append((tak, sub, c["handle"]))
-                gebruikt.add(c["handle"])
-    return gevonden
+            if sub == "Overig" or any(w in t for w in woorden):
+                return tak, sub
+            continue
+        if tak in ("Terreinmateriaal", "Trainersmateriaal") and sub == "Overig":
+            continue
+        if any(w in t for w in woorden):
+            return tak, sub
+    return None
 
 
 def main():
     if "--lijst" in sys.argv:
-        for c in sorted(alle_collecties(), key=lambda c: c["handle"]):
-            print(f"{c['handle']:60} | {c.get('title', '')} ({c.get('products_count', '?')})")
+        types = {}
+        for p in alle_producten():
+            k = p.get("product_type") or "(leeg)"
+            types[k] = types.get(k, 0) + 1
+        for k, n in sorted(types.items(), key=lambda x: -x[1]):
+            print(f"{n:6}  {k}")
         return 0
 
-    items, teller, mislukt = {}, {}, 0
-    gekozen = kies_collecties()
-    for tak, sub, handle in gekozen:
-        try:
-            producten = haal_collectie(handle)
-        except requests.RequestException as e:
-            print(f"  ! {handle} overgeslagen: {e}")
-            mislukt += 1
+    try:
+        alle = alle_producten()
+    except requests.RequestException as e:
+        print(f"Productlijst ophalen mislukt: {e}. products.json blijft ongewijzigd.")
+        return 1
+    print(f"{len(alle)} producten in de winkel")
+
+    items, teller, niet_herkend = {}, {}, {}
+    for p in alle:
+        if not p.get("variants"):
             continue
-        nieuw = 0
-        for p in producten:
-            if p["id"] in items or not p.get("variants"):
-                continue
-            varianten = [
-                {
-                    "id": v.get("id"),
-                    "naam": v["title"],
-                    "sku": v.get("sku"),
-                    "prijs": prijs(v["price"]),
-                    "oude_prijs": prijs(v.get("compare_at_price")),
-                    "op_voorraad": bool(v.get("available")),
-                }
-                for v in p["variants"]
-            ]
-            if "--zonder-aantallen" not in sys.argv:
-                for v, rec in zip(p["variants"], varianten):
-                    rec["voorraad"] = haal_aantal(f"{SHOP}/products/{p['handle']}", v["id"]) if rec["op_voorraad"] else 0
-            items[p["id"]] = {
-                "titel": p["title"],
-                "merk": p.get("vendor"),
-                "url": f"{SHOP}/products/{p['handle']}",
-                "foto": p["images"][0]["src"] if p["images"] else None,
-                "fotos": [i["src"] for i in p["images"]][:3],
-                "categorie": tak,
-                "sub": sub,
-                "tags": p.get("tags", []),
-                "type": p.get("product_type"),
-                "beschrijving": tekst(p.get("body_html"))[:300],
-                "prijs": min(v["prijs"] for v in varianten),
-                "oude_prijs": max((v["oude_prijs"] or 0) for v in varianten) or None,
-                "op_voorraad": any(v["op_voorraad"] for v in varianten),
-                "varianten": varianten,
+        plek = deel_in(p)
+        if not plek:
+            k = p.get("product_type") or "(leeg)"
+            niet_herkend[k] = niet_herkend.get(k, 0) + 1
+            continue
+        tak, sub = plek
+        if p["id"] in items:
+            continue
+        varianten = [
+            {
+                "id": v.get("id"),
+                "naam": v["title"],
+                "sku": v.get("sku"),
+                "prijs": prijs(v["price"]),
+                "oude_prijs": prijs(v.get("compare_at_price")),
+                "op_voorraad": bool(v.get("available")),
             }
-            nieuw += 1
-        teller[(tak, sub)] = teller.get((tak, sub), 0) + nieuw
-        print(f"{tak} / {sub or '-'}: {handle} ({nieuw} nieuwe producten)")
+            for v in p["variants"]
+        ]
+        items[p["id"]] = {
+            "titel": p["title"],
+            "merk": p.get("vendor"),
+            "url": f"{SHOP}/products/{p['handle']}",
+            "foto": p["images"][0]["src"] if p["images"] else None,
+            "fotos": [i["src"] for i in p["images"]][:3],
+            "categorie": tak,
+            "sub": sub,
+            "tags": p.get("tags", []),
+            "type": p.get("product_type"),
+            "beschrijving": tekst(p.get("body_html"))[:300],
+            "prijs": min(v["prijs"] for v in varianten),
+            "oude_prijs": max((v["oude_prijs"] or 0) for v in varianten) or None,
+            "op_voorraad": any(v["op_voorraad"] for v in varianten),
+            "varianten": varianten,
+            "_handle": p["handle"],
+        }
+        teller[(tak, sub)] = teller.get((tak, sub), 0) + 1
+
+    for (tak, sub), n in sorted(teller.items(), key=lambda x: (x[0][0], x[0][1] or "")):
+        print(f"{tak} / {sub or '-'}: {n} producten")
+    top = sorted(niet_herkend.items(), key=lambda x: -x[1])[:25]
+    print("Niet ingedeeld (type: aantal): " + ", ".join(f"{k}: {n}" for k, n in top))
 
     for tak in dict.fromkeys(t for t, _, _ in REGELS):
         if not any(k[0] == tak and v for k, v in teller.items()):
-            print(f"! Geen producten gevonden voor {tak}: controleer de zoekwoorden in REGELS of vul EXTRA_HANDLES in.")
-
+            print(f"! Geen producten gevonden voor {tak}: controleer de zoekwoorden in REGELS.")
     if not items:
-        print("Geen producten gevonden: products.json blijft ongewijzigd. Controleer SHOP en REGELS.")
+        print("Geen producten ingedeeld: products.json blijft ongewijzigd.")
         return 1
 
-    if gekozen and mislukt / len(gekozen) > 0.15:
-        print(f"{mislukt} van {len(gekozen)} collecties mislukt: products.json blijft ongewijzigd (volgende run opnieuw).")
-        return 1
+    # Aantal in voorraad lezen (enkel voor artikelen die op voorraad zijn)
+    if "--zonder-aantallen" not in sys.argv:
+        for it in items.values():
+            for rec in it["varianten"]:
+                rec["voorraad"] = haal_aantal(it["url"], rec["id"]) if rec["op_voorraad"] else 0
+    for it in items.values():
+        it.pop("_handle", None)
 
     lijst = sorted(items.values(), key=lambda x: (x["categorie"], x["sub"] or "", x["titel"]))
     with open("products.json", "w", encoding="utf-8") as f:
