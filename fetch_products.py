@@ -36,6 +36,11 @@ REGELS = [
     ("Trainersmateriaal", "Overig", ["trainingsmateriaal", "matériel d'entraînement"]),
 ]
 UITSLUITEN = ["padel", "pickleball", "badminton", "squash"]   # artikelen met deze woorden worden overgeslagen
+# Kleding, schoenen en rackets zijn niet nodig: die komen ook niet in niet-ingedeeld.txt
+NEGEREN_TYPES = ["heren", "dames", "unisex", "junior"]
+NEGEREN_WOORDEN = ["schoen", "chaussure", "shirt", "polo", "short", "rok ", "jurk", "broek", "pantalon", "jas ", "trui",
+                   "sweat", "hoodie", "legging", "sok", "chaussette", "pet ", "cap ", "visor", "polsband", "kleding",
+                   "vêtement", "racket", "raquette", "tas ", "sac ", "rugzak", "sandaal", "slipper"]
 BAL_WOORDEN = ["tennisbal", "balles de tennis", "tennis ball", "tennisball"]
 
 # Handles vast toevoegen of corrigeren als de automatische keuze niet klopt, bv.:
@@ -181,7 +186,7 @@ def main():
         return 1
     print(f"{len(alle)} producten in de winkel")
 
-    items, teller, niet_herkend = {}, {}, {}
+    items, teller, niet_herkend, regels_nh = {}, {}, {}, []
     for p in alle:
         if not p.get("variants"):
             continue
@@ -189,6 +194,9 @@ def main():
         if not plek:
             k = p.get("product_type") or "(leeg)"
             niet_herkend[k] = niet_herkend.get(k, 0) + 1
+            tt = zoektekst(p) + " "
+            if not any(x in tt for x in UITSLUITEN + NEGEREN_WOORDEN) and (p.get("product_type") or "").lower() not in NEGEREN_TYPES:
+                regels_nh.append(f"{p.get('vendor') or '-'} | {p.get('title')} | type={k} | {', '.join((p.get('tags') or [])[:6])}")
             continue
         tak, sub = plek
         if p["id"] in items:
@@ -228,6 +236,8 @@ def main():
     top = sorted(niet_herkend.items(), key=lambda x: -x[1])[:25]
     print("Niet ingedeeld (type: aantal): " + ", ".join(f"{k}: {n}" for k, n in top))
 
+    with open("niet-ingedeeld.txt", "w", encoding="utf-8") as f:
+        f.write("\n".join(sorted(regels_nh)))
     for tak in dict.fromkeys(t for t, _, _ in REGELS):
         if not any(k[0] == tak and v for k, v in teller.items()):
             print(f"! Geen producten gevonden voor {tak}: controleer de zoekwoorden in REGELS.")
