@@ -35,7 +35,15 @@ REGELS = [
     ("Ballen", "Overig", ["tennisballen", "balles de tennis", "tennisballs"]),
     ("Terreinmateriaal", "Overig", ["kort materiaal", "matériel de court", "terreinmateriaal", "matériel de club", "materiel de club"]),
     ("Trainersmateriaal", "Overig", ["trainingsmateriaal", "matériel d'entraînement"]),
+    # Snaren & accessoires: enkel artikelen met het label Accessoires/Cordages (zie AANHANGSEL_LABELS)
+    ("Snaren & accessoires", "Snaren op spoel", ["spoel", "bobine"]),
+    ("Snaren & accessoires", "Snaren per set", ["snaar", "snaren", "cordages de tennis"]),
+    ("Snaren & accessoires", "Trillingsdempers", ["trillingsdemper", "vibra", "damp"]),
+    ("Snaren & accessoires", "Tubings & uiteinden", ["tubing", "jonc", "uiteinden", "eindstuk"]),
+    ("Snaren & accessoires", "Tape & loodband", ["tape", "loodband", "loodrol", "loodstrip", "balancer", "plomb", "bande", "beschermband", "beschermingsband"]),
+    ("Snaren & accessoires", "Overig", ["sjabloon", "markeerstift", "accessoires de tennis"]),
 ]
+AANHANGSEL_LABELS = ["accessoires de tennis", "cordages de tennis"]
 UITSLUITEN = ["padel", "pickleball", "badminton", "squash"]   # artikelen met deze woorden worden overgeslagen
 # Kleding, schoenen en rackets zijn niet nodig: die komen ook niet in niet-ingedeeld.txt
 NEGEREN_TYPES = ["heren", "dames", "unisex", "junior"]
@@ -186,6 +194,8 @@ def deel_in(p):
                 continue
             if sub == "Overig" or any(w in t for w in woorden):
                 return tak, sub
+            continue
+        if tak == "Snaren & accessoires" and not any(m in t for m in AANHANGSEL_LABELS):
             continue
         if any(w in t for w in woorden):
             return tak, sub
