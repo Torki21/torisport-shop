@@ -177,6 +177,49 @@ def sitemap_handles():
     return handles, len(delen)
 
 
+# Artikelen die enkel in de sitemap staan, halen we apart op via /products/<naam>.js
+EXTRA_WOORDEN = ["net", "paal", "palen", "lijn", "borstel", "scorebord", "stoel", "bank", "ballenmand", "radar", "kegel",
+                 "pion", "hoepel", "ladder", "machine", "ballenwerp", "scheidsrecht", "bespan", "training", "coach",
+                 "sleep", "tennisbal", "ballen", "koker", "snaar", "snaren", "spoel", "tubing", "jonc", "demper",
+                 "grip", "tape", "loodband", "sjabloon", "markeerstift", "uiteinden", "vervang", "zitting", "teaching",
+                 "ballenbuis", "ballenophaler", "opwarm", "pedagog", "reflex", "smash", "vloer", "mat", "doek"]
+EXTRA_NEGEREN = ["adidas", "nike", "bjorn-borg", "lotto", "boxer", "slip", "tanktop", "rok", "jurk", "short", "broek",
+                 "shirt", "polo", "pet", "sokken", "kousen", "hoofdband", "polsband", "trui", "jas", "vest", "schoen",
+                 "sneaker", "legging", "sportbh", "hoodie", "sweater", "baseball", "basketbal", "voetbal", "rugzak",
+                 "tas", "racket", "raquette", "overgrip", "zweetband", "zweetbandje", "kleding", "mini-tennis-set"]
+MAX_EXTRA = 900
+
+
+def uit_js(j):
+    """Zet het antwoord van /products/<naam>.js om naar het formaat van /products.json."""
+    def euro(c):
+        return None if c in (None, 0) else f"{c / 100:.2f}"
+    return {
+        "id": j["id"], "title": j["title"], "handle": j["handle"], "vendor": j.get("vendor"),
+        "product_type": j.get("type") or "", "tags": j.get("tags") if isinstance(j.get("tags"), list) else [],
+        "body_html": j.get("description") or "",
+        "images": [{"src": ("https:" + u if str(u).startswith("//") else u)} for u in (j.get("images") or [])],
+        "variants": [{"id": v["id"], "title": v.get("title") or v.get("public_title") or "Default Title",
+                      "sku": v.get("sku"), "price": euro(v.get("price")) or "0",
+                      "compare_at_price": euro(v.get("compare_at_price")), "available": bool(v.get("available"))}
+                     for v in j.get("variants", [])],
+    }
+
+
+def haal_extra(handles):
+    """Haalt de artikelen op die niet in /products.json staan. Geeft (lijst, aantal_mislukt)."""
+    uit, mislukt = [], 0
+    for h in handles:
+        try:
+            uit.append(uit_js(vraag(f"/products/{h}.js")))
+        except (requests.RequestException, ValueError, KeyError):
+            mislukt += 1
+            if mislukt >= 15 and not uit:
+                print("  ! De extra artikelen zijn niet op te halen via .js: overgeslagen.")
+                break
+    return uit, mislukt
+
+
 def zoektekst(p):
     return " ".join([p.get("title") or "", p.get("product_type") or "", " ".join(p.get("tags") or []),
                      p.get("handle") or ""]).lower()
@@ -200,6 +243,37 @@ def deel_in(p):
         if any(w in t for w in woorden):
             return tak, sub
     return None
+
+
+def bouw(p, tak, sub):
+    varianten = [
+        {
+            "id": v.get("id"),
+            "naam": v["title"],
+            "sku": v.get("sku"),
+            "prijs": prijs(v["price"]),
+            "oude_prijs": prijs(v.get("compare_at_price")),
+            "op_voorraad": bool(v.get("available")),
+        }
+        for v in p["variants"]
+    ]
+    return {
+        "titel": p["title"],
+        "merk": p.get("vendor"),
+        "url": f"{SHOP}/products/{p['handle']}",
+        "foto": p["images"][0]["src"] if p["images"] else None,
+        "fotos": [i["src"] for i in p["images"]][:3],
+        "categorie": tak,
+        "sub": sub,
+        "tags": p.get("tags", []),
+        "type": p.get("product_type"),
+        "beschrijving": tekst(p.get("body_html"))[:300],
+        "prijs": min(v["prijs"] for v in varianten),
+        "oude_prijs": max((v["oude_prijs"] or 0) for v in varianten) or None,
+        "op_voorraad": any(v["op_voorraad"] for v in varianten),
+        "varianten": varianten,
+        "_handle": p["handle"],
+    }
 
 
 def main():
@@ -234,40 +308,8 @@ def main():
         tak, sub = plek
         if p["id"] in items:
             continue
-        varianten = [
-            {
-                "id": v.get("id"),
-                "naam": v["title"],
-                "sku": v.get("sku"),
-                "prijs": prijs(v["price"]),
-                "oude_prijs": prijs(v.get("compare_at_price")),
-                "op_voorraad": bool(v.get("available")),
-            }
-            for v in p["variants"]
-        ]
-        items[p["id"]] = {
-            "titel": p["title"],
-            "merk": p.get("vendor"),
-            "url": f"{SHOP}/products/{p['handle']}",
-            "foto": p["images"][0]["src"] if p["images"] else None,
-            "fotos": [i["src"] for i in p["images"]][:3],
-            "categorie": tak,
-            "sub": sub,
-            "tags": p.get("tags", []),
-            "type": p.get("product_type"),
-            "beschrijving": tekst(p.get("body_html"))[:300],
-            "prijs": min(v["prijs"] for v in varianten),
-            "oude_prijs": max((v["oude_prijs"] or 0) for v in varianten) or None,
-            "op_voorraad": any(v["op_voorraad"] for v in varianten),
-            "varianten": varianten,
-            "_handle": p["handle"],
-        }
+        items[p["id"]] = bouw(p, tak, sub)
         teller[(tak, sub)] = teller.get((tak, sub), 0) + 1
-
-    for (tak, sub), n in sorted(teller.items(), key=lambda x: (x[0][0], x[0][1] or "")):
-        print(f"{tak} / {sub or '-'}: {n} producten")
-    top = sorted(niet_herkend.items(), key=lambda x: -x[1])[:25]
-    print("Niet ingedeeld (type: aantal): " + ", ".join(f"{k}: {n}" for k, n in top))
 
     extra = []
     try:
@@ -278,8 +320,27 @@ def main():
         print(f"Sitemap: {len(sm)} producten in {n_sm} bestanden; in products.json-lijst: {len(eigen)}; "
               f"alleen in sitemap: {len(sm - eigen)} (zonder kleding/padel: {len(ontbreekt)})")
         extra = ["", "=== ALLEEN IN SITEMAP (niet in de publieke productlijst) ==="] + ontbreekt
+        kandidaten = [h for h in ontbreekt
+                      if any(w in h for w in EXTRA_WOORDEN) and not any(x in h for x in EXTRA_NEGEREN)][:MAX_EXTRA]
+        print(f"Extra artikelen uit de sitemap om op te halen: {len(kandidaten)}", flush=True)
+        extra_prod, fout = haal_extra(kandidaten)
+        print(f"  opgehaald: {len(extra_prod)}, mislukt: {fout}", flush=True)
+        for p in extra_prod:
+            if not p.get("variants"):
+                continue
+            plek = deel_in(p)
+            if plek and p["id"] not in items:
+                items[p["id"]] = bouw(p, *plek)
+                teller[plek] = teller.get(plek, 0) + 1
+            elif not plek:
+                regels_nh.append(f"(sitemap) {p.get('vendor') or '-'} | {p.get('title')} | {', '.join((p.get('tags') or [])[:6])}")
     except Exception as e:
         print(f"Sitemap-controle mislukt: {e}")
+    for (tak, sub), n in sorted(teller.items(), key=lambda x: (x[0][0], x[0][1] or "")):
+        print(f"{tak} / {sub or '-'}: {n} producten")
+    top = sorted(niet_herkend.items(), key=lambda x: -x[1])[:25]
+    print("Niet ingedeeld (type: aantal): " + ", ".join(f"{k}: {n}" for k, n in top))
+
     with open("niet-ingedeeld.txt", "w", encoding="utf-8") as f:
         f.write("\n".join(sorted(regels_nh) + extra))
     for tak in dict.fromkeys(t for t, _, _ in REGELS):
