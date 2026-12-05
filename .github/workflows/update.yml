@@ -22,5 +22,5 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add products.json
+          git add products.json niet-ingedeeld.txt
           git diff --cached --quiet || (git commit -m "Update producten" && git push)
