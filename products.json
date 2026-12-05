@@ -2671,7 +2671,8 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "De Mid bal maakt deel uit van het introductie-assortiment van Dunlop . Hij volgt de aanbevelingen van de ITF en het Play &amp; Stay-programma. Deze tussenbal is 25% minder snel dan een standaardbal. Hij is ideaal voor beginnende volwassenen en kinderen van 8 tot 15 jaar. Tube met 3 ballen.",
@@ -2938,6 +2939,115 @@
     "oude_prijs": 139.95,
     "op_voorraad": true,
     "voorraad": null
+   }
+  ]
+ },
+ {
+  "titel": "Alu-schuiver 70 cm met Steel",
+  "merk": "Tennispro",
+  "url": "https://www.tennispro.nl/products/aluminium-trekker-70-cm-met-steel",
+  "foto": "https://cdn.shopify.com/s/files/1/0921/7802/2780/files/6a8a09118fb65e07caf6888fed233969e66b39f1_370200006_1.webp?v=1782925456",
+  "fotos": [
+   "https://cdn.shopify.com/s/files/1/0921/7802/2780/files/6a8a09118fb65e07caf6888fed233969e66b39f1_370200006_1.webp?v=1782925456",
+   "https://cdn.shopify.com/s/files/1/0921/7802/2780/files/024010a3b4dab40a164ce2816577f936f865d6c4_370200006_2.webp?v=1782925457",
+   "https://cdn.shopify.com/s/files/1/0921/7802/2780/files/4c8c715d91bc707d823fd5e57ba27c9fe46ec71d_370200006_3.webp?v=1782925457"
+  ],
+  "categorie": "Terreinmateriaal",
+  "sub": "Overig",
+  "tags": [
+   "2026MATERIELCLUB",
+   "40050/40094",
+   "Article retournable",
+   "Exclusion permanente",
+   "Matériel de club",
+   "Tennis",
+   "Équipement"
+  ],
+  "type": "",
+  "beschrijving": "Deze tennisvlakker stelt u in staat om uw gravel tennisbaan glad te strijken en te egaliseren over een breedte van 70 cm. Hij is uitgerust met 2 werkposities door het apparaat om te keren: tanden aan de ene kant, laag profiel aan de andere kant. Hij heeft een robuuste en onveranderlijke aluminium st",
+  "prijs": 89.95,
+  "oude_prijs": 95.0,
+  "op_voorraad": true,
+  "varianten": [
+   {
+    "id": 57128654274940,
+    "naam": "Default Title",
+    "sku": "370200006",
+    "prijs": 89.95,
+    "oude_prijs": 95.0,
+    "op_voorraad": true,
+    "voorraad": 3
+   }
+  ]
+ },
+ {
+  "titel": "Vervangend Net Minions voor Wilson Mini Tennis Set 5,5 Meter",
+  "merk": "Wilson",
+  "url": "https://www.tennispro.nl/products/vervangingsnet-minions-voor-wilson-minitennisset-5-5-meter",
+  "foto": "https://cdn.shopify.com/s/files/1/0921/7802/2780/files/a8bff0fac979f854cca28e6af50402d3204d5621_370300122_1.webp?v=1796238287",
+  "fotos": [
+   "https://cdn.shopify.com/s/files/1/0921/7802/2780/files/a8bff0fac979f854cca28e6af50402d3204d5621_370300122_1.webp?v=1796238287"
+  ],
+  "categorie": "Terreinmateriaal",
+  "sub": "Overig",
+  "tags": [
+   "2025WILSONACCESS",
+   "Article retournable",
+   "Matériel de club",
+   "Tennis",
+   "WR8415601001",
+   "Équipement"
+  ],
+  "type": "",
+  "beschrijving": "Dit vervangnet Wilson Minions is perfect om het net met referentie WR8414301001 te vervangen in geval van een probleem. Dit vervangnet Wilson Minions is perfect om het net met referentie WR8414301001 te vervangen in geval van een probleem. Afmetingen : 5,5 m",
+  "prijs": 29.99,
+  "oude_prijs": 45.0,
+  "op_voorraad": false,
+  "varianten": [
+   {
+    "id": 58366557127036,
+    "naam": "Default Title",
+    "sku": "370300122",
+    "prijs": 29.99,
+    "oude_prijs": 45.0,
+    "op_voorraad": false,
+    "voorraad": 0
+   }
+  ]
+ },
+ {
+  "titel": "Vervangend net Head 6.1M",
+  "merk": "Head",
+  "url": "https://www.tennispro.nl/products/vervangkoord-head-6-1m",
+  "foto": "https://cdn.shopify.com/s/files/1/0921/7802/2780/files/f76e778044c91b1e6328e983efa12de716894c7f_360400001_1.webp?v=1796238223",
+  "fotos": [
+   "https://cdn.shopify.com/s/files/1/0921/7802/2780/files/f76e778044c91b1e6328e983efa12de716894c7f_360400001_1.webp?v=1796238223",
+   "https://cdn.shopify.com/s/files/1/0921/7802/2780/files/0c9744cc10c07b47fdd0b2b462f3d30df799ff26_360400001_2.webp?v=1796238223"
+  ],
+  "categorie": "Terreinmateriaal",
+  "sub": "Overig",
+  "tags": [
+   "2024HEADACCESS",
+   "287232",
+   "Article retournable",
+   "Matériel de club",
+   "Tennis",
+   "Équipement"
+  ],
+  "type": "",
+  "beschrijving": "Dit vervangnet Head is perfect om het net met referentie 287222 te vervangen in geval van een probleem. Dit vervangnet Head is perfect om het net met referentie 287222 te vervangen in geval van een probleem. Afmetingen : 6,1 m",
+  "prijs": 36.0,
+  "oude_prijs": 40.0,
+  "op_voorraad": false,
+  "varianten": [
+   {
+    "id": 58366555783548,
+    "naam": "Default Title",
+    "sku": "360400001",
+    "prijs": 36.0,
+    "oude_prijs": 40.0,
+    "op_voorraad": false,
+    "voorraad": 0
    }
   ]
  }
