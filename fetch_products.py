@@ -4,6 +4,7 @@ Gebruik:
     python fetch_products.py            # producten ophalen
     python fetch_products.py --lijst    # alle collecties van de winkel tonen (om handles te vinden)
 """
+import html
 import json
 import re
 import sys
@@ -32,7 +33,7 @@ REGELS = [
     ("Ballen", "Drukloos", ["drukloos", "drukloze", "pressureless", "sans pression"]),
     ("Ballen", "Stage 1, 2 en 3", ["stage", "foam", "mousse", "jumbo"]),
     ("Ballen", "Overig", ["tennisballen", "balles de tennis", "tennisballs"]),
-    ("Terreinmateriaal", "Overig", ["kort materiaal", "matériel de court", "terreinmateriaal"]),
+    ("Terreinmateriaal", "Overig", ["kort materiaal", "matériel de court", "terreinmateriaal", "matériel de club", "materiel de club"]),
     ("Trainersmateriaal", "Overig", ["trainingsmateriaal", "matériel d'entraînement"]),
 ]
 UITSLUITEN = ["padel", "pickleball", "badminton", "squash"]   # artikelen met deze woorden worden overgeslagen
@@ -144,6 +145,30 @@ def alle_producten():
     return resultaat
 
 
+def haal_tekst(url):
+    for poging in range(5):
+        time.sleep(PAUZE_API)
+        r = requests.get(url, headers=HEADERS, timeout=60)
+        if r.status_code in (429, 503):
+            time.sleep(wacht_tijd(r, poging))
+            continue
+        r.raise_for_status()
+        return r.text
+    r.raise_for_status()
+    return r.text
+
+
+def sitemap_handles():
+    """Alle productadressen uit de sitemap van de winkel (voor een controle op ontbrekende artikelen)."""
+    index = haal_tekst(f"{SHOP}/sitemap.xml")
+    delen = [html.unescape(u) for u in re.findall(r"<loc>([^<]+)</loc>", index) if "sitemap_products" in u]
+    handles = set()
+    for u in delen:
+        xml = haal_tekst(u)
+        handles.update(re.findall(r"<loc>https?://[^/]+/products/([^<?#]+)</loc>", xml))
+    return handles, len(delen)
+
+
 def zoektekst(p):
     return " ".join([p.get("title") or "", p.get("product_type") or "", " ".join(p.get("tags") or []),
                      p.get("handle") or ""]).lower()
@@ -161,8 +186,6 @@ def deel_in(p):
                 continue
             if sub == "Overig" or any(w in t for w in woorden):
                 return tak, sub
-            continue
-        if tak in ("Terreinmateriaal", "Trainersmateriaal") and sub == "Overig":
             continue
         if any(w in t for w in woorden):
             return tak, sub
@@ -236,8 +259,19 @@ def main():
     top = sorted(niet_herkend.items(), key=lambda x: -x[1])[:25]
     print("Niet ingedeeld (type: aantal): " + ", ".join(f"{k}: {n}" for k, n in top))
 
+    extra = []
+    try:
+        sm, n_sm = sitemap_handles()
+        eigen = {p["handle"] for p in alle}
+        ontbreekt = sorted(h for h in sm - eigen
+                           if not any(x in h for x in UITSLUITEN + NEGEREN_WOORDEN))
+        print(f"Sitemap: {len(sm)} producten in {n_sm} bestanden; in products.json-lijst: {len(eigen)}; "
+              f"alleen in sitemap: {len(sm - eigen)} (zonder kleding/padel: {len(ontbreekt)})")
+        extra = ["", "=== ALLEEN IN SITEMAP (niet in de publieke productlijst) ==="] + ontbreekt
+    except Exception as e:
+        print(f"Sitemap-controle mislukt: {e}")
     with open("niet-ingedeeld.txt", "w", encoding="utf-8") as f:
-        f.write("\n".join(sorted(regels_nh)))
+        f.write("\n".join(sorted(regels_nh) + extra))
     for tak in dict.fromkeys(t for t, _, _ in REGELS):
         if not any(k[0] == tak and v for k, v in teller.items()):
             print(f"! Geen producten gevonden voor {tak}: controleer de zoekwoorden in REGELS.")
