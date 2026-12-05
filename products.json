@@ -262,7 +262,8 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "Deze Dunlop Fort tennisbal is speciaal ontworpen voor elite spel op alle ondergronden. De introductie van een nieuwe technologie in de kern en het vilt heeft het mogelijk gemaakt om de tennisbal met ultieme prestaties te creëren. Het nieuwe Dunlop HD-vilt bestaat uit premium geweven vilt, speciaal g",
@@ -3010,7 +3011,8 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "Deze &nbsp;Babolat Gold All Court ballen &nbsp;zijn perfect voor spelers die op zoek zijn naar een uitstekende prijs-kwaliteitverhouding.&nbsp; Deze &nbsp;tennisbal &nbsp;is een drukbal die geschikt is voor spelers die een comfortabele en duurzame bal willen. Hij is minder levendig dan andere Babola",
@@ -3045,7 +3047,8 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "Deze Babolat Gold Championship ballen zijn perfect voor spelers die op zoek zijn naar een duurzame bal, vooral voor trainingen. Perfect voor spelers die vooruitgang boeken, is deze tennisbal een drukbal die geschikt is voor spelers die een bal willen die vele uren speelplezier aankan. Hij is minder ",
@@ -3270,7 +3273,7 @@
     "prijs": 109.99,
     "oude_prijs": 155.76,
     "op_voorraad": true,
-    "voorraad": 2
+    "voorraad": null
    }
   ]
  },
@@ -4556,7 +4559,8 @@
    "Accessoires de tennis",
    "Article retournable",
    "RST-3",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "De Restore Tennis Ball Saver van Tourna is een accessoire waarmee je je tennisballen langer kunt bewaren. Deze buis kan tot 3 tennisballen opslaan. Wanneer je het bovenste deel draait om het te sluiten, zal de druk toenemen om de oorspronkelijke druk van een ballenbuis te herstellen en zo maximaal s",
@@ -5551,7 +5555,8 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "De ballen Head T.I.P. Orange zijn perfect om in je eigen tempo vooruitgang te boeken en plezier te hebben op de baan. Ze zijn:&nbsp; - 50% langzamer - Ideaal voor beginners en kinderen van 8 tot 10 jaar Buis van 3 ballen",
@@ -8500,7 +8505,8 @@
    "741025-100",
    "Accessoires de tennis",
    "Article retournable",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "Hier is de perfecte miniatuur van het Babolat Pure Aero 2026 racket. Het is perfect als decoratief object voor tennis- en Babolat-fans. Het bestaat uit een echte tennisgrip en echte snaar. Lengte : 25 cm",
@@ -10173,7 +10179,7 @@
     "prijs": 89.99,
     "oude_prijs": 99.99,
     "op_voorraad": true,
-    "voorraad": 2
+    "voorraad": 1
    },
    {
     "id": 57800572633468,
@@ -13872,6 +13878,7 @@
    "Article retournable",
    "Cordages de tennis",
    "Tennis",
+   "update-publish",
    "YGroup_2005-BL-110"
   ],
   "type": "",
@@ -13905,7 +13912,7 @@
     "prijs": 55.97,
     "oude_prijs": 95.0,
     "op_voorraad": true,
-    "voorraad": 4
+    "voorraad": 2
    },
    {
     "id": 57131370447228,
@@ -14124,6 +14131,7 @@
    "Article retournable",
    "Cordages de tennis",
    "Tennis",
+   "update-publish",
    "YGroup_2005-BL-110"
   ],
   "type": "",
@@ -14157,7 +14165,7 @@
     "prijs": 60.0,
     "oude_prijs": 95.0,
     "op_voorraad": true,
-    "voorraad": 3
+    "voorraad": 1
    },
    {
     "id": 57131341283708,
@@ -14241,6 +14249,7 @@
    "Article retournable",
    "Cordages de tennis",
    "Tennis",
+   "update-publish",
    "YGroup_7086-WH-125"
   ],
   "type": "",
@@ -14265,7 +14274,7 @@
     "prijs": 49.97,
     "oude_prijs": 95.0,
     "op_voorraad": true,
-    "voorraad": 6
+    "voorraad": 5
    },
    {
     "id": 57131347018108,
@@ -14572,7 +14581,7 @@
     "prijs": 60.0,
     "oude_prijs": 95.0,
     "op_voorraad": true,
-    "voorraad": null
+    "voorraad": 6
    },
    {
     "id": 57223114260860,
@@ -20541,6 +20550,7 @@
    "Article retournable",
    "Cordages de tennis",
    "Tennis",
+   "update-publish",
    "YGroup_241146-107-125"
   ],
   "type": "",
@@ -31934,7 +31944,7 @@
     "prijs": 17.24,
     "oude_prijs": 22.99,
     "op_voorraad": true,
-    "voorraad": null
+    "voorraad": 4
    }
   ]
  },
@@ -36649,7 +36659,8 @@
    "Accessoires de tennis",
    "ART530",
    "Article retournable",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "Deze trillingsdempers tennis Gamma Zoo Damps vangen alle trillingen van het racket op. Je vindt er een leeuw en een schildpad.",
@@ -36664,7 +36675,7 @@
     "prijs": 5.9,
     "oude_prijs": 6.9,
     "op_voorraad": true,
-    "voorraad": 2
+    "voorraad": 1
    }
   ]
  },
@@ -36898,6 +36909,7 @@
    "Accessoires de tennis",
    "Article retournable",
    "Tennis",
+   "update-publish",
    "WRZ537000"
   ],
   "type": "",
@@ -36932,7 +36944,8 @@
    "2026YONEXACCESS",
    "Accessoires de tennis",
    "Article retournable",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "De trillingsdemper Yonex Stopper 5 vermindert de trillingen van de snaren. Deze heeft de vorm van een ster en draagt het logo van het Japanse merk. Hij zorgt voor meer comfort en vermindert het risico op tenniselleboog. Trillingsdemper per stuk verkocht",
@@ -37214,7 +37227,8 @@
    "Accessoires de tennis",
    "ART531/AGZD12",
    "Article retournable",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "Deze trillingsdempers tennis Gamma Zoo Damps vangen alle trillingen van het racket op. Je vindt er een panda en een giraffe.",
@@ -37249,6 +37263,7 @@
    "Accessoires de tennis",
    "Article retournable",
    "Tennis",
+   "update-publish",
    "YGroup_285704"
   ],
   "type": "",
@@ -37427,6 +37442,7 @@
    "Accessoires de tennis",
    "Article retournable",
    "Tennis",
+   "update-publish",
    "YGroup_285120-BLYW"
   ],
   "type": "",
@@ -37463,6 +37479,7 @@
    "Accessoires de tennis",
    "Article retournable",
    "Tennis",
+   "update-publish",
    "YGroup_285120-BLYW"
   ],
   "type": "",
@@ -38153,6 +38170,7 @@
    "Accessoires de tennis",
    "Article retournable",
    "Tennis",
+   "update-publish",
    "WR8405901001"
   ],
   "type": "",
@@ -38446,7 +38464,7 @@
   "beschrijving": "De trillingsdemper Yonex Stopper 5 vermindert de trillingen van de snaren. Deze heeft een driehoekige vorm en draagt het logo van het Japanse merk. Hij zorgt voor meer comfort en vermindert het risico op tenniselleboog.",
   "prijs": 6.3,
   "oude_prijs": 7.0,
-  "op_voorraad": true,
+  "op_voorraad": false,
   "varianten": [
    {
     "id": 58287881224572,
@@ -38454,8 +38472,8 @@
     "sku": "320100345",
     "prijs": 6.3,
     "oude_prijs": 7.0,
-    "op_voorraad": true,
-    "voorraad": 3
+    "op_voorraad": false,
+    "voorraad": 0
    }
   ]
  },
@@ -38492,7 +38510,7 @@
     "prijs": 6.3,
     "oude_prijs": 7.0,
     "op_voorraad": true,
-    "voorraad": 3
+    "voorraad": 1
    }
   ]
  },
