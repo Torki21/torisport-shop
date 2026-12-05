@@ -52,7 +52,7 @@ AANTAL_PATRONEN = [
     r"only\s+(\d+)\s+left",
 ]
 MAX_PAGINAS = 1500       # maximaal aantal productpagina's per run
-PAUZE = 0.15             # seconden tussen twee pagina's, om de winkel niet te belasten
+PAUZE = 0.6              # seconden tussen twee pagina's, om de winkel niet te belasten
 
 
 def zoek_aantal(html):
@@ -70,10 +70,17 @@ _teller = {"n": 0}
 def haal_aantal(url, variant_id):
     if _teller["n"] >= MAX_PAGINAS:
         return None
+    if _teller.get("geblokkeerd", 0) >= 5:      # tennispro remt ons af: voor deze run geen aantallen meer
+        return None
     _teller["n"] += 1
     time.sleep(PAUZE)
     try:
         r = requests.get(url, params={"variant": variant_id}, headers=HEADERS, timeout=30)
+        if r.status_code == 429:
+            _teller["geblokkeerd"] = _teller.get("geblokkeerd", 0) + 1
+            time.sleep(wacht_tijd(r, _teller["geblokkeerd"]))
+            return None
+        _teller["geblokkeerd"] = 0
         if r.status_code != 200:
             return None
         return zoek_aantal(r.text)
@@ -91,8 +98,26 @@ def prijs(waarde):
     return round(float(waarde) * MARGE, 2)
 
 
+PAUZE_API = 1.2          # seconden tussen twee lijstverzoeken (tennispro geeft anders 429)
+
+
+def wacht_tijd(r, poging):
+    try:
+        return min(float(r.headers.get("Retry-After", "")), 60)
+    except ValueError:
+        return min(5 * 2 ** poging, 60)
+
+
 def vraag(pad, **params):
-    r = requests.get(f"{SHOP}{pad}", params=params, headers=HEADERS, timeout=30)
+    """Haalt JSON op en wacht netjes en probeert opnieuw bij 429 (te veel verzoeken)."""
+    for poging in range(6):
+        time.sleep(PAUZE_API)
+        r = requests.get(f"{SHOP}{pad}", params=params, headers=HEADERS, timeout=30)
+        if r.status_code in (429, 503):
+            time.sleep(wacht_tijd(r, poging))
+            continue
+        r.raise_for_status()
+        return r.json()
     r.raise_for_status()
     return r.json()
 
@@ -150,12 +175,14 @@ def main():
             print(f"{c['handle']:60} | {c.get('title', '')} ({c.get('products_count', '?')})")
         return 0
 
-    items, teller = {}, {}
-    for tak, sub, handle in kies_collecties():
+    items, teller, mislukt = {}, {}, 0
+    gekozen = kies_collecties()
+    for tak, sub, handle in gekozen:
         try:
             producten = haal_collectie(handle)
         except requests.RequestException as e:
             print(f"  ! {handle} overgeslagen: {e}")
+            mislukt += 1
             continue
         nieuw = 0
         for p in producten:
@@ -201,6 +228,10 @@ def main():
 
     if not items:
         print("Geen producten gevonden: products.json blijft ongewijzigd. Controleer SHOP en REGELS.")
+        return 1
+
+    if gekozen and mislukt / len(gekozen) > 0.15:
+        print(f"{mislukt} van {len(gekozen)} collecties mislukt: products.json blijft ongewijzigd (volgende run opnieuw).")
         return 1
 
     lijst = sorted(items.values(), key=lambda x: (x["categorie"], x["sub"] or "", x["titel"]))
