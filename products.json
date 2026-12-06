@@ -6314,7 +6314,7 @@
   "beschrijving": "De Head Championship Rose bal is een tennisbal van hoge prestaties. De roze kleur is een eerbetoon aan oktober roze, dat strijdt tegen borstkanker. Dankzij het hoogwaardige vilt heeft deze bal een zeer lange levensduur en blijft hij zeer comfortabel bij het slaan. Deze bal is te gebruiken op alle sp",
   "prijs": 6.9,
   "oude_prijs": 7.5,
-  "op_voorraad": true,
+  "op_voorraad": false,
   "varianten": [
    {
     "id": 56856272961916,
@@ -6322,8 +6322,8 @@
     "sku": "350400096",
     "prijs": 6.9,
     "oude_prijs": 7.5,
-    "op_voorraad": true,
-    "voorraad": null
+    "op_voorraad": false,
+    "voorraad": 0
    }
   ]
  },
@@ -8526,7 +8526,7 @@
     "prijs": 15.97,
     "oude_prijs": 24.95,
     "op_voorraad": true,
-    "voorraad": null
+    "voorraad": 6
    }
   ]
  },
@@ -9033,6 +9033,7 @@
    "Article retournable",
    "Cordages de tennis",
    "Tennis",
+   "update-publish",
    "YGroup_243151-128-125"
   ],
   "type": "",
@@ -9066,7 +9067,7 @@
     "prijs": 133.1,
     "oude_prijs": 219.95,
     "op_voorraad": true,
-    "voorraad": null
+    "voorraad": 6
    }
   ]
  },
@@ -9187,6 +9188,7 @@
    "Article retournable",
    "Cordages de tennis",
    "Tennis",
+   "update-publish",
    "YGroup_243101-105-120"
   ],
   "type": "",
