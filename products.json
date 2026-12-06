@@ -3264,7 +3264,7 @@
   "beschrijving": "Deze tennisbal&nbsp; Dunlop Club &nbsp;biedt een grote duurzaamheid en de zeer goede prijs-kwaliteitverhouding maakt hem de ideale partner voor al je trainingen. Doos met 24 buizen van 3 ballen",
   "prijs": 109.99,
   "oude_prijs": 155.76,
-  "op_voorraad": true,
+  "op_voorraad": false,
   "varianten": [
    {
     "id": 56856288887164,
@@ -3272,8 +3272,8 @@
     "sku": "350200098",
     "prijs": 109.99,
     "oude_prijs": 155.76,
-    "op_voorraad": true,
-    "voorraad": null
+    "op_voorraad": false,
+    "voorraad": 0
    }
   ]
  },
@@ -5734,6 +5734,7 @@
    "Balles de tennis",
    "Exclusion permanente",
    "Tennis",
+   "update-publish",
    "WRT126400"
   ],
   "type": "",
@@ -5777,7 +5778,7 @@
   "beschrijving": "De tennisbal Wilson US Open is sinds 1978 de officiële bal van het grandslamtoernooi US Open. Deze bal bevat een hoogwaardige vilt van het bedrijf Tex/Tech Industries om u optimale prestaties en duurzaamheid te bieden op harde ondergronden. Wilson zet zich in voor ecologie dankzij zijn nieuwe sluiti",
   "prijs": 6.5,
   "oude_prijs": 7.5,
-  "op_voorraad": true,
+  "op_voorraad": false,
   "varianten": [
    {
     "id": 56856277025148,
@@ -5785,8 +5786,8 @@
     "sku": "35090032",
     "prijs": 6.5,
     "oude_prijs": 7.5,
-    "op_voorraad": true,
-    "voorraad": 2
+    "op_voorraad": false,
+    "voorraad": 0
    }
   ]
  },
@@ -5876,7 +5877,8 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "De tennisballen Babolat Team krijgen een nieuw verpakkingsdesign en ondergaan ook een vernieuwing in hun constructie.&nbsp; Vaak bekritiseerd vanwege hun levensduur, krijgen deze ballen een nieuw vilt om een duidelijk hogere duurzaamheid te bieden, met name door een grotere dichtheid van de draden o",
@@ -6305,7 +6307,8 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "De Head Championship Rose bal is een tennisbal van hoge prestaties. De roze kleur is een eerbetoon aan oktober roze, dat strijdt tegen borstkanker. Dankzij het hoogwaardige vilt heeft deze bal een zeer lange levensduur en blijft hij zeer comfortabel bij het slaan. Deze bal is te gebruiken op alle sp",
@@ -6414,7 +6417,8 @@
    "Balles de tennis",
    "Exclusion permanente",
    "Tennis",
-   "TPRO-TOUR"
+   "TPRO-TOUR",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "De tennisbal Tennispro Tour is bedoeld voor de meest veeleisende tennisspelers die op zoek zijn naar comfort en duurzaamheid , maar ook naar een veelzijdig speelgevoel met een uitstekende verhouding tussen kracht en controle. De rubberen kern zorgt voor een constante en regelmatige stuit en de lage ",
@@ -7412,7 +7416,8 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "&nbsp;De foam bal Babolat Soft is ideaal voor jonge kinderen die beginnen met tennis. Zachtere dan een standaardbal, zal hij comfortabeler zijn bij de impact. Zijn stuit is veel lager dan die van een harde bal, aangepast aan de grootte van jonge kinderen, wat de rally's bevordert voor gegarandeerde ",
@@ -9515,6 +9520,7 @@
    "Article retournable",
    "Cordages de tennis",
    "Tennis",
+   "update-publish",
    "YGroup_243146-107-125"
   ],
   "type": "",
@@ -10164,6 +10170,7 @@
    "Article retournable",
    "Cordages de tennis",
    "Tennis",
+   "update-publish",
    "YGroup_10365014"
   ],
   "type": "",
@@ -14367,6 +14374,7 @@
    "Article retournable",
    "Cordages de tennis",
    "Tennis",
+   "update-publish",
    "YGroup_7062-BK-115"
   ],
   "type": "",
@@ -14390,8 +14398,8 @@
     "sku": "302300111",
     "prijs": 60.0,
     "oude_prijs": 95.0,
-    "op_voorraad": true,
-    "voorraad": 1
+    "op_voorraad": false,
+    "voorraad": 0
    },
    {
     "id": 57131371397500,
@@ -17490,6 +17498,7 @@
    "Article retournable",
    "Cordages de tennis",
    "Tennis",
+   "update-publish",
    "YGroup_1920657-130"
   ],
   "type": "",
@@ -17514,7 +17523,7 @@
     "prijs": 119.9,
     "oude_prijs": 150.0,
     "op_voorraad": true,
-    "voorraad": null
+    "voorraad": 6
    },
    {
     "id": 57131346002300,
@@ -25633,6 +25642,7 @@
    "Article retournable",
    "Cordages de tennis",
    "Tennis",
+   "update-publish",
    "WR8310601"
   ],
   "type": "",
@@ -31013,6 +31023,7 @@
    "Article retournable",
    "Cordages de tennis",
    "Tennis",
+   "update-publish",
    "YGroup_04GBL118XB"
   ],
   "type": "",
@@ -33563,7 +33574,7 @@
   "beschrijving": "Kenmerken Babolat Pure Strike Junior 26 2017&amp;2019 Babolat Pure Strike 100 2017&amp;2019 Babolat Pure Strike Team 2017&amp;2019 Babolat Pure Strike Lite 2017&amp;2019 Bespanpatroon 16x19 16x19 16x19 16x19 Gewicht 250g 300g 285g 270g Foto niet contractueel",
   "prijs": 7.95,
   "oude_prijs": 9.0,
-  "op_voorraad": true,
+  "op_voorraad": false,
   "varianten": [
    {
     "id": 57195225907580,
@@ -33571,8 +33582,8 @@
     "sku": "320300149",
     "prijs": 7.95,
     "oude_prijs": 9.0,
-    "op_voorraad": true,
-    "voorraad": 2
+    "op_voorraad": false,
+    "voorraad": 0
    }
   ]
  },
@@ -36379,7 +36390,8 @@
    "700121-101",
    "Accessoires de tennis",
    "Article retournable",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "De trillingsdemper Babolat Vibrakill is perfect om u maximaal comfort te bieden. Door op meerdere snaren geplaatst te worden, verbetert hij de absorptie van trillingen om uw arm tegen schokken te beschermen.",
@@ -36555,6 +36567,7 @@
    "ART70-0002",
    "Article retournable",
    "Tennis",
+   "update-publish",
    "YGroup_ART70-0002"
   ],
   "type": "",
@@ -38501,7 +38514,7 @@
   "beschrijving": "De trillingsdemper Yonex Stopper 5 vermindert de trillingen van de snaren. Deze heeft een driehoekige vorm en draagt het logo van het Japanse merk. Hij zorgt voor meer comfort en verkleint het risico op tenniselleboog.",
   "prijs": 6.3,
   "oude_prijs": 7.0,
-  "op_voorraad": true,
+  "op_voorraad": false,
   "varianten": [
    {
     "id": 58287881060732,
@@ -38509,8 +38522,8 @@
     "sku": "320100343",
     "prijs": 6.3,
     "oude_prijs": 7.0,
-    "op_voorraad": true,
-    "voorraad": 1
+    "op_voorraad": false,
+    "voorraad": 0
    }
   ]
  },
