@@ -1,0 +1,22 @@
+{
+ "_uitleg": "Prijzen in products.json zijn de adviesprijs (incl. BTW). Hier stel je marge en kortingen in. Zet 'actief' op true om een korting aan te zetten. 'van' en 'tot' zijn optioneel (jjjj-mm-dd). Filters: categorie, sub, merk, refs (lijst referenties); wat je invult moet allemaal kloppen. Bij meerdere kortingen geldt de hoogste.",
+ "marge": 1.0,
+ "kortingen": [
+  {
+   "label": "Actie accessoires",
+   "categorie": "Accessoires",
+   "percent": 10,
+   "van": "",
+   "tot": "",
+   "actief": false
+  },
+  {
+   "label": "Actie terreinmateriaal",
+   "categorie": "Terreinmateriaal",
+   "percent": 10,
+   "van": "",
+   "tot": "",
+   "actief": false
+  }
+ ]
+}

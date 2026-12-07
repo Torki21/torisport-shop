@@ -1,5 +1,5 @@
 import { json, euroTekst, stuurMail, bestelTekst } from "../_helpers.js";
-import { mailHtml, para, blok, bestelTabel, adresHtml, esc } from "../_mail.js";
+import { juridischBlok, juridischTekst, mailHtml, para, blok, bestelTabel, adresHtml, esc } from "../_mail.js";
 
 function gelijk(a, b) {
   a = String(a); b = String(b);
@@ -49,9 +49,9 @@ export async function onRequestPost({ request, env }) {
           `<p style="margin:0 0 14px;font:15px/1.55 Arial,Helvetica,sans-serif;color:#17201D">Referentie: <strong style="white-space:nowrap">${esc(o.ref)}</strong></p>` +
           (nota ? blok("Bericht van Torisport", esc(nota).replace(/\n/g, "<br>")) : "") +
           blok("Je bestelling", bestelTabel(o, euroTekst, false)) +
-          blok("Leveradres", adresHtml(k))
+          blok("Leveradres", adresHtml(k)) + juridischBlok(origin, o)
       });
-      const tekst = `Je bestelling ${o.ref} is bevestigd.\n\n` + (nota ? nota + "\n\n" : "") + bestelTekst(o, false);
+      const tekst = `Je bestelling ${o.ref} is bevestigd.\n\n` + (nota ? nota + "\n\n" : "") + bestelTekst(o, false) + juridischTekst(origin, o);
       const ok = await stuurMail(env, k.email, `Je bestelling ${o.ref} is bevestigd`, tekst, html);
       if (!ok) return json({ fout: "De mail kon niet verstuurd worden. Probeer later opnieuw." }, 502);
       o.bevestiging_verstuurd_op = new Date().toISOString();

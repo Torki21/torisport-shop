@@ -14,7 +14,7 @@ export async function onRequestPost({ request, env }) {
     if (n >= 5) return json({ fout: "Te veel aanvragen. Probeer het over een uur opnieuw." }, 429);
     await env.ORDERS.put(rl, String(n + 1), { expirationTtl: 3700 });
     const token = hex(32);
-    await env.ORDERS.put("login:" + token, JSON.stringify({ email, nieuwsbrief: !!body.nieuwsbrief }), { expirationTtl: 900 });
+    await env.ORDERS.put("login:" + token, JSON.stringify({ email, nieuwsbrief: !!body.nieuwsbrief, terug: body.terug === "/beheer.html" ? "/beheer.html" : "" }), { expirationTtl: 900 });
     const link = `${new URL(request.url).origin}/api/inloggen?t=${token}`;
     const origin = new URL(request.url).origin;
     const html = mailHtml(origin, {

@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="nl-BE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Beheer – Torisport</title>
+<style>
+:root{--pd:#0C352A;--pg:#134E3E;--volt:#E2F707;--ink:#17201D;--lijn:#dfe3dc;--ivory:#FAF9F5;--zacht:#5b6660}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.5}
+header{background:var(--pd);color:#fff;padding:14px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:10}
+header b{color:var(--volt);font-size:20px;letter-spacing:.5px}
+header .wie{margin-left:auto;font-size:13px;opacity:.85}
+header a{color:#fff;font-size:13px}
+main{max-width:1000px;margin:0 auto;padding:18px 16px 80px}
+h1{margin:6px 0 4px;color:var(--pg);font-size:22px} h2{font-size:17px;margin:20px 0 8px;color:var(--pg)}
+.sub{color:var(--zacht);margin:0 0 14px;font-size:14px}
+.tabs{display:flex;gap:6px;margin:12px 0 16px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--lijn);background:#fff;border-radius:999px;padding:9px 18px;font:inherit;font-weight:700;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--pg);color:var(--volt);border-color:var(--pg)}
+.kaart{background:#fff;border:1px solid var(--lijn);border-radius:16px;padding:16px;margin:12px 0}
+label{display:block;font-weight:700;font-size:13px;margin:10px 0 4px}
+input[type=text],input[type=number],input[type=date],input[type=email],select,textarea{width:100%;padding:9px 11px;border:1px solid #c9cfc6;border-radius:10px;font:inherit;background:#fff}
+textarea{min-height:90px;resize:vertical}
+.rij{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.knop{background:var(--volt);color:var(--ink);border:0;border-radius:999px;padding:11px 22px;font:inherit;font-weight:800;cursor:pointer}
+.knop.donker{background:var(--pg);color:var(--volt)} .knop.rand{background:#fff;border:1px solid var(--lijn);font-weight:700} .knop.rood{background:#fff;border:1px solid #e3b4ad;color:#9a2a1b;font-weight:700}
+.knop:disabled{opacity:.5;cursor:default}
+.vink{display:flex;gap:8px;align-items:center;font-weight:600;margin:10px 0}.vink input{width:18px;height:18px}
+.balk{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--lijn);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center;z-index:20}
+.melding{font-weight:700;font-size:14px}.ok{color:#15803d}.fout{color:#b91c1c}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--lijn);vertical-align:top}
+th{background:#f1f4ef;font-size:12.5px} tr.klik{cursor:pointer} tr.klik:hover{background:#eef6c9}
+.pil{display:inline-block;background:#e8f5e9;color:#15803d;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700}
+.pil.grijs{background:#eee;color:#555}
+.zacht{color:var(--zacht);font-size:12.5px}
+.paneel{position:fixed;inset:0;background:rgba(23,32,29,.55);z-index:40;display:flex;align-items:flex-start;justify-content:center;padding:20px 12px;overflow:auto}
+.paneel-in{background:#fff;border-radius:18px;max-width:760px;width:100%;padding:18px}
+.paneel-in h3{margin:0 0 4px;font-size:18px;color:var(--pg)}
+.inlog{max-width:420px;margin:60px auto}
+[hidden]{display:none!important}
+@media (max-width:640px){th:nth-child(n+4),td:nth-child(n+4){display:none}}
+</style></head><body>
+<header><b>TORISPORT</b><span>Beheer</span><a href="index.html">← Naar de webshop</a><span class="wie" id="wie"></span></header>
+<main>
+  <div id="inlog" class="kaart inlog" hidden>
+    <h1>Aanmelden voor beheer</h1>
+    <p class="sub" id="inlog-tekst">Vul je e-mailadres in. Je krijgt een link om aan te melden. Enkel beheerders hebben toegang.</p>
+    <form id="inlog-form"><label for="mail">E-mail</label><input type="email" id="mail" required autocomplete="email">
+      <p><button class="knop donker" type="submit" id="inlog-knop">Stuur aanmeldlink</button></p></form>
+    <p id="inlog-ok" class="melding ok" hidden>Check je mailbox en klik op de knop in de mail.</p>
+    <p id="inlog-fout" class="melding fout" hidden></p>
+  </div>
+
+  <div id="app" hidden>
+    <h1>Beheer van de webshop</h1>
+    <p class="sub">Wijzigingen staan meteen live op de site nadat je op Bewaren klikt. Prijzen en voorraad blijven die van tennispro.</p>
+    <div class="tabs" role="tablist"><button role="tab" id="t-kort" aria-selected="true">Kortingen en marge</button><button role="tab" id="t-art" aria-selected="false">Artikelen</button><button role="tab" id="t-grp" aria-selected="false">Klantgroepen</button><button role="tab" id="t-pnt" aria-selected="false">Spaarpunten</button><button role="tab" id="t-aanv" aria-selected="false">Partneraanvragen <span id="aanv-n"></span></button></div>
+
+    <section id="p-kort">
+      <div class="kaart">
+        <label for="omschr">Omschrijving tonen in het artikeldetail</label>
+        <select id="omschr" style="max-width:420px"><option value="auto">Enkel als er geen technische gegevens zijn (aanbevolen)</option><option value="nooit">Nooit: enkel technische gegevens</option><option value="altijd">Altijd</option></select>
+        <p class="zacht">Een omschrijving die je zelf bij een artikel schrijft, wordt altijd getoond.</p>
+      </div>
+      <div class="kaart">
+        <label for="marge">Marge (1,00 = adviesprijs; 1,10 = 10% erbovenop)</label>
+        <input type="number" id="marge" step="0.01" min="0.5" max="5" style="max-width:160px">
+      </div>
+      <h2>Kortingen</h2>
+      <p class="sub">Een korting geldt voor alle artikelen die voldoen aan wat je invult. Laat een veld leeg om het niet te gebruiken. Bij meerdere kortingen geldt de hoogste.</p>
+      <div id="kortingen"></div>
+      <p><button class="knop rand" id="k-nieuw" type="button">+ Korting toevoegen</button></p>
+    </section>
+
+    <section id="p-grp" hidden>
+      <p class="sub">Maak groepen zoals Clubs of Trainers. Een klant hoort bij een groep via zijn e-mailadres of het domein van zijn adres (bv. tcdorp.be). Daarna maak je bij Kortingen een korting die enkel voor die groep geldt. De klant moet zich aanmelden om zijn prijzen te zien.</p>
+      <div id="groepen"></div>
+      <p><button class="knop rand" id="g-nieuw" type="button">+ Groep toevoegen</button> <button class="knop donker" id="g-bewaar" type="button">Groepen bewaren</button> <span class="melding" id="g-melding"></span></p>
+    </section>
+
+    <section id="p-pnt" hidden>
+      <p class="sub">Klanten sparen punten op hun bestedingen (excl. BTW) en wisselen ze in als korting. Zet de percentages zo dat de kost binnen je marge blijft: de kolom "kost" toont hoeveel procent van de omzet je teruggeeft als alle punten gebruikt worden.</p>
+      <div class="kaart">
+        <label class="vink"><input type="checkbox" id="pt-actief"><span>Spaarpunten actief (staat nu <b id="pt-actief-t">uit</b>)</span></label>
+        <div class="rij">
+          <div><label for="pt-cent">Waarde van 1 punt (eurocent)</label><input id="pt-cent" type="number" min="0.1" step="0.1"></div>
+          <div><label for="pt-max">Maximaal in te wisselen per bestelling (% van subtotaal)</label><input id="pt-max" type="number" min="0" max="100" step="1"></div>
+        </div>
+        <div class="rij">
+          <div><label for="pt-min">Minimum om in te wisselen (punten)</label><input id="pt-min" type="number" min="0" step="10"></div>
+          <div><label for="pt-wacht">Punten bruikbaar na (dagen, bv. de retourperiode)</label><input id="pt-wacht" type="number" min="0" max="90"></div>
+        </div>
+        <div class="rij">
+          <div><label for="pt-geldig">Punten vervallen na (maanden, 0 = nooit)</label><input id="pt-geldig" type="number" min="0" max="60"></div>
+        </div>
+        <label class="vink"><input type="checkbox" id="pt-nkorting"><span>Geen punten op artikelen die al korting hebben (aanbevolen)</span></label>
+        <p class="zacht" id="pt-uitleg"></p>
+      </div>
+      <h3>Hoeveel punten per bestede euro</h3>
+      <p class="zacht">Per categorie en eventueel voor een klantgroep. Geldt er meer dan één regel voor een klant, dan telt de hoogste. Laat de categorie leeg voor alle categorieën. Bv. 1 punt per euro bij 1 cent per punt = 1% terug.</p>
+      <div id="pt-regels"></div>
+      <p><button class="knop rand" id="pt-nieuw" type="button">+ Regel toevoegen</button> <button class="knop donker" id="pt-bewaar" type="button">Spaarpunten bewaren</button> <span class="melding" id="pt-melding"></span></p>
+      <h3>Saldo van een klant</h3>
+      <div class="kaart">
+        <div class="rij"><div><label for="pk-mail">E-mailadres van de klant</label><input id="pk-mail" type="email"></div>
+          <div style="align-self:end"><button class="knop rand" id="pk-zoek" type="button">Saldo tonen</button></div></div>
+        <div id="pk-uit"></div>
+      </div>
+    </section>
+
+    <section id="p-aanv" hidden>
+      <p class="sub">Aanvragen van clubs, trainers en bespanners via de partnerpagina. Bij goedkeuren komt het e-mailadres in de gekozen klantgroep en krijgt de aanvrager een mail. Maak daarna bij Kortingen een korting voor die groep.</p>
+      <label class="vink"><input type="checkbox" id="auto"><span>Aanvragen automatisch goedkeuren als het voorstel "goedkeuren" is (staat nu <b id="auto-t">uit</b>). Aanvragers zien nooit het voorstel of de score.</span></label>
+      <div id="aanvragen"></div>
+      <p class="melding" id="a-melding"></p>
+    </section>
+
+    <section id="p-art" hidden>
+      <div class="kaart"><div class="rij">
+        <div><label for="zoek">Zoeken (titel, merk of referentie)</label><input type="text" id="zoek" placeholder="bv. overgrip of R30299"></div>
+        <div><label for="cat">Categorie</label><select id="cat"><option value="">Alle</option></select></div>
+      </div>
+      <label class="vink"><input type="checkbox" id="enkel"> Alleen artikelen die ik aangepast heb</label></div>
+      <p class="zacht" id="aantal"></p>
+      <div style="overflow-x:auto"><table><thead><tr><th>Artikel</th><th>Merk</th><th>Categorie</th><th>Status</th></tr></thead><tbody id="lijst"></tbody></table></div>
+      <p><button class="knop rand" id="meer" type="button" hidden>Meer tonen</button></p>
+    </section>
+  </div>
+</main>
+<div class="balk" id="balk" hidden><span class="melding" id="melding"></span><button class="knop donker" id="bewaar" type="button">Bewaren</button></div>
+
+<div class="paneel" id="paneel" hidden><div class="paneel-in" id="pin"></div></div>
+
+<script>
+(function () {
+var $ = function (i) { return document.getElementById(i); };
+function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+var data = [], inst = { prijsregels: { marge: 1, kortingen: [] }, artikelen: {}, groepen: [], aanvragen: [], partnerinst: {} }, takken = [], subs = {}, tab = "kort", getoond = 60;
+
+function melding(t, goed) { var m = $("melding"); m.textContent = t; m.className = "melding " + (goed ? "ok" : "fout"); }
+function toonApp() { $("app").hidden = false; $("balk").hidden = false; $("inlog").hidden = true; }
+
+// ---------- aanmelden ----------
+function toonInlog(tekst) { $("inlog").hidden = false; $("app").hidden = true; $("balk").hidden = true; if (tekst) $("inlog-tekst").textContent = tekst; }
+$("inlog-form").onsubmit = function (e) {
+  e.preventDefault(); $("inlog-knop").disabled = true; $("inlog-fout").hidden = true;
+  fetch("/api/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: $("mail").value, terug: "/beheer.html" }) })
+    .then(function (r) { return r.json(); }).then(function (j) {
+      if (j.fout) { $("inlog-fout").hidden = false; $("inlog-fout").textContent = j.fout; $("inlog-knop").disabled = false; return; }
+      $("inlog-ok").hidden = false;
+    }).catch(function () { $("inlog-fout").hidden = false; $("inlog-fout").textContent = "Er ging iets mis."; $("inlog-knop").disabled = false; });
+};
+
+function laad() {
+  Promise.all([
+    fetch("/api/beheer", { cache: "no-store" }).then(function (r) { return r.json().then(function (j) { j._status = r.status; return j; }); }),
+    fetch("/products.json", { cache: "no-store" }).then(function (r) { return r.json(); }).catch(function () { return []; })
+  ]).then(function (res) {
+    var b = res[0];
+    if (b._status === 401) { toonInlog(); return; }
+    if (b._status === 403) { toonInlog("Je bent aangemeld als " + (b.email || "") + ", maar dit adres heeft geen toegang tot het beheer. Meld je aan met het beheerdersadres."); return; }
+    inst.prijsregels = b.prijsregels || { marge: 1, kortingen: [] }; inst.artikelen = b.artikelen || {}; inst.groepen = b.groepen || []; inst.aanvragen = b.aanvragen || []; inst.partnerinst = b.partnerinst || {}; inst.punten = b.punten || { regels: [] };
+    if (!inst.prijsregels.kortingen) inst.prijsregels.kortingen = [];
+    data = res[1] || [];
+    $("wie").textContent = b.email;
+    data.forEach(function (p) { if (takken.indexOf(p.categorie) < 0) takken.push(p.categorie); (subs[p.categorie] = subs[p.categorie] || []); if (p.sub && subs[p.categorie].indexOf(p.sub) < 0) subs[p.categorie].push(p.sub); });
+    takken.sort();
+    takken.forEach(function (t) { var o = el("option", "", t); o.value = t; $("cat").appendChild(o); });
+    toonApp(); tekenKortingen(); tekenLijst(); aanvTeller(); if (location.hash === "#aanvragen") { kiesTab("aanv"); tekenAanvragen(); }
+  }).catch(function () { toonInlog("Het beheer kon niet geladen worden. Probeer opnieuw."); });
+}
+
+// ---------- tabs ----------
+function kiesTab(t) { tab = t; ["kort", "art", "grp", "pnt", "aanv"].forEach(function (x) { $("t-" + x).setAttribute("aria-selected", String(t === x)); $("p-" + x).hidden = t !== x; }); $("balk").hidden = t !== "kort"; melding("", true); if (t === "kort") tekenKortingen(); }
+$("t-kort").onclick = function () { kiesTab("kort"); }; $("t-art").onclick = function () { kiesTab("art"); }; $("t-grp").onclick = function () { kiesTab("grp"); tekenGroepen(); };
+$("t-pnt").onclick = function () { kiesTab("pnt"); tekenPunten(); };
+$("t-aanv").onclick = function () { kiesTab("aanv"); tekenAanvragen(); };
+
+// ---------- kortingen ----------
+function veld(lbl, input) { var d = el("div"); d.appendChild(el("label", "", lbl)); d.appendChild(input); return d; }
+function tekenKortingen() {
+  $("marge").value = inst.prijsregels.marge || 1; $("omschr").value = inst.prijsregels.omschrijving || "auto";
+  var c = $("kortingen"); c.innerHTML = "";
+  if (!inst.prijsregels.kortingen.length) c.appendChild(el("p", "zacht", "Er zijn nog geen kortingen. Klik op + Korting toevoegen."));
+  inst.prijsregels.kortingen.forEach(function (k, n) {
+    var kaart = el("div", "kaart");
+    var vink = el("label", "vink"); var cb = el("input"); cb.type = "checkbox"; cb.checked = k.actief !== false; cb.onchange = function () { k.actief = cb.checked; };
+    vink.appendChild(cb); vink.appendChild(document.createTextNode(" Actief (staat nu " + (k.actief !== false ? "aan" : "uit") + ")")); cb.addEventListener("change", function () { vink.lastChild.nodeValue = " Actief (staat nu " + (cb.checked ? "aan" : "uit") + ")"; });
+    kaart.appendChild(vink);
+    var grp = el("select"); var g0 = el("option", "", "Iedereen (ook niet-aangemelden)"); g0.value = ""; grp.appendChild(g0);
+    (inst.groepen || []).forEach(function (g) { var o = el("option", "", "Enkel groep: " + g.naam); o.value = g.naam; grp.appendChild(o); }); grp.value = k.groep || ""; grp.onchange = function () { k.groep = grp.value; };
+    var r0 = el("div", "rij"); r0.appendChild(veld("Geldt voor", grp)); kaart.appendChild(r0);
+    var r1 = el("div", "rij");
+    var lab = el("input"); lab.type = "text"; lab.value = k.label || ""; lab.oninput = function () { k.label = lab.value; };
+    var pc = el("input"); pc.type = "number"; pc.min = 0; pc.max = 90; pc.step = 1; pc.value = k.percent || 0; pc.oninput = function () { k.percent = Number(pc.value); };
+    r1.appendChild(veld("Naam van de actie", lab)); r1.appendChild(veld("Korting (%)", pc));
+    kaart.appendChild(r1);
+    var r2 = el("div", "rij");
+    var cat = el("select"); var o0 = el("option", "", "Alle categorieën"); o0.value = ""; cat.appendChild(o0);
+    takken.forEach(function (t) { var o = el("option", "", t); o.value = t; cat.appendChild(o); }); cat.value = k.categorie || "";
+    var sub = el("select");
+    function vulSubs() { sub.innerHTML = ""; var s0 = el("option", "", "Alle subcategorieën"); s0.value = ""; sub.appendChild(s0); (subs[cat.value] || []).forEach(function (s) { var o = el("option", "", s); o.value = s; sub.appendChild(o); }); sub.value = k.sub || ""; }
+    vulSubs(); cat.onchange = function () { k.categorie = cat.value; k.sub = ""; vulSubs(); }; sub.onchange = function () { k.sub = sub.value; };
+    var merk = el("input"); merk.type = "text"; merk.value = k.merk || ""; merk.placeholder = "bv. Babolat"; merk.oninput = function () { k.merk = merk.value; };
+    r2.appendChild(veld("Categorie", cat)); r2.appendChild(veld("Subcategorie", sub)); r2.appendChild(veld("Merk (optioneel)", merk));
+    kaart.appendChild(r2);
+    var r3 = el("div", "rij");
+    var van = el("input"); van.type = "date"; van.value = k.van || ""; van.onchange = function () { k.van = van.value; };
+    var tot = el("input"); tot.type = "date"; tot.value = k.tot || ""; tot.onchange = function () { k.tot = tot.value; };
+    var refs = el("input"); refs.type = "text"; refs.value = (k.refs || []).join(", "); refs.placeholder = "bv. R30299, 241101105"; refs.oninput = function () { k.refs = refs.value.split(/[,;]+/).map(function (x) { return x.trim(); }).filter(Boolean); };
+    r3.appendChild(veld("Van (optioneel)", van)); r3.appendChild(veld("Tot en met (optioneel)", tot)); r3.appendChild(veld("Enkel deze referenties (optioneel)", refs));
+    kaart.appendChild(r3);
+    var del = el("button", "knop rood", "Korting verwijderen"); del.type = "button"; del.style.marginTop = "12px";
+    del.onclick = function () { inst.prijsregels.kortingen.splice(n, 1); tekenKortingen(); }; kaart.appendChild(del);
+    c.appendChild(kaart);
+  });
+}
+$("k-nieuw").onclick = function () { inst.prijsregels.kortingen.push({ label: "Actie", percent: 10, actief: false, groep: "", categorie: "", sub: "", merk: "", refs: [], van: "", tot: "" }); tekenKortingen(); };
+$("omschr").onchange = function () { inst.prijsregels.omschrijving = $("omschr").value; };
+$("marge").oninput = function () { inst.prijsregels.marge = Number($("marge").value) || 1; };
+
+function tekenGroepen() {
+  var c = $("groepen"); c.innerHTML = "";
+  if (!inst.groepen.length) c.appendChild(el("p", "zacht", "Er zijn nog geen groepen."));
+  inst.groepen.forEach(function (g, n) {
+    var k = el("div", "kaart");
+    var naam = el("input"); naam.type = "text"; naam.value = g.naam || ""; naam.placeholder = "bv. Clubs"; naam.oninput = function () { g.naam = naam.value; };
+    var em = el("textarea"); em.value = (g.emails || []).join("\n"); em.placeholder = "Eén e-mailadres per regel"; em.oninput = function () { g.emails = em.value.split(/[\s,;]+/).filter(Boolean); };
+    var dm = el("textarea"); dm.value = (g.domeinen || []).join("\n"); dm.placeholder = "Eén domein per regel, bv. tcdorp.be"; dm.oninput = function () { g.domeinen = dm.value.split(/[\s,;]+/).filter(Boolean); };
+    k.appendChild(veld("Naam van de groep", naam)); k.appendChild(veld("E-mailadressen die erbij horen", em)); k.appendChild(veld("Domeinen: iedereen met dit e-maildomein hoort erbij", dm));
+    var del = el("button", "knop rood", "Groep verwijderen"); del.type = "button"; del.style.marginTop = "12px"; del.onclick = function () { inst.groepen.splice(n, 1); tekenGroepen(); }; k.appendChild(del);
+    c.appendChild(k);
+  });
+}
+$("g-nieuw").onclick = function () { inst.groepen.push({ naam: "", emails: [], domeinen: [] }); tekenGroepen(); };
+$("g-bewaar").onclick = function () {
+  var m = $("g-melding"); m.textContent = "Bezig…"; m.className = "melding";
+  fetch("/api/beheer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ groepen: inst.groepen.filter(function (g) { return (g.naam || "").trim(); }) }) }).then(function (r) { return r.json(); }).then(function (j) {
+    if (j.fout) { m.textContent = j.fout; m.className = "melding fout"; return; } m.textContent = "Bewaard."; m.className = "melding ok";
+  }).catch(function () { m.textContent = "Bewaren is niet gelukt."; m.className = "melding fout"; });
+};
+
+// ---------- partneraanvragen ----------
+var TYPE_NAAM = { club: "Club of vereniging", trainer: "Trainer of tennisschool", bespanner: "Bespanner of tennisshop" };
+var TYPE_GROEP = { club: "Clubs", trainer: "Trainers", bespanner: "Bespanners" };
+function aanvTeller() { var n = inst.aanvragen.filter(function (a) { return a.status === "nieuw" || a.status === "beantwoord"; }).length; $("aanv-n").textContent = n ? "(" + n + ")" : ""; }
+function aanvActie(a, actie, groep) {
+  var m = $("a-melding"); m.textContent = "Bezig…"; m.className = "melding";
+  fetch("/api/beheer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ aanvraag: { id: a.id, actie: actie, groep: groep } }) }).then(function (r) { return r.json(); }).then(function (j) {
+    if (j.fout) { m.textContent = j.fout; m.className = "melding fout"; return; }
+    inst.aanvragen = j.aanvragen || []; if (j.groepen) inst.groepen = j.groepen;
+    m.textContent = actie === "goedkeuren" ? "Goedgekeurd: " + a.email + " zit nu in de groep " + groep + " en kreeg een mail." : "Bewaard."; m.className = "melding ok";
+    aanvTeller(); tekenAanvragen();
+  }).catch(function () { m.textContent = "Dat is niet gelukt."; m.className = "melding fout"; });
+}
+$("auto").onchange = function () {
+  var m = $("a-melding"); m.textContent = "Bezig…"; m.className = "melding"; var aan = $("auto").checked;
+  fetch("/api/beheer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ partnerinst: { automatisch: aan } }) }).then(function (r) { return r.json(); }).then(function (j) {
+    if (j.fout) { m.textContent = j.fout; m.className = "melding fout"; $("auto").checked = !aan; return; }
+    inst.partnerinst.automatisch = aan; $("auto-t").textContent = aan ? "aan" : "uit"; m.textContent = "Bewaard."; m.className = "melding ok";
+  });
+};
+function tekenAanvragen() {
+  $("auto").checked = !!inst.partnerinst.automatisch; $("auto-t").textContent = inst.partnerinst.automatisch ? "aan" : "uit";
+  var c = $("aanvragen"); c.innerHTML = "";
+  if (!inst.aanvragen.length) { c.appendChild(el("p", "zacht", "Er zijn nog geen aanvragen.")); return; }
+  inst.aanvragen.forEach(function (a) {
+    var k = el("div", "kaart");
+    var d = new Date(a.datum);
+    k.appendChild(el("p", "", "")); k.lastChild.innerHTML = "";
+    var kop = el("strong", "", a.bedrijf + " (" + (TYPE_NAAM[a.type] || a.type) + ")"); k.firstChild.appendChild(kop);
+    k.appendChild(el("p", "zacht", d.toLocaleDateString("nl-BE") + " · status: " + a.status + (a.groep ? " (" + a.groep + ")" : "")));
+    if (a.voorstel) {
+      var kl = { goedkeuren: "#1b7f3b", bekijken: "#a86b00", twijfel: "#9a2a1b" }[a.voorstel.oordeel];
+      var vb = el("div"); vb.style.cssText = "margin:10px 0;padding:10px 12px;border:1px solid " + kl + ";border-left-width:6px;border-radius:10px";
+      var vk = el("strong", "", "Voorstel: " + a.voorstel.oordeel + " (score " + a.voorstel.score + ")"); vk.style.color = kl; vb.appendChild(vk);
+      a.voorstel.redenen.forEach(function (r) { vb.appendChild(el("div", "zacht", r)); }); k.appendChild(vb);
+    } else if (a.status === "nieuw") k.appendChild(el("p", "zacht", "Wacht op de antwoorden van de aanvrager."));
+    var VR = { leden: "Leden", terreinen: "Terreinen", vereniging: "Erkende vereniging", functie: "Functie", budget: "Jaarbudget", uren: "Lesuren per week", spelers: "Spelers", werkt: "Werkt bij", btw: "BTW-nummer", bespanningen: "Bespanningen per week", machine: "Eigen machine", verkoop: "Verkoopt door" };
+    if (a.antwoorden) Object.keys(a.antwoorden).forEach(function (id) { k.appendChild(el("div", "", (VR[id] || id) + ": " + (a.antwoorden[id] || "-"))); });
+    [["Naam", a.naam], ["E-mail", a.email], ["Opmerking", a.opmerking]].forEach(function (r) {
+      if (r[1]) k.appendChild(el("div", "", r[0] + ": " + r[1]));
+    });
+    var rij = el("div"); rij.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px";
+    if (a.status !== "goedgekeurd") {
+      var sel = el("select"); sel.style.width = "auto"; sel.setAttribute("aria-label", "Groep");
+      var namen = inst.groepen.map(function (g) { return g.naam; }); var std = TYPE_GROEP[a.type] || "Partners";
+      if (namen.indexOf(std) < 0) namen.push(std);
+      namen.forEach(function (n) { var o = el("option", "", n); o.value = n; if (n === std) o.selected = true; sel.appendChild(o); });
+      var ok = el("button", "knop donker", "Goedkeuren in groep"); ok.type = "button"; ok.onclick = function () { aanvActie(a, "goedkeuren", sel.value); };
+      rij.appendChild(sel); rij.appendChild(ok);
+    }
+    if (a.status === "nieuw" || a.status === "beantwoord") { var af = el("button", "knop rand", "Afwijzen"); af.type = "button"; af.onclick = function () { aanvActie(a, "afwijzen"); }; rij.appendChild(af); }
+    var del = el("button", "knop rood", "Verwijderen"); del.type = "button"; del.onclick = function () { aanvActie(a, "verwijderen"); }; rij.appendChild(del);
+    k.appendChild(rij); c.appendChild(k);
+  });
+}
+
+// ---------- spaarpunten ----------
+function tekenPunten() {
+  var p = inst.punten;
+  $("pt-actief").checked = !!p.actief; $("pt-actief-t").textContent = p.actief ? "aan" : "uit";
+  $("pt-cent").value = p.centPerPunt; $("pt-max").value = p.maxPct; $("pt-min").value = p.minInwisselen; $("pt-wacht").value = p.wachtDagen; $("pt-geldig").value = p.geldigMaanden; $("pt-nkorting").checked = p.nietOpKorting !== false;
+  var c = $("pt-regels"); c.innerHTML = "";
+  (p.regels || []).forEach(function (r, n) {
+    var k = el("div", "kaart"), rij = el("div", "rij");
+    var cat = el("select"); var o0 = el("option", "", "Alle categorieën"); o0.value = ""; cat.appendChild(o0);
+    takken.forEach(function (t) { var o = el("option", "", t); o.value = t; cat.appendChild(o); }); cat.value = r.categorie || "";
+    var grp = el("select"); var g0 = el("option", "", "Alle klanten"); g0.value = ""; grp.appendChild(g0);
+    inst.groepen.forEach(function (g) { var o = el("option", "", "Enkel groep " + g.naam); o.value = g.naam; grp.appendChild(o); }); grp.value = r.groep || "";
+    var ppe = el("input"); ppe.type = "number"; ppe.min = 0; ppe.step = "0.1"; ppe.value = r.ppe;
+    var kost = el("p", "zacht"); function upd() { kost.textContent = "Kost: ongeveer " + (Math.round((parseFloat(ppe.value) || 0) * (parseFloat($("pt-cent").value) || 0) * 100) / 100) + "% van de omzet excl. BTW."; }
+    cat.onchange = function () { r.categorie = cat.value; }; grp.onchange = function () { r.groep = grp.value; };
+    ppe.oninput = function () { r.ppe = parseFloat(ppe.value) || 0; upd(); }; $("pt-cent").addEventListener("input", upd); upd();
+    rij.appendChild(veld("Categorie", cat)); rij.appendChild(veld("Voor wie", grp)); rij.appendChild(veld("Punten per bestede euro", ppe)); k.appendChild(rij); k.appendChild(kost);
+    var del = el("button", "knop rood", "Regel verwijderen"); del.type = "button"; del.onclick = function () { p.regels.splice(n, 1); tekenPunten(); }; k.appendChild(del);
+    c.appendChild(k);
+  });
+  var u = $("pt-uitleg"); u.textContent = "Voorbeeld: een klant koopt voor 200 euro (excl. BTW). Bij 1 punt per euro spaart hij 200 punten. Bij " + p.centPerPunt + " cent per punt zijn die " + (200 * p.centPerPunt / 100).toFixed(2).replace(".", ",") + " euro waard.";
+}
+$("pt-nieuw").onclick = function () { inst.punten.regels.push({ categorie: "", groep: "", ppe: 1, actief: true }); tekenPunten(); };
+$("pt-actief").onchange = function () { $("pt-actief-t").textContent = this.checked ? "aan" : "uit"; };
+$("pt-bewaar").onclick = function () {
+  var p = inst.punten, m = $("pt-melding"); m.textContent = "Bezig…"; m.className = "melding";
+  p.actief = $("pt-actief").checked; p.centPerPunt = parseFloat($("pt-cent").value) || 1; p.maxPct = parseFloat($("pt-max").value) || 0; p.minInwisselen = parseInt($("pt-min").value, 10) || 0;
+  p.wachtDagen = parseInt($("pt-wacht").value, 10) || 0; p.geldigMaanden = parseInt($("pt-geldig").value, 10) || 0; p.nietOpKorting = $("pt-nkorting").checked;
+  fetch("/api/beheer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ punten: p }) }).then(function (r) { return r.json(); }).then(function (j) {
+    if (j.fout) { m.textContent = j.fout; m.className = "melding fout"; return; } m.textContent = "Bewaard."; m.className = "melding ok";
+  }).catch(function () { m.textContent = "Bewaren is niet gelukt."; m.className = "melding fout"; });
+};
+function klantPunten(actie, punten, reden) {
+  var u = $("pk-uit"); u.innerHTML = "";
+  fetch("/api/beheer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ puntenklant: { email: $("pk-mail").value, actie: actie, punten: punten, reden: reden } }) }).then(function (r) { return r.json(); }).then(function (j) {
+    if (j.fout) { u.appendChild(el("p", "melding fout", j.fout)); return; }
+    u.appendChild(el("p", "", "Beschikbaar: " + j.saldo.beschikbaar + " punten · in afwachting: " + j.saldo.afwachting));
+    var ul = el("ul"); (j.historiek || []).forEach(function (h) { ul.appendChild(el("li", "", new Date(h.t).toLocaleDateString("nl-BE") + " · " + (h.punten > 0 ? "+" : "") + h.punten + " · " + (h.type === "spaar" ? "gespaard (" + h.ref + ")" : h.type === "inwissel" ? "ingewisseld (" + h.ref + ")" : "aanpassing " + (h.reden || "")))); }); u.appendChild(ul);
+    var rij = el("div", "rij"), a = el("input"); a.type = "number"; a.placeholder = "bv. 100 of -100"; var r2 = el("input"); r2.placeholder = "Reden (bv. retour bestelling)";
+    rij.appendChild(veld("Punten bijtellen of aftrekken", a)); rij.appendChild(veld("Reden", r2)); u.appendChild(rij);
+    var kn = el("button", "knop donker", "Aanpassing bewaren"); kn.type = "button"; kn.onclick = function () { klantPunten("aanpassen", parseInt(a.value, 10), r2.value); }; u.appendChild(kn);
+  }).catch(function () { u.appendChild(el("p", "melding fout", "Dat is niet gelukt.")); });
+}
+$("pk-zoek").onclick = function () { klantPunten("zoek"); };
+
+function bewaar(body, ok) {
+  $("bewaar").disabled = true; melding("Bezig met bewaren…", true);
+  return fetch("/api/beheer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (r) { return r.json(); }).then(function (j) {
+    $("bewaar").disabled = false;
+    if (j.fout) { melding(j.fout, false); return false; }
+    melding(ok || "Bewaard. Het staat nu live op de site.", true); return true;
+  }).catch(function () { $("bewaar").disabled = false; melding("Bewaren is niet gelukt. Probeer opnieuw.", false); return false; });
+}
+$("bewaar").onclick = function () { bewaar({ prijsregels: inst.prijsregels }); };
+
+// ---------- artikelen ----------
+function eur(x) { return (x == null ? "" : Number(x).toLocaleString("nl-BE", { style: "currency", currency: "EUR" })); }
+function tekenLijst() {
+  var q = $("zoek").value.trim().toLowerCase(), cat = $("cat").value, enkel = $("enkel").checked;
+  var l = data.filter(function (p) {
+    if (cat && p.categorie !== cat) return false;
+    if (enkel && !inst.artikelen[p.url]) return false;
+    if (!q) return true;
+    return (p.titel + " " + (p.merk || "") + " " + p.varianten.map(function (v) { return v.sku || ""; }).join(" ")).toLowerCase().indexOf(q) > -1;
+  });
+  $("aantal").textContent = l.length + " artikelen";
+  var tb = $("lijst"); tb.innerHTML = "";
+  l.slice(0, getoond).forEach(function (p) {
+    var a = inst.artikelen[p.url], tr = el("tr", "klik");
+    var td = el("td"); td.appendChild(el("div", "", (a && a.titel) || p.titel)); td.appendChild(el("div", "zacht", (p.varianten[0].sku ? "Ref. " + p.varianten[0].sku + " · " : "") + eur(p.prijs_incl || p.prijs * 1.21) + " incl. BTW")); tr.appendChild(td);
+    tr.appendChild(el("td", "", p.merk || "")); tr.appendChild(el("td", "", ((a && a.categorie) || p.categorie) + ((((a && a.sub !== undefined) ? a.sub : p.sub)) ? " › " + ((a && a.sub !== undefined) ? a.sub : p.sub) : "")));
+    var st = el("td"); if (a) st.appendChild(el("span", a.verbergen ? "pil grijs" : "pil", a.verbergen ? "Verborgen" : "Aangepast")); tr.appendChild(st);
+    tr.onclick = function () { open_(p); }; tb.appendChild(tr);
+  });
+  $("meer").hidden = l.length <= getoond;
+}
+$("zoek").oninput = function () { getoond = 60; tekenLijst(); }; $("cat").onchange = function () { getoond = 60; tekenLijst(); }; $("enkel").onchange = function () { getoond = 60; tekenLijst(); };
+$("meer").onclick = function () { getoond += 60; tekenLijst(); };
+
+function specsNaarTekst(s) { return (s || []).map(function (x) { return x[0] + ": " + x[1]; }).join("\n"); }
+function tekstNaarSpecs(t) { return t.split("\n").map(function (r) { var i = r.indexOf(":"); return i > 0 ? [r.slice(0, i).trim(), r.slice(i + 1).trim()] : null; }).filter(function (x) { return x && x[0] && x[1]; }); }
+function lijnen(t) { return t.split("\n").map(function (x) { return x.trim(); }).filter(Boolean); }
+function gelijk(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+
+function open_(p) {
+  var a = inst.artikelen[p.url] || {}, pin = $("pin"); pin.innerHTML = "";
+  pin.appendChild(el("h3", "", p.titel));
+  pin.appendChild(el("p", "zacht", (p.merk || "") + (p.varianten[0].sku ? " · Ref. " + p.varianten[0].sku : "") + " · " + eur(p.prijs_incl || p.prijs * 1.21) + " incl. BTW · Prijs en voorraad komen van tennispro"));
+  var titel = el("input"); titel.type = "text"; titel.value = a.titel != null ? a.titel : p.titel;
+  var besch = el("textarea"); besch.rows = 5; besch.value = a.beschrijving != null ? a.beschrijving : (p.beschrijving || "");
+  var punten = el("textarea"); punten.placeholder = "Eén kenmerk per regel"; punten.value = (a.punten != null ? a.punten : (p.punten || [])).join("\n");
+  var specs = el("textarea"); specs.placeholder = "Eén per regel, zo: Gewicht: 3,2 kg"; specs.value = specsNaarTekst(a.specs != null ? a.specs : (p.specs || []));
+  var cat = el("select"); takken.forEach(function (t) { var o = el("option", "", t); o.value = t; cat.appendChild(o); }); cat.value = a.categorie || p.categorie;
+  var sub = el("select");
+  function vulSubs() { sub.innerHTML = ""; var s0 = el("option", "", "(geen)"); s0.value = ""; sub.appendChild(s0); (subs[cat.value] || []).forEach(function (s) { var o = el("option", "", s); o.value = s; sub.appendChild(o); }); sub.value = a.sub !== undefined ? a.sub : (p.sub || ""); if (sub.value !== (a.sub !== undefined ? a.sub : (p.sub || ""))) sub.value = ""; }
+  vulSubs(); cat.onchange = function () { a = Object.assign({}, a, { sub: "" }); vulSubs(); };
+  var verberg = el("input"); verberg.type = "checkbox"; verberg.checked = !!a.verbergen;
+  pin.appendChild(el("label", "", "Titel")); pin.appendChild(titel);
+  pin.appendChild(el("label", "", "Omschrijving")); pin.appendChild(besch);
+  pin.appendChild(el("label", "", "Kenmerken (opsommingstekens)")); pin.appendChild(punten);
+  pin.appendChild(el("label", "", "Technische gegevens (gewicht, afmetingen, inhoud, …)")); pin.appendChild(specs);
+  var r = el("div", "rij"); r.appendChild(veld("Categorie", cat)); r.appendChild(veld("Subcategorie", sub)); pin.appendChild(r);
+  var vl = el("label", "vink"); vl.appendChild(verberg); vl.appendChild(document.createTextNode(" Dit artikel niet tonen in de webshop")); pin.appendChild(vl);
+  var m = el("p", "melding"); pin.appendChild(m);
+  var rij = el("div", "rij"); rij.style.marginTop = "10px";
+  var ok = el("button", "knop donker", "Bewaren"); ok.type = "button";
+  var terug = el("button", "knop rood", "Terug naar origineel"); terug.type = "button";
+  var sl = el("button", "knop rand", "Sluiten"); sl.type = "button";
+  rij.appendChild(ok); rij.appendChild(terug); rij.appendChild(sl); pin.appendChild(rij);
+  sl.onclick = function () { $("paneel").hidden = true; };
+  function sla(nieuw, tekst) {
+    var kopie = Object.assign({}, inst.artikelen); if (nieuw) kopie[p.url] = nieuw; else delete kopie[p.url];
+    fetch("/api/beheer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ artikelen: kopie }) }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j.fout) { m.textContent = j.fout; m.className = "melding fout"; return; }
+      inst.artikelen = kopie; tekenLijst(); $("paneel").hidden = true;
+    }).catch(function () { m.textContent = "Bewaren is niet gelukt."; m.className = "melding fout"; });
+  }
+  ok.onclick = function () {
+    var n = {};   // enkel wat afwijkt van het origineel wordt bewaard, de rest blijft automatisch meebewegen met tennispro
+    if (titel.value.trim() !== p.titel) n.titel = titel.value.trim();
+    if (besch.value.trim() !== (p.beschrijving || "")) n.beschrijving = besch.value.trim();
+    var pu = lijnen(punten.value); if (!gelijk(pu, p.punten || [])) n.punten = pu;
+    var sp = tekstNaarSpecs(specs.value); if (!gelijk(sp, p.specs || [])) n.specs = sp;
+    if (cat.value !== p.categorie) n.categorie = cat.value;
+    if (sub.value !== (p.sub || "") || n.categorie) n.sub = sub.value;
+    if (verberg.checked) n.verbergen = true;
+    sla(Object.keys(n).length ? n : null);
+  };
+  terug.onclick = function () { sla(null); };
+  $("paneel").hidden = false; pin.scrollTop = 0;
+}
+$("paneel").addEventListener("click", function (e) { if (e.target === this) this.hidden = true; });
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") $("paneel").hidden = true; });
+
+laad();
+})();
+</script></body></html>

@@ -12,6 +12,9 @@ import time
 import requests
 
 SHOP = "https://www.tennispro.nl"        # of https://www.tennispro.fr (menu en collectienamen zijn per taal verschillend)
+# Prijzen op tennispro zijn INCLUSIEF BTW. Als verkoopprijs gebruiken we de adviesprijs (de doorgestreepte 'compare at'-prijs
+# als die hoger is dan de tennispro-prijs, anders de tennispro-prijs zelf). Korting en marge stel je in via prijsregels.json.
+BTW_FACTOR = 1.21
 MARGE = 1.0                              # B2B-opslag: 1.10 = 10% bovenop de prijs van het hoofdkantoor
 HEADERS = {"User-Agent": "Mozilla/5.0 (franchise-sync)"}
 
@@ -241,6 +244,7 @@ def uit_js(j):
         "id": j["id"], "title": j["title"], "handle": j["handle"], "vendor": j.get("vendor"),
         "product_type": j.get("type") or "", "tags": j.get("tags") if isinstance(j.get("tags"), list) else [],
         "body_html": j.get("description") or "",
+        "options": [o if isinstance(o, dict) else {"name": str(o), "values": []} for o in (j.get("options") or [])],
         "images": [{"src": ("https:" + u if str(u).startswith("//") else u)} for u in (j.get("images") or [])],
         "variants": [{"id": v["id"], "title": v.get("title") or v.get("public_title") or "Default Title",
                       "sku": v.get("sku"), "price": euro(v.get("price")) or "0",
@@ -314,6 +318,7 @@ def _regels(body_html):
     h = re.sub(r"(?i)</?(p|br|div|tr|ul|ol|h[1-6]|table|tbody|thead|section)[^>]*>", "\n", h)
     h = re.sub(r"<[^>]+>", " ", h)
     h = _html.unescape(h).replace("\xa0", " ")
+    h = re.sub(r"[ \t]+([,.;:!?])", r"\1", h)             # 'weegt 19 kg , waardoor' -> 'weegt 19 kg, waardoor' 
     uit = []
     for r in h.split("\n"):
         r = re.sub(r"\s+", " ", r).strip(" \t")
@@ -331,24 +336,29 @@ def _eenheid(v):
     return re.sub(r"\s+", " ", v).strip()[:120]
 
 
-def kenmerken(p):
+def kenmerken(p, tak=None):
     """Geeft {'omschrijving', 'punten', 'specs'} uit de productbeschrijving, plus waarden uit titel en gewicht."""
     specs, punten, tekstregels, gezien = [], [], [], set()
+    prefix = ""
 
     def voeg(l, v):
-        l = _label(l); v = _eenheid(v)
+        l = _label((prefix + " – " if prefix else "") + _label(l)); v = _eenheid(v).rstrip(".")
         if l and v and l.lower() not in gezien and len(l) <= 40:
             gezien.add(l.lower()); specs.append([l, v])
 
     for r in _regels(p.get("body_html")):
-        bullet = r.startswith("•")
-        r2 = r.lstrip("• ").strip()
+        bullet = r.startswith("•") or bool(re.match(r"^[-–·]\s+\S", r))
+        r2 = re.sub(r"^[•\-–·]\s*", "", r).strip()
         # reclamezinnen weglaten (zin per zin), de rest blijft
         zinnen = re.split(r"(?<=[.!?])\s+", r2)
         zinnen = [z for z in zinnen if not any(w in z.lower() for w in PROMO_WOORDEN)]
         r2 = " ".join(zinnen).strip()
         if not r2:
             continue
+        if re.fullmatch(r"[A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ\s&/\-]{2,30}:?", r2):     # kopje in hoofdletters, bv. GARANTIE:
+            prefix = r2.strip(": ").capitalize(); continue
+        if not bullet:
+            prefix = ""
         if not bullet and len(r2) <= 32 and not re.search(r"[.!?:|]", r2) and r2.lower().rstrip(" :") in KOPPEN:
             continue                                     # losse kopjes zoals 'Kenmerken'
         r = ("• " if bullet else "") + r2
@@ -378,6 +388,24 @@ def kenmerken(p):
     titel(r"(\d+(?:[.,]\d+)?)\s*kg\b", "Gewicht", lambda m: f"{m.group(1)} kg")
     if "afmetingen" not in gezien:
         titel(r"(\d+(?:[.,]\d+)?)\s*cm\b", "Afmeting", lambda m: f"{m.group(1)} cm")
+    # opties van het artikel (dikte, kleur, maat, ...): geven vaak de belangrijkste technische keuze
+    for o in (p.get("options") or []):
+        naam = o.get("name") if isinstance(o, dict) else None
+        waarden = [str(x).strip() for x in ((o.get("values") if isinstance(o, dict) else None) or []) if str(x).strip()]
+        if not naam or naam.lower() in ("title", "titel") or not waarden or waarden == ["Default Title"]:
+            continue
+        if len(waarden) > 1:      # meerdere keuzes: die lijst is nuttiger dan één waarde uit de tekst
+            specs[:] = [x for x in specs if x[0].lower() != _label(naam).lower()]; gezien.discard(_label(naam).lower())
+        voeg(naam, " · ".join(waarden)[:120])
+    # soort snaar uit titel, labels en tekst
+    if tak == "Snaren":
+        bron = (zoektekst(p) + " " + (p.get("body_html") or "")).lower()
+        soorten = [("Polyester", ["polyester", "poly "]), ("Multifilament", ["multifilament", "multi-filament"]),
+                   ("Natuurdarm", ["natuurdarm", "naturel", "boyau", "darmsnaar", "darmsnaren"]), ("Synthetische darm", ["synthetisch", "syntheti"]),
+                   ("Kevlar", ["kevlar"])]
+        gevonden = [naam for naam, ws in soorten if any(w in bron for w in ws)]
+        if gevonden:
+            voeg("Soort snaar", " / ".join(gevonden[:2]))
     # gewicht uit de varianten (gram)
     gr = {round(v.get("grams") or 0) for v in p.get("variants", []) if (v.get("grams") or 0) > 0}
     if len(gr) == 1 and "gewicht" not in gezien:
@@ -390,15 +418,24 @@ def kenmerken(p):
 
 
 
+def adviesprijs_incl(v):
+    """Adviesprijs incl. BTW: de hoogste van de tennispro-prijs en de doorgestreepte prijs."""
+    p = float(v["price"])
+    c = float(v["compare_at_price"]) if v.get("compare_at_price") else 0.0
+    return round(max(p, c), 2)
+
+
 def bouw(p, tak, sub):
-    kk = kenmerken(p)
+    kk = kenmerken(p, tak)
     varianten = [
         {
             "id": v.get("id"),
             "naam": v["title"],
             "sku": v.get("sku"),
-            "prijs": prijs(v["price"]),
-            "oude_prijs": prijs(v.get("compare_at_price")),
+            "prijs": round(adviesprijs_incl(v) / BTW_FACTOR, 2),          # adviesprijs excl. BTW
+            "prijs_incl": adviesprijs_incl(v),                             # adviesprijs incl. BTW
+            "tennispro_prijs_incl": round(float(v["price"]), 2),
+            "oude_prijs": None,
             "op_voorraad": bool(v.get("available")),
         }
         for v in p["variants"]
@@ -417,11 +454,100 @@ def bouw(p, tak, sub):
         "punten": kk["punten"],
         "specs": kk["specs"],
         "prijs": min(v["prijs"] for v in varianten),
-        "oude_prijs": max((v["oude_prijs"] or 0) for v in varianten) or None,
+        "prijs_incl": min(v["prijs_incl"] for v in varianten),
+        "oude_prijs": None,
         "op_voorraad": any(v["op_voorraad"] for v in varianten),
         "varianten": varianten,
         "_handle": p["handle"],
     }
+
+
+# ---------- eigen aanpassingen (aanpassingen.csv) en overzicht (producten-overzicht.csv) ----------
+import csv
+OVERZICHT_KOLOMMEN = ["ref", "titel", "merk", "categorie", "sub", "adviesprijs_incl", "tennispro_prijs_incl", "prijs_excl_btw", "voorraad", "kenmerken", "specificaties", "beschrijving", "aangepast"]
+AANPASSING_KOLOMMEN = ["ref", "titel", "beschrijving", "kenmerken", "kenmerken+", "kenmerken-", "specificaties", "specificaties+", "specificaties-", "categorie", "sub", "foto", "verbergen"]
+GELDIGE_TAKKEN = {t for t, _, _ in REGELS}
+
+
+def _lees_csv(pad):
+    try:
+        with open(pad, "rb") as f:
+            ruw = f.read()
+    except FileNotFoundError:
+        return []
+    try:
+        tekst_ = ruw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        tekst_ = ruw.decode("cp1252", errors="replace")      # Excel op Windows bewaart vaak zo
+    eerste = tekst_.splitlines()[0] if tekst_.strip() else ""
+    delim = ";" if eerste.count(";") >= eerste.count(",") else ","
+    return [{(k or "").strip().lower(): (v or "").strip() for k, v in rij.items()} for rij in csv.DictReader(tekst_.splitlines(), delimiter=delim)]
+
+
+def pas_aanpassingen_toe(lijst, pad="aanpassingen.csv"):
+    """Past de rijen uit aanpassingen.csv toe. Een lege cel betekent: laat zoals het is."""
+    rijen = _lees_csv(pad)
+    if not rijen:
+        return lijst, set()
+    index = {}
+    for n, p in enumerate(lijst):
+        for v in p["varianten"]:
+            if v.get("sku"):
+                index.setdefault(str(v["sku"]).strip().lower(), n)
+        index.setdefault((p["titel"] or "").strip().lower(), n)
+    aangepast, verberg = set(), set()
+    for rij in rijen:
+        for ref in [r.strip().lower() for r in rij.get("ref", "").split(",") if r.strip()]:
+            n = index.get(ref)
+            if n is None:
+                print(f"! aanpassingen.csv: artikel '{ref}' niet gevonden")
+                continue
+            p = lijst[n]; aangepast.add(n)
+            if rij.get("verbergen", "").lower() in ("ja", "x", "1", "true", "yes"):
+                verberg.add(n); continue
+            if rij.get("titel"): p["titel"] = rij["titel"]
+            if rij.get("beschrijving"): p["beschrijving"] = rij["beschrijving"]
+            if rij.get("kenmerken"): p["punten"] = [x.strip() for x in rij["kenmerken"].split("|") if x.strip()]
+            if rij.get("specificaties"):
+                p["specs"] = [[a.strip(), b.strip()] for a, _, b in (x.partition("=") for x in rij["specificaties"].split("|")) if a.strip() and b.strip()]
+            # toevoegen (+) en verwijderen (-) zonder de rest te herschrijven
+            def delen(cel):
+                return [x.strip() for x in cel.split("|") if x.strip()]
+            for x in delen(rij.get("kenmerken+", "")):
+                if x not in p["punten"]: p["punten"].append(x)
+            weg = {x.lower() for x in delen(rij.get("kenmerken-", ""))}
+            if weg: p["punten"] = [x for x in p["punten"] if x.lower() not in weg]
+            for x in delen(rij.get("specificaties+", "")):
+                a, _, b = x.partition("=")
+                if a.strip() and b.strip():
+                    p["specs"] = [s_ for s_ in p["specs"] if s_[0].lower() != a.strip().lower()] + [[a.strip(), b.strip()]]
+            weg = {x.lower() for x in delen(rij.get("specificaties-", ""))}
+            if weg: p["specs"] = [s_ for s_ in p["specs"] if s_[0].lower() not in weg]
+            if rij.get("categorie"):
+                if rij["categorie"] in GELDIGE_TAKKEN:
+                    p["categorie"] = rij["categorie"]; p["sub"] = rij.get("sub") or None
+                else:
+                    print(f"! aanpassingen.csv: categorie '{rij['categorie']}' bestaat niet (kies uit: {', '.join(sorted(GELDIGE_TAKKEN))})")
+            elif rij.get("sub"):
+                p["sub"] = rij["sub"]
+            if rij.get("foto"):
+                p["foto"] = rij["foto"]; p["fotos"] = [rij["foto"]] + [f for f in (p.get("fotos") or []) if f != rij["foto"]][:3]
+    print(f"Aanpassingen toegepast op {len(aangepast)} artikelen ({len(verberg)} verborgen)")
+    return [p for n, p in enumerate(lijst) if n not in verberg], aangepast
+
+
+def schrijf_overzicht(lijst, aangepast_titels):
+    with open("producten-overzicht.csv", "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f, delimiter=";")
+        w.writerow(OVERZICHT_KOLOMMEN)
+        for p in lijst:
+            skus = [str(v["sku"]) for v in p["varianten"] if v.get("sku")]
+            w.writerow([skus[0] if skus else "", p["titel"], p.get("merk") or "", p["categorie"], p.get("sub") or "",
+                        str(p["varianten"][0]["prijs_incl"]).replace(".", ","), str(p["varianten"][0]["tennispro_prijs_incl"]).replace(".", ","), str(p["varianten"][0]["prijs"]).replace(".", ","),
+                        "ja" if p["op_voorraad"] else "nee", " | ".join(p.get("punten") or []),
+                        " | ".join(f"{a}={b}" for a, b in (p.get("specs") or [])), p.get("beschrijving") or "",
+                        "ja" if p["titel"] in aangepast_titels else ""])
+
 
 
 def main():
@@ -507,6 +633,9 @@ def main():
         it.pop("_handle", None)
 
     lijst = sorted(items.values(), key=lambda x: (x["categorie"], x["sub"] or "", x["titel"]))
+    lijst, aangepast_n = pas_aanpassingen_toe(lijst)
+    lijst.sort(key=lambda x: (x["categorie"], x["sub"] or "", x["titel"]))
+    schrijf_overzicht(lijst, {p["titel"] for p in lijst if any(str(v.get("sku") or "").lower() in {r.get("ref", "").lower() for r in _lees_csv("aanpassingen.csv")} for v in p["varianten"])})
     with open("products.json", "w", encoding="utf-8") as f:
         json.dump(lijst, f, ensure_ascii=False, indent=1)
     print(f"{len(lijst)} producten opgeslagen")

@@ -8,19 +8,19 @@ export async function onRequestGet({ request, env }) {
   const s = await env.ORDERS.get("login:" + t);
   if (!s) return terug("aanmelden=verlopen");
   await env.ORDERS.delete("login:" + t);             // één keer bruikbaar
-  const { email, nieuwsbrief } = JSON.parse(s);
+  const { email, nieuwsbrief, terug: naar } = JSON.parse(s);
   let klant = await klantOphalen(env, email);
   const nieuw = !klant;
   if (nieuw) klant = { email, aangemaakt: new Date().toISOString(), bestellingen: [] };
   if (nieuwsbrief) klant.nieuwsbrief = true;
   await klantBewaren(env, klant);
-  if (nieuw || nieuwsbrief) {
+  if ((nieuw || nieuwsbrief) && !naar) {
     await senderAbonnee(env, email, klant.naam || "", [env.SENDER_GROEP_KLANTEN, nieuwsbrief ? env.SENDER_GROEP_NIEUWSBRIEF : ""]);
   }
   const sess = hex(32);
   await env.ORDERS.put("sess:" + sess, JSON.stringify({ email }), { expirationTtl: 60 * 60 * 24 * 30 });
   return new Response(null, { status: 302, headers: {
-    Location: "/?aangemeld=1",
+    Location: naar || "/?aangemeld=1",
     "Set-Cookie": `ts_sessie=${sess}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${60 * 60 * 24 * 30}`
   } });
 }

@@ -1,4 +1,5 @@
 // Mailsjabloon in de huisstijl van Torisport (tabellen en inline stijlen, zodat het in elke mailapp werkt).
+import { afgeleid } from "../bedrijf.js";
 const GROEN = "#0C352A", VOLT = "#E2F707", INKT = "#17201D", GRIJS = "#5b6660", LIJN = "#e3e0d6", ACHTER = "#f4f2ec";
 const FONT = "Arial,Helvetica,sans-serif";
 
@@ -39,7 +40,7 @@ export function mailHtml(origin, { voorbeeld = "", titel, inhoud, voet = "" }) {
     inhoud +
     `</td></tr>` +
     `<tr><td style="padding:18px 30px 28px"><div style="border-top:1px solid ${LIJN};padding-top:16px;font:12px/1.6 ${FONT};color:${GRIJS}">` +
-    (voet ? voet : `Torisport — tennisshop voor clubs en trainers, Kalken<br>Vragen? Antwoord gewoon op deze mail.`) +
+    (voet ? voet : bedrijfsVoet()) +
     `</div></td></tr></table></td></tr></table></body></html>`;
 }
 
@@ -56,7 +57,7 @@ export function bestelTabel(o, euroTekst, metSku = false) {
     `<td style="padding:5px 0 5px 14px;font:${vet ? "bold 15px" : "14px"} ${FONT};color:${vet ? GROEN : INKT};text-align:right;white-space:nowrap">${esc(bedrag)}</td></tr>`;
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rijen}` +
     `<tr><td colspan="3" style="height:8px;line-height:8px;font-size:0">&nbsp;</td></tr>` +
-    tot("Subtotaal excl. BTW", euroTekst(o.subtotaal_cent)) + tot("Verzending excl. BTW", euroTekst(o.verzending_cent)) +
+    tot("Subtotaal excl. BTW", euroTekst(o.subtotaal_cent)) + (o.puntenkorting_cent ? tot("Puntenkorting (" + o.punten_gebruikt + " spaarpunten)", "-" + euroTekst(o.puntenkorting_cent)) : "") + tot("Verzending excl. BTW", euroTekst(o.verzending_cent)) +
     tot(o.btw && o.btw.verlegd ? "BTW verlegd (0%)" : "BTW" + (o.btw ? " " + o.btw.percent + "%" : ""), euroTekst(o.btw_cent)) +
     tot("Totaal incl. BTW", euroTekst(o.totaal_cent), true) + `</table>` +
     (o.btw && o.btw.verlegd ? `<p style="margin:10px 0 0;font:12px/1.5 ${FONT};color:${GRIJS}">${esc(o.btw.nota)}</p>` : "");
@@ -64,4 +65,24 @@ export function bestelTabel(o, euroTekst, metSku = false) {
 
 export function adresHtml(k) {
   return `${k.bedrijf ? `<strong>${esc(k.bedrijf)}</strong><br>` : ""}${esc(k.naam)}<br>${esc(k.straat)}<br>${esc(k.postcode)} ${esc(k.gemeente)}<br>${esc(k.land)}`;
+}
+
+function bedrijfsVoet() {
+  const d = afgeleid();
+  return `${esc(d.volledigeNaam)} · ${esc(d.adres)}<br>${esc(d.kbo)}<br>Vragen? Antwoord gewoon op deze mail of mail naar ${esc(d.email)}.`;
+}
+
+// Informatie over voorwaarden en herroeping voor in bevestigingsmails (duurzame drager). o = bestelling, origin = adres van de site
+export function juridischBlok(origin, o) {
+  const prof = o && o.klant && o.klant.klanttype === "professioneel";
+  const links = `<a href="${esc(origin)}/voorwaarden.html" style="color:${GROEN}">Algemene voorwaarden</a> · <a href="${esc(origin)}/herroeping.html" style="color:${GROEN}">Retour en herroeping</a> · <a href="${esc(origin)}/privacy.html" style="color:${GROEN}">Privacyverklaring</a>`;
+  const tekst = prof
+    ? "Je bestelde als professionele klant. Voor professionele aankopen geldt het wettelijke herroepingsrecht niet. Zichtbare gebreken meld je binnen 8 dagen na levering."
+    : "Als consument heb je het recht om binnen 14 kalenderdagen na ontvangst van de goederen je bestelling zonder opgave van reden te herroepen. Uitzonderingen zijn onder meer op maat bespannen rackets en ontzegelde hygiënische artikelen. Hoe je herroept en het Europese modelformulier vind je op de pagina Retour en herroeping. " + afgeleid().retourtekst;
+  return blok("Voorwaarden en herroeping", `<p style="margin:0 0 8px">${esc(tekst)}</p><p style="margin:0">${links}</p>`);
+}
+export function juridischTekst(origin, o) {
+  const prof = o && o.klant && o.klant.klanttype === "professioneel";
+  return "\n\nVoorwaarden: " + origin + "/voorwaarden.html\nRetour en herroeping: " + origin + "/herroeping.html\nPrivacy: " + origin + "/privacy.html\n" +
+    (prof ? "Voor professionele aankopen geldt geen herroepingsrecht." : "Als consument kan je binnen 14 dagen na ontvangst herroepen, zie de pagina Retour en herroeping.");
 }

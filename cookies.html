@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="nl-BE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cookiebeleid – Torisport</title><meta name="description" content="Welke cookies de Torisport webshop gebruikt.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pd:#0C352A;--pg:#134E3E;--volt:#E2F707;--ivory:#FAF9F5;--ink:#17201D;--lijn:#E2E0D8;--zacht:#4b5a54}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.65}
+.wrap{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{background:var(--pd)}header.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px;max-width:1080px}
+header.top img{width:190px;max-width:50vw;height:auto;display:block}
+header.top a.t{margin-left:auto;color:#fff;font-weight:700;font-size:14px;text-decoration:none}
+header.top a.t:hover{color:var(--volt)}
+main{padding-block:36px 24px}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.15;color:var(--pg);margin:0 0 6px;text-wrap:balance}
+.versie{color:var(--zacht);margin:0 0 24px;font-size:14px}
+h2{font-size:19px;color:var(--pg);margin:30px 0 6px}
+p,li{max-width:70ch}li{margin:4px 0}
+.kader{background:#fff;border:1px solid var(--lijn);border-radius:16px;padding:16px 18px;margin:16px 0}
+.formulier{border:1px dashed #9aa79f;border-radius:12px;padding:14px 18px;background:#fff;white-space:pre-line}
+a{color:var(--pg);font-weight:600}
+footer{background:var(--pd);color:#cfd8d2;padding-block:22px;font-size:13px;margin-top:30px}footer a{color:var(--volt)}
+footer .wrap{max-width:1080px}
+:focus-visible{outline:3px solid var(--volt);outline-offset:2px}
+</style></head><body>
+<header class="top"><div class="wrap"><a href="index.html" aria-label="Torisport, naar de webshop"><img src="mail-logo.png" alt="Torisport" width="640" height="92"></a><a class="t" href="index.html">Naar de webshop</a></div></header>
+<main class="wrap"><h1>Cookiebeleid</h1><p class="versie">Versie van <span data-b="versie">7 december 2026</span></p>
+
+<div class="kader"><strong>Kort.</strong> We gebruiken enkel cookies en opslag die nodig zijn om de webshop te laten werken. We gebruiken geen analytische of marketingcookies, dus is er geen cookiebanner nodig. Mocht dat veranderen, dan vragen we eerst je toestemming.</div>
+
+<h2>Wat we gebruiken</h2>
+<ul>
+<li><strong>ts_sessie</strong> (cookie, max. 30 dagen): houdt je aangemeld nadat je op de aanmeldlink hebt geklikt. Strikt noodzakelijk.</li>
+<li><strong>Winkelmand en voorkeuren</strong> (lokale opslag in je browser): onthoudt je winkelmand en je keuze om prijzen met of zonder BTW te zien. Strikt noodzakelijk en blijft op jouw toestel.</li>
+</ul>
+
+<h2>Externe diensten</h2>
+<ul>
+<li><strong>Google Fonts</strong> levert de lettertypes. Bij het laden kan je IP-adres naar Google worden gestuurd.</li>
+<li><strong>Mollie</strong> verwerkt de betaling op haar eigen pagina, met eigen voorwaarden.</li>
+</ul>
+
+<h2>Cookies verwijderen</h2>
+<p>Je kan cookies en lokale opslag altijd wissen in de instellingen van je browser. Dan moet je je opnieuw aanmelden en is je winkelmand leeg.</p>
+
+<h2>Vragen</h2>
+<p>Zie onze <a href="privacy.html">privacyverklaring</a> of mail naar <a href="mailto:webshop@torisport.be" data-mail><span data-b="email">webshop@torisport.be</span></a>.</p>
+
+</main>
+<footer><div class="wrap"><span data-b="volledigeNaam">Torisport BV</span> · <span data-b="adres">Heirweg 21, 9270 Kalken (Laarne)</span> · <span data-b="kbo">BTW BE 0657.785.605 · Ondernemingsnummer 0657.785.605</span> · <a href="mailto:webshop@torisport.be" data-mail>webshop@torisport.be</a><br><a href="voorwaarden.html">Algemene voorwaarden</a> · <a href="herroeping.html">Retour en herroeping</a> · <a href="privacy.html">Privacy</a> · <a href="cookies.html">Cookies</a></div></footer>
+<script type="module">
+import { BEDRIJF, afgeleid } from "./bedrijf.js";
+const d = afgeleid(BEDRIJF);
+document.querySelectorAll("[data-b]").forEach(e => { const v = d[e.getAttribute("data-b")]; if (v != null) e.textContent = v; });
+document.querySelectorAll("[data-tel]").forEach(e => { e.innerHTML = d.telefoonHtml("index.html"); });
+document.querySelectorAll("[data-mail]").forEach(e => { e.href = "mailto:" + d.email; e.textContent = d.email; });
+</script></body></html>

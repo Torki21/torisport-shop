@@ -76,3 +76,69 @@ Klant meldt zich aan → kiest artikelen → winkelmand → de server rekent zel
 - Na het uploaden: start de workflow "Update producten" handmatig. De run duurt nu 30 tot 60 minuten en haalt tot 1600 extra artikelen uit de sitemap op (machines en ballenmanden eerst). De workflow draait voortaan om de 2 uur.
 - Klik op een foto, titel of "Meer info" op een artikelkaart: detailvenster met foto's, beschrijving, varianten, voorraad en bestelknop.
 - Artikeldetail toont Kenmerken, Technische gegevens (gewicht, afmetingen, inhoud, ... uit de beschrijving en titel op tennispro) en een varianten-overzicht. Reclamezinnen van tennispro worden weggelaten.
+
+## Artikelen raadplegen en aanpassen
+- `producten-overzicht.csv` (in de repo, elke run vernieuwd): alle artikelen in de shop met ref, titel, categorie, prijs, voorraad, kenmerken, specificaties en beschrijving. Open in Excel om te raadplegen.
+- `aanpassingen.csv`: jouw correcties. Eén rij per artikel, herkend aan de referentie (kolom `ref`, meerdere refs met komma). Een lege cel betekent "laat zoals het is". Kolommen: titel, beschrijving, kenmerken (gescheiden met |), specificaties (Label=waarde gescheiden met |), categorie, sub, foto (URL), verbergen (ja). Bij de volgende run worden ze toegepast; ze blijven gelden bij elke nieuwe run.
+- Prijzen en voorraad blijven altijd die van tennispro.
+
+## Live controle bij het afrekenen
+Voor het totaal getoond wordt en voor de betaling start, vraagt de shop rechtstreeks bij tennispro na of elk artikel in de winkelmand nog leverbaar is (en of de prijs nog klopt). Is een artikel net uitverkocht, dan krijgt de klant een melding en wordt er niets aangerekend. Lukt de controle niet (tennispro traag of geblokkeerd), dan gelden de gegevens uit products.json. Bestanden: `functions/_live.js`, `functions/api/bestel.js`.
+- aanpassingen.csv heeft ook kolommen `kenmerken+`, `kenmerken-`, `specificaties+`, `specificaties-` om er één toe te voegen of weg te halen zonder de rest te herschrijven.
+
+## Prijzen en kortingen (prijsregels.json)
+- De prijzen op tennispro zijn INCLUSIEF BTW. De shop gebruikt als basis de adviesprijs (de doorgestreepte prijs, als die hoger is dan de tennispro-prijs; anders de tennispro-prijs) en rekent die zelf om naar excl. BTW.
+- `prijsregels.json` (in de hoofdmap van de repo): `marge` en `kortingen`. Per korting: `label`, `percent`, `actief` (true/false), optioneel `van` en `tot` (jjjj-mm-dd) en filters `categorie`, `sub`, `merk`, `refs`. Alles wat je invult moet kloppen; bij meerdere kortingen geldt de hoogste.
+- Een actieve korting toont de oude prijs doorgestreept, het percentage en het label, en geldt ook in de winkelmand en bij de betaling.
+- Een wijziging in dit bestand staat live zodra Cloudflare klaar is met bouwen (1 à 2 minuten), zonder dat de productrun hoeft te draaien.
+- `producten-overzicht.csv` bevat adviesprijs_incl, tennispro_prijs_incl en prijs_excl_btw, zodat je alles kan nakijken.
+
+## Beheer op de website (beheer.html)
+- Ga naar `www.torisport.be/beheer.html` (nu: `torisport-shop.pages.dev/beheer.html`) en meld je aan met je e-mailadres. Enkel beheerders komen binnen: standaard het adres in `MAIL_NAAR`, of extra adressen in de Cloudflare-variabele `BEHEER_EMAILS` (gescheiden met komma). Na een wijziging van een variabele: Retry deployment.
+- Tab **Kortingen en marge**: kortingen aan/uit zetten, percentage, categorie, subcategorie, merk, referenties en periode. Klik op **Bewaren**: staat meteen live (ook in winkelmand en betaling).
+- Tab **Artikelen**: zoeken, klik een artikel en pas titel, omschrijving, kenmerken, technische gegevens en categorie aan, of verberg het. Enkel wat je wijzigt wordt bewaard; de rest blijft meebewegen met tennispro. "Terug naar origineel" wist je aanpassingen.
+- Alles wordt bewaard in Cloudflare (KV), niet in GitHub: geen nieuwe site-bouw nodig en onafhankelijk van de productrun. `prijsregels.json` en `aanpassingen.csv` blijven bestaan als basis; wat je op de website bewaart gaat voor.
+
+## Omschrijving of technische gegevens
+- In het beheer (tab Kortingen en marge) kies je of de omschrijving getoond wordt: enkel als er geen technische gegevens zijn (standaard), nooit, of altijd. Een omschrijving die je zelf schrijft, wordt altijd getoond.
+- Technische gegevens ("- Gewicht: 19 kg", opsommingen, tabellen en kopjes in hoofdletters zoals GARANTIE) worden uit de tennispro-tekst gehaald. Ze zijn ook doorzoekbaar via de zoekbalk van de shop.
+
+## Klantgroepen (clubs, trainers, partners)
+- In het beheer, tab **Klantgroepen**: maak een groep (bv. Clubs) en geef e-mailadressen en/of domeinen (bv. tcdorp.be). Iedereen met dat adres of domein hoort erbij.
+- In de tab **Kortingen** kies je per korting bij "Geldt voor" iedereen of één groep. Bij meerdere kortingen geldt voor een klant de hoogste.
+- De klant moet aangemeld zijn om zijn prijzen te zien. Na het aanmelden verschijnt een melding "Je bent aangemeld als Clubs…" en gelden de prijzen overal: in de lijst, het detail, de winkelmand en bij de betaling (berekend op de server).
+- In de mail aan jou staat de klantgroep bij de klantgegevens. De ledenlijsten zijn niet openbaar zichtbaar.
+
+## Partnerpagina (club, trainer, bespanner)
+- `partner.html` is de pagina waar clubs, trainers en bespanners een aanvraag indienen. Ze is bereikbaar via de knoppen op de homepage, de footer en het mobiele menu (`partner.html#club`, `#trainer`, `#bespanner`).
+- De aanvraag komt in je beheer onder de tab **Partneraanvragen** en je krijgt een mail op MAIL_NAAR. De aanvrager krijgt een bevestiging.
+- **Goedkeuren in groep** zet het e-mailadres in de gekozen klantgroep (Clubs, Trainers of Bespanners, wordt aangemaakt indien nodig) en mailt de aanvrager. Maak daarna bij Kortingen een korting die enkel voor die groep geldt.
+- Er worden geen kortingspercentages op de pagina getoond; die bepaal jij zelf in het beheer.
+
+### Vragenlijst en voorstel
+- Het formulier op `partner.html` is kort (type, naam, club of bedrijf, e-mail, opmerking).
+- De aanvrager krijgt direct een mail met vragen op maat van zijn type en een persoonlijke link naar `vragenlijst.html` (antwoorden per mail kan ook, die zie je dan in je mailbox).
+- Online antwoorden komen gestructureerd in het beheer (Partneraanvragen) met een **voorstel** (goedkeuren, bekijken of twijfel) en de reden per punt. Dat voorstel is enkel voor jou zichtbaar, de aanvrager ziet het nooit.
+- De regels staan in `functions/_partner.js` (functie `beoordeel`): score 5 of meer = goedkeuren, 3 tot 4 = bekijken, lager = twijfel. Pas de drempels aan als je andere criteria wil.
+- Optie "automatisch goedkeuren" (standaard uit) staat bovenaan de tab. Aan = bij voorstel "goedkeuren" komt de aanvrager meteen in de groep en krijgt hij de welkomstmail.
+
+## Voorraadmelding ("Verwittig mij")
+- Bij een variant die niet op voorraad is verschijnt een blokje met invulveld en de knop "Verwittig mij" (op de kaart en in het artikeldetail). De klant laat zijn e-mailadres achter.
+- De workflow `.github/workflows/voorraadmelding.yml` roept om de 2 uur `/api/voorraad-check` aan. Die controleert live bij tennispro en mailt de ingeschreven adressen eenmalig zodra de variant beschikbaar is. Meldingen verlopen na 90 dagen.
+- Instellen (eenmalig): kies zelf een lang geheim woord. Zet het als **GitHub Secret** `CRON_KEY` en als **Cloudflare variabele (type Secret)** `CRON_KEY`. Zet ook een GitHub Secret `SHOP_URL` met het adres van de shop, bv. `https://torisport-shop.pages.dev` (later `https://www.torisport.be`), zonder slash op het einde.
+
+## Wettelijke zaken (voorwaarden, privacy, herroeping)
+- **Bedrijfsgegevens:** pas ze aan in `bedrijf.js` (één plaats). Footer, juridische pagina's en e-mails nemen ze over. De KBO-gegevens zijn een voorstel: controleer ze. Vul zeker je **telefoonnummer** in.
+- Pagina's: `voorwaarden.html`, `herroeping.html` (met Europees modelformulier), `privacy.html`, `cookies.html`. Wijzig je iets aan `bedrijf.js`, dan werken de pagina's meteen mee.
+- Afrekenen: de knop heet "Bestellen en betalen", er is een overzicht van de artikelen en het totaal vóór de betaling, de klant kiest particulier of professioneel, en moet akkoord gaan met voorwaarden en privacyverklaring (niet vooraf aangevinkt). Het akkoord, de versie en het klanttype worden bij de bestelling bewaard.
+- Bevestigingsmails bevatten de bedrijfsgegevens, links naar de voorwaarden en een tekst over het herroepingsrecht (voor consument of professioneel).
+- Laat de teksten nakijken door een jurist of je beroepsfederatie voor je live gaat.
+
+**Let op bij het nieuwe e-mailadres (webshop@torisport.be):** zet ook de Cloudflare-variabele `MAIL_NAAR` op dit adres als je de bestelmails daar wil ontvangen, en gebruik het (of een ander geverifieerd adres) als `SENDER_VAN` in Sender. Het beheer is toegankelijk voor `BEHEER_EMAILS`, of anders voor `MAIL_NAAR`: stel dus `BEHEER_EMAILS` in als je met een ander adres wil aanmelden.
+
+## Spaarpunten
+- Beheer, tab **Spaarpunten**: aan/uit, waarde per punt (eurocent), maximaal in te wisselen % per bestelling, minimum, wachttijd (bruikbaar na X dagen, bv. de retourperiode), vervaltermijn en geen punten op artikelen met korting.
+- Regels: punten per bestede euro (excl. BTW) per categorie en eventueel per klantgroep (bv. Bespanners krijgen op Snaren meer). Bij meerdere regels telt de hoogste. Bij elke regel staat de kost als % van de omzet.
+- De klant ziet het saldo en de historiek in "Mijn account", ziet bij het afrekenen hoeveel hij spaart en kan punten inwisselen. De puntenkorting staat in de bestelmail aan jou, zodat je ze in ISCA kan verwerken.
+- Punten worden toegekend na betaling en zijn pas bruikbaar na de wachttijd. Mislukt de betaling, dan komen ingewisselde punten terug vrij.
+- Saldo van een klant bekijken of corrigeren (bv. na een retour): beheer, Spaarpunten, onderaan.

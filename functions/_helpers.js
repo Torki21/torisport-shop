@@ -1,4 +1,6 @@
 import { INSTELLINGEN } from "./_instellingen.js";
+import { laadPrijsregels, pasPrijsregelsToe } from "./_prijs.js";
+import { laadArtikelAanpassingen, pasArtikelenToe, groepenVanKlant } from "./_beheer.js";
 
 export const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
@@ -15,7 +17,7 @@ export function nieuweRef() {
 }
 
 // Zoekt het product en de variant, en rekent alles opnieuw uit met de prijzen van de server.
-export function rekenMand(regels, producten, btwPercent = INSTELLINGEN.BTW_PERCENT) {
+export function rekenMand(regels, producten, btwPercent = INSTELLINGEN.BTW_PERCENT, puntenKortingCent = 0) {
   if (!Array.isArray(regels) || !regels.length) throw new Error("De winkelmand is leeg.");
   if (regels.length > INSTELLINGEN.MAX_REGELS) throw new Error("Te veel verschillende artikelen in de winkelmand.");
   const uit = [];
@@ -31,16 +33,17 @@ export function rekenMand(regels, producten, btwPercent = INSTELLINGEN.BTW_PERCE
     if (!(aantal >= 1 && aantal <= INSTELLINGEN.MAX_AANTAL)) throw new Error("Ongeldig aantal.");
     const max = maxAantal(v);
     if (aantal > max) throw new Error(`Van ${p.titel}${v.naam && v.naam !== "Default Title" ? " (" + v.naam + ")" : ""} kan je maximaal ${max} bestellen${v.voorraad != null ? " (zoveel zijn er op voorraad)" : ""}. Heb je meer nodig? Vraag een offerte.`);
-    const stuk = Math.round(cent(v.prijs) * INSTELLINGEN.MARGE);
+    const stuk = cent(v.prijs);      // marge en korting zitten al in v.prijs (zie _prijs.js)
     const totaal = stuk * aantal;
     subtotaal += totaal;
-    uit.push({ titel: p.titel, variant: v.naam === "Default Title" ? "" : v.naam, sku: v.sku || "", url: p.url, aantal, stuk_cent: stuk, totaal_cent: totaal });
+    uit.push({ titel: p.titel, variant: v.naam === "Default Title" ? "" : v.naam, sku: v.sku || "", url: p.url, aantal, stuk_cent: stuk, totaal_cent: totaal, categorie: p.categorie || "", korting: v.korting || 0 });
   }
   const gratis = INSTELLINGEN.GRATIS_VANAF_CENT > 0 && subtotaal >= INSTELLINGEN.GRATIS_VANAF_CENT;
   const verzending = gratis ? 0 : INSTELLINGEN.VERZENDING_CENT;
-  const exBtw = subtotaal + verzending;
+  const pk = Math.max(0, Math.min(Math.round(puntenKortingCent) || 0, subtotaal));
+  const exBtw = subtotaal - pk + verzending;
   const btw = Math.round((exBtw * btwPercent) / 100);
-  return { regels: uit, subtotaal_cent: subtotaal, verzending_cent: verzending, btw_cent: btw, totaal_cent: exBtw + btw };
+  return { regels: uit, subtotaal_cent: subtotaal, puntenkorting_cent: pk, verzending_cent: verzending, btw_cent: btw, totaal_cent: exBtw + btw };
 }
 
 export async function stuurMail(env, naar, onderwerp, tekst, htmlOpmaak) {
@@ -58,15 +61,16 @@ export async function stuurMail(env, naar, onderwerp, tekst, htmlOpmaak) {
 export function bestelTekst(o, metKlant = true) {
   const l = o.regels.map((r) => `${r.aantal} x ${r.titel}${r.variant ? " (" + r.variant + ")" : ""}\n   Ref/SKU: ${r.sku || "-"}   ${euroTekst(r.stuk_cent)} p/st excl. BTW\n   ${r.url}`).join("\n");
   const k = o.klant;
-  return `Bestelling ${o.ref}\n\n${l}\n\nSubtotaal excl. BTW: ${euroTekst(o.subtotaal_cent)}\nVerzending excl. BTW: ${euroTekst(o.verzending_cent)}\n${o.btw && o.btw.verlegd ? "BTW verlegd (0%)" : "BTW" + (o.btw ? " " + o.btw.percent + "%" : "")}: ${euroTekst(o.btw_cent)}\nTotaal incl. BTW: ${euroTekst(o.totaal_cent)}\n\n` +
+  return `Bestelling ${o.ref}\n\n${l}\n\nSubtotaal excl. BTW: ${euroTekst(o.subtotaal_cent)}\n${o.puntenkorting_cent ? `Puntenkorting (${o.punten_gebruikt} spaarpunten): -${euroTekst(o.puntenkorting_cent)}\n` : ""}Verzending excl. BTW: ${euroTekst(o.verzending_cent)}\n${o.btw && o.btw.verlegd ? "BTW verlegd (0%)" : "BTW" + (o.btw ? " " + o.btw.percent + "%" : "")}: ${euroTekst(o.btw_cent)}\nTotaal incl. BTW: ${euroTekst(o.totaal_cent)}\n\n` +
     (metKlant ? `KLANT\n${k.bedrijf ? k.bedrijf + "\n" : ""}${k.naam}\n${k.btwnr ? "BTW-nummer: " + k.btwnr + "\n" : ""}${k.email}${k.telefoon ? " / " + k.telefoon : ""}\n\nLEVERADRES\n${k.straat}\n${k.postcode} ${k.gemeente}\n${k.land}\n${k.opmerking ? "\nOpmerking: " + k.opmerking : ""}` : "");
 }
 
 // Productgegevens: standaard het bestand dat mee online staat; of van PRODUCTS_URL (bv. raw.githubusercontent.com) als die ingesteld is.
-export async function haalProducten(env, origin) {
+export async function haalProducten(env, origin, email = "") {
   const r = env.PRODUCTS_URL ? await fetch(env.PRODUCTS_URL, { cf: { cacheTtl: 120 } }) : await env.ASSETS.fetch(new URL("/products.json", origin));
   if (!r.ok) throw new Error("De productgegevens zijn tijdelijk niet beschikbaar.");
-  return r.json();
+  const lijst = pasArtikelenToe(await r.json(), await laadArtikelAanpassingen(env));
+  return pasPrijsregelsToe(lijst, await laadPrijsregels(env, origin), email ? await groepenVanKlant(env, email) : []);
 }
 
 // Maximaal bestelbaar aantal van een variant: de gekende voorraad, anders de standaardgrens.
