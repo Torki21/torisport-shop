@@ -487,6 +487,7 @@ babolat-aero-gamer-2017-beschermstrip
 babolat-aero-perf-pet
 babolat-babol-color-marker-2
 babolat-ballenmand-op-wielen-120-ballen
+babolat-ballentas-capaciteit-120-ballen
 babolat-capsule-clay-event-pet-1
 babolat-core-sport-bh
 babolat-court-l-1-tennistas

@@ -2237,7 +2237,8 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "Deze &nbsp;Babolat Gold All Court ballen &nbsp;zijn perfect voor spelers die op zoek zijn naar een uitstekende prijs-kwaliteitverhouding.&nbsp; Deze &nbsp;tennisbal &nbsp;is een drukbal die geschikt is voor spelers die een comfortabele en duurzame bal willen. Hij is minder levendig dan andere Babola",
@@ -2252,7 +2253,7 @@
     "prijs": 118.0,
     "oude_prijs": 143.1,
     "op_voorraad": true,
-    "voorraad": 1
+    "voorraad": null
    }
   ]
  },
@@ -3086,7 +3087,8 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "Deze Babolat Gold High Altitude ballen passen zich perfect aan het spel op grote hoogte aan dankzij hun gewijzigde druk. Deze tennisbal is een drukbal, maar met een andere druk dan een klassieke bal om zich aan te passen aan de drukverschillen die men op grote hoogte kan tegenkomen en om een minder ",
@@ -3823,7 +3825,8 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "Deze &nbsp; Babolat Team Clay ballen &nbsp;vervangen de French Open Clay bal vanaf 2020.&nbsp;U kunt dus genieten van dezelfde bal in een geheel nieuwe verpakking.&nbsp; Deze tennisbal &nbsp; is een prestatiegerichte drukbal die is ontworpen voor gebruik op gravel. De buitenkant van vilt, bestaande ",
@@ -3894,13 +3897,14 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "Deze&nbsp; Tecnifibre Club bal &nbsp;is levendig, comfortabel en duurzaam en geschikt voor alle niveaus. Hij biedt prestaties voor gebruik in competitie. Een innovatie is toegevoegd aan de Tecnifibre Club ballen: de XD-Core . Deze technologie zorgt ervoor dat de kwaliteiten van de bal langer behoude",
   "prijs": 205.2,
   "oude_prijs": 216.0,
-  "op_voorraad": false,
+  "op_voorraad": true,
   "varianten": [
    {
     "id": 56856288199036,
@@ -3908,8 +3912,8 @@
     "sku": "35200001",
     "prijs": 205.2,
     "oude_prijs": 216.0,
-    "op_voorraad": false,
-    "voorraad": 0
+    "op_voorraad": true,
+    "voorraad": null
    }
   ]
  },
@@ -6308,13 +6312,14 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "De Head Championship Rose bal is een tennisbal van hoge prestaties. De roze kleur is een eerbetoon aan oktober roze, dat strijdt tegen borstkanker. Dankzij het hoogwaardige vilt heeft deze bal een zeer lange levensduur en blijft hij zeer comfortabel bij het slaan. Deze bal is te gebruiken op alle sp",
   "prijs": 6.9,
   "oude_prijs": 7.5,
-  "op_voorraad": false,
+  "op_voorraad": true,
   "varianten": [
    {
     "id": 56856272961916,
@@ -6322,8 +6327,8 @@
     "sku": "350400096",
     "prijs": 6.9,
     "oude_prijs": 7.5,
-    "op_voorraad": false,
-    "voorraad": 0
+    "op_voorraad": true,
+    "voorraad": null
    }
   ]
  },
@@ -6901,7 +6906,7 @@
     "prijs": 112.5,
     "oude_prijs": 125.0,
     "op_voorraad": true,
-    "voorraad": 4
+    "voorraad": 5
    }
   ]
  },
@@ -8511,7 +8516,8 @@
    "741025-100",
    "Accessoires de tennis",
    "Article retournable",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "Hier is de perfecte miniatuur van het Babolat Pure Aero 2026 racket. Het is perfect als decoratief object voor tennis- en Babolat-fans. Het bestaat uit een echte tennisgrip en echte snaar. Lengte : 25 cm",
@@ -8526,7 +8532,7 @@
     "prijs": 15.97,
     "oude_prijs": 24.95,
     "op_voorraad": true,
-    "voorraad": 6
+    "voorraad": null
    }
   ]
  },
@@ -11489,6 +11495,7 @@
    "Article retournable",
    "Cordages de tennis",
    "Tennis",
+   "update-publish",
    "YGroup_281794AN1.20"
   ],
   "type": "",
@@ -15024,6 +15031,7 @@
    "BVBOB",
    "Cordages de tennis",
    "Tennis",
+   "update-publish",
    "YGroup_BVBOB-115"
   ],
   "type": "",
@@ -15056,8 +15064,8 @@
     "sku": "30170004",
     "prijs": 65.97,
     "oude_prijs": 109.0,
-    "op_voorraad": false,
-    "voorraad": 0
+    "op_voorraad": true,
+    "voorraad": 4
    }
   ]
  },
@@ -18288,7 +18296,7 @@
     "prijs": 116.9,
     "oude_prijs": 159.0,
     "op_voorraad": true,
-    "voorraad": 3
+    "voorraad": 2
    }
   ]
  },
@@ -21217,6 +21225,7 @@
    "Article retournable",
    "Cordages de tennis",
    "Tennis",
+   "update-publish",
    "YGroup_10365025"
   ],
   "type": "",
@@ -21241,7 +21250,7 @@
     "prijs": 15.87,
     "oude_prijs": 19.99,
     "op_voorraad": true,
-    "voorraad": 5
+    "voorraad": 3
    }
   ]
  },
@@ -24161,7 +24170,7 @@
     "prijs": 7.47,
     "oude_prijs": 13.0,
     "op_voorraad": true,
-    "voorraad": null
+    "voorraad": 5
    },
    {
     "id": 57313822867836,
@@ -32664,7 +32673,7 @@
     "prijs": 12.9,
     "oude_prijs": 16.0,
     "op_voorraad": true,
-    "voorraad": 4
+    "voorraad": 6
    },
    {
     "id": 57169647272316,
@@ -35214,7 +35223,8 @@
    "710227-105",
    "Accessoires de tennis",
    "Article retournable",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "De Babolat beschermband wordt bevestigd op de bovenste tubings van het racket om het frame effectief te beschermen tegen stoten bij slagen dicht bij de grond. Deze bescherming versterkt de duurzaamheid van het racket door schade door slijtage te beperken, terwijl de structurele integriteit die essen",
@@ -35248,7 +35258,8 @@
    "710015-710228-105",
    "Accessoires de tennis",
    "Article retournable",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "Om het gewicht van uw racket aan uw spel aan te passen.",
@@ -37603,7 +37614,8 @@
    "53CROIIGDA",
    "Accessoires de tennis",
    "Article retournable",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "Deze set van 2 trillingsdempers Tecnifibre IG zal de trillingen stoppen die veroorzaakt worden door de impact van de bal op uw racket. Dit model heeft een maantjesdesign. Ze zullen uw arm beschermen tegen pijn die kan optreden na intensieve wedstrijden.",
@@ -37618,7 +37630,7 @@
     "prijs": 4.99,
     "oude_prijs": 6.5,
     "op_voorraad": true,
-    "voorraad": 3
+    "voorraad": 1
    }
   ]
  },
@@ -38084,7 +38096,8 @@
    "53FRAIIGDA",
    "Accessoires de tennis",
    "Article retournable",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "Deze set van 2 Trillingsdempers Tecnifibre IG zal de trillingen stoppen die veroorzaakt worden door de impact van de bal op uw racket. Dit model heeft een ontwerp van een aardbei met room. Ze zullen uw arm beschermen tegen pijn die kan optreden na intense wedstrijden.",
