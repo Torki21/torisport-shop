@@ -15,7 +15,7 @@ export function nieuweRef() {
 }
 
 // Zoekt het product en de variant, en rekent alles opnieuw uit met de prijzen van de server.
-export function rekenMand(regels, producten) {
+export function rekenMand(regels, producten, btwPercent = INSTELLINGEN.BTW_PERCENT) {
   if (!Array.isArray(regels) || !regels.length) throw new Error("De winkelmand is leeg.");
   if (regels.length > INSTELLINGEN.MAX_REGELS) throw new Error("Te veel verschillende artikelen in de winkelmand.");
   const uit = [];
@@ -39,13 +39,13 @@ export function rekenMand(regels, producten) {
   const gratis = INSTELLINGEN.GRATIS_VANAF_CENT > 0 && subtotaal >= INSTELLINGEN.GRATIS_VANAF_CENT;
   const verzending = gratis ? 0 : INSTELLINGEN.VERZENDING_CENT;
   const exBtw = subtotaal + verzending;
-  const btw = Math.round((exBtw * INSTELLINGEN.BTW_PERCENT) / 100);
+  const btw = Math.round((exBtw * btwPercent) / 100);
   return { regels: uit, subtotaal_cent: subtotaal, verzending_cent: verzending, btw_cent: btw, totaal_cent: exBtw + btw };
 }
 
-export async function stuurMail(env, naar, onderwerp, tekst) {
+export async function stuurMail(env, naar, onderwerp, tekst, htmlOpmaak) {
   if (!env.SENDER_TOKEN || !env.SENDER_VAN || !naar) return false;
-  const html = "<pre style=\"font-family:Arial,sans-serif;font-size:14px;white-space:pre-wrap\">" +
+  const html = htmlOpmaak || "<pre style=\"font-family:Arial,sans-serif;font-size:14px;white-space:pre-wrap\">" +
     tekst.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])) + "</pre>";
   const r = await fetch("https://api.sender.net/v2/message/send", {
     method: "POST",
@@ -58,7 +58,7 @@ export async function stuurMail(env, naar, onderwerp, tekst) {
 export function bestelTekst(o, metKlant = true) {
   const l = o.regels.map((r) => `${r.aantal} x ${r.titel}${r.variant ? " (" + r.variant + ")" : ""}\n   Ref/SKU: ${r.sku || "-"}   ${euroTekst(r.stuk_cent)} p/st excl. BTW\n   ${r.url}`).join("\n");
   const k = o.klant;
-  return `Bestelling ${o.ref}\n\n${l}\n\nSubtotaal excl. BTW: ${euroTekst(o.subtotaal_cent)}\nVerzending excl. BTW: ${euroTekst(o.verzending_cent)}\nBTW: ${euroTekst(o.btw_cent)}\nTotaal incl. BTW: ${euroTekst(o.totaal_cent)}\n\n` +
+  return `Bestelling ${o.ref}\n\n${l}\n\nSubtotaal excl. BTW: ${euroTekst(o.subtotaal_cent)}\nVerzending excl. BTW: ${euroTekst(o.verzending_cent)}\n${o.btw && o.btw.verlegd ? "BTW verlegd (0%)" : "BTW" + (o.btw ? " " + o.btw.percent + "%" : "")}: ${euroTekst(o.btw_cent)}\nTotaal incl. BTW: ${euroTekst(o.totaal_cent)}\n\n` +
     (metKlant ? `KLANT\n${k.bedrijf ? k.bedrijf + "\n" : ""}${k.naam}\n${k.btwnr ? "BTW-nummer: " + k.btwnr + "\n" : ""}${k.email}${k.telefoon ? " / " + k.telefoon : ""}\n\nLEVERADRES\n${k.straat}\n${k.postcode} ${k.gemeente}\n${k.land}\n${k.opmerking ? "\nOpmerking: " + k.opmerking : ""}` : "");
 }
 

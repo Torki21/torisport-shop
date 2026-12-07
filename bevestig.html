@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="nl-BE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bestelling bevestigen – Torisport</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#FAF9F5;color:#17201D;line-height:1.55}
+header{background:#0C352A;padding:18px 20px}header span{color:#E2F707;font-weight:800;font-size:20px}
+main{max-width:600px;margin:30px auto;padding:0 20px}
+h1{color:#134E3E;margin:0 0 6px}
+.kaart{background:#fff;border:1px solid #dfe3dc;border-radius:14px;padding:16px 18px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}td{padding:4px 0;vertical-align:top}td:first-child{white-space:nowrap;padding-right:12px;font-weight:700}
+label.v{display:flex;gap:10px;align-items:flex-start;font-weight:600;margin:6px 0}label.v input{margin-top:5px;width:18px;height:18px}
+textarea{width:100%;box-sizing:border-box;border:1px solid #c9cfc6;border-radius:10px;padding:10px;font:inherit;margin-top:6px}
+button{background:#E2F707;color:#17201D;border:0;border-radius:999px;padding:13px 26px;font-weight:800;font-size:15px;cursor:pointer;margin-top:14px}
+button:disabled{opacity:.5;cursor:default}
+.ok{background:#e8f5e9;border:1px solid #b7dcba;border-radius:12px;padding:12px 14px}.fout{background:#fdecea;border:1px solid #f1b7b0;border-radius:12px;padding:12px 14px}
+small{color:#5b6660}
+</style></head><body>
+<header><span>TORISPORT</span></header>
+<main>
+<h1>Bestelling bevestigen</h1>
+<p id="p">Even laden…</p>
+<div id="inh" hidden>
+  <div class="kaart"><table id="tb"></table></div>
+  <div class="kaart" id="form">
+    <label class="v"><input type="checkbox" id="stuur" checked> <span>Stuur de klant een bevestiging per e-mail<br><small>Vink dit uit als je de klant niet wil mailen (bv. omdat ISCA of de leverancier dat al doet).</small></span></label>
+    <div id="notablok"><label for="nota" style="font-weight:600">Bericht aan de klant (optioneel)</label>
+    <textarea id="nota" rows="3" placeholder="Bv. verwachte levering, of een opmerking over een artikel dat later volgt."></textarea></div>
+    <button id="ga" type="button">Markeer als ingegeven in ISCA</button>
+  </div>
+</div>
+<div id="uit" class="ok" hidden></div><div id="fo" class="fout" hidden></div>
+</main>
+<script>
+(function(){
+var q=new URLSearchParams(location.search),ref=q.get("ref")||"",t=q.get("t")||"";
+var $=function(i){return document.getElementById(i)},p=$("p");
+function e(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fout(m){$("fo").hidden=false;$("fo").textContent=m}
+fetch("/api/bevestig?ref="+encodeURIComponent(ref)+"&t="+encodeURIComponent(t),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+  if(j.fout){p.textContent="";fout(j.fout);return}
+  p.textContent="Bestelling "+j.ref;
+  var rows="<tr><td>Klant</td><td>"+e(j.klant.bedrijf?j.klant.bedrijf+" – ":"")+e(j.klant.naam)+"<br><small>"+e(j.klant.email)+"</small></td></tr>";
+  j.regels.forEach(function(r){rows+="<tr><td>"+e(r.aantal)+" ×</td><td>"+e(r.titel)+(r.variant&&r.variant!=="Default Title"?" – "+e(r.variant):"")+(r.sku?"<br><small>"+e(r.sku)+"</small>":"")+"</td></tr>"});
+  rows+="<tr><td>Totaal</td><td>€ "+(j.totaal_cent/100).toFixed(2).replace(".",",")+"</td></tr>";
+  $("tb").innerHTML=rows;$("inh").hidden=false;
+  if(j.bevestiging_verstuurd_op){$("form").hidden=true;$("uit").hidden=false;$("uit").textContent="De bevestiging werd al naar de klant gestuurd op "+j.bevestiging_verstuurd_op.slice(0,10)+"."}
+  else if(j.verwerkt_op){$("uit").hidden=false;$("uit").textContent="Al gemarkeerd als ingegeven in ISCA op "+j.verwerkt_op.slice(0,10)+". Je kan hieronder nog een bevestiging versturen."}
+}).catch(function(){p.textContent="";fout("De bestelling kon niet geladen worden.")});
+$("stuur").onchange=function(){$("notablok").hidden=!$("stuur").checked;$("ga").textContent=$("stuur").checked?"Bevestiging versturen":"Enkel markeren als ingegeven in ISCA"};
+$("stuur").onchange();
+$("ga").onclick=function(){
+  var b=$("ga");b.disabled=true;$("fo").hidden=true;
+  fetch("/api/bevestig",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ref:ref,t:t,stuur:$("stuur").checked,nota:$("nota").value})}).then(function(r){return r.json()}).then(function(j){
+    if(j.fout){fout(j.fout);b.disabled=false;return}
+    $("form").hidden=true;$("uit").hidden=false;$("uit").textContent=j.verstuurd?"Klaar. De bevestiging is naar de klant gestuurd.":"Klaar. Er is geen mail naar de klant gestuurd."
+  }).catch(function(){fout("Er ging iets mis. Probeer opnieuw.");b.disabled=false});
+};
+})();
+</script></body></html>

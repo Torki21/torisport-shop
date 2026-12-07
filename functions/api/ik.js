@@ -7,5 +7,5 @@ export async function onRequestGet({ request, env }) {
   const k = (await klantOphalen(env, s.email)) || {};
   return json({ ingelogd: true, email: s.email, klant: {
     naam: k.naam || "", bedrijf: k.bedrijf || "", btwnr: k.btwnr || "", telefoon: k.telefoon || "",
-    straat: k.straat || "", postcode: k.postcode || "", gemeente: k.gemeente || "", land: k.land || "België" } });
+    straat: k.straat || "", postcode: k.postcode || "", gemeente: k.gemeente || "", land: k.land || "België", fa: k.fa || null } });
 }

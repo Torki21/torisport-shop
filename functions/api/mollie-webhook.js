@@ -1,4 +1,9 @@
-import { bestelTekst, stuurMail, senderAbonnee, senderGroep } from "../_helpers.js";
+import { bestelTekst, stuurMail, senderAbonnee, senderGroep, euroTekst } from "../_helpers.js";
+import { INSTELLINGEN } from "../_instellingen.js";
+import { hex } from "../_auth.js";
+import { mailHtml, para, blok, knop, bestelTabel, adresHtml, esc } from "../_mail.js";
+
+const METHODES = { bancontact: "Bancontact", ideal: "iDEAL", creditcard: "Creditcard", banktransfer: "Overschrijving", paypal: "PayPal", belfius: "Belfius", kbc: "KBC/CBC", applepay: "Apple Pay", eps: "EPS" };
 
 // Mollie roept dit aan als de status van een betaling verandert. We vragen de status zelf op bij Mollie.
 export async function onRequestPost({ request, env }) {
@@ -16,14 +21,57 @@ export async function onRequestPost({ request, env }) {
     const o = JSON.parse(opgeslagen);
     o.status = betaling.status;
     if (betaling.status === "paid" && !o.betaald) {
-      o.betaald = true;
+      const origin = new URL(request.url).origin, k = o.klant;
+      const methode = METHODES[betaling.method] || betaling.method || "onbekend";
+      o.betaald = true; o.betaalmethode = methode; o.mollie_id = id;
+      o.bevestig_token = hex(24);          // geheime code in de knop van de mail aan jou
       await env.ORDERS.put(ref, JSON.stringify(o), { expirationTtl: 60 * 60 * 24 * 365 });
-      await stuurMail(env, env.MAIL_NAAR || "info@torisport.be", `Nieuwe betaalde bestelling ${ref}`, bestelTekst(o, true));
-      await stuurMail(env, o.klant.email, `Bevestiging van je bestelling ${ref}`,
-        `Bedankt voor je bestelling bij Torisport. We hebben je betaling ontvangen.\n\n` + bestelTekst(o, false) + `\nWe bevestigen de levering zodra we de bestelling verwerkt hebben.\nVragen? Antwoord op deze mail.`);
-      // Sender: klant bijwerken en in de groep "besteld" zetten, zodat jouw automatisatie in Sender start (bv. bedankmail, vraag om een beoordeling)
-      await senderAbonnee(env, o.klant.email, o.klant.naam, [env.SENDER_GROEP_KLANTEN]);
-      await senderGroep(env, env.SENDER_GROEP_BESTELD, o.klant.email);
+
+      // --- mail aan jou (de eigenaar) ---
+      const rij = (n, v) => `<tr><td style="padding:2px 14px 2px 0;color:#5b6660;white-space:nowrap;vertical-align:top">${n}</td><td style="padding:2px 0">${v}</td></tr>`;
+      const klantTabel = `<table role="presentation" cellpadding="0" cellspacing="0" style="font:14px/1.5 Arial,Helvetica,sans-serif;color:#17201D">` +
+        rij("Bedrijf / club", k.bedrijf ? esc(k.bedrijf) : "-") + rij("Naam", esc(k.naam)) + rij("BTW-nummer", (o.btw && o.btw.btwnr) || k.btwnr ? esc((o.btw && o.btw.btwnr) || k.btwnr) : "-") +
+        rij("E-mail", esc(k.email)) + rij("Telefoon", k.telefoon ? esc(k.telefoon) : "-") + `</table>`;
+      const refHtml = (r2) => `<p style="margin:0 0 14px;font:15px/1.55 Arial,Helvetica,sans-serif;color:#17201D">Referentie: <strong style="white-space:nowrap">${esc(r2)}</strong></p>`;
+      const btw = o.btw || {};
+      const btwTekst = btw.verlegd
+        ? `<strong>BTW verlegd (0%)</strong> – levering binnen de EU.<br>BTW-nummer ${esc(btw.btwnr)} geldig in VIES${btw.vies && btw.vies.naam ? ": " + esc(btw.vies.naam) : ""}${btw.vies && btw.vies.adres ? "<br>" + esc(btw.vies.adres).replace(/\n/g, "<br>") : ""}<br><span style="color:#5b6660">Bewaar het bewijs van verzending naar het buitenland.</span>`
+        : `${btw.percent != null ? btw.percent : INSTELLINGEN.BTW_PERCENT}% BTW aangerekend${btw.nota ? "<br><span style=\"color:#5b6660\">" + esc(btw.nota) + "</span>" : ""}`;
+      const link = `${origin}/bevestig.html?ref=${encodeURIComponent(ref)}&t=${o.bevestig_token}`;
+      const htmlEigenaar = mailHtml(origin, {
+        voorbeeld: `Nieuwe betaalde bestelling ${ref} van ${k.naam}`,
+        titel: "Nieuwe betaalde bestelling",
+        inhoud: refHtml(ref) + para("Geef deze bestelling in via ISCA. Controleer eerst of alle artikelen beschikbaar zijn.") +
+          blok("Artikelen", bestelTabel(o, euroTekst, true)) +
+          blok("Klant", klantTabel) +
+          blok("Leveradres", adresHtml(k)) +
+          (o.factuuradres ? blok("Factuuradres (anders dan leveradres)", `${o.factuuradres.naam ? esc(o.factuuradres.naam) + "<br>" : ""}${esc(o.factuuradres.straat)}<br>${esc(o.factuuradres.postcode)} ${esc(o.factuuradres.gemeente)}<br>${esc(o.factuuradres.land)}`) : "") +
+          blok("BTW", btwTekst) +
+          blok("Betaling", `Methode: <strong>${esc(methode)}</strong><br>Mollie-referentie: ${esc(id)}`) +
+          (k.opmerking ? blok("Opmerking van de klant", esc(k.opmerking).replace(/\n/g, "<br>")) : "") +
+          blok("Daarna", para("Heb je de bestelling in ISCA ingegeven? Kies dan of de klant een bevestiging krijgt.") + knop("Bevestiging voor de klant", link)),
+        voet: "Dit is een automatische melding van de Torisport-webshop."
+      });
+      const tekstEigenaar = bestelTekst(o, true) +
+        (o.factuuradres ? `\n\nFACTUURADRES\n${o.factuuradres.naam ? o.factuuradres.naam + "\n" : ""}${o.factuuradres.straat}\n${o.factuuradres.postcode} ${o.factuuradres.gemeente}\n${o.factuuradres.land}` : "") +
+        `\n\nBTW: ${btw.verlegd ? "verlegd (0%), " + btw.btwnr : (btw.percent != null ? btw.percent : INSTELLINGEN.BTW_PERCENT) + "%"}\nBETALING: ${methode} / ${id}\n\nBevestiging voor de klant sturen na ISCA: ${link}`;
+      await stuurMail(env, env.MAIL_NAAR || "info@torisport.be", `Nieuwe betaalde bestelling ${ref}`, tekstEigenaar, htmlEigenaar);
+
+      // --- mail aan de klant: enkel 'betaling ontvangen'; de bevestiging stuur jij zelf na ISCA ---
+      if (INSTELLINGEN.AUTO_MAIL_KLANT) {
+        const htmlKlant = mailHtml(origin, {
+          voorbeeld: `We hebben je betaling ontvangen voor bestelling ${ref}.`,
+          titel: "Betaling ontvangen",
+          inhoud: para("Bedankt voor je bestelling! We hebben je betaling ontvangen en gaan je bestelling verwerken. Je krijgt een bevestiging zodra we ze verwerkt hebben.") + refHtml(ref) +
+            blok("Je bestelling", bestelTabel(o, euroTekst, false)) +
+            blok("Leveradres", adresHtml(k))
+        });
+        await stuurMail(env, k.email, `Betaling ontvangen voor bestelling ${ref}`,
+          `Bedankt voor je bestelling bij Torisport. We hebben je betaling ontvangen en gaan je bestelling verwerken. Je krijgt een bevestiging zodra we ze verwerkt hebben.\n\n` + bestelTekst(o, false), htmlKlant);
+      }
+      // Sender: klant bijwerken en in de groep "besteld" zetten, zodat jouw automatisatie in Sender start
+      await senderAbonnee(env, k.email, k.naam, [env.SENDER_GROEP_KLANTEN]);
+      await senderGroep(env, env.SENDER_GROEP_BESTELD, k.email);
     } else {
       await env.ORDERS.put(ref, JSON.stringify(o), { expirationTtl: 60 * 60 * 24 * 90 });
     }

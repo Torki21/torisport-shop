@@ -1,0 +1,67 @@
+// Mailsjabloon in de huisstijl van Torisport (tabellen en inline stijlen, zodat het in elke mailapp werkt).
+const GROEN = "#0C352A", VOLT = "#E2F707", INKT = "#17201D", GRIJS = "#5b6660", LIJN = "#e3e0d6", ACHTER = "#f4f2ec";
+const FONT = "Arial,Helvetica,sans-serif";
+
+export function esc(t) {
+  return String(t == null ? "" : t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+// Opmaak voor een lijn tekst met regeleinden
+export function para(t) {
+  return `<p style="margin:0 0 14px;font:15px/1.55 ${FONT};color:${INKT}">${esc(t).replace(/\n/g, "<br>")}</p>`;
+}
+
+export function knop(tekst, url) {
+  return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:22px 0 8px"><tr><td style="background:${VOLT};border-radius:999px">` +
+    `<a href="${esc(url)}" style="display:inline-block;padding:14px 30px;font:bold 15px ${FONT};color:${GROEN};text-decoration:none;border-radius:999px">${esc(tekst)}</a>` +
+    `</td></tr></table>`;
+}
+
+export function blok(titel, html) {
+  return `<p style="margin:26px 0 8px;font:bold 12px ${FONT};letter-spacing:1.2px;text-transform:uppercase;color:${GRIJS}">${esc(titel)}</p>` +
+    `<div style="font:14px/1.6 ${FONT};color:${INKT};border-top:2px solid ${GROEN};padding-top:10px">${html}</div>`;
+}
+
+// origin: het adres van de site (voor het logo); titel: grote kop; inhoud: html
+export function mailHtml(origin, { voorbeeld = "", titel, inhoud, voet = "" }) {
+  const logo = `${origin}/mail-logo.png`;
+  return `<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">` +
+    `<meta name="color-scheme" content="light"><title>${esc(titel)}</title></head>` +
+    `<body style="margin:0;padding:0;background:${ACHTER}">` +
+    `<div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(voorbeeld)}</div>` +
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${ACHTER}"><tr><td align="center" style="padding:24px 12px">` +
+    `<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:16px;overflow:hidden">` +
+    `<tr><td style="background:${GROEN};padding:26px 30px 22px" align="left">` +
+    `<img src="${esc(logo)}" width="230" alt="TORISPORT" style="display:block;border:0;width:230px;max-width:100%;height:auto;font:bold 24px ${FONT};color:${VOLT}">` +
+    `</td></tr><tr><td style="background:${VOLT};height:5px;line-height:5px;font-size:0">&nbsp;</td></tr>` +
+    `<tr><td style="padding:30px 30px 8px">` +
+    `<h1 style="margin:0 0 16px;font:bold 24px/1.25 ${FONT};color:${GROEN}">${esc(titel)}</h1>` +
+    inhoud +
+    `</td></tr>` +
+    `<tr><td style="padding:18px 30px 28px"><div style="border-top:1px solid ${LIJN};padding-top:16px;font:12px/1.6 ${FONT};color:${GRIJS}">` +
+    (voet ? voet : `Torisport — tennisshop voor clubs en trainers, Kalken<br>Vragen? Antwoord gewoon op deze mail.`) +
+    `</div></td></tr></table></td></tr></table></body></html>`;
+}
+
+// Tabel met bestelregels + totalen. bedragen via euroTekst
+export function bestelTabel(o, euroTekst, metSku = false) {
+  const cel = `padding:9px 0;border-bottom:1px solid ${LIJN};font:14px/1.45 ${FONT};color:${INKT};vertical-align:top`;
+  const rijen = o.regels.map((r) =>
+    `<tr><td style="${cel};width:38px;font-weight:bold">${esc(r.aantal)}×</td>` +
+    `<td style="${cel}">${esc(r.titel)}${r.variant && r.variant !== "Default Title" ? `<br><span style="color:${GRIJS}">${esc(r.variant)}</span>` : ""}` +
+    (metSku ? `<br><span style="color:${GRIJS};font-size:12px">Ref/SKU: ${esc(r.sku || "-")}</span>` : "") + `</td>` +
+    `<td style="${cel};text-align:right;white-space:nowrap">${esc(euroTekst(r.stuk_cent * r.aantal))}</td></tr>`).join("");
+  const tot = (naam, bedrag, vet) =>
+    `<tr><td colspan="2" style="padding:5px 0;font:${vet ? "bold 15px" : "14px"} ${FONT};color:${vet ? GROEN : INKT};text-align:right">${naam}</td>` +
+    `<td style="padding:5px 0 5px 14px;font:${vet ? "bold 15px" : "14px"} ${FONT};color:${vet ? GROEN : INKT};text-align:right;white-space:nowrap">${esc(bedrag)}</td></tr>`;
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rijen}` +
+    `<tr><td colspan="3" style="height:8px;line-height:8px;font-size:0">&nbsp;</td></tr>` +
+    tot("Subtotaal excl. BTW", euroTekst(o.subtotaal_cent)) + tot("Verzending excl. BTW", euroTekst(o.verzending_cent)) +
+    tot(o.btw && o.btw.verlegd ? "BTW verlegd (0%)" : "BTW" + (o.btw ? " " + o.btw.percent + "%" : ""), euroTekst(o.btw_cent)) +
+    tot("Totaal incl. BTW", euroTekst(o.totaal_cent), true) + `</table>` +
+    (o.btw && o.btw.verlegd ? `<p style="margin:10px 0 0;font:12px/1.5 ${FONT};color:${GRIJS}">${esc(o.btw.nota)}</p>` : "");
+}
+
+export function adresHtml(k) {
+  return `${k.bedrijf ? `<strong>${esc(k.bedrijf)}</strong><br>` : ""}${esc(k.naam)}<br>${esc(k.straat)}<br>${esc(k.postcode)} ${esc(k.gemeente)}<br>${esc(k.land)}`;
+}

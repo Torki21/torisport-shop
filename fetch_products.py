@@ -19,31 +19,53 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (franchise-sync)"}
 # Volgorde = voorrang: een artikel krijgt de eerste tak/subcategorie die past. Ballen krijgen apart hun tak
 # (zie BAL_WOORDEN), de subcategorieën van Ballen staan in REGELS.
 REGELS = [
-    ("Bespanmachines", None, ["bespanmachine", "machine à corder", "machines à corder", "stringing machine"]),
-    ("Ballenmachines", None, ["ballenmachine", "lance-balles", "lance balles", "lanceur", "ball machine"]),
-    ("Terreinmateriaal", "Borstels & borstelnetten", ["borstel", "brosse"]),
-    ("Terreinmateriaal", "Netten & palen", ["netten", "tennisnet", "palen", "poteaux", "filets", "sleepnet"]),
-    ("Terreinmateriaal", "Lijnen", ["lijnen", "lignes"]),
+    ("Bespanmachines", None, ["bespanmachine", "snaarbespan", "machine à corder", "machines à corder", "stringing machine"]),
+    # Ballenmachines: eerst de onderdelen (enkel als er ook een machinenaam in staat), dan de machines zelf
+    ("Ballenmachines", "Onderdelen & accessoires", ["batterij voor", "batterij-voor", "externe batterij", "externe-batterij", "klep", "uitwerpwiel", "beschermhoes", "afstandsbediening", "oplader",
+                                                    "netadapter", "snellader", "korte tube", "korte-tube", "accu voor", "accu-voor",
+                                                    "accu-ballenwerp", "reserve", "vervang", "wiel", "uitwerphamer", "veer voor", "veer-voor", "hamer"]),
+    ("Ballenmachines", "Ballenmachines", ["ballenmachine", "ballenkanon", "balwerper", "ballenwerp", "lance-balles", "lance balles",
+                                          "lanceur", "ball machine", "tutor", "ecannon", "balwerp"]),
+    ("Terreinmateriaal", "Borstels & sleepnetten", ["borstel", "brosse", "sleepnet", "veegnet", "trekker", "egaliseerder"]),
+    ("Terreinmateriaal", "Netten & palen", ["netten", "tennisnet", "palen", "poteaux", "filets", "netregelaar", "slalompaal"]),
+    ("Terreinmateriaal", "Lijnen", ["lijnen", "lignes", "zijlijn", "netlijn", "markeringslijn", "vloermarkering", "lijnrechter"]),
     ("Terreinmateriaal", "Scoreborden", ["scorebord", "tableau"]),
-    ("Terreinmateriaal", "Stoelen & banken", ["stoelen", "banken", "chaises", "bancs"]),
-    ("Trainersmateriaal", "Ballenmanden", ["ballenmand", "panier"]),
+    ("Terreinmateriaal", "Stoelen & banken", ["stoelen", "banken", "chaises", "bancs", "scheidsrecht", "zitting"]),
+    ("Terreinmateriaal", "Medailles & prijzen", ["medaille", "trofee", "trophée"]),
+    ("Trainersmateriaal", "Ballenopvang & ophalers", ["verzamelmand", "oppakken", "ophaalmand", "ballenverzamel"]),
+    ("Trainersmateriaal", "Ballenmanden & trolleys", ["ballenmand", "panier", "mand", "verzamelmand", "trolley voor", "trolley-voor", "trolley met", "trolley-met",
+                                                       "ballenkar", "ball cart", "ball-cart", "ballentrolley"]),
+    ("Trainersmateriaal", "Ballenopvang & ophalers", ["ballenbuis", "ballenophaler", "ophaler", "ballenrapper", "verzamelen", "ramasse"]),
+    ("Trainersmateriaal", "Kegels, pionnen & hoepels", ["kegel", "pion", "hoepel", "afzettingsset", "markeerschijf", "plot "]),
+    ("Trainersmateriaal", "Ladders & coördinatie", ["ladder", "coördinatie", "coordinatie", "reflex", "springtouw"]),
+    ("Trainersmateriaal", "Minitennis & jeugd", ["minitennis", "mini tennis", "mini-tennis"]),
     ("Trainersmateriaal", "Radars", ["radar"]),
-    ("Trainersmateriaal", "Opwarming & pedagogisch", ["opwarming", "pedagogisch", "échauffement", "pédagogique"]),
-    ("Ballen", "Gravelballen", ["gravel", "terre battue"]),
+    ("Trainersmateriaal", "Opwarming & pedagogisch", ["opwarming", "pedagogisch", "échauffement", "pédagogique", "trainingsset", "teaching", "coach"]),
+    # Ballen: subcategorieën (enkel voor artikelen die als tennisbal herkend worden, zie BAL_WOORDEN)
+    ("Ballen", "Gravelballen", ["gravel", "terre battue", "clay"]),
     ("Ballen", "Drukloos", ["drukloos", "drukloze", "pressureless", "sans pression"]),
-    ("Ballen", "Stage 1, 2 en 3", ["stage", "foam", "mousse", "jumbo"]),
+    ("Ballen", "Stage 1, 2 en 3", ["stage", "foam", "mousse", "jumbo", "red felt", "red-felt", "tip orange", "tip-orange", "tip green", "tip-green",
+                                   "tip groen", "tip-groen", "orange", "starter", "soft"]),
+    ("Ballen", "Dozen (18 tot 36 kokers)", ["doos", "bak ", "baril", "barrel", "carton", "case "]),
+    ("Ballen", "Kokers & bipacks", ["koker", "buis", "buizen", "tube", "bipack", "multipack", "blik", "pack"]),
     ("Ballen", "Overig", ["tennisballen", "balles de tennis", "tennisballs"]),
     ("Terreinmateriaal", "Overig", ["kort materiaal", "matériel de court", "terreinmateriaal", "matériel de club", "materiel de club"]),
     ("Trainersmateriaal", "Overig", ["trainingsmateriaal", "matériel d'entraînement"]),
-    # Snaren & accessoires: enkel artikelen met het label Accessoires/Cordages (zie AANHANGSEL_LABELS)
-    ("Snaren & accessoires", "Snaren op spoel", ["spoel", "bobine"]),
-    ("Snaren & accessoires", "Snaren per set", ["snaar", "snaren", "cordages de tennis"]),
-    ("Snaren & accessoires", "Trillingsdempers", ["trillingsdemper", "vibra", "damp"]),
-    ("Snaren & accessoires", "Tubings & uiteinden", ["tubing", "jonc", "uiteinden", "eindstuk"]),
-    ("Snaren & accessoires", "Tape & loodband", ["tape", "loodband", "loodrol", "loodstrip", "balancer", "plomb", "bande", "beschermband", "beschermingsband"]),
-    ("Snaren & accessoires", "Overig", ["sjabloon", "markeerstift", "accessoires de tennis"]),
+    # Snaren (enkel artikelen met het label Cordages) en Accessoires (label Accessoires, of duidelijke woorden zoals overgrip)
+    ("Snaren", "Snaren op spoel", ["spoel", "bobine", "bespanrol", "bespanningsrol", "100 meter", "200 meter"]),
+    ("Snaren", "Snaren per set", ["snaar", "snaren", "cordages", "bespanning", "12 meter", "6 meter", "set"]),
+    ("Accessoires", "Overgrips", ["overgrip"]),
+    ("Accessoires", "Trillingsdempers", ["trillingsdemper", "demper", "vibra", "damp"]),
+    ("Accessoires", "Tubings & uiteinden", ["tubing", "jonc", "uiteinden", "eindstuk"]),
+    ("Accessoires", "Tape & loodband", ["tape", "loodband", "loodrol", "loodstrip", "balancer", "plomb", "bande", "beschermband", "beschermingsband"]),
+    ("Accessoires", "Basisgrips", ["basisgrip", "basis grip", "replacement grip", "base grip", "syntec", "-grip", " grip"]),
+    ("Accessoires", "Overig", ["sjabloon", "markeerstift", "kleefspray", "spray", "accessoires de tennis"]),
 ]
-AANHANGSEL_LABELS = ["accessoires de tennis", "cordages de tennis"]
+SNAREN_LABELS = ["cordages de tennis"]
+ACCESSOIRE_LABELS = ["accessoires de tennis"]
+ACCESSOIRE_WOORDEN = ["overgrip", "basisgrip", "trillingsdemper", "vibrastop", "antivibr"]   # ook zonder label herkend
+# Ballenmachine-onderdelen worden enkel herkend als er ook een machinenaam in de tekst staat (anders zou 'zonneklep' erbij komen)
+MACHINE_WOORDEN = ["tutor", "ballenkanon", "balwerp", "ballenwerp", "ecannon", "ballenmachine", "ball machine", "lance-balles"]
 UITSLUITEN = ["padel", "pickleball", "badminton", "squash"]   # artikelen met deze woorden worden overgeslagen
 # Kleding, schoenen en rackets zijn niet nodig: die komen ook niet in niet-ingedeeld.txt
 NEGEREN_TYPES = ["heren", "dames", "unisex", "junior"]
@@ -186,8 +208,29 @@ EXTRA_WOORDEN = ["net", "paal", "palen", "lijn", "borstel", "scorebord", "stoel"
 EXTRA_NEGEREN = ["adidas", "nike", "bjorn-borg", "lotto", "boxer", "slip", "tanktop", "rok", "jurk", "short", "broek",
                  "shirt", "polo", "pet", "sokken", "kousen", "hoofdband", "polsband", "trui", "jas", "vest", "schoen",
                  "sneaker", "legging", "sportbh", "hoodie", "sweater", "baseball", "basketbal", "voetbal", "rugzak",
-                 "tas", "racket", "raquette", "overgrip", "zweetband", "zweetbandje", "kleding", "mini-tennis-set"]
-MAX_EXTRA = 900
+                 "tas", "dames", "heren", "meisjes", "jongens", "racket", "raquette", "zweetband", "zweetbandje", "kleding", "mini-tennis-set"]
+MAX_EXTRA = 1600
+# Eerst de zeldzame, belangrijke artikelen ophalen (machines, ballenmanden, ...), pas daarna de grote groepen.
+PRIORITEIT_0 = ["machine", "kanon", "balwerp", "tutor", "ecannon", "mand", "cart", "trolley-voor", "trolley-met", "scheidsrecht",
+                "radar", "scorebord", "sleepnet", "veegnet", "kegel", "ladder", "hoepel"]
+PRIORITEIT_1 = ["overgrip", "grip", "demper", "tubing", "jonc", "tape", "loodband", "spoel", "ballen"]
+
+
+def extra_prioriteit(h):
+    if any(w in h for w in PRIORITEIT_0):
+        return 0
+    if any(w in h for w in PRIORITEIT_1):
+        return 1
+    return 2
+
+
+def extra_negeren(h):
+    """Kleding e.d. uitsluiten op hele woorden uit de handle ('prokennex' bevat bv. 'rok' maar is geen rok)."""
+    for token in h.split("-"):
+        for x in EXTRA_NEGEREN:
+            if token == x or (len(x) >= 5 and token.startswith(x)):
+                return True
+    return False
 
 
 def uit_js(j):
@@ -201,7 +244,8 @@ def uit_js(j):
         "images": [{"src": ("https:" + u if str(u).startswith("//") else u)} for u in (j.get("images") or [])],
         "variants": [{"id": v["id"], "title": v.get("title") or v.get("public_title") or "Default Title",
                       "sku": v.get("sku"), "price": euro(v.get("price")) or "0",
-                      "compare_at_price": euro(v.get("compare_at_price")), "available": bool(v.get("available"))}
+                      "compare_at_price": euro(v.get("compare_at_price")), "available": bool(v.get("available")),
+                      "grams": v.get("weight") or 0}
                      for v in j.get("variants", [])],
     }
 
@@ -238,14 +282,116 @@ def deel_in(p):
             if sub == "Overig" or any(w in t for w in woorden):
                 return tak, sub
             continue
-        if tak == "Snaren & accessoires" and not any(m in t for m in AANHANGSEL_LABELS):
+        if tak == "Snaren" and not any(m in t for m in SNAREN_LABELS):
             continue
+        if tak == "Accessoires" and not (any(m in t for m in ACCESSOIRE_LABELS) or any(w in t for w in ACCESSOIRE_WOORDEN)):
+            continue
+        if tak == "Ballenmachines" and not any(m in t for m in MACHINE_WOORDEN):
+            continue
+        if tak == "Ballenmachines" and sub == "Onderdelen & accessoires" and not (" voor " in t or "-voor-" in t or " pour " in t):
+            continue      # 'batterij voor Tutor' is een onderdeel; 'Tutor op batterij' is de machine zelf
         if any(w in t for w in woorden):
             return tak, sub
     return None
 
 
+# ---------- technische gegevens uit de beschrijving ----------
+import html as _html
+PROMO_WOORDEN = ["tennispro", "gratis verzending", "verzending", "retour", "bestel ", "bestellen", "levertijd", "klantenservice",
+                 "promo", "korting", "nieuwsbrief", "abonneer", "webshop", "kortingscode", "e-mail"]
+
+
+KOPPEN = {"kenmerken", "specificaties", "omschrijving", "beschrijving", "productkenmerken", "technische gegevens", "technische kenmerken",
+          "eigenschappen", "productbeschrijving", "productinformatie", "details", "voordelen", "technische specificaties", "inhoud van het pakket"}
+
+
+def _regels(body_html):
+    """Zet de HTML om naar regels: lijstitems krijgen '• ', tabelcellen worden met ' | ' gescheiden."""
+    h = body_html or ""
+    h = re.sub(r"(?is)<(script|style).*?</\1>", " ", h)
+    h = re.sub(r"(?i)<li[^>]*>", "\n• ", h)
+    h = re.sub(r"(?i)</t[dh]>\s*<t[dh][^>]*>", " | ", h)
+    h = re.sub(r"(?i)</?(p|br|div|tr|ul|ol|h[1-6]|table|tbody|thead|section)[^>]*>", "\n", h)
+    h = re.sub(r"<[^>]+>", " ", h)
+    h = _html.unescape(h).replace("\xa0", " ")
+    uit = []
+    for r in h.split("\n"):
+        r = re.sub(r"\s+", " ", r).strip(" \t")
+        if r and r != "•":
+            uit.append(r)
+    return uit
+
+
+def _label(l):
+    l = l.strip(" :•-\t")
+    return (l[:1].upper() + l[1:]) if l else l
+
+
+def _eenheid(v):
+    return re.sub(r"\s+", " ", v).strip()[:120]
+
+
+def kenmerken(p):
+    """Geeft {'omschrijving', 'punten', 'specs'} uit de productbeschrijving, plus waarden uit titel en gewicht."""
+    specs, punten, tekstregels, gezien = [], [], [], set()
+
+    def voeg(l, v):
+        l = _label(l); v = _eenheid(v)
+        if l and v and l.lower() not in gezien and len(l) <= 40:
+            gezien.add(l.lower()); specs.append([l, v])
+
+    for r in _regels(p.get("body_html")):
+        bullet = r.startswith("•")
+        r2 = r.lstrip("• ").strip()
+        # reclamezinnen weglaten (zin per zin), de rest blijft
+        zinnen = re.split(r"(?<=[.!?])\s+", r2)
+        zinnen = [z for z in zinnen if not any(w in z.lower() for w in PROMO_WOORDEN)]
+        r2 = " ".join(zinnen).strip()
+        if not r2:
+            continue
+        if not bullet and len(r2) <= 32 and not re.search(r"[.!?:|]", r2) and r2.lower().rstrip(" :") in KOPPEN:
+            continue                                     # losse kopjes zoals 'Kenmerken'
+        r = ("• " if bullet else "") + r2
+        if " | " in r2:                                  # tabelrij: label | waarde
+            cellen = [c.strip() for c in r2.split(" | ") if c.strip()]
+            if len(cellen) >= 2:
+                voeg(cellen[0], " ".join(cellen[1:])); continue
+        m = re.match(r"^([^:]{2,40}):\s*(.{1,200})$", r2)
+        if m and not re.search(r"[.!?]\s", m.group(1)):
+            voeg(m.group(1), m.group(2)); continue
+        if bullet:
+            if len(r2) <= 160:
+                punten.append(r2)
+            continue
+        tekstregels.append(r2)
+    # afgeleid uit de titel
+    t = p.get("title") or ""
+    def titel(patroon, label, fmt):
+        m = re.search(patroon, t, re.IGNORECASE)
+        if m: voeg(label, fmt(m))
+    titel(r"(\d+(?:[.,]\d+)?)\s*(?:x|×)\s*(\d+(?:[.,]\d+)?)\s*(m|cm|mm)\b", "Afmetingen", lambda m: f"{m.group(1)} x {m.group(2)} {m.group(3)}")
+    titel(r"(\d+(?:[.,]\d+)?)\s*(?:meter|m)\b", "Lengte", lambda m: f"{m.group(1)} m")
+    titel(r"(\d+)\s*(?:kokers|koker|tubes|buizen|bipacks|multipacks)\s*(?:van|met)\s*(\d+)", "Inhoud", lambda m: f"{m.group(1)} kokers van {m.group(2)} ballen ({int(m.group(1)) * int(m.group(2))} ballen)")
+    titel(r"(\d+)\s*ballen", "Inhoud", lambda m: f"{m.group(1)} ballen")
+    titel(r"(\d+)\s*(?:stuks|st\.|pcs)\b", "Aantal in verpakking", lambda m: f"{m.group(1)} stuks")
+    titel(r"(?<!\d\s)(?<!\d)\b(?:x|set van)\s?(\d{1,3})\b(?!\s?(?:cm|mm|m\b|x))", "Verpakking", lambda m: f"{m.group(1)} stuks")
+    titel(r"(\d+(?:[.,]\d+)?)\s*kg\b", "Gewicht", lambda m: f"{m.group(1)} kg")
+    if "afmetingen" not in gezien:
+        titel(r"(\d+(?:[.,]\d+)?)\s*cm\b", "Afmeting", lambda m: f"{m.group(1)} cm")
+    # gewicht uit de varianten (gram)
+    gr = {round(v.get("grams") or 0) for v in p.get("variants", []) if (v.get("grams") or 0) > 0}
+    if len(gr) == 1 and "gewicht" not in gezien:
+        g = gr.pop()
+        voeg("Gewicht (verzending)", f"{g / 1000:.2f} kg".replace(".", ",") if g >= 1000 else f"{g} g")
+    omschr = " ".join(tekstregels)
+    if len(omschr) > 600:
+        omschr = omschr[:600].rsplit(". ", 1)[0] + "." if ". " in omschr[:600] else omschr[:600].rsplit(" ", 1)[0] + "…"
+    return {"omschrijving": omschr, "punten": punten[:10], "specs": specs[:16]}
+
+
+
 def bouw(p, tak, sub):
+    kk = kenmerken(p)
     varianten = [
         {
             "id": v.get("id"),
@@ -262,12 +408,14 @@ def bouw(p, tak, sub):
         "merk": p.get("vendor"),
         "url": f"{SHOP}/products/{p['handle']}",
         "foto": p["images"][0]["src"] if p["images"] else None,
-        "fotos": [i["src"] for i in p["images"]][:3],
+        "fotos": [i["src"] for i in p["images"]][:4],
         "categorie": tak,
         "sub": sub,
         "tags": p.get("tags", []),
         "type": p.get("product_type"),
-        "beschrijving": tekst(p.get("body_html"))[:300],
+        "beschrijving": kk["omschrijving"],
+        "punten": kk["punten"],
+        "specs": kk["specs"],
         "prijs": min(v["prijs"] for v in varianten),
         "oude_prijs": max((v["oude_prijs"] or 0) for v in varianten) or None,
         "op_voorraad": any(v["op_voorraad"] for v in varianten),
@@ -320,8 +468,8 @@ def main():
         print(f"Sitemap: {len(sm)} producten in {n_sm} bestanden; in products.json-lijst: {len(eigen)}; "
               f"alleen in sitemap: {len(sm - eigen)} (zonder kleding/padel: {len(ontbreekt)})")
         extra = ["", "=== ALLEEN IN SITEMAP (niet in de publieke productlijst) ==="] + ontbreekt
-        kandidaten = [h for h in ontbreekt
-                      if any(w in h for w in EXTRA_WOORDEN) and not any(x in h for x in EXTRA_NEGEREN)][:MAX_EXTRA]
+        kandidaten = sorted((h for h in ontbreekt if any(w in h for w in EXTRA_WOORDEN) and not extra_negeren(h)),
+                            key=lambda h: (extra_prioriteit(h), h))[:MAX_EXTRA]
         print(f"Extra artikelen uit de sitemap om op te halen: {len(kandidaten)}", flush=True)
         extra_prod, fout = haal_extra(kandidaten)
         print(f"  opgehaald: {len(extra_prod)}, mislukt: {fout}", flush=True)

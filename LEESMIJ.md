@@ -57,3 +57,22 @@ Cloudflare Pages → Custom domains → `www.torisport.be`. Volg de DNS-stappen.
 
 ## Zo werkt het
 Klant meldt zich aan → kiest artikelen → winkelmand → de server rekent zelf prijs, verzending en BTW uit (de browser kan geen prijzen wijzigen) → betaling bij Mollie → Mollie meldt "betaald" → jij en de klant krijgen een mail. Bestellingen worden 12 maanden in Cloudflare KV bewaard.
+
+## Nieuw: factuuradres, BTW verlegd en bevestiging na ISCA
+
+- **Factuuradres**: de klant vinkt "Factuuradres is anders dan het leveradres" aan en vult het in. Het staat in jouw mail en wordt onthouden voor de volgende bestelling.
+- **BTW verlegd**: bij levering naar Nederland met een geldig BTW-nummer (gecontroleerd via VIES) rekent de shop 0% BTW aan en toont dat meteen in het totaal. Is VIES onbereikbaar of het nummer ongeldig, dan geldt 21%. Laat dit nakijken door je boekhouder en bewaar het bewijs van verzending. Landen staan in `functions/_instellingen.js` (`LANDEN`).
+- **Bevestiging na ISCA**: in de mail "Nieuwe betaalde bestelling" staat een knop "Bevestiging voor de klant". Op die pagina vink je aan of de klant een bevestigingsmail krijgt (met eventueel een eigen bericht) en markeer je de bestelling als ingegeven in ISCA. De link bevat een geheime code: deel ze niet.
+- De klant krijgt na betaling enkel "Betaling ontvangen". Wil je die ook uitzetten: `AUTO_MAIL_KLANT: false` in `_instellingen.js`.
+- Te uploaden naar GitHub: map `functions/` (volledig), `index.html`, `bevestig.html`, `LEESMIJ.md`.
+- Prijsweergave: klanten kiezen zelf "Excl. BTW" of "Incl. 21% BTW" (onthouden in de browser). Winkelmand en betaling blijven altijd het volledige overzicht tonen.
+
+## Nieuwe indeling (december)
+- Terreinmateriaal: "Borstels & sleepnetten" (met veegnetten, trekkers), Medailles & prijzen.
+- Trainersmateriaal: Ballenmanden & trolleys, Ballenopvang & ophalers, Kegels/pionnen/hoepels, Ladders & coördinatie, Minitennis, Radars, Opwarming.
+- Ballen: Gravel, Drukloos, Stage 1-2-3, Dozen, Kokers & bipacks, Overig.
+- **Snaren** en **Accessoires** (basisgrips, overgrips, trillingsdempers, tubings, tape) zijn nu aparte categorieën.
+- Ballenmachines: Ballenmachines en Onderdelen & accessoires.
+- Na het uploaden: start de workflow "Update producten" handmatig. De run duurt nu 30 tot 60 minuten en haalt tot 1600 extra artikelen uit de sitemap op (machines en ballenmanden eerst). De workflow draait voortaan om de 2 uur.
+- Klik op een foto, titel of "Meer info" op een artikelkaart: detailvenster met foto's, beschrijving, varianten, voorraad en bestelknop.
+- Artikeldetail toont Kenmerken, Technische gegevens (gewicht, afmetingen, inhoud, ... uit de beschrijving en titel op tennispro) en een varianten-overzicht. Reclamezinnen van tennispro worden weggelaten.

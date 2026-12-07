@@ -1,4 +1,5 @@
 import { json, stuurMail } from "../_helpers.js";
+import { mailHtml, para, knop, esc } from "../_mail.js";
 import { hex, schoonEmail, geldigEmail } from "../_auth.js";
 
 export async function onRequestPost({ request, env }) {
@@ -15,8 +16,18 @@ export async function onRequestPost({ request, env }) {
     const token = hex(32);
     await env.ORDERS.put("login:" + token, JSON.stringify({ email, nieuwsbrief: !!body.nieuwsbrief }), { expirationTtl: 900 });
     const link = `${new URL(request.url).origin}/api/inloggen?t=${token}`;
+    const origin = new URL(request.url).origin;
+    const html = mailHtml(origin, {
+      voorbeeld: "Klik op de knop om je aan te melden. De link is 15 minuten geldig.",
+      titel: "Aanmelden bij Torisport",
+      inhoud: para("Klik op de knop om in te loggen bij Torisport. Heb je nog geen account, dan maken we er automatisch een voor je aan.") +
+        knop("Aanmelden", link) +
+        para("De link is 15 minuten geldig en werkt één keer.") +
+        `<p style="margin:18px 0 0;font:12px/1.5 Arial,Helvetica,sans-serif;color:#5b6660">Werkt de knop niet? Kopieer dan dit adres in je browser:<br><span style="word-break:break-all">${esc(link)}</span></p>` +
+        `<p style="margin:14px 0 0;font:12px/1.5 Arial,Helvetica,sans-serif;color:#5b6660">Heb je dit niet aangevraagd? Dan kun je deze mail negeren.</p>`
+    });
     const ok = await stuurMail(env, email, "Aanmelden bij Torisport",
-      `Klik op de link om je aan te melden bij Torisport:\n\n${link}\n\nDe link is 15 minuten geldig en werkt één keer.\nHeb je dit niet aangevraagd? Dan kan je deze mail negeren.`);
+      `Klik op de link om in te loggen bij Torisport:\n\n${link}\n\nDe link is 15 minuten geldig en werkt één keer.\nHeb je dit niet aangevraagd? Dan kan je deze mail negeren.`, html);
     if (!ok) return json({ fout: "De mail kon niet verstuurd worden. Probeer later opnieuw." }, 502);
     return json({ ok: true });
   } catch (e) {
