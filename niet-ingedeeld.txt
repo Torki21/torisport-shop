@@ -1,10 +1,10 @@
-(sitemap) 4on | Grip 4On Swiftgrip | 2026RSLBADACCESS02, 4ON-SWIFTGRIP, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
+(sitemap) 4on | Grip 4On Swiftgrip | 27RSLBADACCESS, 4ON-SWIFTGRIP, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
 (sitemap) 4on | Overgrips 4On Fin X12 | 2026RSLBADACCESS02, 4ON_SURGX12, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
 (sitemap) 4on | Overgrips 4On Fin X3 | 2026RSLBADACCESS02, 4ON_SURGX3, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
-(sitemap) 4on | Overgrips 4On Fin X60 | 2026RSLBADACCESS02, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
-(sitemap) 4on | Pate Collante 4On Totalgrip | 2026RSLBADACCESS02, 4ON-TGPASTE, Accessoires, Accessoires de padel, Accessoires de pickleball, Accessoires de squash
-(sitemap) 4on | Spray Legging 4On Total Grip Travel 100Ml | 2026RSLBADACCESS02, 4ON-TGSPRAYTRAV, Accessoires, Accessoires de padel, Accessoires de pickleball, Accessoires de squash
-(sitemap) 4on | Spray Legging 4On Total Grip | 2026RSLBADACCESS02, 4ON-TGSPRAY, Accessoires, Accessoires de padel, Accessoires de pickleball, Accessoires de squash
+(sitemap) 4on | Overgrips 4On Fin X60 | 27RSLBADACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
+(sitemap) 4on | Pate Collante 4On Totalgrip | 27RSLBADACCESS, 4ON-TGPASTE, Accessoires, Accessoires de padel, Accessoires de pickleball, Accessoires de squash
+(sitemap) 4on | Spray Legging 4On Total Grip Travel 100Ml | 27RSLBADACCESS, 4ON-TGSPRAYTRAV, Accessoires, Accessoires de padel, Accessoires de pickleball, Accessoires de squash
+(sitemap) 4on | Spray Legging 4On Total Grip | 27RSLBADACCESS, 4ON-TGSPRAY, Accessoires, Accessoires de padel, Accessoires de pickleball, Accessoires de squash
 (sitemap) Asics | Asics Match Jas | 2026ASICST02, 2041A417-020-L, 2041A417-400, Article retournable, Badminton, Padel
 (sitemap) Asics | Jas Asics Match Night Energy | 2025ASICSTTEN02, 2041A364-001, Article retournable, Badminton, Padel, Pickleball
 (sitemap) Babolat | Babolat Ballentas Capaciteit 120 Ballen | 2026BABOLATACCESS, 730012-136, Article retournable, Club/Entraînement, Matériel d&#039;entraînement, Matériel de club
@@ -29,7 +29,7 @@
 (sitemap) Black Crown | Overgrips Black Crown X3 | 10037210-BK, 2026BLACKCROWN, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
 (sitemap) Black Crown | Overgrips Black Crown X3 | 10037210-WH, 2026BLACKCROWN, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
 (sitemap) Black Crown | Overgrips Black Crown X3 | 10037210-YE, 2026BLACKCROWN, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
-(sitemap) Bounce | Pressuriseur voor ballen Bounce Filtertch Padel X4 | 27BOUNCETEN, Accessoires, Accessoires de padel, Article retournable, BOUN-MTOFRA-PAD4-GRFT, Exclusion permanente
+(sitemap) Bounce | Pressuriseur voor ballen Bounce Filtertch Padel X4 | 27BOUNCE, Accessoires, Accessoires de padel, Article retournable, BOUN-MTOFRA-PAD4-GRFT, Exclusion permanente
 (sitemap) Dunlop | Grip Dunlop Atp Viper-Dry | 10365371, 10365372, 2026DUNLOPACCESS, Accessoires, Accessoires de badminton, Accessoires de padel
 (sitemap) Dunlop | Grip Dunlop Atp Viper-Dry | 10365371, 2026DUNLOPACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
 (sitemap) Dunlop | Grip Dunlop Gecko-Tac | 10369277, 10369278, 2026DUNLOPACCESS, Accessoires, Accessoires de badminton, Accessoires de padel
@@ -61,14 +61,14 @@
 (sitemap) Gamma | Overgrips Gamma Supreme X3 | 2026GAMMA, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) Gamma | Panier Ballenraper Gamma Whopper 140 | 2026GAMMA, ART694, Article retournable, Club/Entraînement, Matériel d&#039;entraînement, Matériel de club
 (sitemap) Gamma | Trillingsdempers en Customisatie Gamma Pickleball Rfc Airbender | 2026GAMMAPICKLEBALL, Accessoires de pickleball, ART1447, Article retournable, Pickleball
-(sitemap) Gripfixer | Grip Fixer Tennis Linkshandig | 2026GRIPFIXERBAD, Article retournable, Badminton, Club, Club/Entraînement, GRIPFIXER-T-LEFT-M
-(sitemap) Gripfixer | Grip Fixer Tennis Linkshandig | 2026GRIPFIXERBAD, Article retournable, Badminton, Club, Club/Entraînement, GRIPFIXER-T-LEFT-M
-(sitemap) Gripfixer | Grip Fixer Tennis Rechtshandig | 2026GRIPFIXERBAD, Article retournable, Badminton, Club, Club/Entraînement, GRIPFIXER-T-RIGHT-M
-(sitemap) Gripfixer | Grip Fixer Tennis Rechtshandig | 2026GRIPFIXERBAD, Article retournable, Badminton, Club, Club/Entraînement, GRIPFIXER-T-RIGHT-S
-(sitemap) Gripfixer | Overgrips Gripfixer Super Grip (X10) | 2026GRIPFIXERBAD, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
-(sitemap) Gripfixer | Overgrips Gripfixer Super Grip (X10) | 2026GRIPFIXERBAD, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
-(sitemap) Gripfixer | Overgrips Gripfixer Super Grip (X4) | 2026GRIPFIXERBAD, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
-(sitemap) Gripfixer | Overgrips Gripfixer Super Grip (X4) | 2026GRIPFIXERBAD, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
+(sitemap) Gripfixer | Grip Fixer Tennis Linkshandig | 27GRIPFIXERBADACCESS, Article retournable, Badminton, Club, Club/Entraînement, GRIPFIXER-T-LEFT-M
+(sitemap) Gripfixer | Grip Fixer Tennis Linkshandig | 27GRIPFIXERBADACCESS, Article retournable, Badminton, Club, Club/Entraînement, GRIPFIXER-T-LEFT-M
+(sitemap) Gripfixer | Grip Fixer Tennis Rechtshandig | 27GRIPFIXERBADACCESS, Article retournable, Badminton, Club, Club/Entraînement, GRIPFIXER-T-RIGHT-M
+(sitemap) Gripfixer | Grip Fixer Tennis Rechtshandig | 27GRIPFIXERBADACCESS, Article retournable, Badminton, Club, Club/Entraînement, GRIPFIXER-T-RIGHT-S
+(sitemap) Gripfixer | Overgrips Gripfixer Super Grip (X10) | 27GRIPFIXERBADACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
+(sitemap) Gripfixer | Overgrips Gripfixer Super Grip (X10) | 27GRIPFIXERBADACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
+(sitemap) Gripfixer | Overgrips Gripfixer Super Grip (X4) | 27GRIPFIXERBADACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
+(sitemap) Gripfixer | Overgrips Gripfixer Super Grip (X4) | 27GRIPFIXERBADACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) Head | Ballenvanger Head | 2026HEADACCESS, 287362, Article retournable, Club/Entraînement, Matériel d&#039;entraînement, Matériel de club
 (sitemap) Head | Dome Cone Head | 2026HEADACCESS, 287561, Article retournable, Badminton, Club, Club/Entraînement
 (sitemap) Head | Grip Head Dual Absorbing | 2026HEADACCESS, 285034BK, 285034BLU, Accessoires, Accessoires de badminton, Accessoires de padel
@@ -374,7 +374,7 @@
 (sitemap) Tennispro | Witte Tennisbank 1,5M | 2026TENNISPRO, 41208, Article non retournable, Club/Entraînement, Matériel de club, Matériel de court
 (sitemap) Tennispro | Witte Tennisbank 2M | 2026MATERIELCLUB, 412210, Article non retournable, Club/Entraînement, Exclusion permanente, Matériel de club
 (sitemap) Tennispro | Witte Tennisbank 2M | 2026MATERIELCLUB, 412212, Article non retournable, Club/Entraînement, Exclusion permanente, Matériel de club
-(sitemap) Toptex | Cone A Trous | 2026LARDESPORTSBAD, Article retournable, Badminton, Club, Club/Entraînement, Matériel d&#039;entraînement
+(sitemap) Toptex | Cone A Trous | 27LARDESPORTSBAD, Article retournable, Badminton, Club, Club/Entraînement, Matériel d&#039;entraînement
 (sitemap) Tourna | Gel Grip Anti-Transpirant Tourna | 2026TOURNAACCESS, Accessoires, Accessoires de padel, Accessoires de pickleball, Accessoires de squash, Accessoires de tennis
 (sitemap) Tourna | Grip Cuir Tourna Grip | 2026TOURNAACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) Tourna | Grip Tourna Pro Thin | 2026TOURNAACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
@@ -402,13 +402,13 @@
 (sitemap) Tretorn | Cones Tretorn (20 Stuks) | 2026PROKENNEXACCESS, Article retournable, Badminton, Club, Club/Entraînement, Matériel d&#039;entraînement
 (sitemap) Tretorn | Tretorn 120 Ballen Mand | 2026PROKENNEXACCESS, Article retournable, Club/Entraînement, Matériel d&#039;entraînement, Matériel de club, Padel
 (sitemap) Tretorn | Tretorn Ball Cart 325 Ballen Mand | 2026PROKENNEXACCESS, Article retournable, Club/Entraînement, Matériel d&#039;entraînement, Matériel de club, Padel
-(sitemap) Tretorn | Tretorn Wendbaarheidsschaal 7,5 Meter | 2026KENNEXBADACCESS, Article retournable, Badminton, Club, Club/Entraînement, Matériel d&#039;entraînement
+(sitemap) Tretorn | Tretorn Wendbaarheidsschaal 7,5 Meter | 27KENNEXBADACCESS, Article retournable, Badminton, Club, Club/Entraînement, Matériel d&#039;entraînement
 (sitemap) Tretorn | Tube Ballenopraper Tretorn | 2026PROKENNEXACCESS, Article retournable, Club/Entraînement, Matériel d&#039;entraînement, Matériel de club, Padel
 (sitemap) Watts | Handdoek Watts Wipe 80X160 | 1WIPE-1312, 2026WATTST01, Article retournable, Badminton, Padel, Pickleball
 (sitemap) Watts | Handdoek Watts Wipe 80X160 | 2026WATTST01, Article retournable, Badminton, Padel, Pickleball, Squash
 (sitemap) Watts | Muts Watts Piano | 1PIANO-W1115, 1PIANO-W5315, 2026WATTST02, Article retournable, Badminton, Padel
 (sitemap) Watts | Muts Watts Piano | 1PIANO-W1115, 2026WATTST02, Article retournable, Badminton, Padel, Pickleball
-(sitemap) West Gut | Court Lines Tretorn | 2026KENNEXBADACCESS, Article retournable, Badminton, Club, Club/Entraînement, Matériel d&#039;entraînement
+(sitemap) West Gut | Court Lines Tretorn | 27KENNEXBADACCESS, Article retournable, Badminton, Club, Club/Entraînement, Matériel d&#039;entraînement
 (sitemap) West Gut | Grip West Gut AG11 Pu X1 | 2026PROKENNEXACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) West Gut | Grip West Gut AG11 Pu X1 | 2026PROKENNEXACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) West Gut | Grip West Gut AG11 Pu X1 | 2026PROKENNEXACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
@@ -524,6 +524,7 @@
 4on-total-spin-max-kit
 4on-total-spin-zandstraalpakket
 6-pack-nike-swoosh-sport-2-elastieken
+8-loodstrips-pro-kennex
 accu-ballenwerpmachine-wilson-1-wilson-2
 acryl-medaille-diameter-5cm-tennis
 adidas-3-bands-jack-met-volledige-rits
@@ -864,6 +865,7 @@ babolat-xplore-snaarhaspel-200-meter
 babolat-zweetband-logo
 babolat-zweetband-tie-2
 babolat-zweetbandje-1
+balancertape-3-babolat
 ballenkanon-tutor-2-op-gereviseerde-accu
 ballenkanon-tutor-plus-player-op-netstroom-230-v-afstandsbediening-mobiel
 balwerper-ecannon-met-oscillatie
@@ -1935,6 +1937,7 @@ head-lynx-tour-snaar-12-meter-1
 head-lynx-tour-snaarspoel-200-meter-1
 head-lynx-tour-snaarspoel-200-meter-3
 head-lynx-tour-tennisbespanningsrol-200-meter
+head-marker-1
 head-marker-3
 head-master-snaarrol-200-meter
 head-master-snaarrol-200-meter-2
@@ -3492,6 +3495,7 @@ roland-garros-toilettas
 ronde-hoepel-65cm
 ronde-hoepel-65cm-1
 ronde-portemonnee-city-paris-2024
+ronde-portemonnee-roland-garros
 ronde-roland-garros-etui
 rsl-orion-uniseks-half-zipjack
 rubberen-hark-50-cm-met-steel
