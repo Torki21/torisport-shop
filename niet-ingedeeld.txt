@@ -306,6 +306,7 @@
 (sitemap) Tennispro | Extra Zachte Kegel 18Cm | 2026MATERIELCLUB, Article retournable, Badminton, Club, Club/Entraînement, EN429-BLEU
 (sitemap) Tennispro | Grip Cuir "Leather Grip" Tennispro | 2026TENNISPROACCESS, 400-LEATHER-1, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
 (sitemap) Tennispro | Gymmat | 2026MATERIELCLUB, Article retournable, Badminton, Club, Club/Entraînement, Exclusion permanente
+(sitemap) Tennispro | Handdoek Tennispro Gold | 2026TENNISPROTEXT, Article retournable, Badminton, Padel, Pickleball, SERVIETTE-TP-OR
 (sitemap) Tennispro | Handdoek Tennispro | 2026TENNISPROTEXT, Article retournable, Badminton, Padel, Pickleball, SERVIETTE-WH-20
 (sitemap) Tennispro | Kegel 12 Gaten 50 Cm met Inkeping | 2026MATERIELCLUB, AC602-BLEU, AC602-JAUNE, Article retournable, Badminton, Club
 (sitemap) Tennispro | Kegel 12 Gaten 50 Cm met Inkeping | 2026MATERIELCLUB, AC602-BLEU, AC602-ROUGE, Article retournable, Badminton, Club
@@ -1710,6 +1711,7 @@ gosen-sidewinder-snaar-12-20-meter-1
 gosen-sidewinder-snaarhaspel-200-meter
 gosen-sidewinder-snaarrol-200-meter-1
 gosen-tecgut-multi-cx-rol-240-meter
+gosen-umishima-ak-pro-multi-cx-rol-240-meter
 gosen-umishima-ak-pro-multi-cx-snaar-12-meter
 gosen-umishima-ak-pro-multi-snaar-12-meter
 gosen-umishima-ak-pro-multi-snaarrol-240-meter
@@ -2545,6 +2547,7 @@ lucky-in-love-damesrok-long-retro-pleated-essential
 lucky-in-love-damesrok-undercover-love
 lucky-in-love-undercover-love-junior-meisjes-tanktop
 luxilon-4g-black-rol-200-meter
+luxilon-4g-desert-rol-200-meter
 luxilon-4g-rol-200-meter
 luxilon-4g-rough-rol-200-m
 luxilon-4g-soft-snaar-12-20-meter
@@ -2764,6 +2767,7 @@ msv-cyber-wet-overgrips-x60-5
 msv-focus-hex-plus-25-snaar-12-meter-1
 msv-focus-hex-plus-25-spoel-200-meter
 msv-focus-hex-plus-38-snaar-12-meter-2
+msv-focus-hex-plus-38-snaarrol-200-meter
 msv-focus-hex-plus-38-snaarrol-200-meter-1
 msv-focus-hex-snaar-12-meter
 msv-focus-hex-snaar-12-meter-1
@@ -3788,6 +3792,7 @@ tennispro-cadeaubon-10
 tennispro-cadeaubon-50
 tennispro-comfort-elite-snaarrol-200-meter
 tennispro-comfort-elite-snaarrol-200-meter-1
+tennispro-gold-handdoek
 tennispro-handdoek
 tennispro-lederen-grip
 tennispro-original-pro-overgrips-x12-1
@@ -4171,6 +4176,7 @@ wilson-midtown-damesrok-2
 wilson-minions-minitennisnet-5-5-meter
 wilson-minitennis-set-3-2-meter
 wilson-minitennis-set-6-1-meter
+wilson-nxt-control-12-snaar-20-meter
 wilson-nxt-snaar-12-20-meter
 wilson-nxt-snaarrol-200-meter
 wilson-parkside-1-2-zip
@@ -4216,6 +4222,7 @@ wilson-sensation-control-12-snaar-20-meter
 wilson-sensation-control-snaarrol-200-meter
 wilson-sensation-plus-12-snaar-20-meter
 wilson-sensation-plus-haspel-200-meter
+wilson-sensation-snaar-12-20-meter
 wilson-sensation-snaar-12-20-meter-1
 wilson-sensation-snaarrol-200-meter-1
 wilson-sensation-snaarrol-200-meter-2
