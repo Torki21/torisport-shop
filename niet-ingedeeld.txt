@@ -829,6 +829,7 @@ babolat-xcel-gel-grip-1
 babolat-xcel-snaar-12-meter-1
 babolat-xcel-snaar-12-meter-3
 babolat-xcel-snaarrol-200-meter-1
+babolat-xcel-snaarrol-200-meter-2
 babolat-xcel-snaarspoel-200-meter
 babolat-xcel-snaarspoel-200-meter-3
 babolat-xplore-200-meter-snaarspoel-1
@@ -1711,6 +1712,7 @@ gosen-sidewinder-snaar-12-20-meter-1
 gosen-sidewinder-snaarhaspel-200-meter
 gosen-sidewinder-snaarrol-200-meter-1
 gosen-tecgut-multi-cx-rol-240-meter
+gosen-tecgut-multi-cx-snaar-12-meter
 gosen-umishima-ak-pro-multi-cx-rol-240-meter
 gosen-umishima-ak-pro-multi-cx-snaar-12-meter
 gosen-umishima-ak-pro-multi-snaar-12-meter
@@ -1886,6 +1888,7 @@ head-junior-owl-pet
 head-junior-pro-player-pet
 head-junior-pro-player-pet-1
 head-lynx-snaar-12-meter-1
+head-lynx-snaar-12-meter-2
 head-lynx-snaarspoel-200-meter-1
 head-lynx-snaarspoel-200-meter-4
 head-lynx-tour-snaar-12-meter-1
@@ -2547,6 +2550,7 @@ lucky-in-love-damesrok-long-retro-pleated-essential
 lucky-in-love-damesrok-undercover-love
 lucky-in-love-undercover-love-junior-meisjes-tanktop
 luxilon-4g-black-rol-200-meter
+luxilon-4g-black-snaar-12-meter
 luxilon-4g-desert-rol-200-meter
 luxilon-4g-rol-200-meter
 luxilon-4g-rough-rol-200-m
@@ -2773,6 +2777,7 @@ msv-focus-hex-snaar-12-meter
 msv-focus-hex-snaar-12-meter-1
 msv-focus-hex-snaar-12-meter-3
 msv-focus-hex-snaarrol-200-meter-4
+msv-focus-hex-snaarrol-200-meter-6
 msv-focus-hex-snaarrol-200-meter-7
 msv-focus-hex-soft-snaar-12-meter-2
 msv-focus-hex-soft-snaar-12-meter-3
@@ -3560,6 +3565,7 @@ snaren-msv-focus-hex-plus-25-12-meter
 snaren-msv-focus-hex-plus-38-12-meter
 snaren-msv-focus-hex-soft-12-meter-1
 snaren-msv-focus-hex-ultra-12-meter
+snaren-signum-pro-x-perience-12-meter
 snaren-solinco-barb-wire-12-meter
 snaren-solinco-outlast-12-meter
 snaren-solinco-tour-bite-12-meter
@@ -3822,6 +3828,7 @@ tennispro-tour-ace-snaarrol-200-meter
 tennispro-tour-ace-snaarrol-200-meter-1
 tennispro-tour-ace-spin-12-meter-snaar-3
 tennispro-tour-ace-spin-haspel-200-meter-1
+tennispro-tour-ace-spin-haspel-200-meter-2
 tennispro-tour-ace-spin-snaar-12-meter-1
 tennispro-tour-ace-spin-snaar-12-meter-2
 tennispro-tour-ace-spin-snaarrol-200-meter
