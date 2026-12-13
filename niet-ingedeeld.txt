@@ -152,7 +152,7 @@
 (sitemap) Larde Sports | Hoepel Diam 60 Cm | 2026LARDESPORTSBAD, Article retournable, Badminton, Club, Club/Entraînement, Materiel educatif
 (sitemap) Le Coq Sportif | Jas Le Coq Sportif France Olympique Training | 2024LECOQJO, 2410140, Article retournable, Badminton, Padel, Pickleball
 (sitemap) Mouratoglou Apparel | Mouratoglou-sporttas voor trainingen | 2026MOURATOGLOUTCO, Article retournable, GYM/BAG-TRAINING, Sac tennis, Sacs de tennis, Tennis
-(sitemap) Mouratoglou Apparel | Short Mouratoglou Apparel Junior Match Club | 2026MOURATOGLOUTCLUB, Article retournable, B2BMCKSH1-BK-S, B2BMCKSH1-BL, Badminton, Padel
+(sitemap) Mouratoglou Apparel | Short Mouratoglou Apparel Junior Match Club | 2026MOURATOGLOUTCLUB, Article retournable, B2BMCKSH1-BL, B2BMCKSH1-BL-L, Badminton, Padel
 (sitemap) Mouratoglou Apparel | Short Mouratoglou Apparel Junior Match Paris | 2026MOURATOGLOUTTEN, Article retournable, B2BMOUBSH1-GR, B2BMOUBSH1-GR-L, Badminton, Padel
 (sitemap) Mouratoglou Apparel | Short Mouratoglou Apparel Match Club | 2026MOURATOGLOUTCLUB, Article retournable, B2BMCMSH1-BK-L, B2BMCMSH1-BL, Badminton, Padel
 (sitemap) Mouratoglou Apparel | Short Mouratoglou Apparel Match Club | 2026MOURATOGLOUTCLUB, Article retournable, B2BMCMSH1-BK-L, B2BMCMSH1-WH, Badminton, Padel
@@ -3515,6 +3515,7 @@ snaar-babolat-pure-strike-100-pure-strike-team-pure-strike-jr-26-pure-strike-lit
 snaar-babolat-pure-strike-16x19-2020-pure-strike-tour-2020-rood
 snaar-babolat-pure-strike-16x19-2020-pure-strike-tour-2020-zwart
 snaar-glijden-wilson
+snaar-head-challenge-12-meter
 snaar-head-graphene-360-360-speed-pro-speed-pro-2022
 snaar-head-graphene-360-360-touch-speed-s-speed-lite
 snaar-head-graphene-360-extreme-pro
