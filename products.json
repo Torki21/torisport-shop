@@ -463,7 +463,6 @@
    "Article retournable",
    "Pochoir/marqueur",
    "Tennis",
-   "update-publish",
    "YGroup_710010-710226-101"
   ],
   "type": "",
@@ -547,6 +546,7 @@
    "Article retournable",
    "Pochoir/marqueur",
    "Tennis",
+   "update-publish",
    "YGroup_288777-BK"
   ],
   "type": "Unisex",
@@ -587,7 +587,8 @@
    "Accessoires de tennis",
    "Article retournable",
    "Pochoir/marqueur",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "Unisex",
   "beschrijving": "Geef uw racket een persoonlijke touch met deze Head-stift die zorgt voor een duurzaam resultaat en een uitstekende zichtbaarheid.",
@@ -944,7 +945,6 @@
    "Accessoires de tennis",
    "Article retournable",
    "Tennis",
-   "update-publish",
    "YGroup_203RGS501COB"
   ],
   "type": "Unisex",
@@ -1349,7 +1349,6 @@
    "Article retournable",
    "Pochoir/marqueur",
    "Tennis",
-   "update-publish",
    "X0015"
   ],
   "type": "",
@@ -1430,7 +1429,8 @@
    "Article retournable",
    "Bande plombee",
    "KBALANCER",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "Deze set van 8 Pro Kennex loodstrips stelt u in staat het gewicht en de balans van uw racket aan te passen, zodat het perfect aansluit bij uw speelstijl. Het belasten van uw racket zorgt voor een zwaardere bal die moeilijker te controleren is voor uw tegenstander. 8 strips van 1x5 cm en 3 g",
@@ -2037,8 +2037,7 @@
    "ART237-0002/ALTI10",
    "Article retournable",
    "Bande plombee",
-   "Tennis",
-   "update-publish"
+   "Tennis"
   ],
   "type": "",
   "beschrijving": "Deze Gamma loodstrip stelt u in staat uw racket te verzwaren voor een zwaardere en krachtigere bal. Met deze strip heeft u 5 cm nodig om één gram aan uw racket toe te voegen.",
@@ -2190,7 +2189,6 @@
    "Article retournable",
    "Bande plombee",
    "Tennis",
-   "update-publish",
    "WRZ535900"
   ],
   "type": "",
@@ -2314,7 +2312,6 @@
    "Antivibration",
    "Article retournable",
    "Tennis",
-   "update-publish",
    "YGroup_10369765"
   ],
   "type": "",
@@ -3303,8 +3300,7 @@
    "Accessoires de tennis",
    "Antivibration",
    "Article retournable",
-   "Tennis",
-   "update-publish"
+   "Tennis"
   ],
   "type": "",
   "beschrijving": "De trillingsdemper Babolat Vibrakill is perfect om u maximaal comfort te bieden. Door op meerdere snaren geplaatst te worden, verbetert hij de absorptie van trillingen om uw arm tegen schokken te beschermen.",
@@ -3313,7 +3309,7 @@
   "prijs": 7.4,
   "prijs_incl": 8.95,
   "oude_prijs": null,
-  "op_voorraad": true,
+  "op_voorraad": false,
   "varianten": [
    {
     "id": 56856235311484,
@@ -3323,8 +3319,8 @@
     "prijs_incl": 8.95,
     "tennispro_prijs_incl": 7.95,
     "oude_prijs": null,
-    "op_voorraad": true,
-    "voorraad": 1
+    "op_voorraad": false,
+    "voorraad": 0
    }
   ]
  },
@@ -4133,7 +4129,6 @@
    "Antivibration",
    "Article retournable",
    "Tennis",
-   "update-publish",
    "WRZ537000"
   ],
   "type": "",
@@ -4174,8 +4169,7 @@
    "Accessoires de tennis",
    "Antivibration",
    "Article retournable",
-   "Tennis",
-   "update-publish"
+   "Tennis"
   ],
   "type": "",
   "beschrijving": "De trillingsdemper Yonex Stopper 5 vermindert de trillingen van de snaren. Deze heeft de vorm van een ster en draagt het logo van het Japanse merk. Hij zorgt voor meer comfort en vermindert het risico op tenniselleboog. Trillingsdemper per stuk verkocht",
@@ -4216,8 +4210,7 @@
    "Accessoires de tennis",
    "Antivibration",
    "Article retournable",
-   "Tennis",
-   "update-publish"
+   "Tennis"
   ],
   "type": "",
   "beschrijving": "Deze Babolat Aero Damp trillingsdempers filteren de trillingen van de snaren en behouden zo het oorspronkelijke geluid. Aan de ene kant vindt u het logo van de Pure Aero racketrange en aan de andere kant het Babolat-logo in de kleuren van de Aero-range. Set van 2 trillingsdempers",
@@ -4351,8 +4344,7 @@
    "Accessoires de tennis",
    "Antivibration",
    "Article retournable",
-   "Tennis",
-   "update-publish"
+   "Tennis"
   ],
   "type": "",
   "beschrijving": "De trillingsdemper Babolat Sonic Damp is niet alleen leuk maar ook educatief! Hij bestaat uit 2 onderdelen: Een klein hulpmiddel dat ideaal is om jongeren de tennisslagen te leren uitvoeren.",
@@ -4442,7 +4434,8 @@
    "Accessoires de tennis",
    "Antivibration",
    "Article retournable",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "De trillingsdempers Babolat Wimbledon stellen je in staat de trillingen van je racket te absorberen terwijl je het logo van de Engelse Grand Slam of de beroemde aangebeten aardbei in de gangen draagt. De trillingsdempers Babolat Wimbledon stellen je in staat de trillingen van je racket te absorberen terwijl je het logo van de Engelse Grand Slam of de beroemde aangebeten aardbei in de gangen draagt.",
@@ -4467,7 +4460,7 @@
     "tennispro_prijs_incl": 6.95,
     "oude_prijs": null,
     "op_voorraad": true,
-    "voorraad": 6
+    "voorraad": 5
    }
   ]
  },
@@ -4818,7 +4811,6 @@
    "Antivibration",
    "Article retournable",
    "Tennis",
-   "update-publish",
    "YGroup_285511OR"
   ],
   "type": "",
@@ -5024,7 +5016,6 @@
    "Antivibration",
    "Article retournable",
    "Tennis",
-   "update-publish",
    "WRZ538000"
   ],
   "type": "",
@@ -5070,8 +5061,7 @@
    "Accessoires de tennis",
    "Antivibration",
    "Article retournable",
-   "Tennis",
-   "update-publish"
+   "Tennis"
   ],
   "type": "",
   "beschrijving": "Deze set van 2 trillingsdempers Tecnifibre IG zal de trillingen stoppen die veroorzaakt worden door de impact van de bal op uw racket. Dit model heeft een maantjesdesign. Ze zullen uw arm beschermen tegen pijn die kan optreden na intensieve wedstrijden.",
@@ -5111,8 +5101,7 @@
    "Accessoires de tennis",
    "Antivibration",
    "Article retournable",
-   "Tennis",
-   "update-publish"
+   "Tennis"
   ],
   "type": "",
   "beschrijving": "Dit pakket van 2 Trillingsdempers Tecnifibre IG zal de trillingen stoppen die worden veroorzaakt door de impact van de bal op uw racket. Dit model heeft een donutontwerp. Ze zullen uw arm beschermen tegen pijn die kan ontstaan na intense wedstrijden.",
@@ -5192,8 +5181,7 @@
    "Accessoires de tennis",
    "Antivibration",
    "Article retournable",
-   "Tennis",
-   "update-publish"
+   "Tennis"
   ],
   "type": "",
   "beschrijving": "Dit pakket van 2 Tecnifibre trillingsdempers zal de trillingen stoppen die ontstaan door de impact van de bal op uw racket. Ze beschermen uw arm tegen pijn die kan optreden na intensieve wedstrijden. Ze passen perfect bij de rackets uit de Fire-serie.",
@@ -5323,7 +5311,8 @@
    "Accessoires de tennis",
    "Antivibration",
    "Article retournable",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "De trillingsdemper Tecnifibre Icon Damp is ontworpen voor tennisspelers die de trillingen bij het slaan willen verminderen. Dankzij de samenstelling van polyurethaan dempt hij de geluidstrillingen en zorgt hij voor een gedempter en discreter geluid bij de impact. Het sobere ontwerp neemt de kenmerkende kleuren van het merk Tecnifibre over. Met een gewicht van slechts 4 gram blijft dit accessoire licht en beïnvloedt het de balans van het racket nauwelijks.",
@@ -5653,7 +5642,8 @@
    "Accessoires de tennis",
    "Antivibration",
    "Article retournable",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "Deze pack van 2 trillingsdempers Tecnifibre zal de trillingen stoppen die veroorzaakt worden door de impact van de bal op uw racket. Ze zullen uw arm beschermen tegen pijn die kan optreden na intensieve wedstrijden. Op elke trillingsdemper vindt u een motiverende zin: \" Never Give Up \".",
@@ -5673,7 +5663,7 @@
     "tennispro_prijs_incl": 7.65,
     "oude_prijs": null,
     "op_voorraad": true,
-    "voorraad": 4
+    "voorraad": 3
    }
   ]
  },
@@ -5733,7 +5723,8 @@
    "Antivibration",
    "Article retournable",
    "Tennis",
-   "TGDAMPER-ROUGE-NOIR"
+   "TGDAMPER-ROUGE-NOIR",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "Dankzij het soepele materiaal vermindert deze trillingsdemper Tourna Sampras de trillingen van de snaren. Hij zorgt voor meer comfort en vermindert het risico op tenniselleboog.",
@@ -5855,6 +5846,7 @@
    "Antivibration",
    "Article retournable",
    "Tennis",
+   "update-publish",
    "WRZ537600"
   ],
   "type": "",
@@ -5935,6 +5927,7 @@
    "Antivibration",
    "Article retournable",
    "Tennis",
+   "update-publish",
    "WR8405701001"
   ],
   "type": "",
@@ -6056,7 +6049,6 @@
    "Antivibration",
    "Article retournable",
    "Tennis",
-   "update-publish",
    "WR8405801001",
    "WR8448401",
    "YGroup_WR8405801001"
@@ -6143,7 +6135,6 @@
    "Antivibration",
    "Article retournable",
    "Tennis",
-   "update-publish",
    "WR8438801"
   ],
   "type": "",
@@ -6446,7 +6437,6 @@
    "Antivibration",
    "Article retournable",
    "Tennis",
-   "update-publish",
    "YGroup_127-AC165EX-010"
   ],
   "type": "",
@@ -6849,7 +6839,8 @@
    "Accessoires de tennis",
    "Article retournable",
    "Jonc de raquette",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "Foto niet contractueel",
@@ -7407,8 +7398,7 @@
    "Accessoires de tennis",
    "Article retournable",
    "Jonc de raquette",
-   "Tennis",
-   "update-publish"
+   "Tennis"
   ],
   "type": "",
   "beschrijving": "Foto niet contractueel",
@@ -7746,8 +7736,7 @@
    "Accessoires de tennis",
    "Article retournable",
    "Jonc de raquette",
-   "Tennis",
-   "update-publish"
+   "Tennis"
   ],
   "type": "",
   "beschrijving": "Foto niet contractueel",
@@ -11055,8 +11044,7 @@
    "Accessoires de tennis",
    "Article retournable",
    "Jonc de raquette",
-   "Tennis",
-   "update-publish"
+   "Tennis"
   ],
   "type": "",
   "beschrijving": "",
@@ -11846,7 +11834,8 @@
    "Accessoires de tennis",
    "Article retournable",
    "Jonc de raquette",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "Foto niet contractueel",
@@ -13552,7 +13541,8 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "De tennisballen Babolat Team krijgen een nieuw verpakkingsdesign en ondergaan ook een vernieuwde constructie. Vaak bekritiseerd vanwege hun levensduur, krijgen deze ballen een nieuw vilt om een aanzienlijk betere duurzaamheid te bieden, met name door een hogere draaddichtheid om een constante kwaliteit te behouden slag na slag! Maar de belangrijkste kwaliteit van de Babolat Team bal is het ongeëvenaarde comfort, en dat verandert niet met deze nieuwe versie; net zoals het gewaardeerde speelgevoel.",
@@ -15046,8 +15036,7 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis",
-   "update-publish"
+   "Tennis"
   ],
   "type": "",
   "beschrijving": "De doos van 72 Dunlop Training ballen is een drukloze bal voor alle ondergronden. Hij is ideaal voor trainingen, tennisscholen en stages. Hij heeft een vilt van grote duurzaamheid om meerdere trainingssessies te doorstaan en zijn rubberen kern behoudt de druk voor vele uren spel onder de beste omstandigheden. Doos van 72 ballen",
@@ -15652,8 +15641,7 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis",
-   "update-publish"
+   "Tennis"
   ],
   "type": "",
   "beschrijving": "Deze Babolat Team Clay ballen vervangen vanaf 2020 de French Open Clay bal. U kunt dus genieten van dezelfde bal in een geheel nieuwe verpakking. Deze tennisbal is een prestatiegerichte drukbal die ontworpen is voor gebruik op gravel. De buitenste viltlaag, bestaande uit «Rubber Play» en de «Extra Duty Felt» technologie, biedt een uitzonderlijke duurzaamheid en optimaal slagcomfort. De kern is vervaardigd met de «Extra Pressurized» technologie om een levendige en plezierige bal te garanderen. Doos met 18 tubes van 4 ballen",
@@ -15743,7 +15731,6 @@
    "Balles de tennis",
    "Exclusion permanente",
    "Tennis",
-   "update-publish",
    "WRT115000-18"
   ],
   "type": "",
@@ -15916,8 +15903,7 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis",
-   "update-publish"
+   "Tennis"
   ],
   "type": "",
   "beschrijving": "Deze Babolat Team Clay ballen vervangen de French Open Clay bal vanaf 2020. U kunt dus genieten van dezelfde bal in een gloednieuwe verpakking. Deze tennisbal is een prestatiedrukbal die is ontworpen voor gebruik op gravel. Het buitenvlies, bestaande uit «Rubber Play» en de «Extra Duty Felt» technologie, zorgt voor een uitzonderlijke duurzaamheid en optimaal comfort bij het slaan. De kern is vervaardigd met de «Extra Pressurized» technologie om een levendige en plezierige bal te bieden. Buis met 4 ballen",
@@ -15958,7 +15944,8 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "De tennisbal Dunlop Fort Clay Court is speciaal ontwikkeld voor competitie en spelen op gravel. De combinatie van de nieuwe HD kern en het nieuwe Clay Guard vilt biedt de ultieme prestatie die door spelers wordt geëist. De Dunlop Clay Guard-technologie is speciaal ontwikkeld voor het hoogste competitie niveau op gravel. Het ultra kwalitatieve vilt garandeert een betere zichtbaarheid van de bal en de HD kern zorgt voor een levendige en snelle bal die zijn stuitereigenschappen behoudt gedurende het hele spel.",
@@ -16000,7 +15987,6 @@
    "Balles de tennis",
    "Exclusion permanente",
    "Tennis",
-   "update-publish",
    "WRT115000"
   ],
   "type": "",
@@ -16121,7 +16107,8 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "Deze Dunlop Fort tennisbal is speciaal ontworpen voor elite spel op alle ondergronden. De introductie van een nieuwe technologie in de kern en het vilt heeft het mogelijk gemaakt om de tennisbal met ultieme prestaties te creëren. Het nieuwe Dunlop HD-vilt bestaat uit premium geweven vilt, speciaal geverfd om de zichtbaarheid te vergroten. De Dunlop HD2-technologie is de combinatie van de Dunlop HD-kern (hoge duurzaamheid) en het HD-vilt (hoge definitie) om de \"bal-technologie\" te produceren die door de elite spelers van vandaag wordt gevraagd. Bipack van 2 tubes met 4 ballen",
@@ -16594,7 +16581,8 @@
    "Balles de tennis",
    "Exclusion permanente",
    "Tennis",
-   "TTSERIE+C-18"
+   "TTSERIE+C-18",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "De Tretorn Serie+ Control tennisbal is de versie die meer controle en beheersing biedt dan de beroemde Tretorn Serie+ bal. Hij heeft een gemiddelde speelsnelheid, de Tri-Tec technologie die de controle optimaliseert, maar ook een kern van natuurlijk rubber en een Playne's vilt van natuurlijke wol. De perfecte bal om te presteren op de banen met een perfecte beheersing van elke slag. Doos met 18 tubes van 4 ballen",
@@ -16619,7 +16607,7 @@
     "tennispro_prijs_incl": 149.99,
     "oude_prijs": null,
     "op_voorraad": true,
-    "voorraad": 4
+    "voorraad": 3
    }
   ]
  },
@@ -16769,7 +16757,8 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "De tennisballen Babolat Team zijn hoogwaardige drukballen die geschikt zijn voor alle ondergronden. Vanaf de eerste slagen zijn de sensaties uitzonderlijk: beheersbare baan, regelmatige stuit en levendigheid voor ritmische rally’s en echt speelplezier. Deze premium drukbal is zeer duurzaam dankzij het hoogwaardige rubber en het zeer resistente vilt, zelfs na de meest intense rally’s. Wat het comfort betreft, zult u de relatief zachte impact waarderen die uw rally’s aangenaam en effectief maakt. Buis met 3 ballen.",
@@ -16864,8 +16853,7 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis",
-   "update-publish"
+   "Tennis"
   ],
   "type": "",
   "beschrijving": "Deze Dunlop Fort tennisbal is speciaal ontworpen voor elite spel op alle ondergronden. De introductie van een nieuwe technologie in de kern en het vilt heeft het mogelijk gemaakt om de tennisbal met ultieme prestaties te creëren. Het nieuwe Dunlop HD-vilt bestaat uit premium geweven vilt, speciaal geverfd om de zichtbaarheid te vergroten. De Dunlop HD2-technologie is de combinatie van de Dunlop HD-kern (hoge duurzaamheid) en het HD-vilt (hoge definitie) om de \"bal-achtige\" technologie te produceren die door de huidige elite spelers wordt gevraagd. Tube van 3 ballen",
@@ -16990,8 +16978,7 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis",
-   "update-publish"
+   "Tennis"
   ],
   "type": "",
   "beschrijving": "De hoogwaardige Slazenger tennisballen, officiële ballen van het legendarische Wimbledon-toernooi, worden sinds 1902 gebruikt tijdens de Londense twee weken! Deze geperste ballen hebben een Ultra Vis vilt van superieure kwaliteit, waardoor ze veel beter zichtbaar zijn tijdens je wedstrijden of trainingen. Inderdaad, je krijgt 17% meer zichtbaarheid met deze ballen dan met een bal met standaard vilt. Deze tennisbal is ook duurzamer dan een standaardbal dankzij de Tour Core technologie die de rubberen kern van de bal omhult. Ballen geschikt voor alle soorten ondergronden. Buis met 4 ballen",
@@ -17259,8 +17246,7 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis",
-   "update-publish"
+   "Tennis"
   ],
   "type": "",
   "beschrijving": "Deze tube van 3 ballen Babolat Gold Academy is ideaal voor regelmatige trainingen. Het gaat namelijk om drukloze ballen die duurzaam zijn en een langere levensduur hebben in vergelijking met een bal onder druk. Tube van 3 ballen",
@@ -17543,7 +17529,8 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "De ballen Head T.I.P. Orange zijn perfect om in je eigen tempo vooruitgang te boeken en plezier te hebben op de baan. Ze zijn: Buis van 3 ballen",
@@ -17896,8 +17883,7 @@
    "Balles de tennis",
    "Exclusion permanente",
    "Tennis",
-   "TTACADO3",
-   "update-publish"
+   "TTACADO3"
   ],
   "type": "",
   "beschrijving": "Mini Tennisballen voor kinderen (7 - 8 jaar). Het midden van de bal heeft een zachtere compressie, is lichter en 25% langzamer dan een standaard tennisbal. Ideaal en goedgekeurd voor ITF'S spel en de stappen van het Etappe 2-programma. Kenmerken:",
@@ -18191,7 +18177,8 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "De tennisballen Babolat Team krijgen een nieuw verpakkingsdesign en ondergaan ook een vernieuwing in hun constructie. Vaak bekritiseerd vanwege hun levensduur, krijgen deze ballen een nieuw vilt om een duidelijk hogere duurzaamheid te bieden, met name door een grotere dichtheid van de draden om een constante kwaliteit slag na slag te behouden! Maar de belangrijkste kwaliteit van de Babolat Team bal is het ongeëvenaarde comfort, en dit verandert niet met deze nieuwe versie; net zoals de zo gewaardeerde bespeelbaarheid.",
@@ -18462,7 +18449,8 @@
    "Balles de tennis",
    "BUCR4",
    "Exclusion permanente",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "De ballen Balls Unlimited Code Red bieden een consistente stuit en een regelmatige vlucht onder alle omstandigheden voor spelers van elk niveau. De kern van natuurlijk rubber zorgt voor een grote duurzaamheid maar ook voor uitstekende speelgevoelens. Het vilt, geproduceerd in Engeland, bevordert de controle en een goede grip op de bal. Buis van 4 ballen",
@@ -18547,7 +18535,8 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "Dunlop wordt officiële partner van de ATP en biedt u zijn speciaal voor deze gelegenheid gemaakte bal aan, die zal worden gebruikt bij de grootste toernooien zoals Shanghai, New York, Sydney en het Masters in Londen. Met deze Dunlop ATP bal van premium kwaliteit kunt u lange uren spelen op alle ondergronden zonder verandering in het stuiteren te merken.",
@@ -18670,8 +18659,7 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis",
-   "update-publish"
+   "Tennis"
   ],
   "type": "",
   "beschrijving": "Deze Dunlop Fort tennisbal met druk is speciaal ontworpen voor elite spel op alle ondergronden. De introductie van een nieuwe technologie in de kern en het vilt heeft het mogelijk gemaakt om de ultieme prestatie tennisbal te creëren. Het nieuwe Dunlop HD-vilt bestaat uit premium geweven vilt, speciaal geverfd om de zichtbaarheid te vergroten. De Dunlop HD2-technologie is de combinatie van de Dunlop HD-kern (hoge duurzaamheid) en het HD-vilt (hoge definitie) om de \"bal-istische\" technologie te produceren die door de elite spelers van vandaag wordt gevraagd.",
@@ -18882,8 +18870,7 @@
    "Balles de tennis",
    "Exclusion permanente",
    "Tennis",
-   "TPRO-TOUR",
-   "update-publish"
+   "TPRO-TOUR"
   ],
   "type": "",
   "beschrijving": "De rubberen kern zorgt voor een constante en regelmatige stuit en de lage porositeit garandeert dat de druk meerdere uren behouden blijft. Het geweven vilt zorgt voor een uitstekende grip op de bal, wat u controle en effect geeft. Goedgekeurd door de ITF, is hij gehomologeerd voor al uw competities. Buis met 4 ballen",
@@ -19055,7 +19042,7 @@
   "prijs": 7.85,
   "prijs_incl": 9.5,
   "oude_prijs": null,
-  "op_voorraad": true,
+  "op_voorraad": false,
   "varianten": [
    {
     "id": 56856290263420,
@@ -19065,8 +19052,8 @@
     "prijs_incl": 9.5,
     "tennispro_prijs_incl": 7.9,
     "oude_prijs": null,
-    "op_voorraad": true,
-    "voorraad": 1
+    "op_voorraad": false,
+    "voorraad": 0
    }
   ]
  },
@@ -19169,6 +19156,7 @@
    "Balles de tennis",
    "Exclusion permanente",
    "Tennis",
+   "update-publish",
    "WR8204801"
   ],
   "type": "",
@@ -19250,8 +19238,7 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis",
-   "update-publish"
+   "Tennis"
   ],
   "type": "",
   "beschrijving": "De Yonex Tournament tennisballen zijn goedgekeurd door de ITF. Ze zijn geschikt voor alle ondergronden en hun samenstelling biedt een lange duurzaamheid en uitstekende slaggevoelens. De Yonex Tournament tennisballen zijn goedgekeurd door de ITF. Ze zijn geschikt voor alle ondergronden en hun samenstelling biedt een lange duurzaamheid en uitstekende slaggevoelens. Buis van 4 ballen",
@@ -19665,8 +19652,7 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis",
-   "update-publish"
+   "Tennis"
   ],
   "type": "",
   "beschrijving": "Zakje met 3 Tecnifibre My Ball schuimballetjes perfect voor de introductie van tennis. De My Ball bal maakt deel uit van het introductie-assortiment van Tecnifibre. Hij volgt de aanbevelingen van de ITF. Licht en minder snel, deze schuimbal heeft een diameter van 8 cm om perfect aan te sluiten bij de capaciteiten van het kind. Hij zorgt voor een betere beheersing van de bal, de ruimte en de beweging.",
@@ -20395,7 +20381,8 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "De Babolat soft schuimbal is ideaal voor jonge kinderen die beginnen met tennis. Zachter en lichter dan een standaardbal, zal hij comfortabeler aanvoelen bij de impact. Zijn veel lagere stuit dan een harde bal, aangepast aan de grootte van jonge kinderen, bevordert het spel voor gegarandeerde vooruitgang! Vat met 36 Soft Foam tennisballen.",
@@ -20415,7 +20402,7 @@
     "tennispro_prijs_incl": 56.9,
     "oude_prijs": null,
     "op_voorraad": true,
-    "voorraad": 4
+    "voorraad": 3
    }
   ]
  },
@@ -20854,7 +20841,6 @@
    "Balles de tennis",
    "Exclusion permanente",
    "Tennis",
-   "update-publish",
    "WRT13700B"
   ],
   "type": "",
@@ -20985,7 +20971,8 @@
    "601645-TUBE",
    "Article retournable",
    "Balles de tennis",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "De Dunlop Stage 1 Groene tennisballen zijn voorzien van een rubberen kern met verminderde druk, bedekt met een duurzame noppenvilt. Ongeveer 25% langzamer dan klassieke ballen, vergemakkelijken ze het leren voor jonge spelers en beginnende volwassenen op een groot veld. Ze worden verpakt in een recyclebare kunststof buis die is ontworpen om hun stuitereigenschappen langdurig te behouden.",
@@ -21474,8 +21461,7 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis",
-   "update-publish"
+   "Tennis"
   ],
   "type": "",
   "beschrijving": "De Babolat Red Foam bal maakt deel uit van de instaplijn van Babolat. Hij volgt de aanbevelingen van de ITF en het Play & Stay-programma. Deze schuimrubberen bal is groter en minder snel dan een standaardbal; hij is ideaal voor beginnende volwassenen en kinderen van 3 tot 8 jaar. Hij zorgt voor een betere beheersing van de bal, de ruimte en de beweging. De diameter van een bal is 8,44 cm",
@@ -24535,7 +24521,6 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "update-publish",
    "YGroup_243150-163-125"
   ],
   "type": "",
@@ -26154,8 +26139,7 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "TS400R",
-   "update-publish"
+   "TS400R"
   ],
   "type": "",
   "beschrijving": "De snaar Gosen Micro Super is een synthetische darm die voortkomt uit de Japanse knowhow van het merk Gosen. Hij biedt een uitstekende balans tussen gevoel, elasticiteit en duurzaamheid, terwijl hij een goed niveau van controle garandeert voor een breed scala aan spelers. Comfort Deze snaar biedt goed comfort dankzij zijn elasticiteit en constructie in synthetische darm. Controle Hij zorgt voor een goed niveau van controle voor regelmatige en beheersbare slagen. Kracht Hij levert gemakkelijke en progressieve kracht dankzij zijn goede elasticiteit.",
@@ -27474,7 +27458,6 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "update-publish",
    "YGroup_281794AN1.20"
   ],
   "type": "",
@@ -27704,7 +27687,6 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "update-publish",
    "YGroup_281799-1.25-BK"
   ],
   "type": "",
@@ -28112,7 +28094,6 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "update-publish",
    "YGroup_281109-BK-125"
   ],
   "type": "",
@@ -28187,7 +28168,6 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "update-publish",
    "YGroup_281109-BK-125"
   ],
   "type": "",
@@ -30068,7 +30048,6 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "update-publish",
    "WRZ990143"
   ],
   "type": "",
@@ -30215,7 +30194,6 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "update-publish",
    "WRZ990100SI"
   ],
   "type": "",
@@ -30399,7 +30377,6 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "update-publish",
    "WRZ990200"
   ],
   "type": "",
@@ -30994,7 +30971,6 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "update-publish",
    "YGroup_2344-BK-120"
   ],
   "type": "",
@@ -31154,6 +31130,7 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
+   "update-publish",
    "YGroup_2005-BL-110"
   ],
   "type": "",
@@ -31985,7 +31962,6 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "update-publish",
    "YGroup_7062-BK-115"
   ],
   "type": "",
@@ -32281,6 +32257,7 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
+   "update-publish",
    "YGroup_7103-WH-110"
   ],
   "type": "",
@@ -32344,7 +32321,7 @@
     "tennispro_prijs_incl": 70.0,
     "oude_prijs": null,
     "op_voorraad": true,
-    "voorraad": 3
+    "voorraad": 2
    },
    {
     "id": 57131349803388,
@@ -32480,7 +32457,6 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "update-publish",
    "YGroup_7028-WH-125"
   ],
   "type": "",
@@ -34607,7 +34583,6 @@
    "PE400B125S-BK",
    "PE400NBK",
    "Tennis",
-   "update-publish",
    "YGroup_PE400B120S-BK"
   ],
   "type": "",
@@ -35218,7 +35193,6 @@
    "PT400B125S",
    "PT400BGR",
    "Tennis",
-   "update-publish",
    "YGroup_PT400B125S"
   ],
   "type": "",
@@ -37289,7 +37263,6 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "update-publish",
    "YGroup_BOBS-HG-ROUND-17S-115"
   ],
   "type": "",
@@ -37481,7 +37454,6 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "update-publish",
    "YGroup_1920602-16-130"
   ],
   "type": "",
@@ -38990,7 +38962,6 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "update-publish",
    "YGroup_04RRAS120L"
   ],
   "type": "",
@@ -42214,6 +42185,7 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
+   "update-publish",
    "YGroup_102-PTGSPN-2YX-007"
   ],
   "type": "",
@@ -42532,7 +42504,6 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "update-publish",
    "YGroup_201031-105-125"
   ],
   "type": "",
@@ -43014,7 +42985,6 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "update-publish",
    "YGroup_241139-336-125"
   ],
   "type": "",
@@ -43683,6 +43653,7 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
+   "update-publish",
    "YGroup_241145-128-130"
   ],
   "type": "",
@@ -43735,7 +43706,7 @@
     "tennispro_prijs_incl": 6.97,
     "oude_prijs": null,
     "op_voorraad": true,
-    "voorraad": 4
+    "voorraad": 3
    }
   ]
  },
@@ -46668,7 +46639,6 @@
    "Cordages de tennis",
    "Tennis",
    "TS706-BK",
-   "update-publish",
    "YGroup_2615/TS706"
   ],
   "type": "",
@@ -46732,7 +46702,6 @@
    "Tennis",
    "TS761BKS",
    "TS761NA",
-   "update-publish",
    "YGroup_2604-CX17-1.24"
   ],
   "type": "",
@@ -47122,7 +47091,6 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "update-publish",
    "YGroup_281103-BK-125"
   ],
   "type": "",
@@ -47193,7 +47161,6 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "update-publish",
    "YGroup_281022-PT-125"
   ],
   "type": "",
@@ -47264,7 +47231,6 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "update-publish",
    "YGroup_281204-AN-115"
   ],
   "type": "",
@@ -47493,12 +47459,12 @@
   "sub": "Snaren per set",
   "tags": [
    "2026HEADCORD",
+   "281002-NT-1.25",
    "281002-YW",
    "Article retournable",
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "update-publish",
    "YGroup_281002-NT-1.25"
   ],
   "type": "",
@@ -47974,7 +47940,6 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "update-publish",
    "YGroup_281066-SI-125"
   ],
   "type": "",
@@ -48274,6 +48239,7 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
+   "update-publish",
    "YGroup_281790-1.25-BK"
   ],
   "type": "",
@@ -48433,7 +48399,6 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "update-publish",
    "YGroup_281790-1.25-BK"
   ],
   "type": "",
@@ -48637,6 +48602,7 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
+   "update-publish",
    "YGroup_281099-BK-130"
   ],
   "type": "",
@@ -49307,6 +49273,7 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
+   "update-publish",
    "YGroup_281404-BK-125-17"
   ],
   "type": "",
@@ -49491,6 +49458,7 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
+   "update-publish",
    "YGroup_281404-BK-125-17"
   ],
   "type": "",
@@ -49528,7 +49496,7 @@
     "tennispro_prijs_incl": 7.95,
     "oude_prijs": null,
     "op_voorraad": true,
-    "voorraad": 6
+    "voorraad": 5
    },
    {
     "id": 57097185755516,
@@ -49550,7 +49518,7 @@
     "tennispro_prijs_incl": 7.95,
     "oude_prijs": null,
     "op_voorraad": true,
-    "voorraad": null
+    "voorraad": 5
    },
    {
     "id": 57097185821052,
@@ -49675,7 +49643,6 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "update-publish",
    "YGroup_281404-BK-125-17"
   ],
   "type": "",
@@ -51347,7 +51314,6 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "update-publish",
    "WRZ993",
    "WRZ993800",
    "YGroup_WRZ993800"
@@ -51713,6 +51679,7 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
+   "update-publish",
    "WR8306901"
   ],
   "type": "",
@@ -52422,7 +52389,6 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "update-publish",
    "WR8314002125",
    "WRZ990105",
    "YGroup_WRZ990105"
@@ -52498,7 +52464,6 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "update-publish",
    "WR8314002",
    "WR8314002125",
    "YGroup_WR8314002125"
@@ -57403,7 +57368,6 @@
    "PS012BK125",
    "PS021NNT",
    "Tennis",
-   "update-publish",
    "YGroup_PS012BK125"
   ],
   "type": "",
@@ -59072,7 +59036,6 @@
    "FIRE-COR",
    "FIRE-COR-130",
    "Tennis",
-   "update-publish",
    "YGroup_FIRE-COR-130"
   ],
   "type": "",
@@ -60375,7 +60338,7 @@
     "tennispro_prijs_incl": 11.95,
     "oude_prijs": null,
     "op_voorraad": true,
-    "voorraad": 3
+    "voorraad": 2
    }
   ]
  },
@@ -60395,8 +60358,7 @@
    "Cordage",
    "Cordages de tennis",
    "SNR645-30",
-   "Tennis",
-   "update-publish"
+   "Tennis"
   ],
   "type": "",
   "beschrijving": "Deze tennis snaar Solinco Hyper Mach BD is een hybride bestaande uit 6,8 meter Solinco Mach 10 en 6,8 meter Hyper-G Rond. Ontworpen in samenwerking met het kunstenaarscollectief Brain Dead, biedt het een blauwe en groene kleurstelling en een opvallend gestileerde hoes. Wat de sensaties betreft, zal het u een uitstekende balans tussen kracht, comfort en controle bieden. Hyper-G Rond snaar: De Solinco Hyper-G Rond snaar is een veelzijdige monofilament dankzij zijn structuur die een goede balans tussen kracht en controle biedt.",
@@ -60458,7 +60420,6 @@
    "CORDS-HG",
    "CORDS-HG-16LS-125",
    "Tennis",
-   "update-publish",
    "YGroup_CORDS-HG-16LS-125"
   ],
   "type": "",
@@ -60672,6 +60633,7 @@
    "CORDS-HGSOFT",
    "CORDS-HGSOFT-16LS-125",
    "Tennis",
+   "update-publish",
    "YGroup_CORDS-HGSOFT-16LS-125"
   ],
   "type": "",
@@ -60768,6 +60730,7 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
+   "update-publish",
    "YGroup_1920598-16-130"
   ],
   "type": "",
@@ -61057,7 +61020,6 @@
    "CORDS-TB-",
    "CORDS-TB-15LS-135",
    "Tennis",
-   "update-publish",
    "YGroup_CORDS-TB-15LS-135"
   ],
   "type": "",
@@ -61442,6 +61404,7 @@
    "CORDS-S-XN-16-N",
    "CORDS-S-XN-16-NAT",
    "Tennis",
+   "update-publish",
    "YGroup_CORDS-S-XN-16-NAT"
   ],
   "type": "",
@@ -61517,7 +61480,6 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "update-publish",
    "YGroup_04G4S120XB"
   ],
   "type": "",
@@ -61923,6 +61885,7 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
+   "update-publish",
    "YGroup_02GDU125XB"
   ],
   "type": "",
@@ -62081,7 +62044,6 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "update-publish",
    "YGroup_04GIC120XW"
   ],
   "type": "",
@@ -62809,7 +62771,6 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "update-publish",
    "YGroup_04GRAS120L"
   ],
   "type": "",
@@ -62891,6 +62852,7 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
+   "update-publish",
    "YGroup_04GRASPI15"
   ],
   "type": "",
@@ -62950,7 +62912,7 @@
     "tennispro_prijs_incl": 13.27,
     "oude_prijs": null,
     "op_voorraad": true,
-    "voorraad": 4
+    "voorraad": 2
    },
    {
     "id": 57136767500668,
@@ -64854,7 +64816,6 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "update-publish",
    "WRZ942700",
    "YGroup_WRZ942700"
   ],
@@ -65002,7 +64963,6 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "update-publish",
    "WRZ941900"
   ],
   "type": "",
@@ -65443,6 +65403,7 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
+   "update-publish",
    "WRZ956800-130",
    "WRZ958900",
    "YGroup_WRZ956800-130"
@@ -68598,6 +68559,7 @@
    "Filet",
    "Matériel de club",
    "Tennis",
+   "update-publish",
    "Équipement"
   ],
   "type": "",
@@ -70348,8 +70310,7 @@
    "Balles de tennis",
    "Exclusion permanente",
    "SEAU-TP",
-   "Tennis",
-   "update-publish"
+   "Tennis"
   ],
   "type": "",
   "beschrijving": "",
@@ -71246,8 +71207,7 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis",
-   "update-publish"
+   "Tennis"
   ],
   "type": "",
   "beschrijving": "Deze Babolat Gold Championship ballen zijn perfect voor spelers die op zoek zijn naar een duurzame bal, vooral voor trainingen. Perfect voor spelers die vooruitgang boeken, is deze tennisbal een drukbal die geschikt is voor spelers die een bal willen die vele uren spel aankan. Hij is minder levendig dan andere Babolat ballen voor meer controle en om de vooruitgang te bevorderen. Tube van 3 ballen",
@@ -71492,8 +71452,7 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis",
-   "update-publish"
+   "Tennis"
   ],
   "type": "",
   "beschrijving": "De Head Championship bal is een tennisbal van hoge prestatie. Dankzij het hoogwaardige vilt heeft hij een zeer lange levensduur en blijft hij zeer comfortabel bij het slaan. Deze bal is te gebruiken op alle speeloppervlakken. ITF- & FFT-gecertificeerde ballen Buis met 4 drukballen",
@@ -71657,7 +71616,6 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "update-publish",
    "YGroup_281304-NAT-15-140"
   ],
   "type": "",
@@ -71750,7 +71708,6 @@
    "Cordage",
    "Cordages de tennis",
    "Tennis",
-   "update-publish",
    "YGroup_281314-NAT-15-140"
   ],
   "type": "",
@@ -71841,7 +71798,8 @@
    "Article retournable",
    "Balles de tennis",
    "Exclusion permanente",
-   "Tennis"
+   "Tennis",
+   "update-publish"
   ],
   "type": "",
   "beschrijving": "De Kidbal past binnen het introductieassortiment van Babolat. Hij volgt de aanbevelingen van de ITF en het Play & Stay-programma. Deze tussenbal is 50% langzamer dan een standaardbal. Hij is ideaal voor beginnende volwassenen en kinderen van 7 tot 11 jaar. Vat met 36 ballen",
