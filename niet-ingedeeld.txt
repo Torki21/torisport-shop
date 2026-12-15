@@ -6,8 +6,6 @@
 (sitemap) 4on | Spray Legging 4On Total Grip | 27RSLBADACCESS, 4ON-TGSPRAY, Accessoires, Accessoires de padel, Accessoires de pickleball, Accessoires de squash
 (sitemap) Asics | Asics Match Jas | 2026ASICST02, 2041A417-020-L, 2041A417-400, Article retournable, Badminton, Padel
 (sitemap) Asics | Jas Asics Match Night Energy | 2025ASICSTTEN02, 2041A364-001, Article retournable, Badminton, Padel, Pickleball
-(sitemap) Babolat | Babolat Mand Met Wieltjes 120 Ballen | 2026BABOLATACCESS, 730010-136, Article retournable, Club/Entraînement, Matériel d&#039;entraînement, Matériel de club
-(sitemap) Babolat | Babolat Trainingsset | 2026BABOLATACCESS, 730005, Article retournable, Badminton, Club, Club/Entraînement
 (sitemap) Babolat | Grip Babolat Syntec Evo | 2026BABOLATACCESS, 670067-101, 670067-105, Accessoires, Accessoires de badminton, Accessoires de padel
 (sitemap) Babolat | Grip Babolat Syntec Pro (Gebruikt door Rafa) | 2026BABOLATACCESS, 670051-101, 670051-105, Accessoires, Accessoires de badminton, Accessoires de padel
 (sitemap) Babolat | Grip Babolat Syntec Team | 2026BABOLATACCESS, 670065-101, 670065-105, Accessoires, Accessoires de badminton, Accessoires de padel
@@ -48,7 +46,6 @@
 (sitemap) EA7 | Veste EA7 Train | 2026EA7T02, 7M002491-UB102, 7M002491-UB102-L, Article retournable, Badminton, Padel
 (sitemap) EA7 | Veste EA7 Train | 2026EA7T02, 7M002491-UB102-L, 7M002491-UC001, Article retournable, Badminton, Padel
 (sitemap) Erima | TrainingsJas Erima Celebrate 125 | 1032592, 2026ERIMABAD, Badminton, Padel, Pickleball, Promo spécifique badminton
-(sitemap) Gamma | Gamma Pro Plus 110 Ballenmand | 2026GAMMA, ART214/BHPP, Article retournable, Club/Entraînement, Matériel d&#039;entraînement, Matériel de club
 (sitemap) Gamma | Grip Gamma Hi-Tech Gel | 2026GAMMA, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) Gamma | Grip Leer Gamma | 2026GAMMA, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) Gamma | Overgrips Gamma Pure Tac X3 | 2026GAMMA, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
@@ -63,8 +60,6 @@
 (sitemap) Gripfixer | Overgrips Gripfixer Super Grip (X10) | 27GRIPFIXERBADACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) Gripfixer | Overgrips Gripfixer Super Grip (X4) | 27GRIPFIXERBADACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) Gripfixer | Overgrips Gripfixer Super Grip (X4) | 27GRIPFIXERBADACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
-(sitemap) Head | Ballenvanger Head | 2026HEADACCESS, 287362, Article retournable, Club/Entraînement, Matériel d&#039;entraînement, Matériel de club
-(sitemap) Head | Dome Cone Head | 2026HEADACCESS, 287561, Article retournable, Badminton, Club, Club/Entraînement
 (sitemap) Head | Grip Head Dual Absorbing | 2026HEADACCESS, 285034BK, 285034BLU, Accessoires, Accessoires de badminton, Accessoires de padel
 (sitemap) Head | Grip Head Dual Absorbing | 2026HEADACCESS, 285034BK, 285034GRE, Accessoires, Accessoires de badminton, Accessoires de padel
 (sitemap) Head | Grip Head Dual Absorbing | 2026HEADACCESS, 285034BK, 285034RED, Accessoires, Accessoires de badminton, Accessoires de padel
@@ -84,10 +79,6 @@
 (sitemap) Head | Grip Head Hydrosorb Pro (X1) | 2026HEADACCESS, 285303BK, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
 (sitemap) Head | Grip Head Softac Traction | 2026HEADACCESS, 285029-BK, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
 (sitemap) Head | Handdoek Tennis Head | 2026HEADACCESS, 946083, Article retournable, Badminton, Padel, Pickleball
-(sitemap) Head | Head 120 Ballen Trolleymand | 2026HEADACCESS, 287262, Article retournable, Club/Entraînement, Matériel d&#039;entraînement, Matériel de club
-(sitemap) Head | Head Agility Oefenschaal | 2026HEADACCESS, 287501, Article retournable, Badminton, Club, Club/Entraînement
-(sitemap) Head | Head Scheidsrechter Balleentas Head | 2026HEADACCESS, 289314, Article retournable, Club/Entraînement, Matériel d&#039;entraînement, Matériel de club
-(sitemap) Head | Head Trainingsset | 2026HEADACCESS, 287241, Article retournable, Badminton, Club, Club/Entraînement
 (sitemap) Head | Overgrips Head Prestige Pro X3 | 2026HEADACCESS, 282009BK, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
 (sitemap) Head | Overgrips Head Prime Tour X12 | 2026HEADACCESS, 285631-BK, 285631-BL, Accessoires, Accessoires de badminton, Accessoires de padel
 (sitemap) Head | Overgrips Head Prime Tour X12 | 2026HEADACCESS, 285631-BK, 285631-GR, Accessoires, Accessoires de badminton, Accessoires de padel
@@ -133,9 +124,6 @@
 (sitemap) Head | Overgrips Head Xtreme Track X3 | 2026HEADACCESS, 285124BK, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
 (sitemap) Head | Racket Head Extreme MP (300 Gr) (Gesnared) | 2026HEADRAQ, 231114S, Article retournable, Raquette tennis, Raquettes de tennis, Tennis
 (sitemap) Head | Racket Head Gravity MP L (280 Gr) (Gesnared) | 2026RAQFDS, 231135S, Article retournable, Raquette tennis, Raquettes de tennis, Tennis
-(sitemap) Head | Tennistas Ballen Head - Vervanging Ballenmand Head | 2026HEADACCESS, 287272, Article retournable, Club/Entraînement, Matériel d&#039;entraînement, Matériel de club
-(sitemap) Head | Tube Ballenopraper Head | 2023HEADACCESS, 287571/287582, Article retournable, Club/Entraînement, Matériel d&#039;entraînement, Matériel de club
-(sitemap) Head | Tube Ballenopraper Head | 2026HEADACCESS, 287582, Article retournable, Club/Entraînement, Matériel d&#039;entraînement, Matériel de club
 (sitemap) Joma | Trainingspak Joma Montreal | 104203-002, 104203-002-S, 2025JOMAT02, Article retournable, Badminton, Padel
 (sitemap) Joma | Trainingspak Joma Montreal | 104203-213, 2025JOMAT02, Article retournable, Badminton, Padel, Pickleball
 (sitemap) Lacoste | Grip Lacoste | 2023LACOSTEACCESS, 51LACGRI21, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
@@ -147,9 +135,6 @@
 (sitemap) Lacoste | Trainingspak Lacoste Medvedev US Series | 2025LACOSTETTEN02, Article retournable, Badminton, Padel, Pickleball, Squash
 (sitemap) Lacoste | Veste Lacoste French Team Training | 2026LACOSTETTENCO, Article retournable, Badminton, Blackweek, Padel, Pickleball
 (sitemap) Lacoste | Veste Lacoste French Team Training | 2026LACOSTETTENCO, Article retournable, Badminton, Padel, Pickleball, SH0517-001
-(sitemap) Larde Sports | Hoepel Diam 60 Cm | 2026LARDESPORTSBAD, Article retournable, Badminton, Club, Club/Entraînement, Materiel educatif
-(sitemap) Larde Sports | Hoepel Diam 60 Cm | 2026LARDESPORTSBAD, Article retournable, Badminton, Club, Club/Entraînement, Materiel educatif
-(sitemap) Larde Sports | Hoepel Diam 60 Cm | 2026LARDESPORTSBAD, Article retournable, Badminton, Club, Club/Entraînement, Materiel educatif
 (sitemap) Le Coq Sportif | Jas Le Coq Sportif France Olympique Training | 2024LECOQJO, 2410140, Article retournable, Badminton, Padel, Pickleball
 (sitemap) Mouratoglou Apparel | Mouratoglou-sporttas voor trainingen | 2026MOURATOGLOUTCO, Article retournable, GYM/BAG-TRAINING, Sac tennis, Sacs de tennis, Tennis
 (sitemap) Mouratoglou Apparel | Short Mouratoglou Apparel Junior Match Club | 2026MOURATOGLOUTCLUB, Article retournable, B2BMCKSH1-BL, B2BMCKSH1-BL-L, Badminton, Padel
@@ -166,35 +151,32 @@
 (sitemap) Mouratoglou Apparel | Trainingsjas Mouratoglou Apparel New York | 2026MOURATOGLOUTTEN, Article retournable, B2BMOURSW1-BK, B2BMOURSW1-BK-L, Badminton, Padel
 (sitemap) Mouratoglou Apparel | Trainingsjas Mouratoglou Apparel Paris | 2026MOURATOGLOUTTEN, Article retournable, B2BMOURSW1-GR, B2BMOURSW1-GR-L, Badminton, Padel
 (sitemap) Mouratoglou Apparel | Veste Mouratoglou Apparel Training | 2025MOURATOGLOUT01, Article retournable, Badminton, LDEMOURSW6-NV, LDEMOURSW6-NV-M, Padel
-(sitemap) Msv | Grip Msv Basic Grip Soft-Stich Perfo & Stitched | 2026MSVACCESS, 4592-BK, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
+(sitemap) Msv | Grip Msv Basic Grip Soft-Stich Perfo & Stitched | 27MSVTENACCESS, 4592-BK, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
 (sitemap) Msv | Msv Mini Stt Snaar Spanning Tester | 1547, 2026MSVACCESS, Article retournable, Badminton, Club, Club/Entraînement
-(sitemap) Msv | Overgrips Msv Cyber Wet X3 | 2026MSVACCESS, 2115-BK, 2190-WH, Accessoires, Accessoires de badminton, Accessoires de padel
-(sitemap) Msv | Overgrips Msv Cyber Wet X3 | 2026MSVACCESS, 2115-BK, 3752-BL, Accessoires, Accessoires de badminton, Accessoires de padel
-(sitemap) Msv | Overgrips Msv Cyber Wet X3 | 2026MSVACCESS, 2115-BK, 3754-RD, Accessoires, Accessoires de badminton, Accessoires de padel
-(sitemap) Msv | Overgrips Msv Cyber Wet X3 | 2026MSVACCESS, 2115-BK, 3935-YW, Accessoires, Accessoires de badminton, Accessoires de padel
-(sitemap) Msv | Overgrips Msv Cyber Wet X3 | 2026MSVACCESS, 2115-BK, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
-(sitemap) Msv | Overgrips Msv Cyber Wet X60 | 2026MSVACCESS, 2133-WH, 2138-MIX, Accessoires, Accessoires de badminton, Accessoires de padel
-(sitemap) Msv | Overgrips Msv Cyber Wet X60 | 2026MSVACCESS, 2133-WH, 2195-BK, Accessoires, Accessoires de badminton, Accessoires de padel
-(sitemap) Msv | Overgrips Msv Cyber Wet X60 | 2026MSVACCESS, 2133-WH, 4448-BL, Accessoires, Accessoires de badminton, Accessoires de padel
-(sitemap) Msv | Overgrips Msv Cyber Wet X60 | 2026MSVACCESS, 2133-WH, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
+(sitemap) Msv | Overgrips Msv Cyber Wet X3 | 2115-BK, 2190-WH, 27MSVTENACCESS, Accessoires, Accessoires de badminton, Accessoires de padel
+(sitemap) Msv | Overgrips Msv Cyber Wet X3 | 2115-BK, 27MSVTENACCESS, 3752-BL, Accessoires, Accessoires de badminton, Accessoires de padel
+(sitemap) Msv | Overgrips Msv Cyber Wet X3 | 2115-BK, 27MSVTENACCESS, 3754-RD, Accessoires, Accessoires de badminton, Accessoires de padel
+(sitemap) Msv | Overgrips Msv Cyber Wet X3 | 2115-BK, 27MSVTENACCESS, 3935-YW, Accessoires, Accessoires de badminton, Accessoires de padel
+(sitemap) Msv | Overgrips Msv Cyber Wet X3 | 2115-BK, 27MSVTENACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
+(sitemap) Msv | Overgrips Msv Cyber Wet X60 | 2133-WH, 2138-MIX, 27MSVTENACCESS, Accessoires, Accessoires de badminton, Accessoires de padel
+(sitemap) Msv | Overgrips Msv Cyber Wet X60 | 2133-WH, 2195-BK, 27MSVTENACCESS, Accessoires, Accessoires de badminton, Accessoires de padel
+(sitemap) Msv | Overgrips Msv Cyber Wet X60 | 2133-WH, 27MSVTENACCESS, 4448-BL, Accessoires, Accessoires de badminton, Accessoires de padel
+(sitemap) Msv | Overgrips Msv Cyber Wet X60 | 2133-WH, 27MSVTENACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
 (sitemap) Msv | Overgrips Msv Prespi Absorb X24 | 2026MSVACCESS, 2626-GN, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
-(sitemap) Msv | Overgrips Msv Prespi Absorb X3 | 2026MSVACCESS, 2126-BL, 2609-NV, Accessoires, Accessoires de badminton, Accessoires de padel
-(sitemap) Msv | Overgrips Msv Prespi Absorb X3 | 2026MSVACCESS, 2126-BL, 2625-GN, Accessoires, Accessoires de badminton, Accessoires de padel
-(sitemap) Msv | Overgrips Msv Prespi Absorb X3 | 2026MSVACCESS, 2126-BL, 4449-WH, Accessoires, Accessoires de badminton, Accessoires de padel
-(sitemap) Msv | Overgrips Msv Prespi Absorb X3 | 2026MSVACCESS, 2126-BL, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
-(sitemap) Msv | Overgrips Msv Prespi Absorb X60 | 2026MSVACCESS, 2611-NV, 2627-GN, Accessoires, Accessoires de badminton, Accessoires de padel
-(sitemap) Msv | Overgrips Msv Prespi Absorb X60 | 2026MSVACCESS, 2611-NV, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
-(sitemap) Msv | Overgrips Msv Skin Geperforeerd X3 | 1545-WH, 2026MSVACCESS, 2114-BK, Accessoires, Accessoires de badminton, Accessoires de padel
-(sitemap) Msv | Overgrips Msv Skin Geperforeerd X3 | 1545-WH, 2026MSVACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
-(sitemap) Msv | Overgrips Msv Tac Perforated X3 | 2026MSVACCESS, 4642-WH, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
+(sitemap) Msv | Overgrips Msv Prespi Absorb X3 | 2126-BL, 2609-NV, 27MSVTENACCESS, Accessoires, Accessoires de badminton, Accessoires de padel
+(sitemap) Msv | Overgrips Msv Prespi Absorb X3 | 2126-BL, 2625-GN, 27MSVTENACCESS, Accessoires, Accessoires de badminton, Accessoires de padel
+(sitemap) Msv | Overgrips Msv Prespi Absorb X3 | 2126-BL, 27MSVTENACCESS, 4449-WH, Accessoires, Accessoires de badminton, Accessoires de padel
+(sitemap) Msv | Overgrips Msv Prespi Absorb X3 | 2126-BL, 27MSVTENACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
+(sitemap) Msv | Overgrips Msv Prespi Absorb X60 | 2611-NV, 2627-GN, 27MSVTENACCESS, Accessoires, Accessoires de badminton, Accessoires de padel
+(sitemap) Msv | Overgrips Msv Prespi Absorb X60 | 2611-NV, 27MSVTENACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
+(sitemap) Msv | Overgrips Msv Skin Geperforeerd X3 | 1545-WH, 2114-BK, 27MSVTENACCESS, Accessoires, Accessoires de badminton, Accessoires de padel
+(sitemap) Msv | Overgrips Msv Skin Geperforeerd X3 | 1545-WH, 27MSVTENACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
+(sitemap) Msv | Overgrips Msv Tac Perforated X3 | 27MSVTENACCESS, 4642-WH, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
 (sitemap) New Balance | New Balance Trainingsshort | 2026NEWBALANCET01, Article retournable, Badminton, MS51902-AA2-L, MS51902-NNY, Padel
-(sitemap) Nouansport | Paalspanningsset NOUANSPORT | 2026NOUANSPORTBAD, BA1905-03, Badminton, Club, Club/Entraînement, Matériel d&#039;entraînement
 (sitemap) Nox | Grip Nox Custom | 2019NOXPADEL, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
-(sitemap) Oxdog | Ballenvanger Oxdog | 2026OXDOGPADEL, 8241600, Article retournable, Club/Entraînement, Exclusion permanente, Matériel d&#039;entraînement
 (sitemap) Oxdog | Overgrips Oxdog Opti X3 | 2026OXDOGPADEL, 8241700, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
 (sitemap) Oxdog | Overgrips Oxdog Supertech X2 | 2026OXDOGPADEL, 8231700, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
 (sitemap) Oxdog | Overgrips Oxdog Supertech X2 | 2026OXDOGPADEL, 8231701, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
-(sitemap) Oxdog | Oxdog Ballenmand | 2025OXDOGPADEL, 8241601, Article retournable, Club/Entraînement, Matériel d&#039;entraînement, Matériel de club
 (sitemap) Pallap | Overgrip Pallap X3 | 2026PALLAP, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) Polyfibre | Grip Polyfibre Hightec | 2026POLYFIBREACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) Polyfibre | Grip Polyfibre Hightec | 2026POLYFIBREACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
@@ -248,7 +230,6 @@
 (sitemap) Pro Kennex | Overgrips Pro Kennex Ultra Wet X3 | 2026PROKENNEXACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) Pro Kennex | Overgrips Pro Kennex Ultra Wet X30 | 2026PROKENNEXACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) Pro Kennex | Overgrips Pro Kennex Ultra Wet X30 | 2026PROKENNEXACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
-(sitemap) Pro Kennex | Panier Pro Kennex Teaching Ball Cart | 2026PROKENNEXACCESS, Article retournable, Club/Entraînement, KTEACH, Matériel d&#039;entraînement, Matériel de club
 (sitemap) Robin Soderling | Tube 4 Padelballen Robin Soderling All Court Black Edition | 2026RSBALLES, 93001, Article retournable, Balles de tennis, Exclusion permanente, Tennis
 (sitemap) Roland Garros | Handdoek Roland-Garros 2025 Officieel Speler / Speelster | 2025CARREBLANC, 3604901420218, Article retournable, Badminton, Padel, Pickleball
 (sitemap) Roland Garros | Handdoek Roland-Garros 2025 Officieel Speler / Speelster | 2025CARREBLANC, 3604901428573, Article retournable, Badminton, Padel, Pickleball
@@ -286,43 +267,18 @@
 (sitemap) Tecnifibre | Overgrips Tecnifibre Pro Feel X12 | 2026TECNIFIBREACCESS, 52PLAPRO12, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
 (sitemap) Tecnifibre | Overgrips Tecnifibre Pro Feel X30 | 2026TECNIFIBREACCESS, 52PLAPRO30, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
 (sitemap) Tennispro | 12 Overgrips Tennispro Tacky Pro 2.0 | 27TENNISPROACCESS, 520-PK-12, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
-(sitemap) Tennispro | Afzetset 12 Maxi-Cones met Steun | 2026MATERIELCLUB, Article retournable, Badminton, Club, Club/Entraînement, EN204
 (sitemap) Tennispro | Basis voor Paal | 2026TENNISPROMAT, Article retournable, Badminton, Club, Club/Entraînement, Materiel educatif
 (sitemap) Tennispro | Bespanhandleiding | 2026MACHINES, 803G, Article retournable, Badminton, Club, Club/Entraînement
 (sitemap) Tennispro | Bespanmachine CB 14 Pro Elektronisch Gereviseerd | 2026MACHINES, Article retournable, Badminton, CB14PRO-OCC-DWQX20-M026, Club, Club/Entraînement
 (sitemap) Tennispro | Bespanmachine CB-3 Tweedehands | 2026MACHINES, 706-OCCASION, Article retournable, Badminton, Club, Club/Entraînement
 (sitemap) Tennispro | Bespanmachine CB-3 | 2026MACHINES, 706, Article retournable, Badminton, Club, Club/Entraînement
 (sitemap) Tennispro | Bespanmachine CB10 | 2026MACHINES, Article retournable, Badminton, CB10, Club, Club/Entraînement
-(sitemap) Tennispro | Dubbele Ritmeschaal 4M | 2026MATERIELCLUB, Article retournable, Badminton, Club, Club/Entraînement, EN253-JAUNE
-(sitemap) Tennispro | Eenvoudige Ritmeschaal 4M | 2026MATERIELCLUB, Article retournable, Badminton, Club, Club/Entraînement, EN252-BLEU
-(sitemap) Tennispro | Eenvoudige Ritmeschaal 4M | 2026MATERIELCLUB, Article retournable, Badminton, Club, Club/Entraînement, EN252-BLEU
-(sitemap) Tennispro | Eenvoudige Ritmeschaal 4M | 2026MATERIELCLUB, Article retournable, Badminton, Club, Club/Entraînement, EN252-BLEU
-(sitemap) Tennispro | Eenvoudige Ritmeschaal 8M | 2026MATERIELCLUB, Article retournable, Badminton, Club, Club/Entraînement, EN316-JAUNE
 (sitemap) Tennispro | Elektronische Bespanmachine CB-20 met standaard | 2026MACHINES, Article retournable, Badminton, CB20, Club, Club/Entraînement
 (sitemap) Tennispro | Elektronische Bespanmachine CB-26 zonder voet | 2026MACHINES, Article retournable, Badminton, CB26, Club, Club/Entraînement
-(sitemap) Tennispro | Extra Zachte Kegel 18Cm | 2026MATERIELCLUB, Article retournable, Badminton, Club, Club/Entraînement, EN429-BLEU
-(sitemap) Tennispro | Extra Zachte Kegel 18Cm | 2026MATERIELCLUB, Article retournable, Badminton, Club, Club/Entraînement, EN429-BLEU
-(sitemap) Tennispro | Extra Zachte Kegel 18Cm | 2026MATERIELCLUB, Article retournable, Badminton, Club, Club/Entraînement, EN429-BLEU
-(sitemap) Tennispro | Extra Zachte Kegel 18Cm | 2026MATERIELCLUB, Article retournable, Badminton, Club, Club/Entraînement, EN429-BLEU
-(sitemap) Tennispro | Extra Zachte Kegel 18Cm | 2026MATERIELCLUB, Article retournable, Badminton, Club, Club/Entraînement, EN429-BLEU
 (sitemap) Tennispro | Grip Cuir "Leather Grip" Tennispro | 2026TENNISPROACCESS, 400-LEATHER-1, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
 (sitemap) Tennispro | Gymmat | 2026MATERIELCLUB, Article retournable, Badminton, Club, Club/Entraînement, Exclusion permanente
 (sitemap) Tennispro | Handdoek Tennispro Gold | 2026TENNISPROTEXT, Article retournable, Badminton, Padel, Pickleball, Serviette
 (sitemap) Tennispro | Handdoek Tennispro | 2026TENNISPROTEXT, Article retournable, Badminton, Padel, Pickleball, Serviette
-(sitemap) Tennispro | Kegel 12 Gaten 50 Cm met Inkeping | 2026MATERIELCLUB, AC602-BLEU, AC602-JAUNE, Article retournable, Badminton, Club
-(sitemap) Tennispro | Kegel 12 Gaten 50 Cm met Inkeping | 2026MATERIELCLUB, AC602-BLEU, AC602-ROUGE, Article retournable, Badminton, Club
-(sitemap) Tennispro | Kegel 12 Gaten 50 Cm met Inkeping | 2026MATERIELCLUB, AC602-BLEU, Article retournable, Badminton, Club, Club/Entraînement
-(sitemap) Tennispro | Kegel met gat 40 cm | 2026MATERIELCLUB, AC600-BLEU, AC600-JAUNE, Article retournable, Badminton, Club
-(sitemap) Tennispro | Kegel met gat 40 cm | 2026MATERIELCLUB, AC600-BLEU, AC600-ROUGE, Article retournable, Badminton, Club
-(sitemap) Tennispro | Kegel met gat 40 cm | 2026MATERIELCLUB, AC600-BLEU, AC600-VERT, Article retournable, Badminton, Club
-(sitemap) Tennispro | Kegel met gat 40 cm | 2026MATERIELCLUB, AC600-BLEU, Article retournable, Badminton, Club, Club/Entraînement
-(sitemap) Tennispro | Lijn Vloermarkering Om Te Snijden 20 Meter | 2026MATERIELCLUB, Article retournable, Badminton, Club, Club/Entraînement, Exclusion permanente
-(sitemap) Tennispro | Lijn Vloermarkering Om Te Snijden 20 Meter | 2026MATERIELCLUB, Article retournable, Badminton, Club, Club/Entraînement, Exclusion permanente
-(sitemap) Tennispro | Mand met wieltjes Capaciteit 320 ballen | 2026TENNISPROMAT, Article retournable, Club/Entraînement, Matériel d&#039;entraînement, Matériel de club, P086
-(sitemap) Tennispro | Mand met wieltjes, 90 ballen | 2026MATERIELCLUB, 340/160530, Article retournable, Club/Entraînement, Exclusion permanente, Matériel d&#039;entraînement
-(sitemap) Tennispro | Markering 100 cm Diameter 25 mm | 2026MATERIELCLUB, Article retournable, Badminton, Club, Club/Entraînement, Exclusion permanente
-(sitemap) Tennispro | Markering 160 cm - Opvouwbaar in 2 delen | 2026MATERIELCLUB, Article retournable, Badminton, Club, Club/Entraînement, Exclusion permanente
-(sitemap) Tennispro | Opbergmand op wieltjes voor 144 ballen | 160540, 2026MATERIELCLUB, Article retournable, Club/Entraînement, Exclusion permanente, Matériel d&#039;entraînement
 (sitemap) Tennispro | Optie Voet Handmatige Verstelling voor Cb26 | 2026MACHINES, Article retournable, Badminton, CB26PIED-MANUEL, Club, Club/Entraînement
 (sitemap) Tennispro | Overgrips Tennispro Original Pro X12 | 2026TENNISPROACCESS, 525-BL-12, 525-WH-12, Accessoires, Accessoires de badminton, Accessoires de padel
 (sitemap) Tennispro | Overgrips Tennispro Original Pro X12 | 2026TENNISPROACCESS, 525-BL-12, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
@@ -346,15 +302,9 @@
 (sitemap) Tennispro | Pro Grip Tennispro | 2026TENNISPROACCESS, 410-BK-1, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
 (sitemap) Tennispro | Reserve Trommel voor Machines Cb14 en Cb14Pro | 2026MACHINES, 735MCB14, Article retournable, Badminton, Club, Club/Entraînement
 (sitemap) Tennispro | Reserve trommel voor Handmatige Machine Cb3/Cb-10/Cb-10Pro | 2026MACHINES, 735D, Article retournable, Badminton, Club, Club/Entraînement
-(sitemap) Tennispro | Ronde Hoepel 65cm | 2026MATERIELCLUB, Article retournable, Badminton, CE65-BLEU, CE65-ROUGE, Club
-(sitemap) Tennispro | Ronde Hoepel 65cm | 2026MATERIELCLUB, Article retournable, Badminton, CE65-BLEU, Club, Club/Entraînement
 (sitemap) Tennispro | Schaar om de Snaar te Knippen | 2026MACHINES, 800-CIS, Article retournable, Badminton, Club, Club/Entraînement
-(sitemap) Tennispro | Set van 10 Genummerde Kegelkragen van 1 tot 10 | 2026MATERIELCLUB, Article retournable, Badminton, Club, Club/Entraînement, EN306
-(sitemap) Tennispro | Set van 12 Hexagonale Hoepels | 2026MATERIELCLUB, Article retournable, Badminton, CH45, Club, Club/Entraînement
-(sitemap) Tennispro | Set van 12 Hoepels Diameter 45Cm | 2026MATERIELCLUB, Article retournable, Badminton, Club, Club/Entraînement, CS45
 (sitemap) Tennispro | Tennisbal Galaxie Violet 15Cm | 012102, 2026MATERIELCLUB, Article retournable, Badminton, Club, Club/Entraînement
 (sitemap) Tennispro | Trainingsmuur | 2026MATERIELCLUB, 42040, Article retournable, Badminton, Club, Club/Entraînement
-(sitemap) Tennispro | Trainingsset met harde en lichte pion | 2026MATERIELCLUB, AC2, Article retournable, Badminton, Club, Club/Entraînement
 (sitemap) Tennispro | Uitschuifbare Paal voor Scheidingsnet | 140480, 2026MATERIELCLUB, Article retournable, Badminton, Club, Club/Entraînement
 (sitemap) Tennispro | Vloermat | 2026MATERIELCLUB, Article retournable, Badminton, Club, Club/Entraînement, Exclusion permanente
 (sitemap) Tennispro | Witte Tennisbank 1,5M | 2026MATERIELCLUB, 41200, Article non retournable, Banc, Club/Entraînement, Exclusion permanente
@@ -362,11 +312,9 @@
 (sitemap) Tennispro | Witte Tennisbank 2M | 2026MATERIELCLUB, 412210, Article non retournable, Banc, Club/Entraînement, Exclusion permanente
 (sitemap) Tennispro | Witte Tennisbank 2M | 2026MATERIELCLUB, 412212, Article non retournable, Banc, Club/Entraînement, Exclusion permanente
 (sitemap) Terra By | KETTING EN MEDAILLON TERRA ACCESS MAT STAAL ZONDER STEEN KLEIN MODEL | 2026TERRABY, ACCESS-AC-M-SP-S, Accessoires de tennis, Exclusion temporaire, Tennis
-(sitemap) Toptex | Cone A Trous | 27LARDESPORTSBAD, Article retournable, Badminton, Club, Club/Entraînement, Materiel educatif
 (sitemap) Tourna | Gel Grip Anti-Transpirant Tourna | 2026TOURNAACCESS, Accessoires, Accessoires de padel, Accessoires de pickleball, Accessoires de squash, Accessoires de tennis
 (sitemap) Tourna | Grip Cuir Tourna Grip | 2026TOURNAACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) Tourna | Grip Tourna Pro Thin | 2026TOURNAACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
-(sitemap) Tourna | Mand Ballenraper Tourna 80 Ballen | 2026TOURNAACCESS, Article retournable, BP-80-BL, Club/Entraînement, Matériel d&#039;entraînement, Matériel de club
 (sitemap) Tourna | Overgrips Tourna Grip Original X10 | 2026TOURNAACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) Tourna | Overgrips Tourna Grip Original X30 | 2026TOURNAACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) Tourna | Overgrips Tourna Grip Original XL X10 | 2026TOURNAACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
@@ -383,16 +331,10 @@
 (sitemap) Tourna | Overgrips Tourna Tuff XL X30 | 2026TOURNAACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) Tourna | Stringmeter Tourna | 2026TOURNAACCESS, Article retournable, Badminton, Club, Club/Entraînement, Exclusion permanente
 (sitemap) Tourna | Tourna Tac Rag | 2026TOURNAACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
-(sitemap) Tretorn | Cones Tretorn (20 Stuks) | 2026PROKENNEXACCESS, Article retournable, Badminton, Club, Club/Entraînement, Materiel educatif
-(sitemap) Tretorn | Tretorn 120 Ballen Mand | 2026PROKENNEXACCESS, Article retournable, Club/Entraînement, Matériel d&#039;entraînement, Matériel de club, Padel
-(sitemap) Tretorn | Tretorn Ball Cart 325 Ballen Mand | 2026PROKENNEXACCESS, Article retournable, Club/Entraînement, Matériel d&#039;entraînement, Matériel de club, Padel
-(sitemap) Tretorn | Tretorn Wendbaarheidsschaal 7,5 Meter | 27KENNEXBADACCESS, Article retournable, Badminton, Club, Club/Entraînement, Materiel educatif
-(sitemap) Tretorn | Tube Ballenopraper Tretorn | 2026PROKENNEXACCESS, Article retournable, Club/Entraînement, Matériel d&#039;entraînement, Matériel de club, Padel
 (sitemap) Watts | Handdoek Watts Wipe 80X160 | 1WIPE-1312, 2026WATTST01, Article retournable, Badminton, Padel, Pickleball
 (sitemap) Watts | Handdoek Watts Wipe 80X160 | 2026WATTST01, Article retournable, Badminton, Padel, Pickleball, Serviette
 (sitemap) Watts | Muts Watts Piano | 1PIANO-W1115, 1PIANO-W5315, 2026WATTST02, Article retournable, Badminton, Bonnet
 (sitemap) Watts | Muts Watts Piano | 1PIANO-W1115, 2026WATTST02, Article retournable, Badminton, Bonnet, Padel
-(sitemap) West Gut | Court Lines Tretorn | 27KENNEXBADACCESS, Article retournable, Badminton, Club, Club/Entraînement, Materiel educatif
 (sitemap) West Gut | Grip West Gut AG11 Pu X1 | 2026PROKENNEXACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) West Gut | Grip West Gut AG11 Pu X1 | 2026PROKENNEXACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) West Gut | Grip West Gut AG11 Pu X1 | 2026PROKENNEXACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
@@ -404,7 +346,6 @@
 (sitemap) West Gut | Grip West Gut AG19 Properfect | 2026PROKENNEXACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) West Gut | Grip West Gut AG20 Cushion Air | 2026PROKENNEXACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) West Gut | Grip West Gut AG21 Micro Perf | 2026PROKENNEXACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
-(sitemap) West Gut | Mand 80 Tretorn ballen | 2026PROKENNEXACCESS, Article retournable, Club/Entraînement, Matériel d&#039;entraînement, Matériel de club, Padel
 (sitemap) West Gut | Overgrips West Gut AG23 X3 | 2026PROKENNEXACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) West Gut | Overgrips West Gut AG23 X3 | 2026PROKENNEXACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) West Gut | Overgrips West Gut AG23 X3 | 2026PROKENNEXACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
@@ -437,15 +378,12 @@
 (sitemap) Wilson | Overgrips Wilson Pro Sensation X3 | 2026WILSONACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) Wilson | Overgrips Wilson Pro X12 | 2026WILSONACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) Wilson | Overgrips Wilson Pro X50 | 2026WILSONACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
-(sitemap) Wilson | Set van 12 Wilson Cones | 2026WILSONACCESS, Article retournable, Badminton, Club, Club/Entraînement, Materiel educatif
-(sitemap) Wilson | Set van 12 Wilson Trainingsconen | 2026WILSONACCESS, Article retournable, Badminton, Club, Club/Entraînement, Materiel educatif
 (sitemap) Wilson | Sleutelhanger Wilson Us Open Tennisbal | 2026WILSONACCESS, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis, Article retournable
 (sitemap) Wilson | String Glide Wilson | 2026WILSONACCESS, Accessoires, Accessoires de tennis, Article retournable, Tennis, WRZ540300
 (sitemap) Wilson | WILSON ADVANTAGE OVERGRIP X3 | 2025WILSONACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) Wilson | WILSON ADVANTAGE OVERGRIP X3 | 2025WILSONACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) Wilson | Wilson Ballentas Capaciteit 150 Ballen | 2026WILSONACCESS, Article retournable, Club/Entraînement, Matériel d&#039;entraînement, Matériel de club, Padel
 (sitemap) Wilson | Wilson Ballentas Capaciteit 150 Ballen | 2026WILSONACCESS, Article retournable, Club/Entraînement, Matériel d&#039;entraînement, Matériel de club, Padel
-(sitemap) Wilson | Wilson Trainingsladder | 2026WILSONACCESS, Article retournable, Badminton, Club, Club/Entraînement, Materiel educatif
 (sitemap) Wilson | Zakje van 12 Wilson Starter Padelballen | 2026WILSONBALLES, Article retournable, Balles de tennis, Exclusion permanente, Tennis, WRT137100
 (sitemap) Wimbledon | Handdoek Invite Wimbledon 2026 40*70 Cm | 2025WIMBLEDON, Article retournable, Badminton, Blackweek, Padel, Pickleball
 (sitemap) Wimbledon | Handdoek Invite Wimbledon 2026 40*70 Cm | 2025WIMBLEDON, Article retournable, Badminton, Padel, Pickleball, Serviette
@@ -4438,6 +4376,7 @@ zweetvest-babolat-exercise-met-capuchon-1
 
 === COLLECTIES ===
 1319 collecties in de winkel
+  (vaste collectie toegevoegd: bespanmachines)
   - Accessoires  Babolat cadeau-ideeën (babolat-accessoires-cadeau-ideeen): niet gebruikt
   - adidas-tennisbeha's (adidas-tennisbeha-s): niet gebruikt
   - Alejandro Davidovich Fokina (alejandro-davidovich-fokina): niet gebruikt
@@ -4610,6 +4549,7 @@ zweetvest-babolat-exercise-met-capuchon-1
   - Bjorn Borg-tennistops (bjorn-borg-tennistanktops): niet gebruikt
   - Cadeaubonnen (cadeaubonnen): niet gebruikt
   - Club (club): niet gebruikt
+  - Coaches / Rackets / Snaren / Accessoires (coaches-rackets-snaren-tassen-accessoires): niet gebruikt
   - Coaches / schoenen en textiel (coachschoenen-en-textiel): niet gebruikt
   - Coco Gauff (coco-gauff): niet gebruikt
   - Collectie 25% korting Tecnifibre / Lacoste (collectie-korting-25-tecnifibre-lacoste): niet gebruikt
@@ -5070,7 +5010,6 @@ zweetvest-babolat-exercise-met-capuchon-1
   - Padeltassen (met uitzondering van rode punten) (padeltassen-buiten-rode-punten): niet gebruikt
   - Padeltassen Mon Amour (padelrackets-mijn-liefde): niet gebruikt
   - Polsbandjes voor tennis Roland-Garros (tennis-polsbandjes-roland-garros): niet gebruikt
-  - Prijzengeld voor tennistoernooien (beloningen-tennistoernooien): niet gebruikt
   - Prince Junior-tassen (junior-prinstassen): niet gebruikt
   - Prince Ripstick-tennisrackets (prince-ripstick-tennisrackets): niet gebruikt
   - Prince Tour-tennisrackets (prince-tour-tennisrackets): niet gebruikt
@@ -5562,7 +5501,7 @@ zweetvest-babolat-exercise-met-capuchon-1
   + Oranje Tennisballen (oranje-tennisballen): 26 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 5, niet op te halen 0
   + Reusachtige Tennisballen (reuzentennisballen): 15 artikelen -> Ballen / per artikel; nieuw 8, verplaatst 0, niet op te halen 0
   + Rode Tennisballen (rode-tennisballen): 18 artikelen -> Ballen / per artikel; nieuw 1, verplaatst 2, niet op te halen 0
-  + Tennisaccessoires (tennisaccessoires): 600 artikelen -> Accessoires / per artikel; nieuw 37, verplaatst 2, niet op te halen 0
+  + Tennisaccessoires (tennisaccessoires): 600 artikelen -> Accessoires / per artikel; nieuw 29, verplaatst 2, niet op te halen 0
   + Tennisballen (tennisballen): 292 artikelen -> Ballen / per artikel; nieuw 2, verplaatst 2, niet op te halen 0
   + Tennisballen Balls Unlimited (onbeperkte-tennisballen): 12 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
   + Tennisballen Dunlop (dunlop-tennisballen): 53 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
@@ -5632,19 +5571,18 @@ zweetvest-babolat-exercise-met-capuchon-1
   + Tennisballen zonder druk Tecnifibre (drukloze-tennisballen-tecnifibre): 5 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
   + Tennisballen zonder druk Tretorn (drukloze-tennisballen-tretorn): 4 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
   + Wilson Tennisballen (wilson-tennisballen): 52 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
-  + Coaches / Rackets / Snaren / Accessoires (coaches-rackets-snaren-tassen-accessoires): 600 artikelen -> Snaren / per artikel; nieuw 132, verplaatst 71, niet op te halen 0
   + Collectie voor gratis bundelaanbieding op bespanmachines, behalve CB3 (collectie-voor-gratis-pakketaanbod-op-bespanmachines-behalve-cb3): 6 artikelen -> Bespanmachines / per artikel; nieuw 0, verplaatst 1, niet op te halen 0
   + Dunlop-tennissnaren (dunlop-tennissnaar): 35 artikelen -> Snaren / per artikel; nieuw 10, verplaatst 1, niet op te halen 0
-  + Grommets voor tennisrackets (snaren-voor-tennisrackets): 150 artikelen -> Snaren / per artikel; nieuw 45, verplaatst 102, niet op te halen 0
-  + Krachtige tennissnaren (krachtige-tennisbesnaringen): 187 artikelen -> Snaren / per artikel; nieuw 23, verplaatst 0, niet op te halen 0
+  + Grommets voor tennisrackets (snaren-voor-tennisrackets): 150 artikelen -> Snaren / per artikel; nieuw 29, verplaatst 101, niet op te halen 0
+  + Krachtige tennissnaren (krachtige-tennisbesnaringen): 187 artikelen -> Snaren / per artikel; nieuw 30, verplaatst 0, niet op te halen 0
   + Snaren de tennis polyfibre (polyfibre-tennis-snaren): 39 artikelen -> Snaren / per artikel; nieuw 3, verplaatst 0, niet op te halen 0
-  + Snaren voor hybride tennisregelingen (hybride-tennisbespanning): 11 artikelen -> Snaren / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Snaren voor hybride tennisregelingen (hybride-tennisbespanning): 11 artikelen -> Snaren / per artikel; nieuw 1, verplaatst 0, niet op te halen 0
   + Snaren voor tennis - multifilamenten (multifilament-tennissnaren): 176 artikelen -> Snaren / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
-  + Snaren voor tennis Luxilon (luxilon-tennissnaren): 55 artikelen -> Snaren / per artikel; nieuw 13, verplaatst 0, niet op te halen 0
-  + Snaren voor tennis MSV (tennis-snaar-msv): 56 artikelen -> Snaren / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Snaren voor tennis Luxilon (luxilon-tennissnaren): 55 artikelen -> Snaren / per artikel; nieuw 14, verplaatst 0, niet op te halen 0
+  + Snaren voor tennis MSV (tennis-snaar-msv): 56 artikelen -> Snaren / per artikel; nieuw 2, verplaatst 0, niet op te halen 0
   + Snaren voor tennis Player's (tennisbespanningen-spelers): 9 artikelen -> Snaren / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
   + Snaren voor tennis Polystar (polystar-tennissnaren): 25 artikelen -> Snaren / per artikel; nieuw 1, verplaatst 0, niet op te halen 0
-  + Snaren voor tennis Signum Pro (tennissnaren-signum-pro): 33 artikelen -> Snaren / per artikel; nieuw 4, verplaatst 0, niet op te halen 0
+  + Snaren voor tennis Signum Pro (tennissnaren-signum-pro): 33 artikelen -> Snaren / per artikel; nieuw 6, verplaatst 0, niet op te halen 0
   + Snaren voor tennis Tennispro (tennis-besnaringen-tennispro): 27 artikelen -> Snaren / per artikel; nieuw 2, verplaatst 0, niet op te halen 0
   + Snaren voor tennis van Gosen (tennis-snaren-gosen): 47 artikelen -> Snaren / per artikel; nieuw 6, verplaatst 0, niet op te halen 0
   + Snaren voor tennis van Kirschbaum (kirschbaum-tennissnaren): 29 artikelen -> Snaren / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
@@ -5652,10 +5590,10 @@ zweetvest-babolat-exercise-met-capuchon-1
   + Snaren voor tennis van Prince (prince-tennissnaren): 27 artikelen -> Snaren / per artikel; nieuw 1, verplaatst 0, niet op te halen 0
   + Snaren voor tennis van Pro Kennex (pro-kennex-tennisbespanningen): 18 artikelen -> Snaren / per artikel; nieuw 7, verplaatst 0, niet op te halen 0
   + Snaren voor tennis van Solinco (solinco-tennis-snaren): 32 artikelen -> Snaren / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
-  + Snaren voor tennis van Tecnifibre (tennisbesnaringen-tecnifibre): 56 artikelen -> Snaren / per artikel; nieuw 4, verplaatst 0, niet op te halen 0
+  + Snaren voor tennis van Tecnifibre (tennisbesnaringen-tecnifibre): 56 artikelen -> Snaren / per artikel; nieuw 10, verplaatst 0, niet op te halen 0
   + Snaren voor tennis van Toalson (tennisbesnaringen-toalson): 4 artikelen -> Snaren / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
-  + Snaren voor tennis van Yonex (yonex-tennissnaren): 30 artikelen -> Snaren / per artikel; nieuw 6, verplaatst 0, niet op te halen 0
-  + Snaren voor tenniscontrole (tennisracket-bespanningen-controle): 501 artikelen -> Snaren / per artikel; nieuw 10, verplaatst 0, niet op te halen 0
+  + Snaren voor tennis van Yonex (yonex-tennissnaren): 30 artikelen -> Snaren / per artikel; nieuw 8, verplaatst 0, niet op te halen 0
+  + Snaren voor tenniscontrole (tennisracket-bespanningen-controle): 501 artikelen -> Snaren / per artikel; nieuw 13, verplaatst 0, niet op te halen 0
   + Snaren voor tennisrackets - monofilamenten (monofilament-tennissnaren): 498 artikelen -> Snaren / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
   + Snaren voor tennisrackets van Head (head-tennissnaren): 85 artikelen -> Snaren / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
   + Snaren voor tennisrackets van Robin Söderling (tennis-snaartjes-robin-soderling): 4 artikelen -> Snaren / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
@@ -5707,6 +5645,7 @@ zweetvest-babolat-exercise-met-capuchon-1
   + Kokers met 4 tennisballen Tretorn (kokers-met-4-tennisballen-tretorn): 6 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
   + Kokers met 4 tennisballen van Wilson (kokers-met-4-wilson-tennisballen): 10 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
   + Tubes met 4 tennisballen Solinco (tubes-de-4-tennisballen-solinco): 2 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Bespanmachines (bespanmachines): 0 artikelen -> Bespanmachines / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
   + Bespanaccessoires (bespanaccessoires): 18 artikelen -> Accessoires / Overig; nieuw 0, verplaatst 1, niet op te halen 0
   + Bezems en veegnetten (balayagevisnetten): 1 artikelen -> Terreinmateriaal / Borstels & sleepnetten; nieuw 0, verplaatst 1, niet op te halen 0
   + Mini-tennisballen (mini-tennisballen): 16 artikelen -> Trainersmateriaal / Minitennis & jeugd; nieuw 0, verplaatst 16, niet op te halen 0
@@ -5718,24 +5657,25 @@ zweetvest-babolat-exercise-met-capuchon-1
   + Mini-tennisballen Wilson (minitennisballen-wilson): 4 artikelen -> Trainersmateriaal / Minitennis & jeugd; nieuw 0, verplaatst 0, niet op te halen 0
   + Spoelen tennisbespanning (tennisbespanningsklossen): 352 artikelen -> Snaren / Snaren op spoel; nieuw 0, verplaatst 9, niet op te halen 0
   + Stoelen en banken voor tennisbanen (stoelen-banken-tennisbaan): 7 artikelen -> Terreinmateriaal / Stoelen & banken; nieuw 0, verplaatst 1, niet op te halen 0
-  + Trillingsdempers voor Tennis (tennis-trillingsdempers): 110 artikelen -> Accessoires / Trillingsdempers; nieuw 2, verplaatst 43, niet op te halen 0
-  + Bekers en trofeeën voor tennistoernooien (tennistrofeeen-bekers-toernooien): 19 artikelen -> Terreinmateriaal / Medailles & prijzen; nieuw 0, verplaatst 1, niet op te halen 0
-  + Overgrips voor tennisrackets (gripverdikkers-voor-tennisrackets): 5 artikelen -> Accessoires / Overgrips; nieuw 1, verplaatst 4, niet op te halen 0
+  + Trillingsdempers voor Tennis (tennis-trillingsdempers): 110 artikelen -> Accessoires / Trillingsdempers; nieuw 2, verplaatst 1, niet op te halen 0
+  + Bekers en trofeeën voor tennistoernooien (tennistrofeeen-bekers-toernooien): 19 artikelen -> Trainersmateriaal / Medailles & prijzen; nieuw 0, verplaatst 1, niet op te halen 0
+  + Overgrips voor tennisrackets (gripverdikkers-voor-tennisrackets): 5 artikelen -> Accessoires / Overgrips; nieuw 1, verplaatst 3, niet op te halen 0
   + Snaren voor tennis met spin effect (tennissnaren-grip-effect): 246 artikelen -> Accessoires / Basisgrips; nieuw 0, verplaatst 246, niet op te halen 0
   + Tennisnetten en -palen (tennisnetten-en-palen): 43 artikelen -> Terreinmateriaal / Netten & palen; nieuw 6, verplaatst 5, niet op te halen 0
   + Tennisrackets (tennisgrips): 132 artikelen -> Accessoires / Basisgrips; nieuw 0, verplaatst 1, niet op te halen 0
-  + Vervangende einddoppen voor tennisracket (vervangende-tennisracketdoppen): 12 artikelen -> Accessoires / Tubings & uiteinden; nieuw 3, verplaatst 7, niet op te halen 0
-  + Babolat-tennisrackets - Spin (babolat-tennisrackets-grip-effect): 44 artikelen -> Accessoires / Basisgrips; nieuw 33, verplaatst 10, niet op te halen 0
+  + Vervangende einddoppen voor tennisracket (vervangende-tennisracketdoppen): 12 artikelen -> Accessoires / Tubings & uiteinden; nieuw 3, verplaatst 2, niet op te halen 0
+  + Babolat-tennisrackets - Spin (babolat-tennisrackets-grip-effect): 44 artikelen -> Accessoires / Basisgrips; nieuw 13, verplaatst 1, niet op te halen 0
   + Lijnen voor tennisbanen (lijnen-voor-tennisbanen): 9 artikelen -> Terreinmateriaal / Lijnen; nieuw 1, verplaatst 1, niet op te halen 0
   + Mandjes voor tennisballen (manden-voor-het-verzamelen-van-tennisballen): 28 artikelen -> Trainersmateriaal / Ballenmanden & trolleys; nieuw 0, verplaatst 1, niet op te halen 0
-  + Medailles voor tennistoernooien (tennis-toernooimedaille): 75 artikelen -> Terreinmateriaal / Medailles & prijzen; nieuw 0, verplaatst 1, niet op te halen 0
-  + Mini-tennisrackets (mini-tennisrackets): 9 artikelen -> Trainersmateriaal / Minitennis & jeugd; nieuw 7, verplaatst 2, niet op te halen 0
+  + Medailles voor tennistoernooien (tennis-toernooimedaille): 75 artikelen -> Trainersmateriaal / Medailles & prijzen; nieuw 0, verplaatst 1, niet op te halen 0
+  + Mini-tennisrackets (mini-tennisrackets): 9 artikelen -> Trainersmateriaal / Minitennis & jeugd; nieuw 0, verplaatst 1, niet op te halen 0
   + Tennisbesnaringen en -grips (tennisracketsnaren-1): 10 artikelen -> Accessoires / Basisgrips; nieuw 1, verplaatst 8, niet op te halen 0
   + Tennisrackets van Lacoste - Spin (lacoste-tennisrackets-spin-grip): 1 artikelen -> Accessoires / Basisgrips; nieuw 0, verplaatst 0, niet op te halen 0
   + Tennisradars (tennisradars): 3 artikelen -> Trainersmateriaal / Radars; nieuw 0, verplaatst 1, niet op te halen 0
   + Tennisscoreborden (scoreborden-tennis): 6 artikelen -> Terreinmateriaal / Scoreborden; nieuw 0, verplaatst 1, niet op te halen 0
-  + Tennistennisrackets - Spin grip (tennisrackets-effectgreep): 96 artikelen -> Accessoires / Basisgrips; nieuw 47, verplaatst 6, niet op te halen 0
-  + Tecnifibre-tennisrackets - Spin (tecnifibre-tennisrackets-spin-grip): 1 artikelen -> Accessoires / Basisgrips; nieuw 0, verplaatst 0, niet op te halen 0
+  + Tennistennisrackets - Spin grip (tennisrackets-effectgreep): 96 artikelen -> Accessoires / Basisgrips; nieuw 11, verplaatst 1, niet op te halen 0
+  + Prijzengeld voor tennistoernooien (beloningen-tennistoernooien): 104 artikelen -> Trainersmateriaal / Medailles & prijzen; nieuw 5, verplaatst 1, niet op te halen 0
+  + Tecnifibre-tennisrackets - Spin (tecnifibre-tennisrackets-spin-grip): 1 artikelen -> Accessoires / Basisgrips; nieuw 0, verplaatst 1, niet op te halen 0
   + Tennisballenmanden Babolat (babolat-tennisballen-sets): 7 artikelen -> Trainersmateriaal / Ballenmanden & trolleys; nieuw 0, verplaatst 7, niet op te halen 0
   + Tennisballenmanden Yonex (yonex-tennisballensets): 4 artikelen -> Trainersmateriaal / Ballenmanden & trolleys; nieuw 0, verplaatst 3, niet op te halen 0
   + Ballenbuizen met 3 tennisballen (kokers-met-3-tennisballen): 55 artikelen -> Trainersmateriaal / Ballenopvang & ophalers; nieuw 0, verplaatst 55, niet op te halen 0
@@ -5759,32 +5699,12 @@ zweetvest-babolat-exercise-met-capuchon-1
   + Wilson-tennisovergrips (tennisgrips-wilson): 31 artikelen -> Accessoires / Overgrips; nieuw 0, verplaatst 0, niet op te halen 0
 
 === INDELING ACCESSOIRES (subcategorie | titel | labels) ===
-Basisgrips | Babolat Aero Junior 26 2026 Racket (240 Gr) | 140518, 2026BABOLATRAQ, Article retournable
-Basisgrips | Babolat Boost Aero 2026 Racket (260 Gr) | 121266, 2026BABOLATRAQ, Article retournable
-Basisgrips | Babolat Boost Aero Pink Racket (260 Gr) | 121253, 2025BABOLATRAQ, Article retournable
-Basisgrips | Babolat Evo Aero Gen2 Pink Racket (275 Gr) | 101563, 2026BABOLATRAQ, Article retournable
 Basisgrips | Babolat Evo Aero Lite Gen2 Roze Racket (260 Gr) (Gesnaard) | 102565, 2026BABOLATRAQ, Article retournable
 Basisgrips | Babolat Evo Aero Lite Pink Racket (260 Gr) (Gesnared) | 102508, 2025RAQFDS, Article retournable
 Basisgrips | Babolat Evo Aero Lite Racket (260 Gr) (Gesnared) | 102507, 2025RAQFDS, Article retournable
 Basisgrips | Babolat Evo Aero Pink Racket (275 Gr) (Gesnared) | 102506, 2025RAQFDS, Article retournable
-Basisgrips | Babolat Evo Aero Racket (275 Gr) | 101505, 2025RAQFDS, Article retournable
-Basisgrips | Babolat Junior 25 Wimbledon racket | 140529-00, 2025BABOLATRAQ, Article retournable
-Basisgrips | Babolat Junior Carlitos 25 racket | 140524, 2026BABOLATRAQ, Article retournable
-Basisgrips | Babolat Junior Carlitos 26 racket | 140525, 2026BABOLATRAQ, Article retournable
-Basisgrips | Babolat Pure Aero 98 Gen9 Racket (305 Gr) | 101567, 2026BABOLATRAQ, Article retournable
-Basisgrips | Babolat Pure Aero Gen9 Racket (300 Gr) | 101569, 2026BABOLATRAQ, Article retournable
-Basisgrips | Babolat Pure Aero Junior 25 Gen9 racket (235 Gr) | 140538, 2026BABOLATRAQ, Article retournable
-Basisgrips | Babolat Pure Aero Junior 25 Racket (235 Gr) | 140468, 2025BABOLATRAQ, Article retournable
-Basisgrips | Babolat Pure Aero Junior 26 2026 Racket (250 Gr) | 140520, 2026BABOLATRAQ, Article retournable
-Basisgrips | Babolat Pure Aero Lite Racket (270 Gr) | 101491, 2025BABOLATRAQ, Article retournable
 Basisgrips | Babolat Pure Aero Racket (300 Gr) (Gesnared) | 102479, 2025BABOLATRAQ, Article retournable
-Basisgrips | Babolat Pure Aero Racket + (300 Gr) | 101485, 2025BABOLATRAQ, Article retournable
-Basisgrips | Babolat Pure Aero Rafa Origin Racket (317 Gr) | 101509, 2025BABOLATRAQ, Article retournable
-Basisgrips | Babolat Pure Aero Rafa racket (290 Gr) | 101512, 2025BABOLATRAQ, Article retournable
 Basisgrips | Babolat Pure Aero Super Lite Gen9 Racket (255 Gr) (Gesnared) | 102573, 2026BABOLATRAQ, Article retournable
-Basisgrips | Babolat Pure Aero Super Lite Gen9 Racket (255 Gr) | 101573, 2026BABOLATRAQ, Article retournable
-Basisgrips | Babolat Pure Aero Team Gen9 Racket (285 Gr) | 101571, 2026BABOLATRAQ, Article retournable
-Basisgrips | Babolat Pure Aero+ Gen9 Racket (300 Gr) | 101570, 2026BABOLATRAQ, Article retournable
 Basisgrips | Brossligne Line Sweeper met Steel | 2026MATERIELCLUB, 41081/40091, Article retournable
 Basisgrips | Brossligne | 150090, 2026MATERIELCLUB, Article retournable
 Basisgrips | Complete Korte Set Speziala Plastic Lijnen | 2026MATERIELCLUB, 40365/403760, Article retournable
@@ -5792,70 +5712,24 @@ Basisgrips | Kit Anker Speziala | 2026MATERIELCLUB, 403760, Article retournable
 Basisgrips | Lijnhamer | 2026MATERIELCLUB, 40380, Article retournable
 Basisgrips | Lijnveger Houten Steel | 2026MATERIELCLUB, 41100/40091, Article retournable
 Basisgrips | Racket  Babolat Evo Aero Gen2 Pink (275 Gr) (Gesnared) | 102563, 2026BABOLATRAQ, Article retournable
-Basisgrips | Racket Babolat Aero Junior 25 2026 (225 Gr) | 140517, 2026BABOLATRAQ, Article retournable
-Basisgrips | Racket Babolat Boost Aero Pink 2026 (260 Gr) | 121267, 2026BABOLATRAQ, Article retournable
-Basisgrips | Racket Babolat Evo Aero Lite (260 Gr) | 101507, 2025RAQFDS, Article retournable
 Basisgrips | Racket Babolat Evo Aero Lite Gen2 (260 Gr) (Gesnared) | 102564, 2026BABOLATRAQ, Article retournable
-Basisgrips | Racket Babolat Evo Aero Lite Gen2 (260 Gr) | 101564, 2026BABOLATRAQ, Article retournable
-Basisgrips | Racket Babolat Evo Aero Lite Gen2 Pink (260 Gr) | 101565, 2026BABOLATRAQ, Article retournable
-Basisgrips | Racket Babolat Pure Aero (300 Gr) | 101479, 2025BABOLATRAQ, Article retournable
 Basisgrips | Racket Babolat Pure Aero Gen9 (300 Gr) (Gesnared) | 102569, 2026BABOLATRAQ, Article retournable
 Basisgrips | Racket Babolat Pure Aero Lite (270 Gr) (Gesnared) | 102491, 2025BABOLATRAQ, Article retournable
 Basisgrips | Racket Babolat Pure Aero Lite Gen9 (270 Gr) (Gesnared) | 102572, 2026BABOLATRAQ, Article retournable
-Basisgrips | Racket Babolat Pure Aero Lite Gen9 (270 Gr) | 101572, 2026BABOLATRAQ, Article retournable
 Basisgrips | Racket Babolat Pure Aero Team (285 Gr) (Gesnared) | 102488, 2025BABOLATRAQ, Article retournable
-Basisgrips | Racket Babolat Pure Aero Team (285 Gr) | 101488, 2025BABOLATRAQ, Article retournable
 Basisgrips | Racket Babolat Pure Aero Team Gen9 (285 Gr) (Gesnord) | 102571, 2026BABOLATRAQ, Article retournable
-Basisgrips | Racket Dunlop Sx 300 (300 Gr) | 10361525, 2026DUNLOPRAQ, Article retournable
-Basisgrips | Racket Dunlop Sx 300 Edition Limitee (300 Gr) | 10374538, 2026DUNLOPRAQ, Article retournable
-Basisgrips | Racket Dunlop Sx 300 Lite (270 Gr) | 10325795, 2025RAQFDS, Article retournable
-Basisgrips | Racket Dunlop Sx 300 Lite (270 Gr) | 10361534, 2026DUNLOPRAQ, Article retournable
-Basisgrips | Racket Dunlop Sx 300 Ls (285 Gr) | 10361530, 2026DUNLOPRAQ, Article retournable
-Basisgrips | Racket Dunlop Sx 300 Tour (305 Gr) | 10325782, 2025RAQFDS, Article retournable
-Basisgrips | Racket Dunlop Sx 300 Tour (305 Gr) | 10361521, 2026DUNLOPRAQ, Article retournable
-Basisgrips | Racket Dunlop Sx Team (260 Gr) | 10325834, 2024RAQFDS, Article retournable
-Basisgrips | Racket Dunlop Sx Team 100 (280 Gr) | 10364305, 2025RAQFDS, Article retournable
-Basisgrips | Racket Dunlop Sx Team 105 (260 Gr) | 10364310, 2026DUNLOPRAQ, Article retournable
 Basisgrips | Racket Head Extreme Elite (260 Gr) (Gesnared) | 2026HEADRAQ, 231144S, Article retournable
-Basisgrips | Racket Head Extreme Elite (260 Gr) | 2026HEADRAQ, 231144, Article retournable
 Basisgrips | Racket Head Extreme Elite 2026 (260 Gr) (Snaar) | 2026HEADRAQ, 233356S, Article retournable
-Basisgrips | Racket Head Extreme Junior (2026) | 2026HEADRAQ, 233366, Article retournable
-Basisgrips | Racket Head Extreme Junior 25 (2026) | 2026HEADRAQ, 230756, Article retournable
-Basisgrips | Racket Head Extreme Junior 25 | 2026HEADRAQ, 231414-00, Article retournable
-Basisgrips | Racket Head Extreme Junior 26 (2026) | 2026HEADRAQ, 230746, Article retournable
-Basisgrips | Racket Head Extreme Junior 26 | 2026HEADRAQ, 231404-0, Article retournable
-Basisgrips | Racket Head Extreme Junior | 2026HEADRAQ, 231154-0, Article retournable
 Basisgrips | Racket Head Extreme MP (300 Gr) (Gesnared) | 2026HEADRAQ, 231114S, Article retournable
-Basisgrips | Racket Head Extreme MP (300 Gr) | 2026HEADRAQ, 231114, Article retournable
 Basisgrips | Racket Head Extreme MP 2026 (300 Gr) (Gesnared) | 2026HEADRAQ, 233316S, Article retournable
-Basisgrips | Racket Head Extreme MP 2026 (300 Gr) | 2026HEADRAQ, 233316, Article retournable
 Basisgrips | Racket Head Extreme MP L (280 Gr) (Gesnared) | 2026HEADRAQ, 231124S, Article retournable
 Basisgrips | Racket Head Extreme MP L 2026 (280 Gr) (Gesnared) | 2026HEADRAQ, 233326S, Article retournable
-Basisgrips | Racket Head Extreme MP L 2026 (280 Gr) | 2026HEADRAQ, 233326, Article retournable
-Basisgrips | Racket Head Extreme MP Lite (280 Gr) | 2026RAQFDS, 231124, Article retournable
-Basisgrips | Racket Head Extreme MP Ul (260 Gr) | 2026HEADRAQ, 233336, Article retournable
-Basisgrips | Racket Head Extreme MP Xl 2026 (300 Gr) | 2026HEADRAQ, 233376, Article retournable
-Basisgrips | Racket Head Extreme Pro (305 Gr) | 2026RAQFDS, 231104, Article retournable
-Basisgrips | Racket Head Extreme Pro 2026 (305 Gr) | 2026HEADRAQ, 233306, Article retournable
 Basisgrips | Racket Head Extreme Team (265 Gr) (Snaar) | 2026HEADRAQ, 231134S, Article retournable
-Basisgrips | Racket Head Extreme Team (265 Gr) | 2026HEADRAQ, 231134, Article retournable
 Basisgrips | Racket Head Extreme Team 2026 (265 Gr) (Snaar) | 2026HEADRAQ, 233346S, Article retournable
-Basisgrips | Racket Head Extreme Team 2026 (265 Gr) | 2026HEADRAQ, 233346, Article retournable
-Basisgrips | Racket Head Graphene 360+ Extreme Elite (255 Gr) | 2025RAQFDS, 236503, Article retournable
-Basisgrips | Racket Wilson Defyer 100 V1 (300 Gr) | 2026WILSONRAQ, Article retournable, Exclusion temporaire
-Basisgrips | Racket Wilson Defyer 100L V1 (285 Gr) | 2026WILSONRAQ, Article retournable, Exclusion temporaire
-Basisgrips | Racket Wilson Defyer 100Ul V1 (265 Gr) | 2026WILSONRAQ, Article retournable, Exclusion temporaire
-Basisgrips | Racket Yonex Vcore 100 (300 Gr) | 06VC100YX-587, 2022YONEXRAQ, Article retournable
-Basisgrips | Racket Yonex Vcore 100 Ruby Red (300 Gr) | 08VC100-338, 2026YONEXRAQ, Article retournable
-Basisgrips | Racket Yonex Vcore 100L Ruby Red (280 Gr) | 08VC100L-338, 2026YONEXRAQ, Article retournable
-Basisgrips | Racket Yonex Vcore 100L Sand (280 Gr) | 07VC100LYX-194T, 2025YONEXRAQ, Article retournable
-Basisgrips | Racket Yonex Vcore 98L (285 Gr) | 06VC98LYX, 2022YONEXRAQ, Article retournable
 Basisgrips | Racket Yonex Vcore Alpha L Ruby Red (260 Gr) (Gesnared) | 08VCAPL, 2026YONEXRAQ, Article retournable
 Basisgrips | Racket Yonex Vcore Alpha Ruby Red (275 Gr) (Gesnared) | 08VCAP, 2026YONEXRAQ, Article retournable
 Basisgrips | Racket Yonex Vcore Alpha Sl Ruby Red (245 Gr) (Snaar) | 08VCAPSL, 2026YONEXRAQ, Article retournable
-Basisgrips | Raquette Yonex Vcore 98 (305 Gr) | 07VC98YX, 2024RAQFDS, Article retournable
 Basisgrips | SNAAR GOSEN EGGPOWER (12,20 METER) | 2022GOSEN, Cordages de tennis, Tennis
-Basisgrips | Set van 2 Babolat Pure Aero 98 Gen9 Rackets (305 Gr) | 101568, 2026BABOLATRAQ, Article retournable
 Basisgrips | Set van 2 Kunststof Achterlijn 11 M X 4 Cm | 2026MATERIELCLUB, 403740, Article retournable
 Basisgrips | Set van 2 Service lijnen van 8,50 M | 2026MATERIELCLUB, 40374, Article retournable
 Basisgrips | Snaar Babolat Rpm Blast (12 Meter) | 2026BABOLATCORD, 241101-105-120, 241101105
@@ -6102,45 +5976,59 @@ Basisgrips | Spoel Yonex Polytour Rev (200 Meter) | 102-PTR1202YX-039, 2026YONEX
 Basisgrips | Spoel Yonex Polytour Rev (200 Meter) | 103-PTR120-2YX-160, 2026YONEXCORD, Article retournable
 Basisgrips | Spoel Yonex Polytour Spin (200 Meter) | 102-PTGSPN-2YX-007, 2026YONEXCORD, Article retournable
 Basisgrips | Spoel Yonex Polytour Spin (200 Meter) | 102-PTGSPN-2YX-007, 2026YONEXCORD, Article retournable
-Basisgrips | Yonex Vcore 95 racket (310 gr) | 06VC95YX, 2022YONEXRAQ, Article retournable
-Basisgrips | Yonex Vcore 98 Ruby Red Racket (305 Gr) | 08VC98-338, 2026YONEXRAQ, Article retournable
-Basisgrips | Yonex Vcore 98 Sand Racket (305 Gr) | 07VC98YX-194T, 2025YONEXRAQ, Article retournable
-Basisgrips | Yonex Vcore 98L Ruby Red Racket (285 Gr) | 08VC98L-338, 2026YONEXRAQ, Article retournable
 Overgrips | Aanbrengen van de Overgrip | Accessoires, Article non retournable, Cordeurs
 Overgrips | Aanbrengen van de Overgrip | Accessoires, Article non retournable, Cordeurs
 Overgrips | Babolat Handvatvergroter 5 Meter | 2026BABOLATACCESS, 900046, Accessoires de tennis
 Overgrips | Babolat Handvatvergroter | 2026BABOLATACCESS, 900095, Accessoires de tennis
 Overgrips | Cadeaukaart | Cartes cadeaux, Exclusion permanente
-Overgrips | Hoezen (Per Twee) voor Head Racket - Tk82 | 2024HEADACCESS, 288435, Accessoires de tennis
 Overgrips | Lorow Siz-Up Handvatvergroter | 1A001001, 2026LOROW, Accessoires de tennis
+Overig | (Frans Alleen) Het Wilson Sportschrift Cm1-Cm2 | 2026WILSONACCESS, Accessoires de tennis, Article retournable
 Overig | Iconisch boek Roland Garros | 2026AMPHORA, Accessoires de tennis, Article retournable
 Overig | Iconische Federer Boek | 2026AMPHORA, Accessoires de tennis, Article retournable
 Overig | Magnet Handdoek Speler Roland Garros | 2026ROLANDGARROS, 26FRGS602JOE, Accessoires
+Overig | Markeerstift Babolat (Babol Color) | 2026BABOLATACCESS, 710010-710226-101, 710010-710226-105
+Overig | Markeerstift Babolat (Babol Color) | 2026BABOLATACCESS, 710010-710226-101, Accessoires de tennis
+Overig | Markeerstift Head Rood | 2026HEADACCESS, 288777-RED, Accessoires de tennis
+Overig | Markeerstift Head | 2026HEADACCESS, 288777-BK, 288777-WH
+Overig | Markeerstift Head | 2026HEADACCESS, 288777-BK, Accessoires de tennis
 Overig | Markeerstift Tecnifibre | 2026TECNIFIBREACCESS, 54MAR00020, 54MARQBLAN
 Overig | Markeerstift Tecnifibre | 2026TECNIFIBREACCESS, 54MAR00020, Accessoires de tennis
 Overig | Mok Roland Garros | 2026ROLANDGARROS, 203RGS501COB, 203RGS501LOG
 Overig | Mok Roland Garros | 2026ROLANDGARROS, 203RGS501COB, 206RGS501ITS
 Overig | Mok Roland Garros | 2026ROLANDGARROS, 203RGS501COB, Accessoires
 Overig | Sjabloon Dunlop | 2022DUNLOPACCESS, 621141, Accessoires de tennis
+Overig | Sjabloon Head | 2026HEADACCESS, 286008, Accessoires de tennis
 Overig | Sjabloon Polystar | 2026POLYSTARCORD, Accessoires de tennis, Article retournable
 Overig | Sjabloon Prince Hydrogen | 2026PRINCEACCESS, 7H818000, Accessoires de tennis
 Overig | Sjabloon Prince | 2026PRINCEACCESS, 7H817000, Accessoires de tennis
 Overig | Sjabloon Prince/Smiley | 2026PRINCEACCESS, 7H818001, Accessoires de tennis
+Overig | Sjabloon Tecnifibre (New Logo) | 2026TECNIFIBREACCESS, 54POCHTF20, Accessoires de tennis
+Overig | Sjabloon Wilson Tennis | 2026WILSONACCESS, Accessoires de tennis, Article retournable
 Overig | String Glide Wilson | 2026WILSONACCESS, Accessoires, Accessoires de tennis
 Overig | Unique Tourna Cross | 2026TOURNAACCESS, Accessoires, Accessoires de tennis
+Tape & loodband | 8 Pro Kennex Loodstrips | 2026PROKENNEXACCESS, Accessoires de tennis, Article retournable
+Tape & loodband | Babolat Suptape Tennis Beschermband | 2026BABOLATACCESS, 710227-105, Accessoires de tennis
+Tape & loodband | Balancer Tape 3 Babolat | 2026BABOLATACCESS, 710015-710228-105, Accessoires de tennis
 Tape & loodband | Bande Plombee Tecnifibre Atp | 2026TECNIFIBREACCESS, 54ATPBALAN, Accessoires de tennis
 Tape & loodband | Bande Plombee Tecnifibre Custom Tape 2026 | 2026TECNIFIBREACCESS, 54CUSTOMTP, Accessoires de tennis
 Tape & loodband | Beschermband Black Crown Adamatium Rood | 10031803, 2026BLACKCROWN, Accessoires
+Tape & loodband | Beschermband Pro Kennex Tennis 5 Meter | 2026PROKENNEXACCESS, Accessoires, Accessoires de tennis
+Tape & loodband | Beschermband Tennis Tennispro | 2026TENNISPROACCESS, 507-BK, 507-WH
+Tape & loodband | Beschermband Tennis Tennispro | 2026TENNISPROACCESS, 507-BK, Accessoires de tennis
 Tape & loodband | Beschermband West Gut Tennis (5 Meter) | 2026PROKENNEXACCESS, Accessoires de tennis, ADP13N
 Tape & loodband | Beschermingsband Black Crown Adamatium Zwart | 10037805, 2026BLACKCROWN, Accessoires
+Tape & loodband | Beschermingsband Tecnifibre Tennis Atp | 2026TECNIFIBREACCESS, 54ATPPROTE, Accessoires de tennis
 Tape & loodband | Beschermstrips Tecnifibre Protect Tape 2026 | 2026TECNIFIBREACCESS, 54PROTEC26, Accessoires de tennis
 Tape & loodband | Gamma Loodrol (0,635 Cm X 33 Meter) | 2026GAMMA, Accessoires de tennis, ART521-0001
 Tape & loodband | Gamma Loodrol (1,27 Cm X 33 Meter) | 2026GAMMA, Accessoires de tennis, ART521-0002
 Tape & loodband | Head Protection Tape Beschermingsband | 2023HEADACCESS, 285018-WH, Accessoires de tennis
+Tape & loodband | Head Tennis Beschermingstape | 2026HEADACCESS, 285018-BK, Accessoires de tennis
 Tape & loodband | Loodband Gamma 91 Cm X 12Mm | 2026GAMMA, Accessoires de tennis, ART237-0002/ALTI10
 Tape & loodband | Loodrol Tourna 12,6 mm x 33 m | 2026TOURNAACCESS, Accessoires de tennis, Article retournable
 Tape & loodband | Loodrol Tourna 6,3 Mm X 33 M | 2026TOURNAACCESS, Accessoires de tennis, Article retournable
+Tape & loodband | Plomb Wilson Tungsten Tuning Tape | 2026WILSONACCESS, Accessoires de tennis, Article retournable
 Tape & loodband | Wilson Lead Tape loodband | 2026WILSONACCESS, Accessoires de tennis, Article retournable
+Tape & loodband | Wilson Tennis Beschermingsband | 2026WILSONACCESS, Accessoires, Accessoires de tennis
 Trillingsdempers | 2 Trillingsdempers Dunlop Flying | 10369765, 10369766, 2026DUNLOPACCESS
 Trillingsdempers | 2 Trillingsdempers Dunlop Flying | 10369765, 2026DUNLOPACCESS, Accessoires de tennis
 Trillingsdempers | 2 Trillingsdempers Prince/Smiley | 2026PRINCEACCESS, 7H161080-OR, Accessoires de tennis
@@ -6248,10 +6136,7 @@ Trillingsdempers | Trillingsdempers X2 Yonex Stopper 5 | 127AV2NOIR, 2026YONEXAC
 Tubings & uiteinden | Babolat Eindstuk 1 Stuk | 27BABOLATTENJONC, 900119, Accessoires de tennis
 Tubings & uiteinden | Babolat Evo 1 Piece uiteinde | 2026BABOLATJONC, 900253, Accessoires de tennis
 Tubings & uiteinden | Babolat uiteinden 2 stuks | 27BABOLATTENJONC, 900181, Accessoires de tennis
-Tubings & uiteinden | Beschermhoezen (Per Twee) voor Head Racket - T82S | 2026HEADJONCS, 288400T82S, Accessoires de tennis
-Tubings & uiteinden | Eindkap voor Head Racket Bc01/Tk219Hr Prestige 2021/Extreme/Speed/Boom :2022/Gravity/Radical:2023 | 2026HEADJONCS, 285332, Accessoires de tennis
 Tubings & uiteinden | Eindstuk voor Head Graphene 360 Tk219Hr Racket | 2026HEADJONCS, 285907, Accessoires de tennis
-Tubings & uiteinden | Tip voor Head Racket | 2026HEADJONCS, 285204, Accessoires de tennis
 Tubings & uiteinden | Wilson Zwart Eindstuk (Alleen Pro Staff) | 2026WILSONACCESS, Accessoires de tennis, Article retournable
 Tubings & uiteinden | Wilson uiteinde (Behalve Pro Staff & Triad) | 2026WILSONACCESS, Accessoires de tennis, Article retournable
 Tubings & uiteinden | Wilson uiteinde (Type Blade V8/ Clash V2/ Ultra V4/ Pro Staff V14) | 2026WILSONACCESS, Accessoires de tennis, Article retournable
