@@ -1,5 +1,6 @@
 import { json } from "../_helpers.js";
 import { laadPrijsregels } from "../_prijs.js";
+import { behandelRetour, retourenVoorBeheer } from "../_retour.js";
 import { SLEUTEL_PUNTEN, laadPuntenInst, schoonPuntenInst, laadGrootboek, bewaarGrootboek, saldo, historiek } from "../_punten.js";
 import { SLEUTEL_PARTNERINST, laadAanvragen, bewaarAanvragen, beoordeel, laadPartnerInst, keurGoed } from "../_partner.js";
 import { beheerderSessie, laadArtikelAanpassingen, laadGroepen, schoonPrijsregels, schoonArtikelen, schoonGroepen, SLEUTEL_PRIJS, SLEUTEL_ARTIKELEN, SLEUTEL_GROEPEN } from "../_beheer.js";
@@ -25,7 +26,7 @@ export async function onRequestGet({ request, env }) {
   if (!b.ingelogd) return json({ fout: "Meld je aan.", aanmelden: true }, 401);
   if (!b.mag) return json({ fout: "Dit e-mailadres heeft geen toegang tot het beheer.", email: b.email }, 403);
   const origin = new URL(request.url).origin;
-  return json({ email: b.email, prijsregels: await laadPrijsregels(env, origin), artikelen: await laadArtikelAanpassingen(env), groepen: await laadGroepen(env), aanvragen: (await laadAanvragen(env)).map(metVoorstel), partnerinst: await laadPartnerInst(env), punten: await laadPuntenInst(env) });
+  return json({ email: b.email, prijsregels: await laadPrijsregels(env, origin), artikelen: await laadArtikelAanpassingen(env), groepen: await laadGroepen(env), aanvragen: (await laadAanvragen(env)).map(metVoorstel), partnerinst: await laadPartnerInst(env), punten: await laadPuntenInst(env), retouren: await retourenVoorBeheer(env) });
 }
 
 export async function onRequestPost({ request, env }) {
@@ -34,6 +35,7 @@ export async function onRequestPost({ request, env }) {
     if (!b.mag) return json({ fout: "Geen toegang." }, 403);
     const body = await request.json();
     if (body.partnerinst) await env.ORDERS.put(SLEUTEL_PARTNERINST, JSON.stringify({ automatisch: !!body.partnerinst.automatisch }));
+    if (body.retour) { const r = await behandelRetour(env, request, body.retour); if (r.fout) return json(r, 400); return json({ ok: true, retouren: await retourenVoorBeheer(env) }); }
     if (body.punten) await env.ORDERS.put(SLEUTEL_PUNTEN, JSON.stringify(schoonPuntenInst(body.punten)));
     if (body.puntenklant) {          // saldo van één klant bekijken of aanpassen
       const q = body.puntenklant, email = String(q.email || "").trim().toLowerCase();

@@ -61,7 +61,7 @@ export async function stuurMail(env, naar, onderwerp, tekst, htmlOpmaak) {
 export function bestelTekst(o, metKlant = true) {
   const l = o.regels.map((r) => `${r.aantal} x ${r.titel}${r.variant ? " (" + r.variant + ")" : ""}\n   Ref/SKU: ${r.sku || "-"}   ${euroTekst(r.stuk_cent)} p/st excl. BTW\n   ${r.url}`).join("\n");
   const k = o.klant;
-  return `Bestelling ${o.ref}\n\n${l}\n\nSubtotaal excl. BTW: ${euroTekst(o.subtotaal_cent)}\n${o.puntenkorting_cent ? `Puntenkorting (${o.punten_gebruikt} spaarpunten): -${euroTekst(o.puntenkorting_cent)}\n` : ""}Verzending excl. BTW: ${euroTekst(o.verzending_cent)}\n${o.btw && o.btw.verlegd ? "BTW verlegd (0%)" : "BTW" + (o.btw ? " " + o.btw.percent + "%" : "")}: ${euroTekst(o.btw_cent)}\nTotaal incl. BTW: ${euroTekst(o.totaal_cent)}\n\n` +
+  return `Bestelling ${o.ref}\n\n${l}\n\nSubtotaal excl. BTW: ${euroTekst(o.subtotaal_cent)}\n${o.puntenkorting_cent ? `Puntenkorting (${o.punten_gebruikt} spaarpunten): -${euroTekst(o.puntenkorting_cent)}\n` : ""}Verzending excl. BTW: ${euroTekst(o.verzending_cent)}\n${o.btw && o.btw.verlegd ? "BTW verlegd (0%)" : "BTW" + (o.btw ? " " + o.btw.percent + "%" : "")}: ${euroTekst(o.btw_cent)}\nTotaal incl. BTW: ${euroTekst(o.totaal_cent)}\n${o.tegoed_cent ? `Tegoed: -${euroTekst(o.tegoed_cent)}\nBetaald: ${euroTekst(o.te_betalen_cent)}\n` : ""}\n` +
     (metKlant ? `KLANT\n${k.bedrijf ? k.bedrijf + "\n" : ""}${k.naam}\n${k.btwnr ? "BTW-nummer: " + k.btwnr + "\n" : ""}${k.email}${k.telefoon ? " / " + k.telefoon : ""}\n\nLEVERADRES\n${k.straat}\n${k.postcode} ${k.gemeente}\n${k.land}\n${k.opmerking ? "\nOpmerking: " + k.opmerking : ""}` : "");
 }
 

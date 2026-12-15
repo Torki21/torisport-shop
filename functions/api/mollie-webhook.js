@@ -1,6 +1,7 @@
 import { bestelTekst, stuurMail, senderAbonnee, senderGroep, euroTekst } from "../_helpers.js";
 import { INSTELLINGEN } from "../_instellingen.js";
 import { hex } from "../_auth.js";
+import { laadTegoed, bewaarTegoed } from "../_tegoed.js";
 import { laadPuntenInst, laadGrootboek, bewaarGrootboek } from "../_punten.js";
 import { juridischBlok, juridischTekst, mailHtml, para, blok, knop, bestelTabel, adresHtml, esc } from "../_mail.js";
 
@@ -26,6 +27,7 @@ export async function onRequestPost({ request, env }) {
       const methode = METHODES[betaling.method] || betaling.method || "onbekend";
       o.betaald = true; o.betaalmethode = methode; o.mollie_id = id;
       o.bevestig_token = hex(24);          // geheime code in de knop van de mail aan jou
+      try { if (o.tegoed_cent > 0) { const t = await laadTegoed(env, k.email); for (const x of t.entries) if (x.type === "gebruik" && x.ref === ref) x.status = "definitief"; await bewaarTegoed(env, k.email, t); } } catch (e) {}
       // spaarpunten: toekennen (pas bruikbaar na de wachttijd) en gereserveerde punten definitief maken
       try {
         const gb = await laadGrootboek(env, k.email), inst = await laadPuntenInst(env), nu = Date.now();
@@ -59,6 +61,7 @@ export async function onRequestPost({ request, env }) {
           blok("Leveradres", adresHtml(k)) +
           (o.factuuradres ? blok("Factuuradres (anders dan leveradres)", `${o.factuuradres.naam ? esc(o.factuuradres.naam) + "<br>" : ""}${esc(o.factuuradres.straat)}<br>${esc(o.factuuradres.postcode)} ${esc(o.factuuradres.gemeente)}<br>${esc(o.factuuradres.land)}`) : "") +
           blok("BTW", btwTekst) +
+          (o.tegoed_cent > 0 ? blok("Tegoed", para("De klant gebruikte " + euroTekst(o.tegoed_cent) + " tegoed (uit een retour). Betaald via Mollie: " + euroTekst(o.te_betalen_cent) + ". Verwerk het tegoed in ISCA.")) : "") +
           (o.punten_gebruikt > 0 ? blok("Spaarpunten", para("De klant wisselde " + o.punten_gebruikt + " punten in: " + euroTekst(o.puntenkorting_cent) + " korting excl. BTW. Verwerk deze korting in ISCA.")) : "") +
           blok("Betaling", `Methode: <strong>${esc(methode)}</strong><br>Mollie-referentie: ${esc(id)}`) +
           (k.opmerking ? blok("Opmerking van de klant", esc(k.opmerking).replace(/\n/g, "<br>")) : "") +
@@ -86,7 +89,8 @@ export async function onRequestPost({ request, env }) {
       await senderAbonnee(env, k.email, k.naam, [env.SENDER_GROEP_KLANTEN]);
       await senderGroep(env, env.SENDER_GROEP_BESTELD, k.email);
     } else {
-      if (o.punten_gebruikt > 0 && ["failed", "canceled", "expired"].includes(betaling.status) && !o.betaald) {   // gereserveerde punten terug vrijgeven
+      if ((o.punten_gebruikt > 0 || o.tegoed_cent > 0) && ["failed", "canceled", "expired"].includes(betaling.status) && !o.betaald) {   // gereserveerde punten terug vrijgeven
+        try { const t = await laadTegoed(env, o.klant.email); t.entries = t.entries.filter((x) => !(x.type === "gebruik" && x.ref === ref)); await bewaarTegoed(env, o.klant.email, t); } catch (e) {}
         try { const gb = await laadGrootboek(env, o.klant.email); gb.entries = gb.entries.filter((x) => !(x.type === "inwissel" && x.ref === ref)); await bewaarGrootboek(env, o.klant.email, gb); } catch (e) {}
       }
       await env.ORDERS.put(ref, JSON.stringify(o), { expirationTtl: 60 * 60 * 24 * 90 });

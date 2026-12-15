@@ -36,3 +36,10 @@ export function afgeleid(b = BEDRIJF) {
     kbo: "BTW " + b.btwnummer + " · Ondernemingsnummer " + b.ondernemingsnummer
   };
 }
+
+// Retouren
+export const RETOUR = {
+  dagen: 30,            // aantal dagen na de bestelling waarbinnen een consument online een retour kan aanvragen (14 dagen bedenktijd na ontvangst + transport)
+  labelUrl: "",         // optioneel: link naar je retourportaal of retourlabel-dienst (bv. Sendcloud). Klanten krijgen die link in de mail nadat je de retour goedkeurt.
+  adres: ""             // retouradres als dat anders is dan het bedrijfsadres (leeg = bedrijfsadres)
+};

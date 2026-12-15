@@ -59,7 +59,7 @@ export function bestelTabel(o, euroTekst, metSku = false) {
     `<tr><td colspan="3" style="height:8px;line-height:8px;font-size:0">&nbsp;</td></tr>` +
     tot("Subtotaal excl. BTW", euroTekst(o.subtotaal_cent)) + (o.puntenkorting_cent ? tot("Puntenkorting (" + o.punten_gebruikt + " spaarpunten)", "-" + euroTekst(o.puntenkorting_cent)) : "") + tot("Verzending excl. BTW", euroTekst(o.verzending_cent)) +
     tot(o.btw && o.btw.verlegd ? "BTW verlegd (0%)" : "BTW" + (o.btw ? " " + o.btw.percent + "%" : ""), euroTekst(o.btw_cent)) +
-    tot("Totaal incl. BTW", euroTekst(o.totaal_cent), true) + `</table>` +
+    tot("Totaal incl. BTW", euroTekst(o.totaal_cent), true) + (o.tegoed_cent ? tot("Tegoed", "-" + euroTekst(o.tegoed_cent)) + tot("Betaald", euroTekst(o.te_betalen_cent), true) : "") + `</table>` +
     (o.btw && o.btw.verlegd ? `<p style="margin:10px 0 0;font:12px/1.5 ${FONT};color:${GRIJS}">${esc(o.btw.nota)}</p>` : "");
 }
 

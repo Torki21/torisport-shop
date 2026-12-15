@@ -5,6 +5,7 @@ import { sessie, klantOphalen, klantBewaren } from "../_auth.js";
 import { groepenVanKlant } from "../_beheer.js";
 import { bepaalBtw } from "../_btw.js";
 import { verversLive } from "../_live.js";
+import { laadTegoed, bewaarTegoed, tegoedSaldo } from "../_tegoed.js";
 import { laadPuntenInst, laadGrootboek, bewaarGrootboek, saldo, inwisselMax, spaarPunten } from "../_punten.js";
 
 // Rekent de mand uit, met eventuele puntenkorting, en bepaalt hoeveel punten er gespaard worden.
@@ -17,6 +18,12 @@ async function berekenMetPunten(env, regels, prods, btwPercent, email, groepen, 
   const mand = gebruikt.cent ? rekenMand(regels, prods, btwPercent, gebruikt.cent) : m0;
   const spaar = email && inst.actief ? spaarPunten(inst, mand.regels, groepen, gebruikt.cent) : 0;
   return { mand, inst, max, gebruikt, spaar };
+}
+
+async function tegoedVoor(env, email, totaalCent) {
+  if (!email) return { saldo: 0, gebruikt: 0 };
+  const saldo0 = tegoedSaldo(await laadTegoed(env, email));
+  return { saldo: saldo0, gebruikt: Math.max(0, Math.min(saldo0, totaalCent - 100)) };   // minstens 1 euro blijft via Mollie te betalen
 }
 
 const nodig = ["naam", "email", "straat", "postcode", "gemeente"];
@@ -32,7 +39,8 @@ export async function onRequestPost({ request, env }) {
       const g0 = s0 ? await groepenVanKlant(env, s0.email) : [];
       const pb = await berekenMetPunten(env, body.regels, prods0, b0.percent, s0 ? s0.email : "", g0, !!body.punten);
       const m = pb.mand;
-      return json({ subtotaal_cent: m.subtotaal_cent, puntenkorting_cent: m.puntenkorting_cent, punten_gebruikt: pb.gebruikt.punten, punten_max: pb.max.punten, punten_max_cent: pb.max.cent, spaar_punten: pb.spaar, verzending_cent: m.verzending_cent, btw_cent: m.btw_cent, totaal_cent: m.totaal_cent,
+      const tg0 = await tegoedVoor(env, s0 ? s0.email : "", m.totaal_cent);
+      return json({ subtotaal_cent: m.subtotaal_cent, puntenkorting_cent: m.puntenkorting_cent, punten_gebruikt: pb.gebruikt.punten, punten_max: pb.max.punten, punten_max_cent: pb.max.cent, spaar_punten: pb.spaar, verzending_cent: m.verzending_cent, btw_cent: m.btw_cent, totaal_cent: m.totaal_cent, tegoed_cent: tg0.gebruikt, tegoed_saldo_cent: tg0.saldo, te_betalen_cent: m.totaal_cent - tg0.gebruikt,
         btw_percent: b0.percent, btw_verlegd: b0.verlegd, btw_nota: b0.nota });
     }
     if (!env.MOLLIE_API_KEY || !env.ORDERS) return json({ fout: "De winkel is nog niet volledig ingesteld." }, 500);
@@ -51,6 +59,7 @@ export async function onRequestPost({ request, env }) {
     const btw = await bepaalBtw(env, land, klant.btwnr);
     const pb = await berekenMetPunten(env, body.regels, prods, btw.percent, s.email, klantgroepen, !!body.punten);
     const mand = pb.mand;
+    const tg = await tegoedVoor(env, s.email, mand.totaal_cent);
     const ref = nieuweRef();
     // eigen factuuradres (optioneel)
     let factuuradres = null;
@@ -63,7 +72,7 @@ export async function onRequestPost({ request, env }) {
 
     const schoon = (s, n = 200) => String(s || "").trim().slice(0, n);
     const bestelling = {
-      ref, aangemaakt: new Date().toISOString(), betaald: false, ...mand, punten_gebruikt: pb.gebruikt.punten, spaar_punten: pb.spaar, factuuradres, klantgroepen,
+      ref, aangemaakt: new Date().toISOString(), betaald: false, ...mand, punten_gebruikt: pb.gebruikt.punten, spaar_punten: pb.spaar, tegoed_cent: tg.gebruikt, te_betalen_cent: mand.totaal_cent - tg.gebruikt, factuuradres, klantgroepen,
       btw: { percent: btw.percent, verlegd: btw.verlegd, nota: btw.nota, btwnr: btw.btwnr, vies: btw.vies },
       voorwaarden: { akkoord_op: new Date().toISOString(), versie: BEDRIJF.versie, klanttype: klant.klanttype },
       klant: {
@@ -77,7 +86,7 @@ export async function onRequestPost({ request, env }) {
       method: "POST",
       headers: { Authorization: "Bearer " + env.MOLLIE_API_KEY, "Content-Type": "application/json" },
       body: JSON.stringify({
-        amount: { currency: "EUR", value: mollieBedrag(mand.totaal_cent) },
+        amount: { currency: "EUR", value: mollieBedrag(mand.totaal_cent - tg.gebruikt) },
         description: `Torisport bestelling ${ref}`,
         redirectUrl: `${origin}/bedankt.html?ref=${ref}`,
         webhookUrl: `${origin}/api/mollie-webhook`,
@@ -89,6 +98,11 @@ export async function onRequestPost({ request, env }) {
     if (!r.ok || !betaling._links || !betaling._links.checkout) return json({ fout: "De betaling kon niet gestart worden. Probeer later opnieuw." }, 502);
 
     bestelling.mollie_id = betaling.id;
+    if (tg.gebruikt > 0) {
+      const t = await laadTegoed(env, s.email);
+      t.entries.push({ type: "gebruik", status: "gereserveerd", cent: tg.gebruikt, ref, t: Date.now() });
+      await bewaarTegoed(env, s.email, t);
+    }
     if (pb.gebruikt.punten > 0) {     // punten vastzetten tot de betaling gelukt of mislukt is
       const gb = await laadGrootboek(env, s.email);
       gb.entries.push({ id: ref + "-i", type: "inwissel", status: "gereserveerd", punten: pb.gebruikt.punten, ref, t: Date.now() });

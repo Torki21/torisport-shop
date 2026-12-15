@@ -53,7 +53,7 @@ th{background:#f1f4ef;font-size:12.5px} tr.klik{cursor:pointer} tr.klik:hover{ba
   <div id="app" hidden>
     <h1>Beheer van de webshop</h1>
     <p class="sub">Wijzigingen staan meteen live op de site nadat je op Bewaren klikt. Prijzen en voorraad blijven die van tennispro.</p>
-    <div class="tabs" role="tablist"><button role="tab" id="t-kort" aria-selected="true">Kortingen en marge</button><button role="tab" id="t-art" aria-selected="false">Artikelen</button><button role="tab" id="t-grp" aria-selected="false">Klantgroepen</button><button role="tab" id="t-pnt" aria-selected="false">Spaarpunten</button><button role="tab" id="t-aanv" aria-selected="false">Partneraanvragen <span id="aanv-n"></span></button></div>
+    <div class="tabs" role="tablist"><button role="tab" id="t-kort" aria-selected="true">Kortingen en marge</button><button role="tab" id="t-art" aria-selected="false">Artikelen</button><button role="tab" id="t-grp" aria-selected="false">Klantgroepen</button><button role="tab" id="t-ret" aria-selected="false">Retouren <span id="ret-n"></span></button><button role="tab" id="t-pnt" aria-selected="false">Spaarpunten</button><button role="tab" id="t-aanv" aria-selected="false">Partneraanvragen <span id="aanv-n"></span></button></div>
 
     <section id="p-kort">
       <div class="kaart">
@@ -75,6 +75,12 @@ th{background:#f1f4ef;font-size:12.5px} tr.klik{cursor:pointer} tr.klik:hover{ba
       <p class="sub">Maak groepen zoals Clubs of Trainers. Een klant hoort bij een groep via zijn e-mailadres of het domein van zijn adres (bv. tcdorp.be). Daarna maak je bij Kortingen een korting die enkel voor die groep geldt. De klant moet zich aanmelden om zijn prijzen te zien.</p>
       <div id="groepen"></div>
       <p><button class="knop rand" id="g-nieuw" type="button">+ Groep toevoegen</button> <button class="knop donker" id="g-bewaar" type="button">Groepen bewaren</button> <span class="melding" id="g-melding"></span></p>
+    </section>
+
+    <section id="p-ret" hidden>
+      <p class="sub">Retouraanvragen van klanten. Stappen: goedkeuren (de klant krijgt het retouradres), en na ontvangst van het pakket afhandelen: terugbetaling via Mollie of tegoed voor een volgende bestelling. Daarna maak je een creditnota in ISCA. Spaarpunten worden automatisch verrekend.</p>
+      <div id="retouren"></div>
+      <p class="melding" id="r-melding"></p>
     </section>
 
     <section id="p-pnt" hidden>
@@ -158,20 +164,21 @@ function laad() {
     var b = res[0];
     if (b._status === 401) { toonInlog(); return; }
     if (b._status === 403) { toonInlog("Je bent aangemeld als " + (b.email || "") + ", maar dit adres heeft geen toegang tot het beheer. Meld je aan met het beheerdersadres."); return; }
-    inst.prijsregels = b.prijsregels || { marge: 1, kortingen: [] }; inst.artikelen = b.artikelen || {}; inst.groepen = b.groepen || []; inst.aanvragen = b.aanvragen || []; inst.partnerinst = b.partnerinst || {}; inst.punten = b.punten || { regels: [] };
+    inst.prijsregels = b.prijsregels || { marge: 1, kortingen: [] }; inst.artikelen = b.artikelen || {}; inst.groepen = b.groepen || []; inst.aanvragen = b.aanvragen || []; inst.partnerinst = b.partnerinst || {}; inst.punten = b.punten || { regels: [] }; inst.retouren = b.retouren || [];
     if (!inst.prijsregels.kortingen) inst.prijsregels.kortingen = [];
     data = res[1] || [];
     $("wie").textContent = b.email;
     data.forEach(function (p) { if (takken.indexOf(p.categorie) < 0) takken.push(p.categorie); (subs[p.categorie] = subs[p.categorie] || []); if (p.sub && subs[p.categorie].indexOf(p.sub) < 0) subs[p.categorie].push(p.sub); });
     takken.sort();
     takken.forEach(function (t) { var o = el("option", "", t); o.value = t; $("cat").appendChild(o); });
-    toonApp(); tekenKortingen(); tekenLijst(); aanvTeller(); if (location.hash === "#aanvragen") { kiesTab("aanv"); tekenAanvragen(); }
+    toonApp(); tekenKortingen(); tekenLijst(); retTeller(); if (location.hash === "#retouren") { kiesTab("ret"); tekenRetouren(); } aanvTeller(); if (location.hash === "#aanvragen") { kiesTab("aanv"); tekenAanvragen(); }
   }).catch(function () { toonInlog("Het beheer kon niet geladen worden. Probeer opnieuw."); });
 }
 
 // ---------- tabs ----------
-function kiesTab(t) { tab = t; ["kort", "art", "grp", "pnt", "aanv"].forEach(function (x) { $("t-" + x).setAttribute("aria-selected", String(t === x)); $("p-" + x).hidden = t !== x; }); $("balk").hidden = t !== "kort"; melding("", true); if (t === "kort") tekenKortingen(); }
+function kiesTab(t) { tab = t; ["kort", "art", "grp", "pnt", "ret", "aanv"].forEach(function (x) { $("t-" + x).setAttribute("aria-selected", String(t === x)); $("p-" + x).hidden = t !== x; }); $("balk").hidden = t !== "kort"; melding("", true); if (t === "kort") tekenKortingen(); }
 $("t-kort").onclick = function () { kiesTab("kort"); }; $("t-art").onclick = function () { kiesTab("art"); }; $("t-grp").onclick = function () { kiesTab("grp"); tekenGroepen(); };
+$("t-ret").onclick = function () { kiesTab("ret"); tekenRetouren(); };
 $("t-pnt").onclick = function () { kiesTab("pnt"); tekenPunten(); };
 $("t-aanv").onclick = function () { kiesTab("aanv"); tekenAanvragen(); };
 
@@ -291,6 +298,40 @@ function tekenAanvragen() {
     }
     if (a.status === "nieuw" || a.status === "beantwoord") { var af = el("button", "knop rand", "Afwijzen"); af.type = "button"; af.onclick = function () { aanvActie(a, "afwijzen"); }; rij.appendChild(af); }
     var del = el("button", "knop rood", "Verwijderen"); del.type = "button"; del.onclick = function () { aanvActie(a, "verwijderen"); }; rij.appendChild(del);
+    k.appendChild(rij); c.appendChild(k);
+  });
+}
+
+// ---------- retouren ----------
+var RST = { aangevraagd: "Nieuw", goedgekeurd: "Goedgekeurd, wacht op pakket", afgewezen: "Afgewezen", terugbetaald: "Terugbetaald", tegoed: "Tegoed toegekend" };
+function retTeller() { var n = (inst.retouren || []).filter(function (r) { return r.status === "aangevraagd" || r.status === "goedgekeurd"; }).length; $("ret-n").textContent = n ? "(" + n + ")" : ""; }
+function retActie(r, actie, extra) {
+  var m = $("r-melding"); m.textContent = "Bezig…"; m.className = "melding";
+  fetch("/api/beheer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ retour: Object.assign({ id: r.id, actie: actie }, extra || {}) }) }).then(function (x) { return x.json(); }).then(function (j) {
+    if (j.fout) { m.textContent = j.fout; m.className = "melding fout"; return; }
+    inst.retouren = j.retouren || []; m.textContent = "Bewaard."; m.className = "melding ok"; retTeller(); tekenRetouren();
+  }).catch(function () { m.textContent = "Dat is niet gelukt."; m.className = "melding fout"; });
+}
+function tekenRetouren() {
+  var c = $("retouren"); c.innerHTML = "";
+  if (!inst.retouren.length) { c.appendChild(el("p", "zacht", "Er zijn nog geen retouren.")); return; }
+  inst.retouren.forEach(function (r) {
+    var k = el("div", "kaart");
+    var kop = el("p"); kop.appendChild(el("strong", "", r.id + " · bestelling " + r.ref)); k.appendChild(kop);
+    k.appendChild(el("p", "zacht", new Date(r.t).toLocaleDateString("nl-BE") + " · " + r.naam + " (" + r.email + ") · status: " + (RST[r.status] || r.status)));
+    r.items.forEach(function (i) { k.appendChild(el("div", "", i.aantal + "× " + i.titel + (i.variant ? " (" + i.variant + ")" : "") + " · ref " + (i.sku || "-"))); });
+    k.appendChild(el("div", "", "Reden: " + r.reden + (r.opmerking ? " · " + r.opmerking : "")));
+    k.appendChild(el("div", "", "Keuze klant: " + (r.afhandeling === "tegoed" ? "tegoed voor volgende bestelling" : "terugbetaling")));
+    var rij = el("div"); rij.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px";
+    var bed = el("input"); bed.type = "number"; bed.step = "0.01"; bed.style.width = "120px"; bed.setAttribute("aria-label", "Bedrag incl. BTW"); bed.value = ((r.bedrag_cent || r.voorstel_cent) / 100).toFixed(2);
+    if (r.status === "aangevraagd") { var g = el("button", "knop donker", "Goedkeuren (retouradres sturen)"); g.type = "button"; g.onclick = function () { retActie(r, "goedkeuren"); }; rij.appendChild(g); }
+    if (r.status === "aangevraagd" || r.status === "goedgekeurd") {
+      rij.appendChild(el("span", "zacht", "Bedrag incl. BTW (€):")); rij.appendChild(bed);
+      var a = el("button", "knop donker", r.afhandeling === "tegoed" ? "Pakket ontvangen: tegoed toekennen" : "Pakket ontvangen: terugbetalen"); a.type = "button";
+      a.onclick = function () { retActie(r, "afhandelen", { bedrag_cent: Math.round(parseFloat(bed.value) * 100) }); }; rij.appendChild(a);
+      var af = el("button", "knop rand", "Afwijzen"); af.type = "button"; af.onclick = function () { retActie(r, "afwijzen"); }; rij.appendChild(af);
+    } else if (r.bedrag_cent) rij.appendChild(el("span", "", "Afgehandeld: € " + (r.bedrag_cent / 100).toFixed(2)));
+    var del = el("button", "knop rood", "Verwijderen"); del.type = "button"; del.onclick = function () { retActie(r, "verwijderen"); }; rij.appendChild(del);
     k.appendChild(rij); c.appendChild(k);
   });
 }

@@ -142,3 +142,9 @@ Voor het totaal getoond wordt en voor de betaling start, vraagt de shop rechtstr
 - De klant ziet het saldo en de historiek in "Mijn account", ziet bij het afrekenen hoeveel hij spaart en kan punten inwisselen. De puntenkorting staat in de bestelmail aan jou, zodat je ze in ISCA kan verwerken.
 - Punten worden toegekend na betaling en zijn pas bruikbaar na de wachttijd. Mislukt de betaling, dan komen ingewisselde punten terug vrij.
 - Saldo van een klant bekijken of corrigeren (bv. na een retour): beheer, Spaarpunten, onderaan.
+
+## Retouren en tegoed
+- Een aangemelde klant opent **Mijn account, Mijn bestellingen en retour**, kiest een bestelling, vinkt de artikelen (en aantallen) aan, geeft een reden en kiest **terugbetaling** of **tegoed**. Professionele klanten en bestellingen ouder dan 30 dagen (instelbaar in `bedrijf.js`, `RETOUR.dagen`) kunnen dit niet online.
+- Jij krijgt een mail en vindt de aanvraag in het beheer, tab **Retouren**. Stappen: **Goedkeuren** (de klant krijgt het retouradres, en je retourlabel-link als je die invult in `bedrijf.js`, `RETOUR.labelUrl`), en na ontvangst van het pakket **Terugbetalen** of **Tegoed toekennen**. Het bedrag wordt voorgesteld (artikelen incl. BTW, verzending enkel bij een volledige retour, puntenkorting verrekend) en je kan het aanpassen.
+- Terugbetaling gebeurt automatisch via Mollie (zelfde betaalmethode). Tegoed staat in het account van de klant en wordt bij een volgende bestelling automatisch afgetrokken (minstens 1 euro blijft via Mollie te betalen). Je krijgt telkens een herinnering om een creditnota in ISCA te maken.
+- Spaarpunten van de geretourneerde artikelen worden automatisch ingetrokken en ingewisselde punten teruggegeven.

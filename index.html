@@ -173,6 +173,7 @@
   .fjur { margin-top:14px; padding-top:14px; border-top:1px solid rgba(255,255,255,.15); font-size:13px; line-height:1.6; } .fjur p { margin:0 0 6px; } .fjur a { color:inherit; text-decoration:underline; } .fjur .fl a { margin-right:4px; }
   .klanttype { border:1px solid var(--lijn); border-radius:12px; padding:10px 14px; margin:0 0 6px; } .klanttype legend { font-weight:700; font-size:13px; padding:0 6px; } .klanttype label { display:flex; gap:8px; align-items:flex-start; margin:6px 0; font-weight:500; } .klanttype input { width:auto; margin-top:4px; }
   .overzicht { margin:12px 0 6px; padding:12px 14px; background:#f3f7f4; border:1px solid var(--lijn); border-radius:12px; font-size:14px; } .overzicht h4 { margin:0 0 6px; font-size:13px; text-transform:uppercase; letter-spacing:.5px; color:var(--pd); } .overzicht .r { display:flex; justify-content:space-between; gap:12px; padding:3px 0; } .overzicht .r span:first-child { min-width:0; overflow-wrap:anywhere; }
+  .retour-kaart { border:1px solid var(--lijn); border-radius:12px; padding:10px 14px; margin:10px 0; } .retour-rij { display:flex; gap:10px; align-items:center; padding:6px 0; border-bottom:1px solid var(--lijn); } .retour-rij label { margin:0; font-weight:500; flex:1; min-width:0; } .retour-rij input[type=checkbox] { width:auto; flex:none; margin:0; } .retour-rij input[type=number] { width:70px; flex:none; }
   #lm-punten { border:1px solid var(--lijn); border-radius:12px; padding:10px 14px; margin:0 0 12px; background:#f3f7f4; } #lm-punten h4 { margin:0 0 4px; } .pt-saldo { font-weight:800; margin:0 0 4px; color:var(--pd); } .pt-lijst { margin:6px 0 0; padding-left:18px; font-size:13px; color:#33423c; } .pt-blok { background:#f3f7f4; border:1px solid var(--lijn); border-radius:12px; padding:10px 14px; margin:10px 0 0; }
   .verplicht { font-size:13px; font-weight:700; margin:8px 0; }
   .bes { background:#fff; border-top:1px solid var(--lijn); border-bottom:1px solid var(--lijn); }
@@ -481,6 +482,13 @@
     <div class="dm-body" id="dm-body"></div>
   </div>
 </div>
+<div class="modal" id="retourmodal" hidden role="dialog" aria-modal="true" aria-labelledby="rm-titel">
+  <div class="modal-in">
+    <div class="modal-kop"><h3 id="rm-titel">Mijn bestellingen en retour</h3><button type="button" id="rm-sluit" aria-label="Sluiten">✕</button></div>
+    <div id="rm-body" style="padding:6px 20px 22px"></div>
+  </div>
+</div>
+
 <div class="modal" id="loginmodal" hidden role="dialog" aria-modal="true" aria-labelledby="lm-titel">
   <div class="modal-in">
     <div class="modal-kop"><h3 id="lm-titel">Aanmelden</h3><button type="button" id="lm-sluit" aria-label="Sluiten">✕</button></div>
@@ -495,7 +503,9 @@
     </form>
     <div id="lm-ingelogd" style="padding:6px 20px 22px" hidden>
       <p>Aangemeld als <b id="lm-wie"></b>.</p>
+      <div id="lm-tegoed" class="pt-blok" hidden style="font-weight:700"></div>
       <div id="lm-punten" hidden></div>
+      <p><button class="knop" id="lm-best" type="button">Mijn bestellingen en retour</button></p>
       <p><button class="knop donker" id="lm-uit" type="button">Afmelden</button></p>
     </div>
   </div>
@@ -915,7 +925,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
   $("modal").addEventListener("click", function (e) { if (e.target === this) sluit(); });
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
-    if (!$("detailmodal").hidden) sluitDetail(); else if (!$("loginmodal").hidden) sluitLogin(); else if (!$("mandmodal").hidden) sluitMand(); else if (!$("modal").hidden) sluit(); else { sluitMega(); sluitMob(); }
+    if (!$("detailmodal").hidden) sluitDetail(); else if (!$("retourmodal").hidden) sluitRetour(); else if (!$("loginmodal").hidden) sluitLogin(); else if (!$("mandmodal").hidden) sluitMand(); else if (!$("modal").hidden) sluit(); else { sluitMega(); sluitMob(); }
   });
   document.querySelectorAll("[data-advies]").forEach(function (b) {
     b.onclick = function () { sluitAlles(); open({ titel: "Advies of offerte aanvragen", onderwerp: b.getAttribute("data-advies") }); };
@@ -1001,6 +1011,10 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
       doel.appendChild(el("span", "", x[0])); doel.appendChild(el("span", "", x[1] === 0 && x[0].indexOf("Verz") === 0 ? "Gratis" : euro.format(x[1] / 100)));
     });
     var a = el("span", "t", t.btw_verlegd ? "Te betalen (BTW verlegd)" : "Totaal incl. BTW"), b = el("span", "t", euro.format(t.totaal_cent / 100)); doel.appendChild(a); doel.appendChild(b);
+    if (t.tegoed_cent > 0) {
+      doel.appendChild(el("span", "", "Tegoed (uit retour)")); doel.appendChild(el("span", "", "−" + euro.format(t.tegoed_cent / 100)));
+      doel.appendChild(el("span", "t", "Te betalen")); doel.appendChild(el("span", "t", euro.format(t.te_betalen_cent / 100)));
+    }
     if (t.btw_nota) doel.appendChild(el("span", "nota", t.btw_nota));
     if (t.spaar_punten > 0) doel.appendChild(el("span", "nota", "Met deze bestelling spaar je ongeveer " + t.spaar_punten + " punten."));
   }
@@ -1103,6 +1117,10 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     $("acc-t").textContent = t; $("acc-k").textContent = k;
     var ma = $("mob-acc"); if (ma) ma.textContent = gebruiker.ingelogd ? "Mijn account" : "Aanmelden om te bestellen";
   }
+  function tegoedTonen() {
+    var d = $("lm-tegoed"); if (!d) return; d.hidden = !(gebruiker.tegoed_cent > 0);
+    d.textContent = gebruiker.tegoed_cent > 0 ? "Tegoed: " + euro.format(gebruiker.tegoed_cent / 100) + ". Dit wordt bij je volgende bestelling automatisch afgetrokken." : "";
+  }
   function puntenTonen() {
     var d = $("lm-punten"), p = gebruiker.punten; d.innerHTML = ""; d.hidden = !p;
     if (!p) return;
@@ -1123,9 +1141,73 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     $("lm-ok").hidden = true; $("lm-fout").hidden = true;
     $("lm-form").hidden = gebruiker.ingelogd; $("lm-ingelogd").hidden = !gebruiker.ingelogd;
     $("lm-titel").textContent = gebruiker.ingelogd ? "Mijn account" : "Aanmelden";
-    if (gebruiker.ingelogd) { $("lm-wie").textContent = gebruiker.email; puntenTonen(); }
+    if (gebruiker.ingelogd) { $("lm-wie").textContent = gebruiker.email; puntenTonen(); tegoedTonen(); }
     if (uitleg) $("lm-uitleg").textContent = uitleg;
     lm.hidden = false; (gebruiker.ingelogd ? $("lm-uit") : $("lm-email")).focus();
+  }
+  // ===== bestellingen en retour =====
+  var rm = $("retourmodal");
+  function sluitRetour() { rm.hidden = true; if (laatsteFocus && laatsteFocus.focus) laatsteFocus.focus(); }
+  $("rm-sluit").onclick = sluitRetour; rm.addEventListener("click", function (e) { if (e.target === rm) sluitRetour(); });
+  $("lm-best").onclick = function () { sluitLogin(); rm.hidden = false; laadBestellingen(); };
+  var RSTATUS = { aangevraagd: "aangevraagd", goedgekeurd: "goedgekeurd, stuur je pakket terug", afgewezen: "niet aanvaard", terugbetaald: "terugbetaald", tegoed: "tegoed toegekend" };
+  function laadBestellingen() {
+    var b = $("rm-body"); b.innerHTML = ""; b.appendChild(el("p", "", "Even laden…"));
+    fetch("/api/retour", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+      b.innerHTML = "";
+      if (j.aanmelden) { b.appendChild(el("p", "", "Meld je aan om je bestellingen te zien.")); return; }
+      if (j.tegoed_cent > 0) { var t = el("div", "pt-blok", "Tegoed: " + euro.format(j.tegoed_cent / 100) + ". Wordt bij je volgende bestelling automatisch afgetrokken."); t.style.fontWeight = "700"; b.appendChild(t); }
+      if (!j.bestellingen.length) { b.appendChild(el("p", "", "Je hebt nog geen betaalde bestellingen.")); return; }
+      b.appendChild(el("p", "notitie", "Kies een bestelling om artikelen te retourneren. Als consument heb je 14 dagen bedenktijd, zie "));
+      b.lastChild.appendChild(Object.assign(el("a", "", "Retour en herroeping"), { href: "herroeping.html", target: "_blank", rel: "noopener" }));
+      j.bestellingen.forEach(function (o) {
+        var k = el("div", "retour-kaart");
+        k.appendChild(el("strong", "", o.ref)); k.appendChild(el("div", "notitie", new Date(o.datum).toLocaleDateString("nl-BE") + " · " + euro.format(o.totaal_cent / 100) + " incl. BTW"));
+        o.retouren.forEach(function (r) { k.appendChild(el("div", "notitie", "Retour " + r.id + ": " + (RSTATUS[r.status] || r.status) + (r.bedrag_cent ? " (" + euro.format(r.bedrag_cent / 100) + ")" : ""))); });
+        var kn = el("button", "knop klein", "Artikelen retourneren"); kn.type = "button";
+        if (!o.mag) { k.appendChild(el("div", "notitie", o.reden_niet === "professioneel" ? "Voor professionele aankopen geldt geen herroepingsrecht. Neem contact met ons op voor een retour." : "De termijn voor een online retour is verstreken. Neem contact met ons op.")); }
+        else if (!o.regels.some(function (r) { return r.over > 0; })) { k.appendChild(el("div", "notitie", "Alle artikelen zijn al in een retour opgenomen.")); }
+        else { kn.onclick = function () { retourFormulier(o, j); }; k.appendChild(kn); }
+        b.appendChild(k);
+      });
+    }).catch(function () { b.innerHTML = ""; b.appendChild(el("p", "fout", "De bestellingen konden niet geladen worden.")); });
+  }
+  function retourFormulier(o, j) {
+    var b = $("rm-body"); b.innerHTML = "";
+    var terug = el("button", "klein-link", "← Terug naar mijn bestellingen"); terug.type = "button"; terug.onclick = laadBestellingen; b.appendChild(terug);
+    b.appendChild(el("h4", "", "Retour voor bestelling " + o.ref));
+    var f = el("form"), keuzes = [];
+    o.regels.forEach(function (r) {
+      if (r.over < 1) return;
+      var rij = el("div", "retour-rij"), cb = el("input"); cb.type = "checkbox"; cb.id = "rr-c" + r.idx;
+      var n = el("input"); n.type = "number"; n.min = 1; n.max = r.over; n.value = r.over; n.disabled = true; n.setAttribute("aria-label", "Aantal"); n.style.width = "70px";
+      cb.onchange = function () { n.disabled = !cb.checked; };
+      var l = el("label", "", r.titel + (r.variant ? " (" + r.variant + ")" : "") + " · " + r.over + " beschikbaar"); l.setAttribute("for", cb.id); l.style.flex = "1";
+      rij.appendChild(cb); rij.appendChild(l); rij.appendChild(n); f.appendChild(rij); keuzes.push({ idx: r.idx, cb: cb, n: n });
+    });
+    var reden = el("select"); reden.id = "rr-reden"; j.redenen.forEach(function (x) { var op = el("option", "", x); op.value = x; reden.appendChild(op); });
+    var l1 = el("label", "", "Reden"); l1.setAttribute("for", "rr-reden"); f.appendChild(l1); f.appendChild(reden);
+    f.appendChild(el("p", "", "Wat wil je met het bedrag doen?")).style.fontWeight = "700";
+    [["terugbetaling", "Terugbetaling op mijn betaalmethode"], ["tegoed", "Bedrag bijhouden als tegoed voor mijn volgende bestelling (wordt dan automatisch afgetrokken)"]].forEach(function (x, n) {
+      var l = el("label", "vink"), r = el("input"); r.type = "radio"; r.name = "rr-afh"; r.value = x[0]; if (!n) r.checked = true; l.appendChild(r); l.appendChild(el("span", "", x[1])); f.appendChild(l);
+    });
+    var l2 = el("label", "", "Opmerking (optioneel)"); l2.setAttribute("for", "rr-opm"); var opm = el("textarea"); opm.id = "rr-opm"; opm.rows = 2; f.appendChild(l2); f.appendChild(opm);
+    f.appendChild(el("p", "notitie", "De rechtstreekse kosten van het terugsturen zijn voor jouw rekening, tenzij we iets anders melden. Na je aanvraag mailen we je het retouradres en de volgende stappen."));
+    var fout = el("div", "fout"); fout.hidden = true; f.appendChild(fout);
+    var ok = el("button", "knop donker", "Retour aanvragen"); ok.type = "submit"; f.appendChild(ok);
+    f.onsubmit = function (e) {
+      e.preventDefault(); fout.hidden = true;
+      var items = keuzes.filter(function (x) { return x.cb.checked; }).map(function (x) { return { idx: x.idx, aantal: parseInt(x.n.value, 10) || 1 }; });
+      if (!items.length) { fout.hidden = false; fout.textContent = "Vink minstens één artikel aan."; return; }
+      ok.disabled = true;
+      fetch("/api/retour", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ref: o.ref, items: items, reden: reden.value, afhandeling: f.querySelector("input[name=rr-afh]:checked").value, opmerking: opm.value }) })
+        .then(function (r) { return r.json(); }).then(function (x) {
+          if (x.fout) { fout.hidden = false; fout.textContent = x.fout; ok.disabled = false; return; }
+          b.innerHTML = ""; var m = el("div", "melding", "Bedankt! Je retouraanvraag " + x.id + " is verstuurd. Je krijgt een e-mail met de volgende stappen."); b.appendChild(m);
+          var t2 = el("button", "knop klein", "Terug naar mijn bestellingen"); t2.type = "button"; t2.onclick = laadBestellingen; b.appendChild(t2);
+        }).catch(function () { fout.hidden = false; fout.textContent = "Er ging iets mis. Probeer opnieuw."; ok.disabled = false; });
+    };
+    b.appendChild(f);
   }
   function sluitLogin() { lm.hidden = true; if (laatsteFocus && laatsteFocus.focus) laatsteFocus.focus(); }
   $("accountknop").onclick = function () { openLogin(); };
