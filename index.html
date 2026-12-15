@@ -145,6 +145,17 @@
   .chip small { color:#889; margin-left:6px; font-weight:500; }
   .chip.actief { background:var(--volt); border-color:var(--volt); color:var(--pd); }
   .chip.actief small { color:var(--pd); }
+
+  /* categorieën blijven zichtbaar onder de kop tijdens het scrollen: één regel per rij, zijwaarts te schuiven */
+  .kiesbalk { position:sticky; top:var(--hh,70px); z-index:25; background:var(--ivory); margin:14px 0 0; padding:8px 0 10px; border-bottom:1px solid var(--lijn); }
+  .kiesbalk .tabs, .kiesbalk .chips { flex-wrap:nowrap; overflow-x:auto; margin:0; padding:2px 2px 4px; scrollbar-width:thin; -webkit-overflow-scrolling:touch; }
+  .kiesbalk .chips { margin-top:8px; }
+  .kiesbalk .tabs > *, .kiesbalk .chips > * { flex:none; }
+  .kiesbalk .chips[hidden] { display:none; }
+  #assortiment, #grid { scroll-margin-top:calc(var(--hh,70px) + 8px); }
+  .filterknop { position:fixed; right:max(16px,env(safe-area-inset-right,0px)); bottom:max(16px,env(safe-area-inset-bottom,0px)); z-index:28; background:var(--pd); color:var(--volt,#E2F707); border:0; border-radius:999px; padding:12px 18px; font:700 14px inherit; font-family:inherit; box-shadow:0 8px 24px rgba(0,0,0,.28); cursor:pointer; }
+  .filterknop[hidden] { display:none; }
+  @media (max-width:640px){ .kiesbalk .tabs button, .kiesbalk .chips button { padding:8px 13px; font-size:13.5px; } }
   .kruimel { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:14px 0 0; font-size:13px; color:#667; }
   .kruimel button { background:none; border:0; padding:0; font-weight:700; color:var(--p); cursor:pointer; text-decoration:underline; font-size:13px; }
   .kruimel .nu { font-weight:700; color:var(--ink); }
@@ -396,10 +407,12 @@
       <div class="btwkeuze" role="group" aria-label="Prijzen tonen"><span>Prijzen tonen:</span>
         <button type="button" id="btw-ex" aria-pressed="true">Excl. BTW</button><button type="button" id="btw-in" aria-pressed="false">Incl. 21% BTW</button></div>
       <input class="zoek" id="zoek" type="search" placeholder="Zoek op product, merk of referentie…" aria-label="Zoeken">
-      <div class="tabs" id="tabs" role="tablist"></div>
-      <div class="chips" id="subs" hidden></div>
+      <div class="kiesbalk" id="kiesbalk">
+        <div class="tabs" id="tabs" role="tablist"></div>
+        <div class="chips" id="subs" hidden></div>
+      </div>
       <div class="kruimel" id="kruimel" hidden></div>
-      <div class="filters">
+      <div class="filters" id="filterbalk">
         <select id="merk" aria-label="Merk"><option value="">Alle merken</option></select>
         <select id="f-dikte" aria-label="Dikte" hidden><option value="">Alle diktes</option></select>
         <select id="f-kleur" aria-label="Kleur" hidden><option value="">Alle kleuren</option></select>
@@ -1808,6 +1821,20 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
       if (leesHash()) { teken(); setTimeout(naarAssortiment, 60); } else teken();
     })
     .catch(function () { $("grid").textContent = "Producten konden niet geladen worden. Vraag gerust een offerte aan via de knop bovenaan."; });
+})();
+</script>
+<button type="button" class="filterknop" id="filterknop" hidden>Filters en sorteren</button>
+<script>
+(function () {
+  var kop = document.querySelector("header.top"), fk = document.getElementById("filterknop"), fb = document.getElementById("filterbalk"), sec = document.getElementById("assortiment");
+  function hoogte() { try { document.documentElement.style.setProperty("--hh", (kop ? kop.offsetHeight : 70) + "px"); } catch (e) {} }
+  hoogte(); window.addEventListener("resize", hoogte); window.addEventListener("load", hoogte);
+  if (!fk || !fb || !sec || !("IntersectionObserver" in window)) return;
+  var filtersZichtbaar = true, secZichtbaar = false;
+  function zet() { fk.hidden = !(secZichtbaar && !filtersZichtbaar); }
+  new IntersectionObserver(function (e) { filtersZichtbaar = e[0].isIntersecting; zet(); }, { rootMargin: "-120px 0px 0px 0px" }).observe(fb);
+  new IntersectionObserver(function (e) { secZichtbaar = e[0].isIntersecting; zet(); }, { threshold: 0.05 }).observe(sec);
+  fk.onclick = function () { var r = fb.getBoundingClientRect(); window.scrollTo({ top: window.pageYOffset + r.top - (kop ? kop.offsetHeight : 70) - 130, behavior: "smooth" }); };
 })();
 </script>
 </body>

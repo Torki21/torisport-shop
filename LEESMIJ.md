@@ -69,7 +69,7 @@ Klant meldt zich aan → kiest artikelen → winkelmand → de server rekent zel
 
 ## Nieuwe indeling (december)
 - Terreinmateriaal: "Borstels & sleepnetten" (met veegnetten, trekkers), Medailles & prijzen (nu bij Trainersmateriaal).
-- Trainersmateriaal: Ballenmanden & trolleys, Ballenopvang & ophalers, Kegels/pionnen/hoepels, Ladders & coördinatie, Minitennis, Radars, Opwarming.
+- Trainersmateriaal: Ballenmanden & trolleys, Ballenrappers & ballenvangers, Kegels/pionnen/hoepels, Ladders & coördinatie, Minitennis, Radars, Opwarming.
 - Ballen: Gravel, Drukloos, Stage 1-2-3, Dozen, Kokers & bipacks, Overig.
 - **Snaren** en **Accessoires** (basisgrips, overgrips, trillingsdempers, tubings, tape) zijn nu aparte categorieën.
 - Ballenmachines: Ballenmachines en Onderdelen & accessoires.
@@ -267,3 +267,22 @@ In Statistieken staat ook het blok "Transport en verzendkosten": aantal zendinge
 
 ## Juniorrackets
 Bij juniorrackets toont de winkel ook de juniormaat (19, 21, 23, 25 of 26 inch), de lengte van het racket in cm, de leeftijd en de lengte van het kind. Staat dit in de Tennispro-tekst, dan wordt dat overgenomen; anders wordt een richtlijn per maat getoond en dat staat er dan bij ('richtlijn').
+
+
+## Indeling op titel
+Na de collecties controleert de update elk artikel op de titel: een titel met 'snaar', 'snaren', 'overgrip' enz. wint van een verkeerd label of collectie. Wat verplaatst werd, staat in niet-ingedeeld.txt onder '=== COLLECTIES ==='.
+
+
+## Ballenmanden en ballenrappers
+- Ballenmanden & trolleys: om ballen te bewaren en te vervoeren (mand, trolley, kar).
+- Ballenrappers & ballenvangers: om ballen van de grond op te rapen (rapper, ophaler, buis, ballenvanger).
+De titel bepaalt de plek; ballen in een pack, zakje of emmer horen bij Ballen.
+
+- Ballen heeft ook een subcategorie Jumboballen (grote promotieballen).
+
+- Onderdelen van het racketframe (bruggen, grommets, tubings, joncs, bumpers) horen bij Accessoires > Tubings, joncs & bruggen en niet bij Snaren. In niet-ingedeeld.txt staat een lijst "Snaren zonder dikte" om de rest te controleren.
+
+- Boeken, schriften, kalenders en tijdschriften komen niet op de site.
+
+## Categorieën blijven staan
+Tijdens het scrollen blijven de categorieën en subcategorieën (één regel, zijwaarts te schuiven) onder de kop staan. Een knop "Filters en sorteren" brengt je terug naar de filters.

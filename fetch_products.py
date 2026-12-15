@@ -43,16 +43,17 @@ REGELS = [
     ("Terreinmateriaal", "Scoreborden", ["scorebord", "tableau"]),
     ("Terreinmateriaal", "Stoelen & banken", ["stoelen", "banken", "chaises", "bancs", "scheidsrecht", "zitting"]),
     ("Trainersmateriaal", "Medailles & prijzen", ["medaille", "trofee", "trophée", "beker", "bekers", "re:(?<![a-zà-ÿ])cup(?![a-zà-ÿ])"]),
-    ("Trainersmateriaal", "Ballenopvang & ophalers", ["verzamelmand", "oppakken", "ophaalmand", "ballenverzamel"]),
+    ("Trainersmateriaal", "Ballenrappers & ballenvangers", ["verzamelmand", "oppakken", "ophaalmand", "ballenverzamel"]),
     ("Trainersmateriaal", "Ballenmanden & trolleys", ["ballenmand", "panier", "mand", "verzamelmand", "trolley voor", "trolley-voor", "trolley met", "trolley-met",
                                                        "ballenkar", "ball cart", "ball-cart", "ballentrolley"]),
-    ("Trainersmateriaal", "Ballenopvang & ophalers", ["ballenbuis", "ballenophaler", "ophaler", "ballenrapper", "verzamelen", "ramasse"]),
+    ("Trainersmateriaal", "Ballenrappers & ballenvangers", ["ballenbuis", "ballenophaler", "ophaler", "ballenrapper", "verzamelen", "ramasse"]),
     ("Trainersmateriaal", "Kegels, pionnen & hoepels", ["kegel", "pion", "hoepel", "afzettingsset", "markeerschijf", "plot "]),
     ("Trainersmateriaal", "Ladders & coördinatie", ["ladder", "coördinatie", "coordinatie", "reflexbal", "reflex bal", "reflexstick", "springtouw"]),
-    ("Trainersmateriaal", "Minitennis & jeugd", ["minitennis", "mini tennis", "mini-tennis"]),
+    ("Trainersmateriaal", "Minitennis & jeugd", ["minitennis", "mini tennis", "mini-tennis", "mininet", "mini net", "mini-net", "kidsnet", "jeugdnet", "tennis kids", "tennis 10s", "10s tennis"]),
     ("Trainersmateriaal", "Radars", ["radar"]),
     ("Trainersmateriaal", "Opwarming & pedagogisch", ["opwarming", "pedagogisch", "échauffement", "pédagogique", "trainingsset", "teaching", "coach"]),
     # Ballen: subcategorieën (enkel voor artikelen die als tennisbal herkend worden, zie BAL_WOORDEN)
+    ("Ballen", "Jumboballen", ["jumbo", "maxi bal", "maxi-bal", "reuzenbal", "giant ball", "mega bal", "re:(?<![a-zà-ÿ])xxl"]),
     ("Ballen", "Gravelballen", ["gravel", "terre battue", "clay"]),
     ("Ballen", "Drukloos", ["drukloos", "drukloze", "pressureless", "sans pression"]),
     ("Ballen", "Stage 1, 2 en 3", ["stage", "foam", "mousse", "jumbo", "red felt", "red-felt", "tip orange", "tip-orange", "tip green", "tip-green",
@@ -67,7 +68,7 @@ REGELS = [
     ("Snaren", "Snaren per set", ["snaar", "snaren", "cordages", "bespanning", "12 meter", "6 meter", "set"]),
     ("Accessoires", "Overgrips", ["overgrip"]),
     ("Accessoires", "Trillingsdempers", ["trillingsdemper", "demper", "vibra", "damp"]),
-    ("Accessoires", "Tubings & uiteinden", ["tubing", "jonc", "uiteinden", "eindstuk"]),
+    ("Accessoires", "Tubings, joncs & bruggen", ["tubing", "jonc", "brug", "grommet", "bumper", "uiteinden", "eindstuk"]),
     ("Accessoires", "Tape & loodband", ["tape", "loodband", "loodrol", "loodstrip", "balancer", "plomb", "bande", "beschermband", "beschermingsband"]),
     ("Accessoires", "Basisgrips", ["basisgrip", "basis grip", "replacement grip", "base grip", "syntec", "re:(?<![a-zà-ÿ])grips?(?![a-zà-ÿ])"]),
     ("Accessoires", "Overig", ["sjabloon", "markeerstift", "kleefspray", "spray", "accessoires de tennis"]),
@@ -82,7 +83,7 @@ UITSLUITEN = ["padel", "pickleball", "badminton", "squash"]   # artikelen met de
 NEGEREN_TYPES = ["heren", "dames", "unisex", "junior"]
 NEGEREN_WOORDEN = ["schoen", "chaussure", "shirt", "polo", "short", "rok ", "jurk", "broek", "pantalon", "jas ", "trui",
                    "sweat", "hoodie", "legging", "sok", "chaussette", "pet ", "cap ", "visor", "polsband", "kleding",
-                   "vêtement", "racket", "raquette", "tas ", "sac ", "rugzak", "sandaal", "slipper"]
+                   "vêtement", "duffle", "backpack", "sporttas", "tennistas", "racketbag", "thermobag", "racket", "raquette", "tas ", "sac ", "rugzak", "sandaal", "slipper"]
 BAL_WOORDEN = ["tennisbal", "balles de tennis", "tennis ball", "tennisball"]
 
 # Handles vast toevoegen of corrigeren als de automatische keuze niet klopt, bv.:
@@ -388,12 +389,115 @@ def deel_in(p):
     return plek if plek and plek[0] in ("Terreinmateriaal", "Trainersmateriaal") else _deel_in_basis(p)
 
 
+# ---------- indeling op titel: de titel wint van een verkeerd label, type of collectie ----------
+TITEL_SNAAR = re.compile(r"(?<![a-zà-ÿ])(?:snaar|snaren|cordages?|tennissnaar|tennissnaren)(?![a-zà-ÿ])")
+TITEL_GEEN_SNAAR = ["racket", "raquette", "machine", "bespanapparaat", "bespantafel", "bespantang", "grip", "tas ", "hoes", "spanner", "spanningsmeter", "stringmeter", "tang",
+                    "klem", "tennisbal", "dempers", "demper", "voor snaren", "zonder snaren", "met snaren", "reiniger", "spray", "lijn"]
+
+
+BAL_MAND_WOORDEN = ["mand", "trolley", "ballenkar", "cart", "ophaler", "ballenbuis", "rapper", "houder", "verzamel", "wieltjes", "container", "capaciteit", "hoes", "kanon", "machine", "werper"]
+
+
+def titel_plek(p):
+    """(tak, sub) als de titel zelf duidelijk zegt waar het artikel hoort, anders None. Rackets en machines worden hier niet verplaatst."""
+    titel = (p.get("title") or "").lower().strip()
+    if not titel or is_racket(p):
+        return None
+    if TITEL_SNAAR.search(titel) and not any(x in titel + " " for x in TITEL_GEEN_SNAAR) and not any(x in titel for x in UITSLUITEN):
+        return "Snaren", ("Snaren op spoel" if re.search(r"spoel|bobine|\b(?:100|200)\s?m(?:eter)?\b|(?<![a-zà-ÿ])rol\b", titel) else "Snaren per set")
+    # markeerstokken en afbakening horen bij trainersmateriaal (kegels, pionnen & hoepels), niet bij netten & palen
+    if (re.match(r"markering\b", titel) and "lijn" not in titel) or re.search(r"markeer(?:stok|stokken|staaf|paal|palen)|markeringsstok|markeringspaal", titel):
+        return "Trainersmateriaal", "Kegels, pionnen & hoepels"
+    # ballenrappers en ballenvangers (ballen oprapen) versus ballenmanden en trolleys (ballen bewaren en vervoeren)
+    if re.search(r"rapper|raper|ophaler|opraper|ballenvanger|ballenbuis|ballenopvang|ramasse|ballenverzamelaar", titel):
+        return "Trainersmateriaal", "Ballenrappers & ballenvangers"
+    if re.search(r"ballenmand|(?<![a-zà-ÿ])mand(?![a-zà-ÿ])|trolley|ballenkar|ball cart|ballenwagen|ballen-?trolley|ballenbak", titel):
+        return "Trainersmateriaal", "Ballenmanden & trolleys"
+    if re.match(r"ballon\b", titel) or re.search(r"gymbal|pilatesbal|oefenbal", titel):
+        return "Trainersmateriaal", "Opwarming & pedagogisch"
+    if re.search(r"jumbo|reuzenbal|maxi.?bal|giant ball|mega.?bal", titel) and re.search(r"bal", titel) and not any(x in titel for x in BAL_MAND_WOORDEN) and not re.search(r"tas |bag|hoes|trolley|mand", titel):
+        return "Ballen", "Jumboballen"
+    # ballen in een zakje, tas, emmer of doos zijn ballen en geen ballenmand of minitennismateriaal
+    if (re.search(r"(?<![a-zà-ÿ])(?:ballen|balles|schuimballen|foamballen)(?![a-zà-ÿ])", titel) and "tennisbal" not in titel
+            and not any(x in titel for x in BAL_MAND_WOORDEN)
+            and re.search(r"baril|barrel|emmer|bucket|zakje|zipzak|(?<![a-zà-ÿ])zak(?![a-zà-ÿ])|tas met|doos|koker|bipack|pack|set van|(?:van|met)\s*\d{1,3}\s|(?<!\d)\d{1,3}\s*(?:stuks|ballen)|schuim|foam|soft|red felt|stage", titel)):
+        if re.search(r"foam|schuim|soft|red felt|stage|orange|oranje|groen|green|tretorn|shortex|mousse", titel):
+            return "Ballen", "Stage 1, 2 en 3"
+        if re.search(r"baril|barrel|emmer|bucket|doos", titel):
+            return "Ballen", "Dozen (18 tot 36 kokers)"
+        return "Ballen", "Kokers & bipacks"
+    # onderdelen van het racketframe zijn geen snaren
+    if re.search(r"(?<![a-zà-ÿ])(?:brug|bruggen|grommets?|tubings?|joncs?|bumpers?|uiteinden|eindstuk(?:ken)?)(?![a-zà-ÿ])", titel) and "racket" not in titel:
+        return "Accessoires", "Tubings, joncs & bruggen"
+    if re.search(r"gripvergroter|handvatvergroter", titel):
+        return "Accessoires", "Overig"
+    if re.search(r"aanbrengen|plaatsen van|instructie|handleiding", titel):
+        return "Accessoires", "Overig"
+    if "overgrip" in titel and not any(x in titel for x in ("racket", "tas ")):
+        return "Accessoires", "Overgrips"
+    if re.search(r"trillingsdemper|vibrastop", titel):
+        return "Accessoires", "Trillingsdempers"
+    if re.search(r"basisgrip|replacement grip|base grip", titel):
+        return "Accessoires", "Basisgrips"
+    return None
+
+
+def corrigeer_op_titel(items, teller, verslag):
+    """Verplaatst artikelen waarvan de titel duidelijk een andere categorie zegt dan de gekozen indeling (bv. 'Snaar Head Rip Control' onder Accessoires)."""
+    n = 0
+    for pid, it in list(items.items()):
+        raw = RAW_P.get(it.get("_handle") or (it.get("url") or "").rsplit("/", 1)[-1])
+        if not raw:
+            continue
+        if it["categorie"] != "Rackets" and is_racket(raw):
+            teller[(it["categorie"], it.get("sub"))] = teller.get((it["categorie"], it.get("sub")), 1) - 1
+            items[pid] = bouw(raw, "Rackets", racket_merk(raw))
+            teller[("Rackets", items[pid]["sub"])] = teller.get(("Rackets", items[pid]["sub"]), 0) + 1
+            verslag.append(f"  verplaatst naar Rackets: {it['titel']} (was {it['categorie']} / {it.get('sub')})")
+            n += 1
+            continue
+        if it["categorie"] != "Rackets" and geen_assortiment(raw):
+            teller[(it["categorie"], it.get("sub"))] = teller.get((it["categorie"], it.get("sub")), 1) - 1
+            del items[pid]
+            verslag.append(f"  verwijderd (tas, kleding of schoen): {it['titel']} ({it['categorie']} / {it.get('sub')})")
+            n += 1
+            continue
+        plek = titel_plek(raw)
+        labels = " ".join([raw.get("product_type") or ""] + list(raw.get("tags") or [])).lower()
+        if not plek and it["categorie"] == "Snaren" and re.search(r"(?<![a-zà-ÿ])grips?(?![a-zà-ÿ])", (raw.get("title") or "").lower()):
+            plek = ("Accessoires", "Overgrips" if "overgrip" in labels else "Basisgrips")
+        if not plek and (it["categorie"], it.get("sub")) == ("Accessoires", "Basisgrips") and "overgrip" in labels and "basisgrip" not in labels:
+            plek = ("Accessoires", "Overgrips")
+        if not plek and (it["categorie"], it.get("sub")) == ("Accessoires", "Basisgrips") and re.search(
+                r"(?<!\d)(?:3|6|10|12|24|30|50|60)\s*(?:stuks|st\b|pack|x\b|pcs)|(?:pack|doos|box|display|rol)\s*(?:van|met|of)?\s*(?:3|6|10|12|24|30|50|60)\b|(?<!\d)(?:3|6|10|12|24|30|50|60)\s*-?\s*(?:pack|grips)", (raw.get("title") or "").lower()) \
+                and not re.search(r"syntec|basisgrip|replacement|leather|leder", (raw.get("title") or "").lower()):
+            plek = ("Accessoires", "Overgrips")
+        if not plek or (it["categorie"], it.get("sub")) == plek:
+            continue
+        if it["categorie"] == plek[0] == "Snaren":
+            continue          # snaren: bestaande subcategorie (per set of op spoel) laten staan
+        teller[(it["categorie"], it.get("sub"))] = teller.get((it["categorie"], it.get("sub")), 1) - 1
+        items[pid] = bouw(raw, *plek)
+        teller[plek] = teller.get(plek, 0) + 1
+        verslag.append(f"  verplaatst op titel: {it['titel']}: {it['categorie']} / {it.get('sub')} -> {plek[0]} / {plek[1]}")
+        n += 1
+    verslag.append(f"Indeling op titel gecontroleerd: {n} artikelen verplaatst")
+    zd = sorted(it["titel"] for it in items.values() if it["categorie"] == "Snaren" and not it.get("diktes"))
+    verslag.append(f"Snaren zonder dikte ({len(zd)}): controleer of dit echt snaren zijn")
+    verslag.extend("  ? " + t for t in zd[:80])
+    bm = [it["titel"] for it in items.values() if it["categorie"] == "Bespanmachines"]
+    verslag.append(f"Bespanmachines in de winkel: {len(bm)}" + ("" if bm else " (geen gevonden: stuur dit bestand door)"))
+
+
 _deel_in_zonder_rackets = deel_in
 
 
 def deel_in(p):
     if is_racket(p):
         return "Rackets", racket_merk(p)
+    tp = titel_plek(p)
+    if tp:
+        return tp
     return _deel_in_zonder_rackets(p)
 
 
@@ -807,7 +911,7 @@ COLLECTIE_REGELS = [
     (["mandje", "ballenmand", "ballenkar", "ballentrolley", "ball cart", "paniers", "panier à balles", "paniers à balles"],
      "Trainersmateriaal", "Ballenmanden & trolleys"),
     (["ballenbuis", "ballenbuizen", "ballenophaler", "ballenrapper", "ballenverzamel", "ramasse"],
-     "Trainersmateriaal", "Ballenopvang & ophalers"),
+     "Trainersmateriaal", "Ballenrappers & ballenvangers"),
     (["kegel", "pionnen", "hoepel", "markeerschijf"], "Trainersmateriaal", "Kegels, pionnen & hoepels"),
     (["ladder", "coördinatie", "coordinatie"], "Trainersmateriaal", "Ladders & coördinatie"),
     (["minitennis", "mini tennis"], "Trainersmateriaal", "Minitennis & jeugd"),
@@ -825,7 +929,7 @@ COLLECTIE_REGELS = [
     (["overgrip"], "Accessoires", "Overgrips"),
     (["trillingsdemper", "vibrastop"], "Accessoires", "Trillingsdempers"),
     (["beschermstrip", "beschermband", "beschermingsband", "loodstrip", "loodband"], "Accessoires", "Tape & loodband"),
-    (["tubingset", "vervangende tubing", "tubing", "doppen", "uiteinden"], "Accessoires", "Tubings & uiteinden"),
+    (["tubingset", "vervangende tubing", "tubing", "doppen", "uiteinden"], "Accessoires", "Tubings, joncs & bruggen"),
     (["spanningsmeter", "gripvergroter", "handvatvergroter", "transpirant", "bespanaccessoire", "bespaaraccessoire"], "Accessoires", "Overig"),
     (["re:(?<![a-zà-ÿ])(?:basis|tennis)?grips?(?![a-zà-ÿ])"], "Accessoires", "Basisgrips"),
     (["spoel", "bobine", "bespanrol"], "Snaren", "Snaren op spoel"),
@@ -840,11 +944,16 @@ COLLECTIE_NEGEREN = ["padel", "pickleball", "badminton", "squash", "tas", "rugza
 SNAAR_WOORDEN = ["snaar", "snaren", "cordage", "string", "bespanning", "spoel", "bobine"]
 
 
+BOEK_RE = re.compile(r"(?:boek|boeken|boekje|boekjes|schrift|schriften|(?<![a-zà-ÿ])(?:livre|livres|cahier|cahiers|roman|magazine|tijdschrift|agenda|kalender|calendrier))(?![a-zà-ÿ])")
+
+
 def geen_assortiment(p):
     """Rackets, kleding, schoenen en tassen horen nooit in onze indeling, ook niet als ze in een collectie staan."""
+    t_zt = " ".join([p.get("title") or "", p.get("product_type") or "", p.get("handle") or ""]).lower()
+    if BOEK_RE.search(t_zt):
+        return True          # boeken, schriften en dergelijke (vaak Franstalig) komen niet op de site
     if is_racket(p):
         return False
-    t_zt = " ".join([p.get("title") or "", p.get("product_type") or "", p.get("handle") or ""]).lower()
     soort = (p.get("product_type") or "").lower()
     if any(x in soort for x in ("racket", "raquette", "schoen", "chaussure", "kleding", "vêtement", "tas", "sac")):
         return True
@@ -1137,9 +1246,10 @@ def pas_rackets_toe(lijst):
 
 
 RACKET_VERSLAG = []
+OVERGRIP_IDS = set()
 
 MAX_PER_COLLECTIE = 600
-VASTE_COLLECTIES = [("tennisbespanmachines", "Tennisbespanmachines"), ("bespanmachines", "Bespanmachines"), ("tennisrackets", "Tennisrackets"), ("rackets", "Rackets")]
+VASTE_COLLECTIES = [("tennisbespanmachines", "Tennisbespanmachines"), ("bespanmachines", "Bespanmachines"), ("tennisrackets", "Tennisrackets"), ("rackets", "Rackets"), ("bespanmachines-tennis", "Bespanmachines tennis"), ("tennis-bespanmachines", "Tennis bespanmachines"), ("machines-a-corder", "Machines à corder")]
 
 
 def collecties():
@@ -1204,6 +1314,9 @@ def collectie_handles(handle):
 def collectie_indeling(p, tak, sub):
     """Tak/subcategorie voor een artikel uit een collectie. Voor de machines houden we de splitsing machine/onderdeel aan."""
     t = zoektekst(p)
+    tp = titel_plek(p)
+    if tp and tak not in ("Rackets", "Ballenmachines", "Bespanmachines"):
+        return tp
     if sub:
         return tak, sub
     plek = deel_in(p)
@@ -1212,7 +1325,7 @@ def collectie_indeling(p, tak, sub):
     if tak == "Snaren":
         if plek and plek[0] == "Snaren":
             return plek
-        return tak, ("Snaren op spoel" if re.search(r"spoel|bobine|rol\b|\b(?:100|200)\s?m", t) else "Snaren per set")
+        return tak, ("Snaren op spoel" if re.search(r"spoel|bobine|(?<![a-zà-ÿ])rol\b|\b(?:100|200)\s?m", t) else "Snaren per set")
     if tak == "Ballen":
         return plek if plek and plek[0] == "Ballen" else (tak, "Overig")
     if tak in ("Terreinmateriaal", "Trainersmateriaal") and plek:
@@ -1273,11 +1386,17 @@ def collectie_stap(alle, items, teller, verslag):
                 continue
             if any(x in zoektekst(p) for x in UITSLUITEN) or geen_assortiment(p):
                 continue
+            if tak != "Rackets" and is_racket(p):
+                continue          # rackets horen enkel bij Rackets, nooit bij accessoires, snaren e.d.
             if tak == "Rackets":
                 if not is_racket(p):
                     continue
                 RACKET_COLS.setdefault(p["handle"], set()).add(((c.get("title") or "") + " " + (c.get("handle") or "")).strip())
             nt, ns = collectie_indeling(p, tak, sub)
+            if (nt, ns) == ("Accessoires", "Overgrips"):
+                OVERGRIP_IDS.add(p["id"])
+            elif (nt, ns) == ("Accessoires", "Basisgrips") and p["id"] in OVERGRIP_IDS:
+                continue          # staat al in de collectie Overgrips: die wint van een algemene gripcollectie
             bestaand = items.get(p["id"])
             if bestaand and bestaand["categorie"] == nt and (bestaand.get("sub") == ns or sub is None):
                 continue          # al goed ingedeeld (bij een algemene collectie blijft de bestaande subcategorie)
@@ -1362,6 +1481,10 @@ def main():
     except Exception as e:
         col_verslag.append(f"Collecties verwerken mislukt: {e}")
         print(f"Collecties verwerken mislukt: {e}")
+    try:
+        corrigeer_op_titel(items, teller, col_verslag)
+    except Exception as e:
+        col_verslag.append(f"Controle op titel mislukt: {e}")
     for r in col_verslag:
         print(r)
     extra = extra + ["", "=== COLLECTIES ==="] + col_verslag
