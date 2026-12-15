@@ -65,7 +65,7 @@ export async function onRequestPost({ request, env }) {
       const m = pb.mand;
       const code = pb.codeInfo || (pb.bon ? { code: toonCode(pb.bon.code), soort: "bon", saldo_cent: bonSaldo(pb.bon) } : pb.kRegel ? { code: pb.kRegel.code, soort: "korting", label: pb.kRegel.label || "" } : null);
       return json({ subtotaal_cent: m.subtotaal_cent, puntenkorting_cent: m.puntenkorting_cent, codekorting_cent: m.codekorting_cent, code, bon_cent: pb.bonCent, digitaal: m.digitaal,
-        punten_gebruikt: pb.gebruikt.punten, punten_max: pb.max.punten, punten_max_cent: pb.max.cent, spaar_punten: pb.spaar, verzending_cent: m.verzending_cent, btw_cent: m.btw_cent, totaal_cent: m.totaal_cent,
+        punten_gebruikt: pb.gebruikt.punten, punten_max: pb.max.punten, punten_max_cent: pb.max.cent, spaar_punten: pb.spaar, verzending_cent: m.verzending_cent, verzending_std_cent: m.verzending_std_cent, btw_cent: m.btw_cent, totaal_cent: m.totaal_cent,
         tegoed_cent: pb.tegCent, tegoed_saldo_cent: pb.tegSaldo, te_betalen_cent: pb.rest, punten_geblokkeerd: !!(pb.kRegel && !pb.kRegel.combineer_punten),
         btw_percent: b0.percent, btw_verlegd: b0.verlegd, btw_nota: b0.nota, afhalen: afh0, incl_cent: m.incl_cent, toeslag_cent: m.toeslag_cent, gratis_vanaf_excl_cent: m.gratis_vanaf_excl_cent, gewoon_cent: m.gewoon_cent });
     }

@@ -30,9 +30,9 @@ export function bonMail(origin, b, van) {
 // Stuurt elke cadeaubon van een betaalde bestelling naar de ontvanger (of naar de koper als er geen ontvanger is opgegeven)
 export async function stuurBonnen(env, origin, o) {
   for (const x of o.bonnen || []) {
-    const b = { code: x.code, bedrag_cent: x.cent, vervalt: x.vervalt, naam: x.naam, boodschap: x.boodschap };
+    const b = { code: x.code, bedrag_cent: x.cent, vervalt: x.vervalt, naam: x.naam, van: x.van, boodschap: x.boodschap };
     const apart = x.naar && x.naar.toLowerCase() !== o.klant.email.toLowerCase();
-    const m = bonMail(origin, b, apart ? (o.klant.naam || "Iemand") : "");
+    const m = bonMail(origin, b, apart ? (x.van || o.klant.naam || "Iemand") : "");
     await stuurMail(env, x.naar || o.klant.email, m.onderwerp, m.tekst, m.html);
   }
 }

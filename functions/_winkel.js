@@ -12,7 +12,9 @@ export function standaardWinkel() {
     afhalen: { actief: BEDRIJF.afhalen !== false, uren: BEDRIJF.afhaalUren || "", info: BEDRIJF.afhaalInfo || "" },
     leverKort: BEDRIJF.leverKort || "5 tot 10 werkdagen",
     standaardBtw: "excl",
-    bonnen: { actief: true, bedragen: [2500, 5000, 7500, 10000, 12500, 15000, 17500, 20000], geldigMaanden: 24 }
+    bonnen: { actief: true, bedragen: [2500, 5000, 7500, 10000, 12500, 15000, 17500, 20000], geldigMaanden: 24 },
+    keuzehulp: { snaren: true, grips: true, ballen: true, machines: true, bespan: true },
+    rackets: { test: false, tweedehands: false }
   };
 }
 
@@ -21,7 +23,7 @@ const bedrag = (x, max, std) => { const v = Math.round(Number(x)); return Number
 
 export function schoonWinkel(x) {
   const s = standaardWinkel(); x = x || {};
-  const v = x.verzending || {}, a = x.afhalen || {};
+  const v = x.verzending || {}, a = x.afhalen || {}, kh = x.keuzehulp || {};
   return {
     verzending: {
       basis_cent: bedrag(v.basis_cent, 100000, s.verzending.basis_cent),
@@ -35,6 +37,8 @@ export function schoonWinkel(x) {
     afhalen: { actief: a.actief !== false, uren: tekst(a.uren, 200), info: tekst(a.info, 300) },
     leverKort: tekst(x.leverKort, 60) || s.leverKort,
     standaardBtw: x.standaardBtw === "incl" ? "incl" : "excl",
+    rackets: { test: !!(x.rackets && x.rackets.test), tweedehands: !!(x.rackets && x.rackets.tweedehands) },
+    keuzehulp: { snaren: kh.snaren !== false, grips: kh.grips !== false, ballen: kh.ballen !== false, machines: kh.machines !== false, bespan: kh.bespan !== false },
     bonnen: {
       actief: !(x.bonnen && x.bonnen.actief === false),
       bedragen: [...new Set((Array.isArray(x.bonnen && x.bonnen.bedragen) ? x.bonnen.bedragen : s.bonnen.bedragen).map((c) => bedrag(c, 1000000, 0)).filter((c) => c >= 100))].sort((a, b) => a - b).slice(0, 20),
@@ -54,7 +58,7 @@ export async function laadWinkel(env) {
 
 // Wat de site (zonder aanmelden) mag weten
 export function publiekWinkel(w) {
-  return { afhalen: w.afhalen, leverKort: w.leverKort, standaardBtw: w.standaardBtw, bonnen: w.bonnen,
+  return { afhalen: w.afhalen, leverKort: w.leverKort, standaardBtw: w.standaardBtw, bonnen: w.bonnen, keuzehulp: w.keuzehulp, rackets: w.rackets,
     verzending: { basis_cent: w.verzending.basis_cent, gratis_vanaf_cent: w.verzending.gratis_vanaf_cent, gratis_basis: w.verzending.gratis_basis } };
 }
 

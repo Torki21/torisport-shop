@@ -5,18 +5,38 @@ import { laadRetouren, bewaarRetouren } from "./api/retour.js";
 import { RETOUR, afgeleid } from "../bedrijf.js";
 import { laadBon, bewaarBon, vervalDatum, toonCode } from "./_bonnen.js";
 import { laadWinkel } from "./_winkel.js";
+import { INSTELLINGEN } from "./_instellingen.js";
 import { mailHtml, para, knop, blok, esc } from "./_mail.js";
+
+// Verzendkosten bij een retour (excl. BTW):
+// - volledige retour: de betaalde standaardverzending (en toeslagen) wordt terugbetaald
+// - gedeeltelijke retour: de verzendkosten van de heenzending worden niet terugbetaald
+// - gratis verzending (drempel) en de behouden artikelen zakken onder de drempel: de standaardverzendkosten worden afgetrokken
+export function verzendRetour(o, retour, alleRetouren) {
+  const actief = (x) => x.ref === o.ref && x.status !== "afgewezen";
+  const totaalAantal = o.regels.filter((r) => !r.bon).reduce((a, r) => a + r.aantal, 0);
+  const geretourneerd = alleRetouren.filter(actief).reduce((a, r) => a + r.items.reduce((b, i) => b + i.aantal, 0), 0);
+  const itemsEx = (x) => x.items.reduce((a, i) => a + i.stuk_cent * i.aantal, 0);
+  if (geretourneerd >= totaalAantal) return { terug: o.verzending_cent || 0, aftrek: 0, nota: (o.verzending_cent ? "Volledige retour: de betaalde verzendkosten worden terugbetaald (enkel de standaardlevering)." : "") };
+  const drempel = o.gratis_vanaf_excl_cent || 0, std = o.verzending_std_cent != null ? o.verzending_std_cent : INSTELLINGEN.VERZENDING_CENT;
+  const toeslag = o.toeslag_cent || 0, gratisKregen = drempel > 0 && !o.afhalen && ((o.verzending_cent || 0) - toeslag) === 0 && o.regels.some((r) => !r.bon);
+  if (!gratisKregen) return { terug: 0, aftrek: 0, nota: "Gedeeltelijke retour: de verzendkosten van de heenzending worden niet terugbetaald." };
+  const ck = o.codekorting_cent || 0, basis = (o.gewoon_cent != null ? o.gewoon_cent : o.subtotaal_cent) - ck;
+  const eerder = alleRetouren.filter((x) => actief(x) && x.id !== retour.id).reduce((a, x) => a + itemsEx(x), 0);
+  const voor = basis - eerder, na = voor - itemsEx(retour);
+  if (voor < drempel || na >= drempel) return { terug: 0, aftrek: 0, nota: "Gedeeltelijke retour: de verzendkosten van de heenzending worden niet terugbetaald." };
+  return { terug: 0, aftrek: std, nota: "Gratis verzending vervalt: de behouden artikelen vallen onder de drempel. De standaardverzendkosten worden in mindering gebracht." };
+}
 
 // Voorgesteld bedrag (incl. BTW) dat terugbetaald wordt voor deze retour
 export function voorstelBedrag(o, retour, alleRetouren) {
   const itemsEx = retour.items.reduce((a, i) => a + i.stuk_cent * i.aantal, 0);
   const basis = o.gewoon_cent != null ? o.gewoon_cent : o.subtotaal_cent, aandeel = basis ? itemsEx / basis : 0;
   let ex = itemsEx - ((o.puntenkorting_cent || 0) + (o.codekorting_cent || 0)) * aandeel;
-  const totaalAantal = o.regels.filter((r) => !r.bon).reduce((a, r) => a + r.aantal, 0);
-  const geretourneerd = alleRetouren.filter((r) => r.ref === o.ref && r.status !== "afgewezen").reduce((a, r) => a + r.items.reduce((b, i) => b + i.aantal, 0), 0);
-  if (geretourneerd >= totaalAantal) ex += o.verzending_cent || 0;           // bij een volledige retour ook de standaardverzending terugbetalen
+  const v = verzendRetour(o, retour, alleRetouren);
+  ex += v.terug - v.aftrek;
   const pct = o.btw && !o.btw.verlegd ? (o.btw.percent != null ? o.btw.percent : 21) : 0;
-  return Math.min(o.totaal_cent, Math.round(ex * (1 + pct / 100)));
+  return Math.max(0, Math.min(o.totaal_cent, Math.round(ex * (1 + pct / 100))));
 }
 
 // Verdeling van een terugbetaling: eerst terug via Mollie (tot wat Mollie echt ontving), de rest op de gebruikte cadeaubon, daarna als tegoed.
@@ -178,7 +198,7 @@ export async function retourenVoorBeheer(env) {
   for (const r of lijst) {
     let o = null; try { o = JSON.parse((await env.ORDERS.get(r.ref)) || "null"); } catch (e) {}
     const k = (o && o.klant) || {};
-    uit.push({ ...r, voorstel_cent: o ? voorstelOntvangst(o, r, lijst) : 0, besteldatum: o ? o.aangemaakt : "",
+    uit.push({ ...r, voorstel_cent: o ? voorstelOntvangst(o, r, lijst) : 0, verzendnota: o ? verzendRetour(o, r, lijst).nota : "", besteldatum: o ? o.aangemaakt : "",
       ruimte: o ? ruimte(o, lijst, r.id) : null, klant: { naam: k.naam || r.naam, bedrijf: k.bedrijf || "", email: r.email, telefoon: k.telefoon || "", klanttype: k.klanttype || "", btwnr: k.btwnr || "",
         adres: [k.straat, [k.postcode, k.gemeente].filter(Boolean).join(" "), k.land].filter(Boolean).join(", "), betaald_cent: o ? o.totaal_cent : 0 },
       staten: STATEN });

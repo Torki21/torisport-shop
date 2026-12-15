@@ -1,5 +1,7 @@
-import { json } from "../_helpers.js";
+import { json, stuurMailDetail } from "../_helpers.js";
 import { SLEUTEL_CODES, laadCodes, schoonCodes, laadGebruik } from "../_codes.js";
+import { tegoedOverzicht } from "../_tegoed.js";
+import { statistiekData, herbouwStap } from "../_statistiek.js";
 import { laadBon, bewaarBon, maakBon, bonSaldo, bonGeldig, toonCode, normCode } from "../_bonnen.js";
 import { SLEUTEL_WINKEL, laadWinkel, schoonWinkel } from "../_winkel.js";
 import { laadPrijsregels } from "../_prijs.js";
@@ -29,7 +31,7 @@ async function codesMetGebruik(env) {
   for (const c of lijst) { const g = await laadGebruik(env, c.code); c.gebruikt = g.totaal; }
   return lijst;
 }
-const bonUit = (b) => ({ code: toonCode(b.code), codeRuw: b.code, bedrag_cent: b.bedrag_cent, saldo_cent: bonSaldo(b), vervalt: b.vervalt, geldig: bonGeldig(b), bron: b.bron, ref: b.ref, koper_email: b.koper_email, naam: b.naam, email: b.email, notitie: b.notitie, aangemaakt: b.aangemaakt,
+const bonUit = (b) => ({ code: toonCode(b.code), codeRuw: b.code, bedrag_cent: b.bedrag_cent, saldo_cent: bonSaldo(b), vervalt: b.vervalt, geldig: bonGeldig(b), bron: b.bron, ref: b.ref, koper_email: b.koper_email, naam: b.naam, van: b.van, email: b.email, notitie: b.notitie, aangemaakt: b.aangemaakt,
   historiek: b.historiek.slice().sort((x, y) => y.t - x.t).map((h) => ({ type: h.type, cent: h.cent, ref: h.ref || "", t: h.t, status: h.status || "", reden: h.reden || "" })) });
 
 async function behandelBon(env, w, q) {
@@ -46,7 +48,7 @@ async function behandelBon(env, w, q) {
   if (q.actie === "aanmaken") {
     const cent = Math.round(Number(q.cent));
     if (!(cent >= 100 && cent <= 100000)) return { fout: "Geef een bedrag tussen 1 en 1000 euro." };
-    const b = await maakBon(env, w, { cent, bron: "winkel", naam: q.naam, notitie: q.notitie });
+    const b = await maakBon(env, w, { cent, bron: "winkel", naam: q.naam, van: q.van, boodschap: q.boodschap, notitie: q.notitie });
     return { ok: true, bon: bonUit(b) };
   }
   const b = await laadBon(env, normCode(q.code));
@@ -78,8 +80,16 @@ export async function onRequestPost({ request, env }) {
     const b = await beheerderSessie(env, request);
     if (!b.mag) return json({ fout: "Geen toegang." }, 403);
     const body = await request.json();
+    if (body.mailtest) {
+      const naar = String(body.mailtest.naar || "").trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(naar)) return json({ fout: "Geef een geldig e-mailadres." }, 400);
+      const r = await stuurMailDetail(env, naar, "Testmail van de Torisport-webshop", "Dit is een testmail. Als je dit leest, werkt het versturen van mails.", null);
+      return json({ ok: r.ok, status: r.status || 0, fout: r.fout || "", van: env.SENDER_VAN || "" });
+    }
     if (body.winkel) { const w = schoonWinkel(body.winkel); await env.ORDERS.put(SLEUTEL_WINKEL, JSON.stringify(w)); return json({ ok: true, winkel: w }); }
     if (body.codes) { const c = schoonCodes(body.codes); await env.ORDERS.put(SLEUTEL_CODES, JSON.stringify(c)); return json({ ok: true, codes: await codesMetGebruik(env) }); }
+    if (body.statistiek) { const q = body.statistiek; return json(q.actie === "herbouw" ? await herbouwStap(env, q.cursor) : { ok: true, ...(await statistiekData(env)) }); }
+    if (body.tegoeden) return json({ ok: true, ...(await tegoedOverzicht(env)) });
     if (body.bon) { const r = await behandelBon(env, await laadWinkel(env), body.bon); return json(r, r.fout ? 400 : 200); }
     if (body.partnerinst) await env.ORDERS.put(SLEUTEL_PARTNERINST, JSON.stringify({ automatisch: !!body.partnerinst.automatisch }));
     if (body.retour) { const r = await behandelRetour(env, request, body.retour); if (r.fout) return json(r, 400); return json({ ok: true, retouren: await retourenVoorBeheer(env) }); }

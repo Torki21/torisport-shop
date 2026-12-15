@@ -8,6 +8,7 @@ import { juridischBlok, juridischTekst, mailHtml, para, blok, knop, bestelTabel,
 import { laadBon, bewaarBon, maakBon, toonCode } from "./_bonnen.js";
 import { telGebruik } from "./_codes.js";
 import { stuurBonnen } from "./_bonmail.js";
+import { voegToeAanRegister } from "./_statistiek.js";
 
 // Alles wat moet gebeuren zodra een bestelling betaald is (via Mollie, of volledig met cadeaubon/tegoed).
 export async function verwerkBetaald(env, origin, o, methode, id) {
@@ -21,8 +22,8 @@ export async function verwerkBetaald(env, origin, o, methode, id) {
     if (!o.bonnen) {
       const w = await laadWinkel(env); o.bonnen = [];
       for (const r of o.regels) if (r.bon) for (let i = 0; i < r.aantal; i++) {
-        const g = r.bon_gegevens || {}, b = await maakBon(env, w, { cent: r.bon_cent, bron: "web", ref, koper_email: k.email, naam: g.naam, email: g.email, boodschap: g.boodschap });
-        o.bonnen.push({ code: b.code, cent: b.bedrag_cent, naar: g.email || k.email, naam: g.naam || "", vervalt: b.vervalt, boodschap: g.boodschap || "" });
+        const g = r.bon_gegevens || {}, b = await maakBon(env, w, { cent: r.bon_cent, bron: "web", ref, koper_email: k.email, naam: g.naam, van: g.van, email: g.email, boodschap: g.boodschap });
+        o.bonnen.push({ code: b.code, cent: b.bedrag_cent, naar: g.email || k.email, naam: g.naam || "", van: g.van || "", vervalt: b.vervalt, boodschap: g.boodschap || "" });
       }
     }
   } catch (e) {}
@@ -38,6 +39,7 @@ export async function verwerkBetaald(env, origin, o, methode, id) {
     o.spaar_punten_beschikbaar_vanaf = nu + inst.wachtDagen * 864e5;
   } catch (e) {}
   await env.ORDERS.put(ref, JSON.stringify(o), { expirationTtl: 60 * 60 * 24 * 365 });
+  try { await voegToeAanRegister(env, [o]); } catch (e) {}          // statistieken (blijven bewaard)
 
   // --- mail aan jou (de eigenaar) ---
   const rij = (n, v) => `<tr><td style="padding:2px 14px 2px 0;color:#5b6660;white-space:nowrap;vertical-align:top">${n}</td><td style="padding:2px 0">${v}</td></tr>`;

@@ -36,7 +36,7 @@ export async function maakBon(env, w, o) {
   for (let i = 0; i < 6; i++) { code = nieuweBonCode(); if (!(await laadBon(env, code))) break; }
   const nu = Date.now();
   const b = { code, bedrag_cent: o.cent, aangemaakt: new Date(nu).toISOString(), vervalt: vervalDatum(w.bonnen.geldigMaanden), bron: o.bron || "web", ref: o.ref || "",
-    koper_email: o.koper_email || "", naam: String(o.naam || "").slice(0, 80), email: String(o.email || "").slice(0, 120), boodschap: String(o.boodschap || "").slice(0, 400), notitie: String(o.notitie || "").slice(0, 200),
+    koper_email: o.koper_email || "", naam: String(o.naam || "").slice(0, 80), van: String(o.van || "").slice(0, 80), email: String(o.email || "").slice(0, 120), boodschap: String(o.boodschap || "").slice(0, 400), notitie: String(o.notitie || "").slice(0, 200),
     historiek: [{ type: "aankoop", cent: o.cent, ref: o.ref || "", t: nu }] };
   await bewaarBon(env, b);
   return b;
@@ -57,5 +57,5 @@ export function schoneBonRegel(r, w) {
   const t = (x, n) => String(x == null ? "" : x).trim().slice(0, n);
   const email = t(b.email, 120);
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error("Controleer het e-mailadres van de ontvanger van de cadeaubon.");
-  return { cent, naam: t(b.naam, 80), email, boodschap: t(b.boodschap, 400) };
+  return { cent, van: t(b.van, 80), naam: t(b.naam, 80), email, boodschap: t(b.boodschap, 400) };
 }

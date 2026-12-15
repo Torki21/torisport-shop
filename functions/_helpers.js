@@ -32,7 +32,7 @@ export function rekenMand(regels, producten, btwPercent = INSTELLINGEN.BTW_PERCE
       if (!(aantal >= 1 && aantal <= 10)) throw new Error("Je kan maximaal 10 cadeaubonnen per regel bestellen.");
       const ex = bonExcl(b.cent);
       bonEx += ex * aantal; bonIncl += b.cent * aantal;
-      uit.push({ bon: true, bon_gegevens: { naam: b.naam, email: b.email, boodschap: b.boodschap }, bon_cent: b.cent, sub: "", merk: "Torisport", titel: "Torisport cadeaubon", variant: euroTekst(b.cent), sku: "CADEAU-" + b.cent / 100, url: "cadeaubon", aantal, stuk_cent: ex, totaal_cent: ex * aantal, categorie: "Cadeaubon", korting: 0 });
+      uit.push({ bon: true, bon_gegevens: { van: b.van, naam: b.naam, email: b.email, boodschap: b.boodschap }, bon_cent: b.cent, sub: "", merk: "Torisport", titel: "Torisport cadeaubon", variant: euroTekst(b.cent), sku: "CADEAU-" + b.cent / 100, url: "cadeaubon", aantal, stuk_cent: ex, totaal_cent: ex * aantal, categorie: "Cadeaubon", korting: 0 });
       continue;
     }
     const p = producten.find((x) => x.url === r.url);
@@ -66,13 +66,16 @@ export function rekenMand(regels, producten, btwPercent = INSTELLINGEN.BTW_PERCE
   const f = 1 + btwPercent / 100, verzIncl = Math.round(verzending * f), pkIncl = Math.round(pk * f), ckIncl = Math.round(ck * f);
   const totaalCent = exBtw + btw;
   const gewoonIncl = totaalCent - bonIncl;       // wat er van het totaal niet voor cadeaubonnen is
-  return { afhalen: !!afhalen, digitaal, toeslag_cent: toeslag, gratis_vanaf_excl_cent: vanafExcl, gewoon_cent: subtotaal, bonnen_incl_cent: bonIncl, gewoon_incl_cent: gewoonIncl,
+  return { afhalen: !!afhalen, digitaal, toeslag_cent: toeslag, verzending_std_cent: V.basis_cent, gratis_vanaf_excl_cent: vanafExcl, gewoon_cent: subtotaal, bonnen_incl_cent: bonIncl, gewoon_incl_cent: gewoonIncl,
     incl_cent: { subtotaal: (totaalCent - verzIncl + pkIncl + ckIncl), puntenkorting: pkIncl, codekorting: ckIncl, verzending: verzIncl },
     regels: uit, subtotaal_cent: subtotaal + bonEx, codekorting_cent: ck, puntenkorting_cent: pk, verzending_cent: verzending, btw_cent: btw, totaal_cent: totaalCent };
 }
 
-export async function stuurMail(env, naar, onderwerp, tekst, htmlOpmaak) {
-  if (!env.SENDER_TOKEN || !env.SENDER_VAN || !naar) return false;
+export async function stuurMail(env, naar, onderwerp, tekst, htmlOpmaak) { return (await stuurMailDetail(env, naar, onderwerp, tekst, htmlOpmaak)).ok; }
+export async function stuurMailDetail(env, naar, onderwerp, tekst, htmlOpmaak) {
+  if (!env.SENDER_TOKEN) return { ok: false, fout: "De variabele SENDER_TOKEN ontbreekt in Cloudflare (Settings > Variables and Secrets)." };
+  if (!env.SENDER_VAN) return { ok: false, fout: "De variabele SENDER_VAN ontbreekt in Cloudflare (het afzenderadres, bv. webshop@torisport.be)." };
+  if (!naar) return { ok: false, fout: "Geen ontvanger." };
   const html = htmlOpmaak || "<pre style=\"font-family:Arial,sans-serif;font-size:14px;white-space:pre-wrap\">" +
     tekst.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])) + "</pre>";
   const r = await fetch("https://api.sender.net/v2/message/send", {
@@ -80,7 +83,9 @@ export async function stuurMail(env, naar, onderwerp, tekst, htmlOpmaak) {
     headers: { Authorization: "Bearer " + env.SENDER_TOKEN, "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({ from: { email: env.SENDER_VAN, name: "Torisport" }, to: { email: naar }, subject: onderwerp, text: tekst, html })
   });
-  return r.ok;
+  const antw = await r.text().catch(() => "");
+  if (!r.ok) console.error("Sender.net mail mislukt", r.status, antw.slice(0, 400));
+  return { ok: r.ok, status: r.status, fout: r.ok ? "" : "Sender.net weigerde de mail (" + r.status + "): " + antw.slice(0, 300) };
 }
 
 export function bestelTekst(o, metKlant = true) {

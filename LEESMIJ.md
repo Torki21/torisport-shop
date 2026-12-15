@@ -234,3 +234,36 @@ Beheer → tabblad **Website-instellingen**: verzendkost, gratis vanaf (excl. of
 
 ## Foute vertalingen verbeteren
 Tennispro vertaalt machinaal, dus soms staat er een verkeerd woord (bv. "Snarenspanner" voor een lijnspanner). Voeg een regel toe in `vertalingen.csv` (kolommen `fout;juist`, een per lijn). Bij de volgende productupdate wordt het woord overal vervangen (titel, beschrijving, kenmerken). Voor één artikel kun je ook in Beheer > Artikelen de titel aanpassen.
+
+## Snarenhulp (snarenhulp.html)
+- Spelers beantwoorden 6 vragen en krijgen 3 snaren met uitleg ("meer gericht op comfort en kracht"). Bespanners vergelijken snaren met voor- en nadelen (tabblad "Ik ben bespanner", ook via `snarenhulp.html#bespanner`).
+- De cijfers (controle, kracht, comfort, spin, duurzaamheid) komen uit het soort snaar en de dikte. Pas ze per snaar aan in `snarenprofielen.csv` (kolommen `ref;controle;kracht;comfort;spin;duurzaamheid;voordelen;nadelen`, cijfers 1 tot 5, voor- en nadelen gescheiden met `|`). Lege cellen = standaardwaarde. Wordt toegepast bij de volgende productupdate.
+- Bespanners met partneraccount krijgen hun partnerprijzen in de webshop zelf (klantgroep met korting in Beheer > Kortingen).
+- De profielbalken en voor- en nadelen staan ook op de detailpagina van elke snaar, met een knop naar de Snarenhulp; op Snaren staat een banner en elke tegel heeft de link "Hulp bij je keuze". De gedeelde logica staat in `snaren-profiel.js`.
+
+## Keuzehulp (keuzehulp.html)
+Pagina met tabs: Grips en overgrips (met technische eigenschappen per artikel: soort, aanvoelen, materiaal, dikte, lengte, per verpakking, kleuren + alle specificaties), Tennisballen (stage 1/2/3, drukloos, gravel) Ballenmachines (lijst `MACH`) en Bespanmachines (lijst `BESP`, CB-3, CB-10, CB-10 Pro, CB-14 Pro, CB-20, CB-26), beide in het script van keuzehulp.html. Menu-item "Keuzehulp" staat naast Snarenhulp. De eigenschappen worden afgeleid uit titel en specificaties van het artikel; ontbreekt iets, dan wordt de regel weggelaten.
+
+### Keuzehulp aan- en uitzetten
+Beheer > Website-instellingen > "Keuzehulp": vinkjes voor Snarenhulp, grips en overgrips, tennisballen, ballenmachines en bespanmachines. Uitgezet = weg uit het menu, de tegels en de artikelpagina's, en het tabblad verdwijnt op keuzehulp.html. Het menu-item "Keuzehulp" verdwijnt automatisch als alle vier de tabs uit staan. Opslaan met "Opslaan" onderaan de instellingen.
+
+## Retourkosten en terugbetaling (verzendkosten)
+Herroeping.html en voorwaarden.html bevatten de tekst over retourkosten (voor rekening van de klant), volledige retour (standaardverzending wordt terugbetaald), gedeeltelijke retour (verzending niet) en gratis verzending onder de drempel. Het voorgestelde bedrag in Beheer > Retouren volgt dezelfde regels (`verzendRetour` in functions/_retour.js) en toont er een regel "Verzendkosten: …" bij. Je kan het bedrag altijd nog zelf aanpassen. Nieuwe bestellingen bewaren de standaardverzendkost (`verzending_std_cent`); oudere bestellingen gebruiken de huidige standaardprijs.
+
+## Tegoeden (Beheer > Tegoeden)
+Overzicht van alle tegoeden uit retouren: openstaand, totaal toegekend, opgenomen en in behandeling (bestelling nog niet betaald), grafiek per maand (laatste 12), lijst per klant met alle bewegingen (klik op een klant), zoeken, filter "enkel met openstaand tegoed" en CSV-export. Het openstaande bedrag houdt al rekening met tegoed dat in een nog niet betaalde bestelling zit.
+
+## Statistieken (Beheer > Statistieken)
+Nieuw bestand: `beheer-statistiek.js` (mee uploaden). Overzicht met samenvatting in gewone taal, kerncijfers met vergelijking met de vorige periode, omzetgrafiek, verdeling per categorie, merk, klanttype, land, betaalmethode, kortingscode, weekdag en uur, retouren (redenen en meest geretourneerde artikelen), artikelentabel, klantentabel (klik voor de bestellingen) en CSV-export. Elke betaalde bestelling komt automatisch in een register dat NIET vervalt (de bestellingen zelf verdwijnen na 1 jaar). Eerste keer: klik op "Bestaande bestellingen toevoegen" om de bestellingen die al in de shop staan in te lezen. Cadeaubonverkoop staat apart en telt niet mee in de artikelcijfers. Aankoopprijzen/marge zitten niet in het register.
+In Statistieken staat ook het blok "Transport en verzendkosten": aantal zendingen, betaald versus gratis, aangerekende verzendkosten en toeslagen, zendingen per land, en (na invullen van je gemiddelde kost per zending) het resultaat van de verzending. De ingevulde kost wordt in je browser onthouden. Toeslagen worden pas getoond voor bestellingen die na deze update betaald werden.
+
+## Rackets
+- Nieuwe categorie **Rackets** (onderverdeeld per merk), met filters Speler (volwassenen/junior), Niveau, Type (power/spin/veelzijdigheid/controle), Gewicht en Kopgrootte. In de lijst staat per racket gewicht, kopgrootte, snarenpatroon en balans; in het artikel een overzicht met alle technische kenmerken (gewicht, kopgrootte, balans, lengte, snarenpatroon, stijfheid RA, swingweight, profiel, materiaal, originele grip, bespannen of niet) en een uitleg "Wat betekenen deze cijfers?".
+- De gegevens komen uit de beschrijving van tennispro. Ontbreekt iets bij een model, dan wordt het niet getoond. Aanvullen kan in aanpassingen.csv (kolom `specificaties`, bv. `Swingweight=315|Niveau=Gevorderd`). Na de run staat onderaan niet-ingedeeld.txt het kopje "=== RACKETS ===" met hoeveel rackets en welke gegevens ontbreken.
+- **Testrackets en tweedehandsrackets** staan wel in products.json maar zijn verborgen. Aanzetten: Beheer > Website-instellingen > Rackets.
+- Collecties: `tennisrackets` en `rackets` worden altijd opgehaald, en alle collecties met "racket" in de naam (bv. Adult rackets, Junior rackets, merk-rackets).
+- Na het uploaden de workflow "Update producten" starten om de rackets binnen te halen.
+
+
+## Juniorrackets
+Bij juniorrackets toont de winkel ook de juniormaat (19, 21, 23, 25 of 26 inch), de lengte van het racket in cm, de leeftijd en de lengte van het kind. Staat dit in de Tennispro-tekst, dan wordt dat overgenomen; anders wordt een richtlijn per maat getoond en dat staat er dan bij ('richtlijn').
