@@ -14,7 +14,7 @@ export const BEDRIJF = {
   btwnummer: "BE 0657.785.605",           // CONTROLEER
   rechtbank: "de rechtbanken van het arrondissement Oost-Vlaanderen",
   // Voorwaarden
-  versie: "7 december 2026",
+  versie: "15 december 2026",
   levertermijn: "In principe leveren we binnen 5 tot 10 werkdagen na ontvangst van je betaling. Is een artikel niet op voorraad, dan vermelden we de verwachte levertermijn. We leveren in elk geval binnen 30 dagen, tenzij we iets anders met je afspreken.",
   betaalmethoden: "Bancontact, iDEAL, kredietkaart en andere methoden die de betaalprovider Mollie aanbiedt tijdens het afrekenen",
   retourkosten: "klant",                  // "klant" = de consument betaalt de kosten van het terugsturen; "torisport" = Torisport betaalt ze

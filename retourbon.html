@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="nl-BE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Retourbon – Torisport</title>
+<style>
+:root{--pd:#0C352A;--pg:#134E3E;--volt:#E2F707;--ivory:#FAF9F5;--ink:#17201D;--lijn:#cfd5d1;--zacht:#4b5a54}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.bon{background:#fff;border:2px dashed #7d8a83;border-radius:14px;padding:22px 24px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--lijn);padding-bottom:14px;margin-bottom:16px}
+.top img{width:180px;max-width:50vw;height:auto;background:var(--pd);padding:8px 12px;border-radius:8px;display:block}
+.nr{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--zacht);margin:0}
+.nr+strong{display:block;font-size:34px;letter-spacing:.04em;line-height:1.1;font-family:ui-monospace,Consolas,monospace}
+h1{font-size:22px;margin:0 0 6px;color:var(--pg)} h2{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--zacht);margin:20px 0 6px}
+.adres{font-size:20px;font-weight:700;white-space:pre-line;border:2px solid var(--ink);border-radius:10px;padding:14px 16px}
+table{border-collapse:collapse;width:100%} td{padding:7px 8px;border-bottom:1px solid var(--lijn);vertical-align:top} td.n{width:56px;white-space:nowrap;font-weight:700}
+.klein{font-size:13px;color:var(--zacht)}
+.acties{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+button,a.k{font:inherit;font-weight:700;border-radius:999px;padding:10px 20px;border:0;cursor:pointer;text-decoration:none;background:var(--volt);color:var(--pd);display:inline-block}
+a.k.r{background:transparent;border:1px solid var(--pd);color:var(--pd)}
+.fout{background:#fff;border:1px solid #d9b2a8;border-radius:12px;padding:16px}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--pg);outline-offset:2px}
+@media print{body{background:#fff}.acties,.geenprint{display:none!important}.wrap{padding:0}.bon{border:2px dashed #000}}
+</style></head><body><div class="wrap">
+<div class="acties geenprint"><button type="button" id="print">Afdrukken</button><a class="k r" id="lbl" href="#" hidden>Retourlabel aanmaken</a><a class="k r" href="index.html">Naar de webshop</a></div>
+<div id="inhoud"><p>Even laden…</p></div>
+</div>
+<script type="module">
+import { BEDRIJF } from "./bedrijf.js";
+var q = new URLSearchParams(location.search), c = document.getElementById("inhoud");
+function el(t, k, x) { var e = document.createElement(t); if (k) e.className = k; if (x != null) e.textContent = x; return e; }
+document.getElementById("print").onclick = function () { window.print(); };
+fetch("/api/retour?bon=" + encodeURIComponent(q.get("id") || "") + "&t=" + encodeURIComponent(q.get("t") || ""))
+  .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+  .then(function (x) {
+    c.innerHTML = "";
+    if (!x.ok) { var f = el("div", "fout"); f.appendChild(el("strong", "", "We vonden deze retourbon niet.")); f.appendChild(el("p", "", "Open de link uit onze goedkeuringsmail opnieuw, of mail ons op " + BEDRIJF.email + ".")); c.appendChild(f); document.getElementById("print").hidden = true; return; }
+    var j = x.j, bon = el("div", "bon"), top = el("div", "top");
+    var l = el("img"); l.src = "mail-logo.png"; l.alt = BEDRIJF.naam; l.width = 640; l.height = 92; top.appendChild(l);
+    var n = el("div"); n.appendChild(el("p", "nr", "Retournummer")); n.appendChild(el("strong", "", j.id)); top.appendChild(n); bon.appendChild(top);
+    bon.appendChild(el("h1", "", "Retourbon"));
+    bon.appendChild(el("p", "klein", "Bestelling " + j.ref + " · " + j.naam + " · aangevraagd op " + new Date(j.datum).toLocaleDateString("nl-BE")));
+    bon.appendChild(el("h2", "", "Stuur het pakket naar"));
+    bon.appendChild(el("div", "adres", j.adres + "\nRetour " + j.id));
+    bon.appendChild(el("h2", "", "Inhoud van het pakket"));
+    var t = el("table"); j.items.forEach(function (i) { var tr = el("tr"); tr.appendChild(el("td", "n", i.aantal + "×")); var td = el("td", "", i.titel + (i.variant ? " (" + i.variant + ")" : "")); td.appendChild(el("div", "klein", "Ref " + (i.sku || "-"))); tr.appendChild(td); t.appendChild(tr); }); bon.appendChild(t);
+    bon.appendChild(el("h2", "", "Afhandeling na ontvangst"));
+    bon.appendChild(el("p", "", j.afhandeling === "tegoed" ? "Tegoed voor je volgende bestelling." : "Terugbetaling op de oorspronkelijke betaalmethode."));
+    bon.appendChild(el("p", "klein", j.kosten + " Gebruik bij voorkeur de originele verpakking en bewaar je verzendbewijs."));
+    c.appendChild(bon);
+    if (j.label) { var a = document.getElementById("lbl"); a.href = j.label; a.hidden = false; }
+    document.title = "Retourbon " + j.id + " – Torisport";
+  }).catch(function () { c.innerHTML = ""; c.appendChild(el("div", "fout", "De retourbon kon niet geladen worden. Probeer het later opnieuw.")); });
+</script></body></html>

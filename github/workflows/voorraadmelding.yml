@@ -1,0 +1,14 @@
+name: Voorraadmeldingen
+
+on:
+  schedule:
+    - cron: "37 */2 * * *"   # om de 2 uur, op een ander moment dan de productupdate
+  workflow_dispatch:
+
+jobs:
+  melden:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Meldingen controleren
+        run: |
+          curl -fsS -X POST -H "x-cron-key: ${{ secrets.CRON_KEY }}" "${{ secrets.SHOP_URL }}/api/voorraad-check"

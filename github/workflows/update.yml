@@ -1,0 +1,31 @@
+name: Update producten
+
+on:
+  schedule:
+    - cron: "7 */2 * * *"    # om de 2 uur (een run duurt nu langer door de extra artikelen)
+  workflow_dispatch:          # ook handmatig te starten
+
+permissions:
+  contents: write
+
+concurrency:
+  group: producten
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python fetch_products.py
+      - name: Opslaan als er iets veranderd is
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add products.json niet-ingedeeld.txt producten-overzicht.csv
+          git diff --cached --quiet || (git commit -m "Update producten" && git push)

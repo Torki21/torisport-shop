@@ -148,3 +148,17 @@ Voor het totaal getoond wordt en voor de betaling start, vraagt de shop rechtstr
 - Jij krijgt een mail en vindt de aanvraag in het beheer, tab **Retouren**. Stappen: **Goedkeuren** (de klant krijgt het retouradres, en je retourlabel-link als je die invult in `bedrijf.js`, `RETOUR.labelUrl`), en na ontvangst van het pakket **Terugbetalen** of **Tegoed toekennen**. Het bedrag wordt voorgesteld (artikelen incl. BTW, verzending enkel bij een volledige retour, puntenkorting verrekend) en je kan het aanpassen.
 - Terugbetaling gebeurt automatisch via Mollie (zelfde betaalmethode). Tegoed staat in het account van de klant en wordt bij een volgende bestelling automatisch afgetrokken (minstens 1 euro blijft via Mollie te betalen). Je krijgt telkens een herinnering om een creditnota in ISCA te maken.
 - Spaarpunten van de geretourneerde artikelen worden automatisch ingetrokken en ingewisselde punten teruggegeven.
+
+## Categorieën volledig (collecties van tennispro volgen)
+Het script leest nu ook de collecties van tennispro zelf uit (bv. "Mandjes voor tennisballen", "Ballenmachines", "Bespanmachines")
+en deelt alle artikelen daarin in, ook artikelen die niet in de gewone productlijst staan. Onderaan `niet-ingedeeld.txt`
+staat onder "=== COLLECTIES ===" per collectie hoeveel artikelen gevonden zijn en waar ze terechtkomen. Collecties die we niet
+gebruiken staan er als "niet gebruikt" bij: ontbreekt er een categorie op de site, kijk daar eerst.
+Nieuw: Bespanmachines heeft de subcategorieën "Bespanmachines" en "Onderdelen & gereedschap".
+Een collectie toevoegen: zet in `fetch_products.py` bij `COLLECTIE_REGELS` een regel met een woord uit de collectienaam.
+
+## Retourbon
+Bij het goedkeuren van een retour krijgt de klant een mail met een knop "Retourbon afdrukken" (persoonlijke link, zonder aanmelden).
+De bon toont het retournummer groot, het retouradres, de artikelen en de afhandeling. Zo herken je het pakket meteen.
+In het beheer (tab Retouren) zoek je op retournummer, bestelnummer, naam of e-mail. De verzendkosten van het terugsturen zijn voor de klant
+(instelling `retourkosten` in `bedrijf.js`).

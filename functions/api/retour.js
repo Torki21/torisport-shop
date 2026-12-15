@@ -18,6 +18,17 @@ function reedsRetour(retouren, ref) {
 
 // Overzicht van de bestellingen van de aangemelde klant, met wat nog geretourneerd kan worden
 export async function onRequestGet({ request, env }) {
+  // Retourbon: werkt met de persoonlijke link uit de goedkeuringsmail (zonder aanmelden)
+  const url = new URL(request.url);
+  if (url.searchParams.get("bon")) {
+    const r = (await laadRetouren(env)).find((x) => x.id === url.searchParams.get("bon"));
+    const t = url.searchParams.get("t") || "";
+    if (!r || !r.bon || t.length < 16 || t !== r.bon || !["goedgekeurd", "terugbetaald", "tegoed"].includes(r.status)) return json({ fout: "Retourbon niet gevonden." }, 404);
+    const d = afgeleid();
+    return json({ id: r.id, ref: r.ref, naam: r.naam, items: r.items.map((i) => ({ aantal: i.aantal, titel: i.titel, variant: i.variant, sku: i.sku })),
+      adres: RETOUR.adres || d.volledigeNaam + ", " + d.adres, bedrijf: d.volledigeNaam, label: RETOUR.labelUrl || "", kosten: d.retourtekst,
+      afhandeling: r.afhandeling, datum: r.t });
+  }
   const s = await sessie(env, request);
   if (!s) return json({ aanmelden: true }, 401);
   const k = (await klantOphalen(env, s.email)) || {};
@@ -61,7 +72,7 @@ export async function onRequestPost({ request, env }) {
     if (!["terugbetaling", "tegoed"].includes(b.afhandeling)) return json({ fout: "Kies terugbetaling of tegoed." }, 400);
     const retour = { id: "R" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5).toUpperCase(), ref: o.ref, email: s.email, naam: o.klant.naam, items,
       reden: REDENEN.includes(b.reden) ? b.reden : REDENEN[4], opmerking: String(b.opmerking || "").replace(/[\u0000-\u001f]+/g, " ").trim().slice(0, 500),
-      afhandeling: b.afhandeling, status: "aangevraagd", t: Date.now() };
+      afhandeling: b.afhandeling, status: "aangevraagd", t: Date.now(), bon: crypto.randomUUID().replace(/-/g, "") };
     lijst.unshift(retour); await bewaarRetouren(env, lijst);
 
     const origin = new URL(request.url).origin, d = afgeleid();

@@ -34,9 +34,12 @@ export async function behandelRetour(env, request, q) {
     await mailKlant(env, origin, r, "Je retouraanvraag " + r.id, "Je retouraanvraag is niet aanvaard", para("Beste " + r.naam + ",") + para("We kunnen je retouraanvraag " + r.id + " voor bestelling " + r.ref + " helaas niet aanvaarden." + (nota ? "\n\n" + nota : "")) + para("Antwoord gerust op deze mail als je vragen hebt."));
   } else if (q.actie === "goedkeuren" && r.status === "aangevraagd") {
     r.status = "goedgekeurd";
+    if (!r.bon) r.bon = crypto.randomUUID().replace(/-/g, "");
+    const bonUrl = origin + "/retourbon.html?id=" + encodeURIComponent(r.id) + "&t=" + r.bon;
     const adres = RETOUR.adres || d.volledigeNaam + ", " + d.adres;
     await mailKlant(env, origin, r, "Je retour " + r.id + " is goedgekeurd", "Je retour is goedgekeurd",
       para("Beste " + r.naam + ",") + para("Je retour " + r.id + " voor bestelling " + r.ref + " is goedgekeurd. Stuur de artikelen terug naar:\n" + adres + "\n\nVermeld het retournummer " + r.id + " in of op het pakket, en gebruik de originele verpakking. " + d.retourtekst) +
+      para("Druk je retourbon af en steek hem in of plak hem op het pakket. Zo kunnen we je retour meteen herkennen:") + knop("Retourbon afdrukken", bonUrl) +
       (RETOUR.labelUrl ? para("Je kan hier een retourlabel aanmaken:") + knop("Retourlabel aanmaken", RETOUR.labelUrl) : "") + (nota ? para(nota) : "") +
       para("Zodra we je pakket ontvangen en gecontroleerd hebben, volgt de " + (r.afhandeling === "tegoed" ? "toekenning van je tegoed" : "terugbetaling") + "."));
   } else if (q.actie === "afhandelen" && (r.status === "goedgekeurd" || r.status === "aangevraagd")) {

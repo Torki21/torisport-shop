@@ -6,23 +6,29 @@ Gebruik:
 """
 import html
 import json
+import os
 import re
 import sys
 import time
 import requests
 
-SHOP = "https://www.tennispro.nl"        # of https://www.tennispro.fr (menu en collectienamen zijn per taal verschillend)
+SHOP = os.environ.get("TORI_SHOP", "https://www.tennispro.nl")        # of https://www.tennispro.fr (menu en collectienamen zijn per taal verschillend)
 # Prijzen op tennispro zijn INCLUSIEF BTW. Als verkoopprijs gebruiken we de adviesprijs (de doorgestreepte 'compare at'-prijs
 # als die hoger is dan de tennispro-prijs, anders de tennispro-prijs zelf). Korting en marge stel je in via prijsregels.json.
 BTW_FACTOR = 1.21
 MARGE = 1.0                              # B2B-opslag: 1.10 = 10% bovenop de prijs van het hoofdkantoor
 HEADERS = {"User-Agent": "Mozilla/5.0 (franchise-sync)"}
 
+BESPAN_WOORDEN = ["bespanmachine", "snaarbespan", "machine à corder", "machines à corder", "stringing machine", "bespanapparaat",
+                  "bespangereedschap", "bespantang", "stringing tool"]
+# Woorden die zeggen dat het om een onderdeel, gereedschap of accessoire gaat (en niet om de machine zelf)
+ONDERDEEL_WOORDEN = ["onderdel", "gereedschap", "klem", "tang", "ankerpunt", "adapter", "reserve", "vervang", "accessoire", "pièces", "pieces"]
+
 # (tak, subcategorie, zoekwoorden). De zoekwoorden worden gezocht in naam + type + labels + adres van elk artikel.
 # Volgorde = voorrang: een artikel krijgt de eerste tak/subcategorie die past. Ballen krijgen apart hun tak
 # (zie BAL_WOORDEN), de subcategorieën van Ballen staan in REGELS.
 REGELS = [
-    ("Bespanmachines", None, ["bespanmachine", "snaarbespan", "machine à corder", "machines à corder", "stringing machine"]),
+    ("Bespanmachines", "Bespanmachines", BESPAN_WOORDEN),     # splitst zelf in machines en onderdelen & gereedschap (zie deel_in)
     # Ballenmachines: eerst de onderdelen (enkel als er ook een machinenaam in staat), dan de machines zelf
     ("Ballenmachines", "Onderdelen & accessoires", ["batterij voor", "batterij-voor", "externe batterij", "externe-batterij", "klep", "uitwerpwiel", "beschermhoes", "afstandsbediening", "oplader",
                                                     "netadapter", "snellader", "korte tube", "korte-tube", "accu voor", "accu-voor",
@@ -93,7 +99,7 @@ AANTAL_PATRONEN = [
     r"only\s+(\d+)\s+left",
 ]
 MAX_PAGINAS = 1500       # maximaal aantal productpagina's per run
-PAUZE = 0.6              # seconden tussen twee pagina's, om de winkel niet te belasten
+PAUZE = float(os.environ.get("TORI_PAUZE", "0.6"))              # seconden tussen twee pagina's, om de winkel niet te belasten
 
 
 def zoek_aantal(html):
@@ -139,7 +145,7 @@ def prijs(waarde):
     return round(float(waarde) * MARGE, 2)
 
 
-PAUZE_API = 1.2          # seconden tussen twee lijstverzoeken (tennispro geeft anders 429)
+PAUZE_API = float(os.environ.get("TORI_PAUZE", "1.2"))          # seconden tussen twee lijstverzoeken (tennispro geeft anders 429)
 
 
 def wacht_tijd(r, poging):
@@ -273,6 +279,15 @@ def zoektekst(p):
                      p.get("handle") or ""]).lower()
 
 
+def is_onderdeel(t, machinewoorden):
+    """Onderdeel of gereedschap (en niet de machine zelf)? Bv. 'Klem voor bespanmachine X' of 'Onderdelen ...'."""
+    if any(w in t for w in ONDERDEEL_WOORDEN):
+        return True
+    pos = [t.find(w) for w in machinewoorden if w in t]
+    voor = t.find(" voor ")
+    return bool(pos) and 0 <= voor < min(pos)
+
+
 def deel_in(p):
     """Geeft (tak, subcategorie) of None als het artikel niet in onze assortiment past."""
     t = zoektekst(p)
@@ -286,6 +301,10 @@ def deel_in(p):
             if sub == "Overig" or any(w in t for w in woorden):
                 return tak, sub
             continue
+        if tak == "Bespanmachines":
+            if not any(m in t for m in BESPAN_WOORDEN):
+                continue
+            return tak, ("Onderdelen & gereedschap" if is_onderdeel(t, BESPAN_WOORDEN) else "Bespanmachines")
         if tak == "Snaren" and not any(m in t for m in SNAREN_LABELS):
             continue
         if tak == "Accessoires" and not (any(m in t for m in ACCESSOIRE_LABELS) or any(w in t for w in ACCESSOIRE_WOORDEN)):
@@ -550,6 +569,151 @@ def schrijf_overzicht(lijst, aangepast_titels):
 
 
 
+# ---------- collecties van de winkel volgen ----------
+# De productlijst van tennispro (zoals "Mandjes voor tennisballen") is de beste bron voor de indeling: we lezen die
+# collecties zelf uit, ook de artikelen die niet in /products.json staan, en delen ze in volgens de collectienaam.
+# (woorden in de naam of het adres van de collectie, tak, vaste subcategorie of None = bepaal per artikel)
+COLLECTIE_REGELS = [
+    (["mandje", "ballenmand", "ballenkar", "ballentrolley", "ball cart", "paniers", "panier à balles", "paniers à balles"],
+     "Trainersmateriaal", "Ballenmanden & trolleys"),
+    (["ballenbuis", "ballenbuizen", "ballenophaler", "ballenrapper", "ballenverzamel", "ramasse"],
+     "Trainersmateriaal", "Ballenopvang & ophalers"),
+    (["kegel", "pionnen", "hoepel", "markeerschijf"], "Trainersmateriaal", "Kegels, pionnen & hoepels"),
+    (["ladder", "coördinatie", "coordinatie"], "Trainersmateriaal", "Ladders & coördinatie"),
+    (["minitennis", "mini tennis"], "Trainersmateriaal", "Minitennis & jeugd"),
+    (["radar"], "Trainersmateriaal", "Radars"),
+    (["borstel", "sleepnet", "veegnet"], "Terreinmateriaal", "Borstels & sleepnetten"),
+    (["tennisnet", "netpalen", "tennispalen"], "Terreinmateriaal", "Netten & palen"),
+    (["scorebord"], "Terreinmateriaal", "Scoreborden"),
+    (["scheidsrechter", "stoelen"], "Terreinmateriaal", "Stoelen & banken"),
+    (["ballenmachine", "ballenkanon", "lance-balles", "ball machine", "balwerper"], "Ballenmachines", None),
+    (["bespanmachine", "machines à corder", "machine à corder", "stringing machine", "bespangereedschap", "bespantang"],
+     "Bespanmachines", None),
+]
+COLLECTIE_NEGEREN = ["padel", "pickleball", "badminton", "squash", "tas", "rugzak", "kleding"]
+MAX_PER_COLLECTIE = 600
+
+
+def collecties():
+    """Alle collecties van de winkel: lijst van {handle, title}."""
+    uit, pagina = [], 1
+    while pagina <= 20:
+        try:
+            lijst = vraag("/collections.json", limit=250, page=pagina).get("collections", [])
+        except (requests.RequestException, ValueError):
+            break
+        if not lijst:
+            break
+        uit.extend(lijst)
+        if len(lijst) < 250:
+            break
+        pagina += 1
+    return uit
+
+
+def collectie_plek(c):
+    naam = ((c.get("title") or "") + " " + (c.get("handle") or "").replace("-", " ")).lower()
+    if any(re.search(r"\b" + re.escape(x) + r"\b", naam) for x in COLLECTIE_NEGEREN):
+        return None
+    for woorden, tak, sub in COLLECTIE_REGELS:
+        if any(w in naam for w in woorden):
+            return tak, sub, naam
+    return None
+
+
+def collectie_handles(handle):
+    """Alle artikel-handles van een collectie: eerst via de JSON-lijst, daarna aangevuld met de links op de collectiepagina."""
+    gevonden, objecten = [], {}
+    for pagina in range(1, 12):
+        try:
+            lijst = vraag(f"/collections/{handle}/products.json", limit=250, page=pagina).get("products", [])
+        except (requests.RequestException, ValueError):
+            break
+        if not lijst:
+            break
+        for p in lijst:
+            if p["handle"] not in objecten:
+                objecten[p["handle"]] = p
+                gevonden.append(p["handle"])
+        if len(lijst) < 250:
+            break
+    for pagina in range(1, 15):
+        try:
+            pagina_html = haal_tekst(f"{SHOP}/collections/{handle}?page={pagina}")
+        except requests.RequestException:
+            break
+        nieuw = [h for h in dict.fromkeys(re.findall(r"/products/([a-z0-9][a-z0-9\-_%]*)", pagina_html)) if h not in gevonden]
+        if not nieuw:
+            break
+        gevonden.extend(nieuw)
+        if len(gevonden) >= MAX_PER_COLLECTIE:
+            break
+    return gevonden[:MAX_PER_COLLECTIE], objecten
+
+
+def collectie_indeling(p, tak, sub):
+    """Tak/subcategorie voor een artikel uit een collectie. Voor de machines houden we de splitsing machine/onderdeel aan."""
+    t = zoektekst(p)
+    if sub:
+        return tak, sub
+    plek = deel_in(p)
+    if plek and plek[0] == tak:
+        return plek
+    if tak == "Bespanmachines":
+        return tak, ("Onderdelen & gereedschap" if is_onderdeel(t, BESPAN_WOORDEN) else "Bespanmachines")
+    if tak == "Ballenmachines":
+        return tak, ("Onderdelen & accessoires" if (is_onderdeel(t, MACHINE_WOORDEN) or " voor " in t) else "Ballenmachines")
+    return tak, "Overig"
+
+
+def collectie_stap(alle, items, teller, verslag):
+    """Voegt de artikelen uit de relevante collecties toe aan items (en corrigeert de indeling). Schrijft een verslag."""
+    per_handle = {p["handle"]: p for p in alle}
+    try:
+        cols = collecties()
+    except Exception as e:
+        verslag.append(f"Collecties ophalen mislukt: {e}")
+        return
+    verslag.append(f"{len(cols)} collecties in de winkel")
+    toegevoegd = gecorrigeerd = 0
+    for c in cols:
+        plek = collectie_plek(c)
+        if not plek:
+            verslag.append(f"  - {c.get('title')} ({c.get('handle')}): niet gebruikt")
+            continue
+        tak, sub, _ = plek
+        handles, objecten = collectie_handles(c["handle"])
+        nieuw_h = [h for h in handles if h not in per_handle and h not in objecten]
+        extra, mislukt = haal_extra(nieuw_h) if nieuw_h else ([], 0)
+        for p in extra:
+            per_handle[p["handle"]] = p
+        for h, p in objecten.items():
+            per_handle.setdefault(h, p)
+        n_nieuw = n_corr = 0
+        for h in handles:
+            p = per_handle.get(h)
+            if not p or not p.get("variants"):
+                continue
+            if any(x in zoektekst(p) for x in UITSLUITEN):
+                continue
+            nt, ns = collectie_indeling(p, tak, sub)
+            bestaand = items.get(p["id"])
+            if bestaand and bestaand["categorie"] == nt and bestaand.get("sub") == ns:
+                continue
+            if bestaand:
+                teller[(bestaand["categorie"], bestaand.get("sub"))] = teller.get((bestaand["categorie"], bestaand.get("sub")), 1) - 1
+                n_corr += 1
+            else:
+                n_nieuw += 1
+            items[p["id"]] = bouw(p, nt, ns)
+            teller[(nt, ns)] = teller.get((nt, ns), 0) + 1
+        toegevoegd += n_nieuw
+        gecorrigeerd += n_corr
+        verslag.append(f"  + {c.get('title')} ({c.get('handle')}): {len(handles)} artikelen -> {tak} / {sub or 'per artikel'}; "
+                       f"nieuw {n_nieuw}, verplaatst {n_corr}, niet op te halen {mislukt}")
+    print(f"Collecties: {toegevoegd} artikelen toegevoegd, {gecorrigeerd} verplaatst", flush=True)
+
+
 def main():
     if "--lijst" in sys.argv:
         types = {}
@@ -610,6 +774,15 @@ def main():
                 regels_nh.append(f"(sitemap) {p.get('vendor') or '-'} | {p.get('title')} | {', '.join((p.get('tags') or [])[:6])}")
     except Exception as e:
         print(f"Sitemap-controle mislukt: {e}")
+    col_verslag = []
+    try:
+        collectie_stap(alle, items, teller, col_verslag)
+    except Exception as e:
+        col_verslag.append(f"Collecties verwerken mislukt: {e}")
+        print(f"Collecties verwerken mislukt: {e}")
+    for r in col_verslag:
+        print(r)
+    extra = extra + ["", "=== COLLECTIES ==="] + col_verslag
     for (tak, sub), n in sorted(teller.items(), key=lambda x: (x[0][0], x[0][1] or "")):
         print(f"{tak} / {sub or '-'}: {n} producten")
     top = sorted(niet_herkend.items(), key=lambda x: -x[1])[:25]

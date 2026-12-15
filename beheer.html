@@ -79,6 +79,7 @@ th{background:#f1f4ef;font-size:12.5px} tr.klik{cursor:pointer} tr.klik:hover{ba
 
     <section id="p-ret" hidden>
       <p class="sub">Retouraanvragen van klanten. Stappen: goedkeuren (de klant krijgt het retouradres), en na ontvangst van het pakket afhandelen: terugbetaling via Mollie of tegoed voor een volgende bestelling. Daarna maak je een creditnota in ISCA. Spaarpunten worden automatisch verrekend.</p>
+      <p><input type="search" id="ret-zoek" placeholder="Zoek op retournummer, bestelnummer, naam of e-mail" aria-label="Zoek een retour" style="max-width:420px;width:100%"></p>
       <div id="retouren"></div>
       <p class="melding" id="r-melding"></p>
     </section>
@@ -179,6 +180,7 @@ function laad() {
 function kiesTab(t) { tab = t; ["kort", "art", "grp", "pnt", "ret", "aanv"].forEach(function (x) { $("t-" + x).setAttribute("aria-selected", String(t === x)); $("p-" + x).hidden = t !== x; }); $("balk").hidden = t !== "kort"; melding("", true); if (t === "kort") tekenKortingen(); }
 $("t-kort").onclick = function () { kiesTab("kort"); }; $("t-art").onclick = function () { kiesTab("art"); }; $("t-grp").onclick = function () { kiesTab("grp"); tekenGroepen(); };
 $("t-ret").onclick = function () { kiesTab("ret"); tekenRetouren(); };
+$("ret-zoek").oninput = function () { tekenRetouren(); };
 $("t-pnt").onclick = function () { kiesTab("pnt"); tekenPunten(); };
 $("t-aanv").onclick = function () { kiesTab("aanv"); tekenAanvragen(); };
 
@@ -315,7 +317,10 @@ function retActie(r, actie, extra) {
 function tekenRetouren() {
   var c = $("retouren"); c.innerHTML = "";
   if (!inst.retouren.length) { c.appendChild(el("p", "zacht", "Er zijn nog geen retouren.")); return; }
-  inst.retouren.forEach(function (r) {
+  var zoek = ($("ret-zoek").value || "").trim().toLowerCase();
+  var tonen = inst.retouren.filter(function (r) { return !zoek || (r.id + " " + r.ref + " " + r.naam + " " + r.email).toLowerCase().indexOf(zoek) > -1; });
+  if (!tonen.length) { c.appendChild(el("p", "zacht", "Geen retour gevonden voor deze zoekopdracht.")); return; }
+  tonen.forEach(function (r) {
     var k = el("div", "kaart");
     var kop = el("p"); kop.appendChild(el("strong", "", r.id + " · bestelling " + r.ref)); k.appendChild(kop);
     k.appendChild(el("p", "zacht", new Date(r.t).toLocaleDateString("nl-BE") + " · " + r.naam + " (" + r.email + ") · status: " + (RST[r.status] || r.status)));
