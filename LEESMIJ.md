@@ -162,3 +162,68 @@ Bij het goedkeuren van een retour krijgt de klant een mail met een knop "Retourb
 De bon toont het retournummer groot, het retouradres, de artikelen en de afhandeling. Zo herken je het pakket meteen.
 In het beheer (tab Retouren) zoek je op retournummer, bestelnummer, naam of e-mail. De verzendkosten van het terugsturen zijn voor de klant
 (instelling `retourkosten` in `bedrijf.js`).
+
+## Filteren op dikte en kleur (snaren)
+Bij Snaren verschijnen de keuzelijsten "Alle diktes" en "Alle kleuren" naast het merk. Het script haalt ze uit de opties van het artikel
+(Dikte/Gauge/Diameter en Kleur/Color); ontbreken die, dan uit de titel (bv. "1.25 mm", "zwart"). Ze verschijnen pas na een run van "Update producten".
+Verder: tennisballen komen niet meer in Trainersmateriaal terecht ("Championship" bevatte het woord "pion").
+
+## Barcode, scannen en ontvangstcontrole
+- De retourbon heeft een barcode (Code 128) van het retournummer.
+- Beheer → Retouren: klik in het veld "Scan de retourbon" (of open `beheer.html#scan`) en scan de bon met een gewone USB-barcodescanner
+  (die werkt als toetsenbord en drukt zelf op Enter). Je kan ook het retournummer of bestelnummer typen.
+- Het scherm toont de klant, de bestelling en de artikelen. Per artikel vul je in: ontvangen aantal, staat (in orde, geopend of gebruikt,
+  beschadigd, onvolledig, niet verkoopbaar), waardevermindering % en een opmerking. Verder: conform de voorwaarden ja/nee, een opmerking voor de klant en foto's.
+- Het bedrag past zich aan. Daarna: "Controle opslaan", "Opslaan en klant mailen" (de klant krijgt het resultaat van de controle),
+  "Terugbetalen via Mollie" of "Tegoed toekennen". Je kan de afhandeling hier ook nog wijzigen (terugbetaling of tegoed).
+- Foto's zijn enkel zichtbaar voor jou (beheer) en worden maximaal 8 per retour bewaard.
+
+## Accessoires volledig, kleur en verpakking
+- De subcollecties van tennispro (Overgrips, Grips, Trillingsdempers, Beschermstrips, Tubings, Gripvergroters, ...) worden nu gevolgd.
+  Basisgrips krijgen hun eigen subcategorie. Losse labels van tennispro tellen bij accessoires niet meer mee (anders kwam alles bij 'tubings').
+- Nieuwe keuzelijsten naast het merk: **Kleur** en **Verpakking** (bv. 3 of 12 stuks), net als op tennispro. Ze verschijnen enkel als er keuze is.
+- Onderaan `niet-ingedeeld.txt` staat een lijst "INDELING ACCESSOIRES" (subcategorie | titel | labels) om de indeling na te kijken.
+
+## Alle groepen: collecties en filters
+De collecties van tennispro worden gevolgd voor Terreinmateriaal (netten, lijnen, borstels, scoreborden, stoelen, medailles), Trainersmateriaal
+(manden, ophalers, kegels, ladders, minitennis, radars), Ballen, Snaren, Accessoires, Ballenmachines en Bespanmachines. Een algemene collectie
+(bv. "Tennisballen" of "Tennissnaren") vult enkel aan wat ontbreekt; een specifieke collectie (bv. "Overgrips") bepaalt de subcategorie.
+De filters Merk, Kleur, Verpakking en Dikte verschijnen in elke categorie waar de artikelen die gegevens hebben.
+
+## Ballen: verpakking en kleur
+Bij Ballen is er nu ook een keuzelijst **Verpakking** (bv. "Koker van 4 ballen", "Doos: 18 kokers van 4") en voor stagebalen een **Kleur** (rood, oranje, groen) als die in de naam of opties staat.
+De subcategorieën (Gravel, Drukloos, Stage 1-2-3, Dozen, Kokers & bipacks) blijven als knoppen boven de lijst.
+
+## Merk Torisport / Tennispro
+Eigen-label artikelen van tennispro in Terreinmateriaal en Trainersmateriaal tonen als merk **Torisport**. Snaren, Ballen en Accessoires (grips, overgrips, dempers…) blijven **Tennispro**, net als artikelen waarbij de naam op de foto staat (handdoeken, kledij, tassen…; woordenlijst `MERK_BLIJFT_WOORDEN` in fetch_products.py).
+Per artikel aanpassen: in het beheer (Artikelen → veld "Merk") of in `aanpassingen.csv` met kolom `merk`.
+
+## Afhalen in de winkel + winkelmand
+- Klant kiest bij het afrekenen "Afhalen in de winkel": geen verzendkost, geen leveradres nodig, BTW 21%.
+- Jij krijgt de gewone bestelmail (met kader "AFHALEN IN DE WINKEL"). De knop daarin opent de bevestigingspagina met een extra blok: **Klaar voor afhaling: klant mailen** (met eigen bericht) en **Markeer als afgehaald**.
+- Openingsuren/afhaalinfo: `afhaalUren` en `afhaalInfo` in `bedrijf.js`, en dezelfde waarden in `CFG` bovenaan `index.html` (AFHAAL_UREN...). Afhalen uitzetten: `afhalen: false` in `bedrijf.js` én `AFHALEN: false` in `index.html`.
+- Korte levertermijn in de winkelmand: `leverKort` (bedrijf.js) en `LEVER_KORT` (index.html).
+- Winkelmand: vlieg-animatie, teller, bevestigingskaartje, regeltotalen, voorraadmelding, "nog € X tot gratis verzending".
+
+## Website-instellingen (beheer)
+Beheer → tabblad **Website-instellingen**: verzendkost, gratis vanaf (excl. of incl. BTW), toeslag per stuk voor zware artikelen (per categorie, subcategorie of artikel), afhalen (aan/uit, uren, info), levertermijn in de winkelmand en standaard prijsweergave (excl./incl. BTW). Wijzigingen werken meteen, zonder upload. Winkelmand en totalen volgen de excl./incl.-keuze van de klant. De waarden in `_instellingen.js` en `bedrijf.js` zijn enkel de startwaarden zolang je in het beheer nog niets bewaarde.
+
+## Cadeaubonnen en kortingscodes
+
+**Cadeaubon (eigen Torisport-bon)**
+- Klanten kopen via "Cadeaubon" in het menu een bon van vaste bedragen (standaard 25 tot 200 euro, stap 25). Na betaling krijgt de ontvanger (of de koper) een mail met code en afdrukbare bon (`bon.html`, met barcode).
+- Bedragen en geldigheid (standaard 24 maanden) stel je in bij Beheer > Website-instellingen > Cadeaubon.
+- Fysieke bon voor in de winkel: Beheer > Cadeaubonnen en codes > bedrag kiezen > "Bon aanmaken" > afdrukken. Daar zoek je ook een bon op, boek je saldo af (winkelaankoop) of tel je bij.
+- In de winkelmand vult de klant de code in bij "Cadeaubon of kortingscode". Saldo wordt verrekend, rest via Mollie. Dekt de bon alles, dan is er geen Mollie-betaling nodig.
+- Een bon is niet inruilbaar voor geld en niet retourneerbaar. Tennispro's eigen cadeaukaart wordt automatisch verborgen.
+- Laat de BTW-behandeling (hier: 21% bij verkoop) nakijken door je boekhouder.
+
+**Kortingscodes**
+- Beheer > Cadeaubonnen en codes > Kortingscodes: percentage of vast bedrag, beperkt tot categorie, subcategorie, merk, klantgroep of artikelen, met periode, minimumbedrag, maximaal gebruik (totaal en per klant).
+- Standaard: 1 code per bestelling, niet op artikelen die al afgeprijsd zijn, niet te combineren met spaarpunten (per code aan te passen). Een cadeaubon is altijd combineerbaar.
+- Automatische kortingen voor groepen/periodes blijven in het tabblad "Kortingen".
+
+**Retour bij een bestelling die (deels) met cadeaubon betaald is**
+- Bij "Terugbetalen" verdeelt het systeem het bedrag automatisch: eerst via Mollie (maximaal wat Mollie echt ontving), de rest komt terug op dezelfde cadeaubon. Die bon wordt opnieuw 24 maanden geldig (instelbaar bij Website-instellingen).
+- Je ziet de verdeling vooraf op het retourscherm ("Verdeling: ...") en de klant krijgt een mail met uitleg.
+- Maak in ISCA de creditnota en let op de cadeaubon-boeking.

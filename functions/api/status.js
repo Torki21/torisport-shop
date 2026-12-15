@@ -6,5 +6,5 @@ export async function onRequestGet({ request, env }) {
   const s = await env.ORDERS.get(ref);
   if (!s) return json({ status: "onbekend" });
   const o = JSON.parse(s);
-  return json({ status: o.betaald ? "betaald" : (o.status || "open") });
+  return json({ status: o.betaald ? "betaald" : (o.status || "open"), afhalen: !!o.afhalen });
 }

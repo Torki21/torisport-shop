@@ -23,7 +23,7 @@ export async function onRequestGet({ request, env }) {
   if (url.searchParams.get("bon")) {
     const r = (await laadRetouren(env)).find((x) => x.id === url.searchParams.get("bon"));
     const t = url.searchParams.get("t") || "";
-    if (!r || !r.bon || t.length < 16 || t !== r.bon || !["goedgekeurd", "terugbetaald", "tegoed"].includes(r.status)) return json({ fout: "Retourbon niet gevonden." }, 404);
+    if (!r || !r.bon || t.length < 16 || t !== r.bon || !["goedgekeurd", "ontvangen", "terugbetaald", "tegoed"].includes(r.status)) return json({ fout: "Retourbon niet gevonden." }, 404);
     const d = afgeleid();
     return json({ id: r.id, ref: r.ref, naam: r.naam, items: r.items.map((i) => ({ aantal: i.aantal, titel: i.titel, variant: i.variant, sku: i.sku })),
       adres: RETOUR.adres || d.volledigeNaam + ", " + d.adres, bedrijf: d.volledigeNaam, label: RETOUR.labelUrl || "", kosten: d.retourtekst,
@@ -43,7 +43,7 @@ export async function onRequestGet({ request, env }) {
     bestellingen.push({
       ref, datum: o.aangemaakt, totaal_cent: o.totaal_cent, klanttype: o.klant && o.klant.klanttype || "",
       mag: !prof && dagen <= RETOUR.dagen, reden_niet: prof ? "professioneel" : dagen > RETOUR.dagen ? "termijn" : "",
-      regels: o.regels.map((r, idx) => ({ idx, titel: r.titel, variant: r.variant, sku: r.sku, aantal: r.aantal, stuk_cent: r.stuk_cent, over: Math.max(0, r.aantal - (reeds[idx] || 0)) })),
+      regels: o.regels.map((r, idx) => ({ idx, titel: r.titel, variant: r.variant, sku: r.sku, aantal: r.aantal, stuk_cent: r.stuk_cent, over: Math.max(0, r.aantal - (reeds[idx] || 0)), bon: !!r.bon })).filter((r) => !r.bon),
       retouren: retouren.filter((r) => r.ref === ref).map((r) => ({ id: r.id, status: r.status, afhandeling: r.afhandeling, t: r.t, bedrag_cent: r.bedrag_cent || 0 }))
     });
   }
@@ -63,7 +63,7 @@ export async function onRequestPost({ request, env }) {
     const lijst = await laadRetouren(env), reeds = reedsRetour(lijst, o.ref);
     const items = [];
     for (const it of Array.isArray(b.items) ? b.items : []) {
-      const r = o.regels[it.idx]; if (!r) continue;
+      const r = o.regels[it.idx]; if (!r || r.bon) continue;      // cadeaubonnen kunnen niet retour
       const n = Math.floor(Number(it.aantal)), over = r.aantal - (reeds[it.idx] || 0);
       if (!(n >= 1) || n > over) return json({ fout: "Ongeldig aantal voor " + r.titel + "." }, 400);
       items.push({ idx: it.idx, titel: r.titel, variant: r.variant, sku: r.sku, aantal: n, stuk_cent: r.stuk_cent });

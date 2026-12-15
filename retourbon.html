@@ -16,6 +16,7 @@ h1{font-size:22px;margin:0 0 6px;color:var(--pg)} h2{font-size:14px;text-transfo
 .adres{font-size:20px;font-weight:700;white-space:pre-line;border:2px solid var(--ink);border-radius:10px;padding:14px 16px}
 table{border-collapse:collapse;width:100%} td{padding:7px 8px;border-bottom:1px solid var(--lijn);vertical-align:top} td.n{width:56px;white-space:nowrap;font-weight:700}
 .klein{font-size:13px;color:var(--zacht)}
+.barcode{margin:4px 0 16px;padding:10px 12px;border:1px solid var(--lijn);border-radius:10px}.barcode p{margin:6px 0 0}
 .acties{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 button,a.k{font:inherit;font-weight:700;border-radius:999px;padding:10px 20px;border:0;cursor:pointer;text-decoration:none;background:var(--volt);color:var(--pd);display:inline-block}
 a.k.r{background:transparent;border:1px solid var(--pd);color:var(--pd)}
@@ -30,6 +31,23 @@ a.k.r{background:transparent;border:1px solid var(--pd);color:var(--pd)}
 <script type="module">
 import { BEDRIJF } from "./bedrijf.js";
 var q = new URLSearchParams(location.search), c = document.getElementById("inhoud");
+
+// Code 128 (set B): het retournummer als barcode, scanbaar bij ontvangst
+var C128=["212222", "222122", "222221", "121223", "121322", "131222", "122213", "122312", "132212", "221213", "221312", "231212", "112232", "122132", "122231", "113222", "123122", "123221", "223211", "221132", "221231", "213212", "223112", "312131", "311222", "321122", "321221", "312212", "322112", "322211", "212123", "212321", "232121", "111323", "131123", "131321", "112313", "132113", "132311", "211313", "231113", "231311", "112133", "112331", "132131", "113123", "113321", "133121", "313121", "211331", "231131", "213113", "213311", "213131", "311123", "311321", "331121", "312113", "312311", "332111", "314111", "221411", "431111", "111224", "111422", "121124", "121421", "141122", "141221", "112214", "112412", "122114", "122411", "142112", "142211", "241211", "221114", "413111", "241112", "134111", "111242", "121142", "121241", "114212", "124112", "124211", "411212", "421112", "421211", "212141", "214121", "412121", "111143", "111341", "131141", "114113", "114311", "411113", "411311", "113141", "114131", "311141", "411131", "211412", "211214", "211232", "2331112"];
+function barcode(tekst) {
+  var codes = [104], i, som = 104;
+  for (i = 0; i < tekst.length; i++) { var c = tekst.charCodeAt(i) - 32; if (c < 0 || c > 95) continue; codes.push(c); som += c * (codes.length - 1); }
+  codes.push(som % 103); codes.push(106);
+  var x = 10, balken = "", H = 70, ns = "http://www.w3.org/2000/svg";
+  codes.forEach(function (k) {
+    var p = C128[k], breed = 0;
+    for (var n = 0; n < p.length; n++) { var w = +p[n]; if (n % 2 === 0) balken += '<rect x="' + x + '" y="0" width="' + w + '" height="' + H + '"/>'; x += w; }
+  });
+  x += 10;
+  var svg = document.createElementNS(ns, "svg"); svg.setAttribute("viewBox", "0 0 " + x + " " + H); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Barcode " + tekst);
+  svg.setAttribute("preserveAspectRatio", "none"); svg.style.cssText = "width:100%;max-width:420px;height:72px;display:block;background:#fff"; svg.innerHTML = '<rect x="0" y="0" width="' + x + '" height="' + H + '" fill="#fff"/><g fill="#000">' + balken + '</g>';
+  return svg;
+}
 function el(t, k, x) { var e = document.createElement(t); if (k) e.className = k; if (x != null) e.textContent = x; return e; }
 document.getElementById("print").onclick = function () { window.print(); };
 fetch("/api/retour?bon=" + encodeURIComponent(q.get("id") || "") + "&t=" + encodeURIComponent(q.get("t") || ""))
@@ -40,6 +58,8 @@ fetch("/api/retour?bon=" + encodeURIComponent(q.get("id") || "") + "&t=" + encod
     var j = x.j, bon = el("div", "bon"), top = el("div", "top");
     var l = el("img"); l.src = "mail-logo.png"; l.alt = BEDRIJF.naam; l.width = 640; l.height = 92; top.appendChild(l);
     var n = el("div"); n.appendChild(el("p", "nr", "Retournummer")); n.appendChild(el("strong", "", j.id)); top.appendChild(n); bon.appendChild(top);
+    var bc = el("div", "barcode"); bc.appendChild(barcode(j.id)); bc.appendChild(el("p", "klein", "Niet vouwen of bedekken: wij scannen deze code bij ontvangst."));
+    bon.appendChild(bc);
     bon.appendChild(el("h1", "", "Retourbon"));
     bon.appendChild(el("p", "klein", "Bestelling " + j.ref + " · " + j.naam + " · aangevraagd op " + new Date(j.datum).toLocaleDateString("nl-BE")));
     bon.appendChild(el("h2", "", "Stuur het pakket naar"));

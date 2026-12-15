@@ -29,6 +29,14 @@ small{color:#5b6660}
     <button id="ga" type="button">Markeer als ingegeven in ISCA</button>
   </div>
 </div>
+<div class="kaart" id="afh" hidden>
+  <strong>Afhalen in de winkel</strong>
+  <p id="afh-st" style="margin:6px 0"></p>
+  <div id="afh-form"><label for="afh-nota" style="font-weight:600">Bericht aan de klant (optioneel)</label>
+  <textarea id="afh-nota" rows="2" placeholder="Bv. 'Je kan langskomen tot 17u' of 'Eén artikel volgt later'."></textarea>
+  <button id="afh-klaar" type="button">Klaar voor afhaling: klant mailen</button></div>
+  <button id="afh-af" type="button" style="background:#fff;border:1px solid #134E3E;margin-left:6px" hidden>Markeer als afgehaald</button>
+</div>
 <div id="uit" class="ok" hidden></div><div id="fo" class="fout" hidden></div>
 </main>
 <script>
@@ -44,9 +52,25 @@ fetch("/api/bevestig?ref="+encodeURIComponent(ref)+"&t="+encodeURIComponent(t),{
   j.regels.forEach(function(r){rows+="<tr><td>"+e(r.aantal)+" ×</td><td>"+e(r.titel)+(r.variant&&r.variant!=="Default Title"?" – "+e(r.variant):"")+(r.sku?"<br><small>"+e(r.sku)+"</small>":"")+"</td></tr>"});
   rows+="<tr><td>Totaal</td><td>€ "+(j.totaal_cent/100).toFixed(2).replace(".",",")+"</td></tr>";
   $("tb").innerHTML=rows;$("inh").hidden=false;
+  if(j.afhalen){$("afh").hidden=false;afhToon(j)}
   if(j.bevestiging_verstuurd_op){$("form").hidden=true;$("uit").hidden=false;$("uit").textContent="De bevestiging werd al naar de klant gestuurd op "+j.bevestiging_verstuurd_op.slice(0,10)+"."}
   else if(j.verwerkt_op){$("uit").hidden=false;$("uit").textContent="Al gemarkeerd als ingegeven in ISCA op "+j.verwerkt_op.slice(0,10)+". Je kan hieronder nog een bevestiging versturen."}
 }).catch(function(){p.textContent="";fout("De bestelling kon niet geladen worden.")});
+function afhToon(j){
+  var st=$("afh-st");
+  if(j.afgehaald_op){st.textContent="Afgehaald op "+j.afgehaald_op.slice(0,10)+".";$("afh-form").hidden=true;$("afh-af").hidden=true;return}
+  if(j.klaar_verstuurd_op){st.textContent="De klant kreeg de melding 'klaar voor afhaling' op "+j.klaar_verstuurd_op.slice(0,10)+".";$("afh-form").hidden=true;$("afh-af").hidden=false;return}
+  st.textContent="Deze klant haalt de bestelling af in de winkel. Leg alles klaar en stuur daarna de melding.";$("afh-form").hidden=false;$("afh-af").hidden=true;
+}
+function afhActie(actie,knop){
+  knop.disabled=true;$("fo").hidden=true;
+  fetch("/api/bevestig",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ref:ref,t:t,actie:actie,nota:$("afh-nota").value})}).then(function(r){return r.json()}).then(function(j){
+    knop.disabled=false;if(j.fout){fout(j.fout);return}
+    afhToon(actie==="klaar"?{klaar_verstuurd_op:new Date().toISOString()}:{afgehaald_op:new Date().toISOString()});
+  }).catch(function(){knop.disabled=false;fout("Er ging iets mis. Probeer opnieuw.")});
+}
+$("afh-klaar").onclick=function(){afhActie("klaar",this)};
+$("afh-af").onclick=function(){afhActie("afgehaald",this)};
 $("stuur").onchange=function(){$("notablok").hidden=!$("stuur").checked;$("ga").textContent=$("stuur").checked?"Bevestiging versturen":"Enkel markeren als ingegeven in ISCA"};
 $("stuur").onchange();
 $("ga").onclick=function(){

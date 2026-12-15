@@ -36,7 +36,7 @@ REGELS = [
     ("Ballenmachines", "Ballenmachines", ["ballenmachine", "ballenkanon", "balwerper", "ballenwerp", "lance-balles", "lance balles",
                                           "lanceur", "ball machine", "tutor", "ecannon", "balwerp"]),
     ("Terreinmateriaal", "Borstels & sleepnetten", ["borstel", "brosse", "sleepnet", "veegnet", "trekker", "egaliseerder"]),
-    ("Terreinmateriaal", "Netten & palen", ["netten", "tennisnet", "palen", "poteaux", "filets", "netregelaar", "slalompaal"]),
+    ("Terreinmateriaal", "Netten & palen", ["netten", "tennisnet", "palen", "netpaal", "tennispaal", "poteaux", "filets", "netregelaar", "slalompaal"]),
     ("Terreinmateriaal", "Lijnen", ["lijnen", "lignes", "zijlijn", "netlijn", "markeringslijn", "vloermarkering", "lijnrechter"]),
     ("Terreinmateriaal", "Scoreborden", ["scorebord", "tableau"]),
     ("Terreinmateriaal", "Stoelen & banken", ["stoelen", "banken", "chaises", "bancs", "scheidsrecht", "zitting"]),
@@ -46,7 +46,7 @@ REGELS = [
                                                        "ballenkar", "ball cart", "ball-cart", "ballentrolley"]),
     ("Trainersmateriaal", "Ballenopvang & ophalers", ["ballenbuis", "ballenophaler", "ophaler", "ballenrapper", "verzamelen", "ramasse"]),
     ("Trainersmateriaal", "Kegels, pionnen & hoepels", ["kegel", "pion", "hoepel", "afzettingsset", "markeerschijf", "plot "]),
-    ("Trainersmateriaal", "Ladders & coördinatie", ["ladder", "coördinatie", "coordinatie", "reflex", "springtouw"]),
+    ("Trainersmateriaal", "Ladders & coördinatie", ["ladder", "coördinatie", "coordinatie", "reflexbal", "reflex bal", "reflexstick", "springtouw"]),
     ("Trainersmateriaal", "Minitennis & jeugd", ["minitennis", "mini tennis", "mini-tennis"]),
     ("Trainersmateriaal", "Radars", ["radar"]),
     ("Trainersmateriaal", "Opwarming & pedagogisch", ["opwarming", "pedagogisch", "échauffement", "pédagogique", "trainingsset", "teaching", "coach"]),
@@ -67,12 +67,12 @@ REGELS = [
     ("Accessoires", "Trillingsdempers", ["trillingsdemper", "demper", "vibra", "damp"]),
     ("Accessoires", "Tubings & uiteinden", ["tubing", "jonc", "uiteinden", "eindstuk"]),
     ("Accessoires", "Tape & loodband", ["tape", "loodband", "loodrol", "loodstrip", "balancer", "plomb", "bande", "beschermband", "beschermingsband"]),
-    ("Accessoires", "Basisgrips", ["basisgrip", "basis grip", "replacement grip", "base grip", "syntec", "-grip", " grip"]),
+    ("Accessoires", "Basisgrips", ["basisgrip", "basis grip", "replacement grip", "base grip", "syntec", "re:(?<![a-zà-ÿ])grips?(?![a-zà-ÿ])"]),
     ("Accessoires", "Overig", ["sjabloon", "markeerstift", "kleefspray", "spray", "accessoires de tennis"]),
 ]
 SNAREN_LABELS = ["cordages de tennis"]
 ACCESSOIRE_LABELS = ["accessoires de tennis"]
-ACCESSOIRE_WOORDEN = ["overgrip", "basisgrip", "trillingsdemper", "vibrastop", "antivibr"]   # ook zonder label herkend
+ACCESSOIRE_WOORDEN = ["overgrip", "basisgrip", "trillingsdemper", "vibrastop", "antivibr", "syntec"]   # ook zonder label herkend
 # Ballenmachine-onderdelen worden enkel herkend als er ook een machinenaam in de tekst staat (anders zou 'zonneklep' erbij komen)
 MACHINE_WOORDEN = ["tutor", "ballenkanon", "balwerp", "ballenwerp", "ecannon", "ballenmachine", "ball machine", "lance-balles"]
 UITSLUITEN = ["padel", "pickleball", "badminton", "squash"]   # artikelen met deze woorden worden overgeslagen
@@ -255,7 +255,8 @@ def uit_js(j):
         "variants": [{"id": v["id"], "title": v.get("title") or v.get("public_title") or "Default Title",
                       "sku": v.get("sku"), "price": euro(v.get("price")) or "0",
                       "compare_at_price": euro(v.get("compare_at_price")), "available": bool(v.get("available")),
-                      "grams": v.get("weight") or 0}
+                      "grams": v.get("weight") or 0,
+                      "option1": v.get("option1"), "option2": v.get("option2"), "option3": v.get("option3")}
                      for v in j.get("variants", [])],
     }
 
@@ -288,17 +289,44 @@ def is_onderdeel(t, machinewoorden):
     return bool(pos) and 0 <= voor < min(pos)
 
 
+WOORDGRENS = {"pion"}      # moet aan het begin van een woord staan ('pion' zit ook in 'championship')
+BAL_UITZONDERING = ["mand", "trolley", "ballenkar", "cart", "ophaler", "ballenbuis", "rapper", "verzamel", "minitennis", "mini tennis",
+                    "mini-tennis", "pedagog", "coach", "teaching"] + MACHINE_WOORDEN + BESPAN_WOORDEN
+
+
+def treft(t, woorden):
+    for w in woorden:
+        if w.startswith("re:"):
+            if re.search(w[3:], t):
+                return True
+        elif w in WOORDGRENS:
+            if re.search(r"(?<![a-zà-ÿ])" + re.escape(w), t):
+                return True
+        elif w in t:
+            return True
+    return False
+
+
 def deel_in(p):
     """Geeft (tak, subcategorie) of None als het artikel niet in onze assortiment past."""
     t = zoektekst(p)
     if any(x in t for x in UITSLUITEN):
         return None
     is_bal = any(w in t for w in BAL_WOORDEN)
+    bal_voorrang = is_bal and not any(x in t for x in BAL_UITZONDERING)     # gewone tennisballen: nooit in trainersmateriaal e.d.
+    # Snaren herken je aan het label van tennispro ("cordages de tennis"): dat telt zwaarder dan losse woorden in de naam
+    # (anders belandt 'Head Reflex' bij Ladders & coördinatie omdat 'reflex' erin staat).
+    snaar_voorrang = any(m in t for m in SNAREN_LABELS) and not any(x in t for x in MACHINE_WOORDEN + BESPAN_WOORDEN)
+    t_zonder_tags = " ".join([p.get("title") or "", p.get("product_type") or "", p.get("handle") or ""]).lower()
     for tak, sub, woorden in REGELS:
+        if bal_voorrang and tak != "Ballen":
+            continue
+        if snaar_voorrang and tak != "Snaren":
+            continue
         if tak == "Ballen":
             if not is_bal:
                 continue
-            if sub == "Overig" or any(w in t for w in woorden):
+            if sub == "Overig" or treft(t, woorden):
                 return tak, sub
             continue
         if tak == "Bespanmachines":
@@ -313,7 +341,7 @@ def deel_in(p):
             continue
         if tak == "Ballenmachines" and sub == "Onderdelen & accessoires" and not (" voor " in t or "-voor-" in t or " pour " in t):
             continue      # 'batterij voor Tutor' is een onderdeel; 'Tutor op batterij' is de machine zelf
-        if any(w in t for w in woorden):
+        if treft(t_zonder_tags if tak == "Accessoires" else t, woorden):     # bij accessoires tellen losse labels niet mee
             return tak, sub
     return None
 
@@ -444,6 +472,39 @@ def adviesprijs_incl(v):
     return round(max(p, c), 2)
 
 
+DIKTE_NAMEN = ["dikte", "gauge", "diameter", "épaisseur", "epaisseur"]
+KLEUR_NAMEN = ["kleur", "color", "colour", "couleur"]
+KLEUR_WOORDEN = ["zwart", "wit", "geel", "rood", "blauw", "groen", "oranje", "roze", "zilver", "grijs", "paars", "naturel", "goud", "bruin"]
+
+
+def _dikte(w):
+    m = re.search(r"(\d)[.,](\d{1,2})", str(w))
+    if not m:
+        return str(w).strip()
+    return f"{m.group(1)},{m.group(2).ljust(2, '0')} mm"
+
+
+VERPAKKING_NAMEN = ["verpakking", "pack", "aantal", "inhoud", "conditionnement"]
+
+
+def opties_van(p, v):
+    """Dikte, kleur en verpakking van een variant (uit de opties van het artikel)."""
+    uit = {"dikte": "", "kleur": "", "verpakking": ""}
+    for n, o in enumerate(p.get("options") or []):
+        naam = (o.get("name") if isinstance(o, dict) else str(o) or "").lower()
+        waarde = (v.get(f"option{n + 1}") or "").strip()
+        if not waarde or waarde == "Default Title":
+            continue
+        if any(x in naam for x in DIKTE_NAMEN):
+            uit["dikte"] = _dikte(waarde)
+        elif any(x in naam for x in KLEUR_NAMEN):
+            uit["kleur"] = waarde.strip().capitalize() if waarde.islower() else waarde.strip()
+        elif any(x in naam for x in VERPAKKING_NAMEN):
+            m = re.search(r"\d+", waarde)
+            uit["verpakking"] = f"{int(m.group(0))} stuks" if m else waarde.strip()
+    return uit
+
+
 def bouw(p, tak, sub):
     kk = kenmerken(p, tak)
     varianten = [
@@ -456,9 +517,34 @@ def bouw(p, tak, sub):
             "tennispro_prijs_incl": round(float(v["price"]), 2),
             "oude_prijs": None,
             "op_voorraad": bool(v.get("available")),
+            **opties_van(p, v),
         }
         for v in p["variants"]
     ]
+    diktes = sorted({v["dikte"] for v in varianten if v["dikte"]}, key=lambda x: (not x[:1].isdigit(), x))
+    kleuren = sorted({v["kleur"] for v in varianten if v["kleur"]})
+    verpakkingen = sorted({v["verpakking"] for v in varianten if v["verpakking"]}, key=lambda x: (int(x.split()[0]) if x.split()[0].isdigit() else 10**6, x))
+    titel_l = (p.get("title") or "").lower()
+    if tak == "Accessoires" and not verpakkingen:          # bv. 'Overgrips Wilson Pro X12' of 'Pack van 3'
+        m = re.search(r"(?<![a-z0-9])x\s?(\d{1,3})(?![a-z0-9])", titel_l) or re.search(r"(\d{1,3})\s*(?:stuks|pack|st\.)", titel_l)
+        if m and int(m.group(1)) >= 1:
+            verpakkingen = [f"{int(m.group(1))} stuks"]
+    if tak == "Ballen" and not verpakkingen:               # bv. 'Doos 18 bipacks van 4' of 'Bipack van 4 ... ballen'
+        m = re.search(r"(\d+)\s*(?:kokers|koker|tubes|buizen|bipacks|multipacks|blikken)\s*(?:van|met|x)\s*(\d+)", titel_l)
+        m2 = re.search(r"(?:bipack|koker|tube|buis|blik|pack)\s*(?:van|met|x)?\s*(\d)\b", titel_l) or re.search(r"(?<![\d.])(\d{1,3})\s*ballen", titel_l)
+        if m and int(m.group(1)) > 1:
+            verpakkingen = [f"Doos: {int(m.group(1))} kokers van {int(m.group(2))}"]
+        elif m2:
+            verpakkingen = [f"Koker van {int(m2.group(1))} ballen" if int(m2.group(1)) <= 6 else f"{int(m2.group(1))} ballen"]
+    if tak in ("Snaren", "Accessoires", "Ballen"):
+        if tak == "Snaren" and not diktes:       # geen optie 'dikte': dan uit de titel (bv. 1.25 mm)
+            m = re.search(r"(\d[.,]\d{1,2})\s*mm", titel_l)
+            if m:
+                diktes = [_dikte(m.group(1))]
+        if not kleuren:
+            gevonden = [k for k in KLEUR_WOORDEN if re.search(r"(?<![a-z])" + k + r"(?![a-z])", titel_l)]
+            if gevonden:
+                kleuren = [gevonden[0].capitalize()]
     return {
         "titel": p["title"],
         "merk": p.get("vendor"),
@@ -477,6 +563,9 @@ def bouw(p, tak, sub):
         "oude_prijs": None,
         "op_voorraad": any(v["op_voorraad"] for v in varianten),
         "varianten": varianten,
+        "diktes": diktes,
+        "kleuren": kleuren,
+        "verpakkingen": verpakkingen,
         "_handle": p["handle"],
     }
 
@@ -484,7 +573,7 @@ def bouw(p, tak, sub):
 # ---------- eigen aanpassingen (aanpassingen.csv) en overzicht (producten-overzicht.csv) ----------
 import csv
 OVERZICHT_KOLOMMEN = ["ref", "titel", "merk", "categorie", "sub", "adviesprijs_incl", "tennispro_prijs_incl", "prijs_excl_btw", "voorraad", "kenmerken", "specificaties", "beschrijving", "aangepast"]
-AANPASSING_KOLOMMEN = ["ref", "titel", "beschrijving", "kenmerken", "kenmerken+", "kenmerken-", "specificaties", "specificaties+", "specificaties-", "categorie", "sub", "foto", "verbergen"]
+AANPASSING_KOLOMMEN = ["ref", "titel", "beschrijving", "kenmerken", "kenmerken+", "kenmerken-", "specificaties", "specificaties+", "specificaties-", "categorie", "sub", "merk", "foto", "verbergen"]
 GELDIGE_TAKKEN = {t for t, _, _ in REGELS}
 
 
@@ -501,6 +590,28 @@ def _lees_csv(pad):
     eerste = tekst_.splitlines()[0] if tekst_.strip() else ""
     delim = ";" if eerste.count(";") >= eerste.count(",") else ","
     return [{(k or "").strip().lower(): (v or "").strip() for k, v in rij.items()} for rij in csv.DictReader(tekst_.splitlines(), delimiter=delim)]
+
+
+# Eigen-label artikelen van tennispro tonen we onder onze eigen naam (Torisport).
+# Snaren, ballen, accessoires (grips, overgrips, dempers, ...) blijven 'Tennispro'.
+# Artikelen waarop de naam Tennispro op de foto staat (handdoek, ...) ook.
+MERK_OMZETTING = {"tennispro": "Torisport"}
+MERK_OMZETTEN_IN = {"Terreinmateriaal", "Trainersmateriaal"}
+MERK_BLIJFT_WOORDEN = ["handdoek", "towel", "zweetband", "polsband", "muts", "pet ", "cap ", "shirt", "t-shirt", "polo", "sweater", "hoodie", "jas ", "tas ", "rugzak", "short", "rok "]
+
+
+def merk_omzetten(lijst):
+    n = 0
+    for p in lijst:
+        nieuw = MERK_OMZETTING.get((p.get("merk") or "").strip().lower())
+        if not nieuw or p.get("categorie") not in MERK_OMZETTEN_IN:
+            continue
+        zoek = " " + (p.get("titel") or "").lower() + " " + (p.get("type") or "").lower() + " "
+        if any(w in zoek for w in MERK_BLIJFT_WOORDEN):
+            continue
+        p["merk"] = nieuw; n += 1
+    print(f"Merk omgezet naar Torisport bij {n} artikelen")
+    return lijst
 
 
 def pas_aanpassingen_toe(lijst, pad="aanpassingen.csv"):
@@ -525,6 +636,7 @@ def pas_aanpassingen_toe(lijst, pad="aanpassingen.csv"):
             if rij.get("verbergen", "").lower() in ("ja", "x", "1", "true", "yes"):
                 verberg.add(n); continue
             if rij.get("titel"): p["titel"] = rij["titel"]
+            if rij.get("merk"): p["merk"] = rij["merk"]
             if rij.get("beschrijving"): p["beschrijving"] = rij["beschrijving"]
             if rij.get("kenmerken"): p["punten"] = [x.strip() for x in rij["kenmerken"].split("|") if x.strip()]
             if rij.get("specificaties"):
@@ -585,10 +697,25 @@ COLLECTIE_REGELS = [
     (["borstel", "sleepnet", "veegnet"], "Terreinmateriaal", "Borstels & sleepnetten"),
     (["tennisnet", "netpalen", "tennispalen"], "Terreinmateriaal", "Netten & palen"),
     (["scorebord"], "Terreinmateriaal", "Scoreborden"),
+    (["zijlijn", "netlijn", "markeringslijn", "vloermarkering", "re:(?<![a-zà-ÿ])lijnen"], "Terreinmateriaal", "Lijnen"),
+    (["medaille", "trofee", "trophée"], "Terreinmateriaal", "Medailles & prijzen"),
     (["scheidsrechter", "stoelen"], "Terreinmateriaal", "Stoelen & banken"),
     (["ballenmachine", "ballenkanon", "lance-balles", "ball machine", "balwerper"], "Ballenmachines", None),
     (["bespanmachine", "machines à corder", "machine à corder", "stringing machine", "bespangereedschap", "bespantang"],
      "Bespanmachines", None),
+    # Accessoires voor rackets: de subcollecties van tennispro
+    (["overgrip"], "Accessoires", "Overgrips"),
+    (["trillingsdemper", "vibrastop"], "Accessoires", "Trillingsdempers"),
+    (["beschermstrip", "beschermband", "beschermingsband", "loodstrip", "loodband"], "Accessoires", "Tape & loodband"),
+    (["tubingset", "vervangende tubing", "tubing", "doppen", "uiteinden"], "Accessoires", "Tubings & uiteinden"),
+    (["spanningsmeter", "gripvergroter", "handvatvergroter", "transpirant", "bespanaccessoire", "bespaaraccessoire"], "Accessoires", "Overig"),
+    (["re:(?<![a-zà-ÿ])(?:basis|tennis)?grips?(?![a-zà-ÿ])"], "Accessoires", "Basisgrips"),
+    (["spoel", "bobine", "bespanrol"], "Snaren", "Snaren op spoel"),
+    (["tennissnaren", "tennis snaren", "re:(?<![a-zà-ÿ])snaren"], "Snaren", None),
+    (["tennisballen", "balles de tennis"], "Ballen", None),
+    (["terreinmateriaal", "kort materiaal", "clubmateriaal", "materiaal voor de baan"], "Terreinmateriaal", None),
+    (["trainersmateriaal", "trainingsmateriaal"], "Trainersmateriaal", None),
+    (["tennisaccessoires", "racketaccessoires", "accessoires voor rackets", "accessoires voor tennisrackets"], "Accessoires", None),
 ]
 COLLECTIE_NEGEREN = ["padel", "pickleball", "badminton", "squash", "tas", "rugzak", "kleding"]
 MAX_PER_COLLECTIE = 600
@@ -616,7 +743,7 @@ def collectie_plek(c):
     if any(re.search(r"\b" + re.escape(x) + r"\b", naam) for x in COLLECTIE_NEGEREN):
         return None
     for woorden, tak, sub in COLLECTIE_REGELS:
-        if any(w in naam for w in woorden):
+        if treft(naam, woorden):
             return tak, sub, naam
     return None
 
@@ -659,6 +786,20 @@ def collectie_indeling(p, tak, sub):
     plek = deel_in(p)
     if plek and plek[0] == tak:
         return plek
+    if tak == "Snaren":
+        if plek and plek[0] == "Snaren":
+            return plek
+        return tak, ("Snaren op spoel" if re.search(r"spoel|bobine|rol\b|\b(?:100|200)\s?m", t) else "Snaren per set")
+    if tak == "Ballen":
+        return plek if plek and plek[0] == "Ballen" else (tak, "Overig")
+    if tak in ("Terreinmateriaal", "Trainersmateriaal") and plek:
+        return plek                      # algemene collectie: de zoekwoorden bepalen waar het artikel hoort
+    if tak == "Accessoires":
+        t_zt = " ".join([p.get("title") or "", p.get("product_type") or "", p.get("handle") or ""]).lower()
+        for tk, sb, woorden in REGELS:
+            if tk == "Accessoires" and treft(t_zt, woorden):
+                return tk, sb
+        return tak, "Overig"
     if tak == "Bespanmachines":
         return tak, ("Onderdelen & gereedschap" if is_onderdeel(t, BESPAN_WOORDEN) else "Bespanmachines")
     if tak == "Ballenmachines":
@@ -676,11 +817,15 @@ def collectie_stap(alle, items, teller, verslag):
         return
     verslag.append(f"{len(cols)} collecties in de winkel")
     toegevoegd = gecorrigeerd = 0
+    gekozen = []
     for c in cols:
         plek = collectie_plek(c)
         if not plek:
             verslag.append(f"  - {c.get('title')} ({c.get('handle')}): niet gebruikt")
             continue
+        gekozen.append((c, plek))
+    gekozen.sort(key=lambda x: x[1][1] is not None)       # eerst de algemene collecties, daarna de specifieke (die winnen)
+    for c, plek in gekozen:
         tak, sub, _ = plek
         handles, objecten = collectie_handles(c["handle"])
         nieuw_h = [h for h in handles if h not in per_handle and h not in objecten]
@@ -698,8 +843,8 @@ def collectie_stap(alle, items, teller, verslag):
                 continue
             nt, ns = collectie_indeling(p, tak, sub)
             bestaand = items.get(p["id"])
-            if bestaand and bestaand["categorie"] == nt and bestaand.get("sub") == ns:
-                continue
+            if bestaand and bestaand["categorie"] == nt and (bestaand.get("sub") == ns or sub is None):
+                continue          # al goed ingedeeld (bij een algemene collectie blijft de bestaande subcategorie)
             if bestaand:
                 teller[(bestaand["categorie"], bestaand.get("sub"))] = teller.get((bestaand["categorie"], bestaand.get("sub")), 1) - 1
                 n_corr += 1
@@ -788,8 +933,9 @@ def main():
     top = sorted(niet_herkend.items(), key=lambda x: -x[1])[:25]
     print("Niet ingedeeld (type: aantal): " + ", ".join(f"{k}: {n}" for k, n in top))
 
+    acc = [f"{(it.get('sub') or '-')} | {it['titel']} | {', '.join((it.get('tags') or [])[:3])}" for it in items.values() if it["categorie"] == "Accessoires"]
     with open("niet-ingedeeld.txt", "w", encoding="utf-8") as f:
-        f.write("\n".join(sorted(regels_nh) + extra))
+        f.write("\n".join(sorted(regels_nh) + extra + ["", "=== INDELING ACCESSOIRES (subcategorie | titel | labels) ==="] + sorted(acc)))
     for tak in dict.fromkeys(t for t, _, _ in REGELS):
         if not any(k[0] == tak and v for k, v in teller.items()):
             print(f"! Geen producten gevonden voor {tak}: controleer de zoekwoorden in REGELS.")
@@ -806,6 +952,7 @@ def main():
         it.pop("_handle", None)
 
     lijst = sorted(items.values(), key=lambda x: (x["categorie"], x["sub"] or "", x["titel"]))
+    lijst = merk_omzetten(lijst)
     lijst, aangepast_n = pas_aanpassingen_toe(lijst)
     lijst.sort(key=lambda x: (x["categorie"], x["sub"] or "", x["titel"]))
     schrijf_overzicht(lijst, {p["titel"] for p in lijst if any(str(v.get("sku") or "").lower() in {r.get("ref", "").lower() for r in _lees_csv("aanpassingen.csv")} for v in p["varianten"])})

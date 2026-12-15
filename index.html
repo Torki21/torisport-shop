@@ -265,6 +265,35 @@
   .lijn2 .i small{color:#667}
   .lijn2 input[type=number]{width:64px;padding:6px 8px}
   .lijn2 .x{background:none;border:0;color:#9a3412;cursor:pointer;font-size:13px;text-decoration:underline;padding:0}
+  .bm-bedragen{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 4px}
+  .bm-bedragen button{padding:12px 4px;border-radius:12px;border:2px solid var(--lijn);background:#fff;font:inherit;font-weight:800;cursor:pointer}
+  .bm-bedragen button[aria-pressed="true"]{border-color:var(--pg);background:var(--pd);color:var(--volt)}
+  #bonmodal label{display:block;font-weight:600;font-size:13px;margin:12px 0 4px}#bonmodal input,#bonmodal textarea{width:100%}
+  .codebalk{display:flex;gap:8px;margin:14px 0 0}.codebalk input{flex:1;min-width:0;text-transform:uppercase}
+  .codemsg{font-size:13px;margin:6px 0 0}.codemsg.fout2{color:#9a3412}.codemsg.ok2{color:#2f6b3f}
+  .codemsg button{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;padding:0 0 0 6px}
+  .bonvelden{display:grid;gap:6px;margin:8px 0 0}.bonvelden input,.bonvelden textarea{width:100%;font:inherit;font-size:13px;padding:7px 9px;border:1px solid var(--lijn);border-radius:8px}
+  .vlieg{position:fixed;z-index:90;pointer-events:none;border-radius:10px;background:#fff;object-fit:contain;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .7s cubic-bezier(.5,-.2,.7,1),opacity .7s ease-in}
+  @keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.5)}100%{transform:scale(1)}}
+  .mandknop .n.bump{animation:bump .5s ease;background:var(--volt);color:var(--pd)}
+  .mtoast{position:fixed;z-index:91;top:70px;right:16px;width:min(340px,calc(100vw - 32px));background:#fff;color:var(--ink);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.35);padding:12px 14px;border-left:5px solid var(--volt);animation:inglijd .25s ease}
+  @keyframes inglijd{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+  .mtoast .kop{display:flex;gap:10px;align-items:center}.mtoast img{width:48px;height:48px;object-fit:contain;border:1px solid var(--lijn);border-radius:8px;background:#fff;flex:none}
+  .mtoast .tt{font-size:13px;line-height:1.35;min-width:0}.mtoast .tt strong{display:block;color:var(--p)}
+  .mtoast .ac{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+  .mtoast .knop{padding:8px 16px;font-size:13px}
+  .lijn2 .r{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}
+  .lijn2 .rt{font-weight:800;font-size:14px;white-space:nowrap}
+  .lijn2 .lv{display:block;font-size:12px;color:#2f6b3f;font-weight:600}
+  .lijn2 .lv.nee{color:#9a3412}
+  .mm-gratis{margin:10px 0 0;font-size:13px;padding:9px 12px;border-radius:10px;background:#f3f6e0}
+  .mm-gratis .bar{height:6px;border-radius:99px;background:#e3e7d3;margin-top:6px;overflow:hidden}.mm-gratis .bar i{display:block;height:100%;background:var(--p)}
+  .mm-uitleg{font-size:12.5px;color:#5b6660;margin:10px 0 0}
+  .mm-vertrouw{display:flex;flex-wrap:wrap;gap:6px 16px;margin:16px 0 0;font-size:12.5px;color:#5b6660}
+  .mm-vertrouw a{color:inherit}
+  .levkeuze{border:1px solid var(--lijn);border-radius:12px;padding:8px 12px 10px;margin:14px 0 0}.levkeuze legend{font-weight:700;font-size:13px;padding:0 6px}
+  .levkeuze label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-weight:500;font-size:13.5px}.levkeuze input{width:auto;margin-top:3px}
+  .afh-info{background:#f3f6e0;border-radius:10px;padding:10px 12px;font-size:13px;margin:10px 0 0}
   .totaal{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:14px 0;font-size:14px}
   .totaal .t{font-weight:800;font-size:17px;border-top:1px solid var(--lijn);padding-top:8px}
   .totaal span:nth-child(even){text-align:right}
@@ -304,6 +333,7 @@
     <nav class="hoofdnav" id="hoofdnav" aria-label="Hoofdmenu">
       <a class="nav-item" href="#assortiment">Assortiment</a>
       <a class="nav-item" href="#bespanning">Bespanservice</a>
+      <a class="nav-item" href="#cadeaubon" id="nav-bon">Cadeaubon</a>
     </nav>
     <div class="rechts">
       <div class="zoekwrap hzoekwrap" role="search">
@@ -354,6 +384,9 @@
       <div class="kruimel" id="kruimel" hidden></div>
       <div class="filters">
         <select id="merk" aria-label="Merk"><option value="">Alle merken</option></select>
+        <select id="f-dikte" aria-label="Dikte" hidden><option value="">Alle diktes</option></select>
+        <select id="f-kleur" aria-label="Kleur" hidden><option value="">Alle kleuren</option></select>
+        <select id="f-verp" aria-label="Verpakking" hidden><option value="">Alle verpakkingen</option></select>
         <select id="sort" aria-label="Sorteren">
           <option value="naam">Naam A-Z</option>
           <option value="laag">Prijs laag → hoog</option>
@@ -511,15 +544,35 @@
   </div>
 </div>
 
+<div class="modal" id="bonmodal" hidden role="dialog" aria-modal="true" aria-labelledby="bm-titel">
+  <div class="modal-in">
+    <div class="modal-kop"><h3 id="bm-titel">Torisport cadeaubon</h3><button type="button" id="bm-sluit" aria-label="Sluiten">✕</button></div>
+    <div style="padding:6px 20px 22px">
+      <p style="margin:10px 0 0">Een cadeaubon voor tennismateriaal en bespanning. Na betaling ontvang je de code meteen per e-mail (of de ontvanger rechtstreeks). Geldig <span id="bm-geldig">24 maanden</span>, te gebruiken op de webshop en in de winkel.</p>
+      <div class="bm-bedragen" id="bm-bedragen" role="group" aria-label="Bedrag"></div>
+      <label for="bm-naam">Voor wie? (optioneel)</label><input id="bm-naam" type="text" maxlength="80" autocomplete="off">
+      <label for="bm-email">E-mailadres van de ontvanger (leeg = de bon komt bij jou)</label><input id="bm-email" type="email" maxlength="120" autocomplete="off">
+      <label for="bm-tekst">Boodschap (optioneel)</label><textarea id="bm-tekst" rows="3" maxlength="400"></textarea>
+      <div class="fout" id="bm-fout" hidden></div>
+      <div class="rij-acties" style="margin-top:14px"><button class="knop donker" id="bm-toe" type="button">In winkelmand</button></div>
+      <p class="mm-uitleg" style="margin-top:12px">Liever een fysieke bon? Die koop je in de winkel. Een cadeaubon is niet inruilbaar voor geld.</p>
+    </div>
+  </div>
+</div>
 <div class="modal" id="mandmodal" hidden role="dialog" aria-modal="true" aria-labelledby="mm-titel">
   <div class="modal-in">
     <div class="modal-kop"><h3 id="mm-titel">Winkelmand</h3><button type="button" id="mm-sluit" aria-label="Sluiten">✕</button></div>
     <div style="padding:6px 20px 22px">
       <div id="mm-stap1">
         <div id="mm-lijnen"></div>
+        <p class="mm-uitleg" id="mm-uitleg" hidden>De prijzen bij de artikelen zijn incl. BTW. Hieronder zie je het bedrag excl. BTW, de BTW en het totaal.</p>
+        <div class="codebalk"><input id="mm-code" type="text" placeholder="Cadeaubon of kortingscode" aria-label="Cadeaubon of kortingscode" autocomplete="off" maxlength="40"><button class="knop rand" id="mm-code-ok" type="button">Toepassen</button></div>
+        <div class="codemsg" id="mm-code-msg" aria-live="polite"></div>
         <div class="totaal" id="mm-totaal"></div>
+        <div class="mm-gratis" id="mm-gratis" hidden></div>
         <div class="fout" id="mm-fout1" hidden></div>
-        <div class="rij-acties"><button class="knop donker" id="mm-door" type="button">Verder naar afrekenen</button><button class="klein-link" id="mm-verder" type="button">Verder winkelen</button></div>
+        <div class="rij-acties" style="margin-top:14px"><button class="knop donker" id="mm-door" type="button">Verder naar afrekenen</button><button class="klein-link" id="mm-verder" type="button">Verder winkelen</button></div>
+        <div class="mm-vertrouw"><span>🔒 Veilig betalen via Mollie (Bancontact, iDEAL, kaart)</span><span id="mm-afhaalhint">Afhalen in de winkel kan ook, gratis (kies dit bij het afrekenen)</span><a href="herroeping.html" target="_blank" rel="noopener">Retour en herroeping</a></div>
       </div>
       <form id="mm-stap2" hidden>
         <fieldset class="klanttype"><legend>Ik bestel als *</legend>
@@ -531,6 +584,12 @@
         <div class="twee"><div><label for="o-email">E-mail</label><input id="o-email" name="email" type="email" required autocomplete="email"></div>
           <div><label for="o-tel">Telefoon</label><input id="o-tel" name="telefoon" type="tel" autocomplete="tel"></div></div>
         <label for="o-btw">BTW-nummer (optioneel)</label><input id="o-btw" name="btwnr" placeholder="Bv. NL123456789B01"><small class="hulp">Bedrijf in Nederland met geldig BTW-nummer? Dan wordt de BTW verlegd (0%).</small>
+        <fieldset class="levkeuze" id="lev-keuze"><legend>Levering</legend>
+          <label><input type="radio" name="lev" id="o-lev-l" value="levering" checked> <span>Thuis of op een ander adres laten leveren</span></label>
+          <label id="lev-a-rij"><input type="radio" name="lev" id="o-lev-a" value="afhalen"> <span><strong>Afhalen in de winkel</strong> (gratis): Heirweg 21, Kalken. We mailen je zodra je bestelling klaarligt.</span></label>
+        </fieldset>
+        <div class="afh-info" id="afh-info" hidden></div>
+        <div id="lev-adres">
         <label for="o-straat">Straat en nummer (leveradres)</label><input id="o-straat" name="straat" required autocomplete="street-address">
         <div class="twee"><div><label for="o-post">Postcode</label><input id="o-post" name="postcode" required autocomplete="postal-code"></div>
           <div><label for="o-gem">Gemeente</label><input id="o-gem" name="gemeente" required autocomplete="address-level2"></div></div>
@@ -543,10 +602,12 @@
             <div><label for="o-fa-gem">Gemeente</label><input id="o-fa-gem" name="fa_gemeente" autocomplete="off"></div></div>
           <label for="o-fa-land">Land</label><select id="o-fa-land" name="fa_land"><option>België</option><option>Nederland</option></select>
         </div>
+        </div>
         <label for="o-opm">Opmerking (optioneel)</label><textarea id="o-opm" name="opmerking" rows="2"></textarea>
         <label class="vink"><input type="checkbox" id="o-akkoord" name="akkoord"> <span>Ik heb de <a href="voorwaarden.html" target="_blank" rel="noopener">algemene voorwaarden</a> en de <a href="privacy.html" target="_blank" rel="noopener">privacyverklaring</a> gelezen en ga akkoord.</span></label>
         <div class="pt-blok" id="pt-blok" hidden><label class="vink" style="margin:0"><input type="checkbox" id="o-punten"> <span id="pt-tekst"></span></label></div>
         <div class="overzicht" id="mm-overzicht"></div>
+        <div class="codemsg" id="mm-code-msg2" aria-live="polite"></div>
         <div class="totaal" id="mm-totaal2"></div>
         <p class="verplicht">Met &laquo;Bestellen en betalen&raquo; ga je een betalingsverplichting aan.</p>
         <div class="fout" id="mm-fout2" hidden></div>
@@ -572,7 +633,10 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     FORM_ENDPOINT: "",                  // optioneel: Formspree-URL, dan werkt het zonder mailprogramma
     PER_PAGINA: 24,
     MAX_ONBEKEND: 10,                   // zelfde waarde als in functions/_instellingen.js: max. aantal als de voorraad niet gekend is
-    APP_URL: "https://bespan.torisport.be"   // adres van de bespanapp voor klanten en trainers
+    APP_URL: "https://bespan.torisport.be",   // adres van de bespanapp voor klanten en trainers
+    // Afhalen en levertermijn: zelfde waarden als in bedrijf.js (daar pas je ze aan, en hier ook)
+    AFHALEN: true, LEVER_KORT: "5 tot 10 werkdagen", AFHAAL_UREN: "", AFHAAL_INFO: "Breng je bestelnummer en een identiteitskaart mee.",
+    AFHAAL_ADRES: "Heirweg 21, 9270 Kalken"
   };
   var TAKKEN = [
     { naam: "Bespanservice",     cls: "b-bes",  tekst: "Rackets laten bespannen voor clubs en trainers.", link: "#bespanning", knop: "Aanvragen →" },
@@ -621,7 +685,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
   function artikelenToepassen(lijst, aanp) {
     return lijst.filter(function (p) {
       var a = aanp[p.url]; if (!a) return true; if (a.verbergen) return false;
-      ["titel", "beschrijving", "punten", "specs", "categorie", "sub"].forEach(function (v) { if (a[v] !== undefined && a[v] !== null) p[v] = a[v]; });
+      ["titel", "merk", "beschrijving", "punten", "specs", "categorie", "sub"].forEach(function (v) { if (a[v] !== undefined && a[v] !== null) p[v] = a[v]; });
       if (a.beschrijving) p._eigenBesch = true;
       if (a.sub === "") p.sub = null; return true;
     });
@@ -646,7 +710,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
   function btwLabel() { return metBtw ? "incl. BTW" : "excl. BTW"; }
   var $ = function (id) { return document.getElementById(id); };
   var data = [], IDX = {};
-  var st = { cat: "", sub: "", merk: "", q: "", voorraad: false, sort: "naam", max: PER };
+  var st = { cat: "", sub: "", merk: "", dikte: "", kleur: "", verp: "", q: "", voorraad: false, sort: "naam", max: PER };
   var laatsteFocus = null;
 
   function el(tag, cls, tekst) { var e = document.createElement(tag); if (cls) e.className = cls; if (tekst !== undefined) e.textContent = tekst; return e; }
@@ -693,7 +757,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     if (delen[1]) { var m = delen[1].match(/(?:^|&)q=([^&]*)/); if (m) { try { q = decodeURIComponent(m[1].replace(/\+/g, " ")); } catch (e) {} } }
     TAKKEN.forEach(function (t) { if (t.product && slug(t.naam) === pad[0]) cat = t.naam; });
     if (cat && pad[1]) subsVan(cat).forEach(function (s) { if (slug(s.naam) === pad[1]) sub = s.naam; });
-    st.cat = cat; st.sub = sub; st.q = q; st.merk = ""; st.max = PER; $("zoek").value = q;
+    st.cat = cat; st.sub = sub; st.q = q; st.merk = ""; st.dikte = ""; st.kleur = ""; st.verp = ""; st.max = PER; $("zoek").value = q;
     return true;
   }
   function naarAssortiment() {
@@ -702,7 +766,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
   }
   function ga(o) {
     o = o || {};
-    st.cat = o.cat || ""; st.sub = o.sub || ""; st.q = o.q || ""; st.merk = ""; st.max = PER; $("zoek").value = st.q;
+    st.cat = o.cat || ""; st.sub = o.sub || ""; st.q = o.q || ""; st.merk = ""; st.dikte = ""; st.kleur = ""; st.verp = ""; st.max = PER; $("zoek").value = st.q;
     sluitAlles(); teken(); zetHash(false); naarAssortiment();
   }
   function linkNaar(o, inhoud, cls) {
@@ -802,6 +866,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     inn.appendChild(el("h3", "", "Service"));
     var ul = el("ul", "mob-lijst"), li = el("li"), a = el("a", "", "Bespanservice"); a.href = "#bespanning"; a.onclick = sluitMob;
     li.appendChild(a); ul.appendChild(li);
+    if (bonInst.actief) { var lb = el("li"), ab = el("a", "", "Cadeaubon"); ab.href = "#cadeaubon"; lb.appendChild(ab); ul.appendChild(lb); }
     var li2 = el("li"), a2 = el("a", "", "Partner worden (club, trainer, bespanner)"); a2.href = "partner.html"; li2.appendChild(a2); ul.appendChild(li2); inn.appendChild(ul);
     var acc = el("button", "knop", gebruiker.ingelogd ? "Mijn account" : "Aanmelden om te bestellen"); acc.type = "button"; acc.id = "mob-acc"; acc.style.marginRight = "8px";
     acc.onclick = function () { sluitMob(); openLogin(); };
@@ -963,12 +1028,17 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
   function telMand() { var n = aantalInMand(), e = $("mandn"); e.textContent = n; e.className = "n" + (n ? "" : " leeg"); }
   function sleutelVan(r) { return r.url + "|" + (r.sku || r.variant); }
   function productVan(r) { return data.filter(function (p) { return p.url === r.url; })[0]; }
+  function bonProduct(cent) {      // een cadeaubon is geen artikel uit products.json: we bouwen het uit het bedrag
+    var BON_FOTO = "data:image/svg+xml;utf8," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='300' height='200'><rect width='300' height='200' rx='18' fill='#0C352A'/><rect x='8' y='8' width='284' height='184' rx='12' fill='none' stroke='#E2F707' stroke-width='3'/><text x='150' y='88' font-family='Arial' font-weight='700' font-size='20' letter-spacing='4' fill='#E2F707' text-anchor='middle'>CADEAUBON</text><text x='150' y='142' font-family='Arial' font-weight='800' font-size='46' fill='#fff' text-anchor='middle'>" + Math.round(cent / 100) + " \u20ac</text></svg>");
+    return { p: { titel: "Torisport cadeaubon", url: "cadeaubon", foto: BON_FOTO, merk: "Torisport" }, v: { naam: euro.format(cent / 100), sku: "CADEAU-" + cent / 100, prijs: Math.round(cent / 1.21) / 100, prijs_incl: cent / 100, op_voorraad: true, bon: true } };
+  }
   function varVan(r) {
+    if (r.bon_cent != null) return bonProduct(r.bon_cent);
     var p = productVan(r); if (!p) return null;
     var v = p.varianten.filter(function (x) { return (x.sku && x.sku === r.sku) || x.naam === r.variant; })[0] || p.varianten[0];
     return { p: p, v: v };
   }
-  function maxVan(v) { return (v && typeof v.voorraad === "number" && v.voorraad >= 0) ? Math.min(v.voorraad, 99) : CFG.MAX_ONBEKEND; }
+  function maxVan(v) { if (v && v.bon) return 10; return (v && typeof v.voorraad === "number" && v.voorraad >= 0) ? Math.min(v.voorraad, 99) : CFG.MAX_ONBEKEND; }
   // "Verwittig mij" voor een variant die niet op voorraad is. gv() geeft de gekozen variant.
   function maakMelding(p, gv) {
     var d = el("div", "vm"); d.hidden = true;
@@ -989,12 +1059,45 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     return d;
   }
   function bestelbaar(p, v) { return BESTELBAAR_NIET.indexOf(p.categorie) < 0 && v && v.op_voorraad; }
-  function inMand(p, v, aantal) {
+  function inMand(p, v, aantal, bron) {
     var r = { url: p.url, sku: v.sku || "", variant: v.naam, aantal: aantal || 1 };
     var bestaand = mand.filter(function (x) { return sleutelVan(x) === sleutelVan(r); })[0];
     var max = maxVan(v);
     if (bestaand) bestaand.aantal = Math.min(max, bestaand.aantal + r.aantal); else mand.push(r);
     bewaar();
+    try { bevestigToevoegen(p, v, aantal || 1, bron); } catch (e) {}
+  }
+  var toastTimer = null;
+  function bevestigToevoegen(p, v, aantal, bron) {
+    var doel = $("mandknop"), n = $("mandn"), minder = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function klaar() {
+      n.classList.remove("bump"); void n.offsetWidth; n.classList.add("bump"); setTimeout(function () { n.classList.remove("bump"); }, 600);
+      toonToast(p, v, aantal);
+    }
+    if (minder || !bron || !p.foto || !doel) { klaar(); return; }
+    var a = bron.getBoundingClientRect(), b = doel.getBoundingClientRect(), g = 64;
+    var f = el("img", "vlieg"); f.src = p.foto; f.alt = "";
+    f.style.width = g + "px"; f.style.height = g + "px"; f.style.left = (a.left + a.width / 2 - g / 2) + "px"; f.style.top = (a.top + a.height / 2 - g / 2) + "px";
+    document.body.appendChild(f);
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      var dx = (b.left + b.width / 2) - (a.left + a.width / 2), dy = (b.top + b.height / 2) - (a.top + a.height / 2);
+      f.style.transform = "translate(" + dx + "px," + dy + "px) scale(.2)"; f.style.opacity = ".3";
+    }); });
+    setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); klaar(); }, 700);
+  }
+  function toonToast(p, v, aantal) {
+    var oud = $("mtoast"); if (oud) oud.parentNode.removeChild(oud); clearTimeout(toastTimer);
+    var t = el("div", "mtoast"); t.id = "mtoast"; t.setAttribute("role", "status");
+    var k = el("div", "kop");
+    if (p.foto) { var i = el("img"); i.src = p.foto; i.alt = ""; k.appendChild(i); }
+    var tt = el("div", "tt"); tt.appendChild(el("strong", "", "\u2713 Toegevoegd aan je winkelmand"));
+    tt.appendChild(el("span", "", aantal + " \u00d7 " + p.titel + " \u00b7 " + pV(v, "prijs") + " " + btwLabel())); k.appendChild(tt); t.appendChild(k);
+    var ac = el("div", "ac"), w = el("button", "knop donker", "Winkelmand bekijken \u2192"); w.type = "button";
+    var z = el("button", "klein-link", "Verder winkelen"); z.type = "button";
+    w.onclick = function () { t.remove(); if (!$("detailmodal").hidden) sluitDetail(); openMand(); };
+    z.onclick = function () { t.remove(); };
+    ac.appendChild(w); ac.appendChild(z); t.appendChild(ac); document.body.appendChild(t);
+    toastTimer = setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 6000);
   }
   var mm = $("mandmodal"), laatsteTotaal = null;
   function toonStap(n) { $("mm-stap1").hidden = n !== 1; $("mm-stap2").hidden = n !== 2; $("mm-titel").textContent = n === 1 ? "Winkelmand" : "Gegevens en betaling"; }
@@ -1004,17 +1107,24 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
   $("mm-sluit").onclick = sluitMand;
   $("mm-verder").onclick = function () { sluitMand(); naarAssortiment(); };
   mm.addEventListener("click", function (e) { if (e.target === mm) sluitMand(); });
-  function regelsVoorServer() { return mand.map(function (r) { return { url: r.url, sku: r.sku, variant: r.variant, aantal: r.aantal }; }); }
+  function regelsVoorServer() { return mand.map(function (r) { return r.bon_cent != null ? { url: "cadeaubon", bon_cent: r.bon_cent, aantal: r.aantal, bon: r.bon || {} } : { url: r.url, sku: r.sku, variant: r.variant, aantal: r.aantal }; }); }
   function totalenTekenen(doel, t) {
     doel.innerHTML = "";
-    [["Subtotaal excl. BTW", t.subtotaal_cent]].concat(t.puntenkorting_cent ? [["Puntenkorting (" + t.punten_gebruikt + " punten)", -t.puntenkorting_cent]] : []).concat([["Verzending excl. BTW", t.verzending_cent], [t.btw_verlegd ? "BTW verlegd (0%)" : "BTW " + (t.btw_percent != null ? t.btw_percent : 21) + "%", t.btw_cent]]).forEach(function (x) {
-      doel.appendChild(el("span", "", x[0])); doel.appendChild(el("span", "", x[1] === 0 && x[0].indexOf("Verz") === 0 ? "Gratis" : euro.format(x[1] / 100)));
-    });
+    var m = metBtw && !t.btw_verlegd && t.incl_cent, ic = t.incl_cent || {};
+    var verzLabel = t.digitaal ? "Levering per e-mail" : t.afhalen ? "Afhalen in de winkel" : (m ? "Verzending incl. BTW" : "Verzending excl. BTW");
+    var rij = function (naam, bedrag, gratisBijNul) { doel.appendChild(el("span", "", naam)); doel.appendChild(el("span", "", gratisBijNul && bedrag === 0 ? "Gratis" : euro.format(bedrag / 100))); };
+    rij(m ? "Subtotaal incl. BTW" : "Subtotaal excl. BTW", m ? ic.subtotaal : t.subtotaal_cent);
+    if (t.codekorting_cent) rij("Kortingscode " + (t.code ? t.code.code : ""), -(m ? ic.codekorting : t.codekorting_cent));
+    if (t.puntenkorting_cent) rij("Puntenkorting (" + t.punten_gebruikt + " punten)", -(m ? ic.puntenkorting : t.puntenkorting_cent));
+    rij(verzLabel, m ? ic.verzending : t.verzending_cent, true);
+    if (!m) rij(t.btw_verlegd ? "BTW verlegd (0%)" : "BTW " + (t.btw_percent != null ? t.btw_percent : 21) + "%", t.btw_cent);
     var a = el("span", "t", t.btw_verlegd ? "Te betalen (BTW verlegd)" : "Totaal incl. BTW"), b = el("span", "t", euro.format(t.totaal_cent / 100)); doel.appendChild(a); doel.appendChild(b);
-    if (t.tegoed_cent > 0) {
-      doel.appendChild(el("span", "", "Tegoed (uit retour)")); doel.appendChild(el("span", "", "−" + euro.format(t.tegoed_cent / 100)));
-      doel.appendChild(el("span", "t", "Te betalen")); doel.appendChild(el("span", "t", euro.format(t.te_betalen_cent / 100)));
-    }
+    if (m) rij("waarvan BTW " + (t.btw_percent != null ? t.btw_percent : 21) + "%", t.btw_cent);
+    if (t.bon_cent > 0) rij("Cadeaubon " + (t.code ? t.code.code : ""), -t.bon_cent);
+    if (t.tegoed_cent > 0) { doel.appendChild(el("span", "", "Tegoed (uit retour)")); doel.appendChild(el("span", "", "\u2212" + euro.format(t.tegoed_cent / 100))); }
+    if (t.bon_cent > 0 || t.tegoed_cent > 0) { doel.appendChild(el("span", "t", "Te betalen")); doel.appendChild(el("span", "t", euro.format(t.te_betalen_cent / 100))); }
+    if (t.punten_geblokkeerd) doel.appendChild(el("span", "nota", "Spaarpunten kan je niet combineren met deze kortingscode."));
+    if (t.toeslag_cent > 0 && !t.afhalen) doel.appendChild(el("span", "nota", "In de verzendkost zit een toeslag van " + euro.format((m ? Math.round(t.toeslag_cent * (1 + (t.btw_percent || 0) / 100)) : t.toeslag_cent) / 100) + " " + (m ? "incl." : "excl.") + " BTW voor zware of grote artikelen."));
     if (t.btw_nota) doel.appendChild(el("span", "nota", t.btw_nota));
     if (t.spaar_punten > 0) doel.appendChild(el("span", "nota", "Met deze bestelling spaar je ongeveer " + t.spaar_punten + " punten."));
   }
@@ -1030,29 +1140,78 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
       var x = varVan(r), d = el("div", "lijn2");
       if (x.p.foto) { var i = el("img"); i.src = x.p.foto; i.alt = ""; d.appendChild(i); }
       var inf = el("div", "i"); inf.appendChild(el("strong", "", x.p.titel));
-      var sub = [x.v.naam !== "Default Title" ? x.v.naam : "", pV(x.v, "prijs") + " " + btwLabel()];
-      inf.appendChild(el("small", "", sub.filter(Boolean).join(" · ")));
-      if (!x.v.op_voorraad) inf.appendChild(el("small", "", " · momenteel niet op voorraad"));
-      d.appendChild(inf);
+      var sub = [x.v.naam !== "Default Title" && !x.v.bon ? x.v.naam : "", pV(x.v, "prijs") + " " + btwLabel() + (r.aantal > 1 ? " per stuk" : "")];
+      inf.appendChild(el("small", "", sub.filter(Boolean).join(" \u00b7 ")));
       var mx = maxVan(x.v);
       if (r.aantal > mx) r.aantal = mx;
-      if (typeof x.v.voorraad === "number" && x.v.voorraad <= 10) inf.appendChild(el("small", "beperkt", " Nog " + x.v.voorraad + " beschikbaar"));
+      if (x.v.bon) {
+        inf.appendChild(el("span", "lv", "\u2713 Je ontvangt de code meteen per e-mail na betaling"));
+        var bv = el("div", "bonvelden"); r.bon = r.bon || {};
+        [["naam", "Voor wie? (optioneel)", "text"], ["email", "E-mail ontvanger (leeg = naar jou)", "email"]].forEach(function (f) { var i = el("input"); i.type = f[2]; i.placeholder = f[1]; i.maxLength = 120; i.value = r.bon[f[0]] || ""; i.setAttribute("aria-label", f[1]); i.oninput = function () { r.bon[f[0]] = i.value; bewaar(); }; i.onchange = function () { herreken(); }; bv.appendChild(i); });
+        var ta = el("textarea"); ta.rows = 2; ta.maxLength = 400; ta.placeholder = "Boodschap (optioneel)"; ta.value = r.bon.boodschap || ""; ta.setAttribute("aria-label", "Boodschap"); ta.oninput = function () { r.bon.boodschap = ta.value; bewaar(); }; bv.appendChild(ta); inf.appendChild(bv);
+      } else if (x.v.op_voorraad) inf.appendChild(el("span", "lv", "\u2713 Op voorraad \u00b7 verzonden binnen " + CFG.LEVER_KORT));
+      else inf.appendChild(el("span", "lv nee", "Momenteel niet op voorraad"));
+      if (x.v.bon) {} else if (typeof x.v.voorraad === "number" && x.v.voorraad <= 3 && x.v.voorraad > 0) inf.appendChild(el("small", "beperkt", x.v.voorraad === 1 ? "Laatste exemplaar" : "Nog maar " + x.v.voorraad + " beschikbaar"));
+      else if (typeof x.v.voorraad === "number" && x.v.voorraad <= 10) inf.appendChild(el("small", "beperkt", "Nog " + x.v.voorraad + " beschikbaar"));
+      d.appendChild(inf);
       var n = el("input"); n.type = "number"; n.min = 1; n.max = mx; n.value = r.aantal; n.setAttribute("aria-label", "Aantal (maximaal " + mx + ")");
       n.onchange = function () { var v = Math.max(1, Math.min(mx, parseInt(n.value, 10) || 1)); r.aantal = v; bewaar(); tekenMand(); };
       d.appendChild(n);
+      var rk = el("div", "r"), stuk = metBtw ? x.v.prijs_incl : x.v.prijs;
+      rk.appendChild(el("span", "rt", euro.format((stuk != null ? stuk : 0) * r.aantal)));
       var w = el("button", "x", "Verwijder"); w.type = "button";
       w.onclick = function () { mand = mand.filter(function (y) { return y !== r; }); bewaar(); tekenMand(); };
-      d.appendChild(w); l.appendChild(d);
+      rk.appendChild(w); d.appendChild(rk); l.appendChild(d);
     });
+    $("mm-uitleg").hidden = true;
     berekenOpServer($("mm-totaal"), $("mm-fout1"));
   }
+  if (!CFG.AFHALEN) { var ah = $("mm-afhaalhint"); if (ah) ah.hidden = true; }
+  // ----- cadeaubon of kortingscode -----
+  var codeIngevoerd = ""; try { codeIngevoerd = sessionStorage.getItem("ts-code") || ""; } catch (e) {}
+  function zetCode(c) { codeIngevoerd = c; try { sessionStorage.setItem("ts-code", c); } catch (e) {} $("mm-code").value = c; }
+  function codeMelding(j) {
+    ["mm-code-msg", "mm-code-msg2"].forEach(function (id) {
+      var m = $(id); m.innerHTML = ""; m.className = "codemsg"; var c = j.code;
+      if (!c) return;
+      if (c.fout) { m.className = "codemsg fout2"; m.textContent = c.fout; return; }
+      m.className = "codemsg ok2";
+      m.appendChild(document.createTextNode(c.soort === "bon" ? "\u2713 Cadeaubon " + c.code + " toegepast (saldo " + euro.format(c.saldo_cent / 100) + ")." : "\u2713 Kortingscode " + c.code + " toegepast."));
+      var x = el("button", "", "Verwijderen"); x.type = "button"; x.onclick = function () { zetCode(""); berekenOpServer($("mm-stap2").hidden ? $("mm-totaal") : $("mm-totaal2"), $("mm-stap2").hidden ? $("mm-fout1") : $("mm-fout2")); }; m.appendChild(x);
+    });
+  }
+  $("mm-code-ok").onclick = function () { zetCode($("mm-code").value.trim()); berekenOpServer($("mm-totaal"), $("mm-fout1")); };
+  $("mm-code").onkeydown = function (e) { if (e.key === "Enter") { e.preventDefault(); $("mm-code-ok").click(); } };
+  function afhalenGekozen() { var r = $("o-lev-a"); return !!(r && r.checked) && !$("mm-stap2").hidden && CFG.AFHALEN; }
+  function gratisHint(j, doel) {
+    var g = $("mm-gratis"); if (doel !== $("mm-totaal")) return;
+    g.hidden = true; g.innerHTML = "";
+    if (j.afhalen || !(j.gratis_vanaf_excl_cent > 0)) return;
+    g.hidden = false;
+    var f = (metBtw && !j.btw_verlegd) ? 1 + (j.btw_percent || 0) / 100 : 1, lbl = f > 1 ? "incl. BTW" : "excl. BTW";
+    if (j.subtotaal_cent >= j.gratis_vanaf_excl_cent) { g.textContent = "\u2713 Je krijgt gratis verzending" + (j.toeslag_cent > 0 ? " (behalve de toeslag voor zware artikelen)." : "."); return; }
+    var rest = Math.round((j.gratis_vanaf_excl_cent - j.subtotaal_cent) * f);
+    g.appendChild(document.createTextNode("Nog " + euro.format(rest / 100) + " (" + lbl + ") tot gratis verzending."));
+    var b = el("div", "bar"), i2 = el("i"); i2.style.width = Math.max(4, Math.round(j.subtotaal_cent / j.gratis_vanaf_excl_cent * 100)) + "%"; b.appendChild(i2); g.appendChild(b);
+  }
+  function alleenBonnen() { return mand.length > 0 && mand.every(function (r) { return r.bon_cent != null; }); }
+  function levTonen() {
+    var dig = alleenBonnen(), a = afhalenGekozen() && !dig, info = $("afh-info");
+    $("lev-keuze").hidden = dig || !CFG.AFHALEN;
+    $("lev-adres").hidden = a || dig;
+    ["o-straat", "o-post", "o-gem"].forEach(function (i) { $(i).required = !(a || dig); });
+    info.hidden = !a;
+    if (a) info.textContent = "Afhalen: Torisport, " + CFG.AFHAAL_ADRES + ". " + (CFG.AFHAAL_UREN ? "Openingsuren: " + CFG.AFHAAL_UREN + ". " : "") + "We mailen je zodra je bestelling klaarligt. " + (CFG.AFHAAL_INFO || "");
+    faTonen();
+  }
+  $("o-lev-l").onchange = $("o-lev-a").onchange = function () { levTonen(); berekenOpServer($("mm-totaal2"), $("mm-fout2")); };
   function berekenOpServer(doel, foutEl) {
     doel.innerHTML = "";
-    return fetch("/api/bestel", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ alleenBerekenen: true, regels: regelsVoorServer(), land: $("mm-stap2").hidden ? "België" : $("o-land").value, btwnr: $("mm-stap2").hidden ? "" : $("o-btw").value, punten: !$("mm-stap2").hidden && $("o-punten").checked }) })
+    return fetch("/api/bestel", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ alleenBerekenen: true, code: codeIngevoerd, regels: regelsVoorServer(), land: ($("mm-stap2").hidden || afhalenGekozen()) ? "België" : $("o-land").value, afhalen: afhalenGekozen(), btwnr: $("mm-stap2").hidden ? "" : $("o-btw").value, punten: !$("mm-stap2").hidden && $("o-punten").checked }) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (j.fout) { foutEl.hidden = false; foutEl.textContent = j.fout; $("mm-door").disabled = true; return null; }
-        laatsteTotaal = j; puntenBlok(j); foutEl.hidden = true; $("mm-door").disabled = false; totalenTekenen(doel, j); return j;
+        laatsteTotaal = j; codeMelding(j); puntenBlok(j); gratisHint(j, doel); foutEl.hidden = true; $("mm-door").disabled = false; totalenTekenen(doel, j); return j;
       })
       .catch(function () { foutEl.hidden = false; foutEl.textContent = "Het totaal kon niet berekend worden. Probeer opnieuw."; return null; });
   }
@@ -1065,7 +1224,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     $("o-fa-naam").value = fa.naam || ""; $("o-fa-straat").value = fa.straat || ""; $("o-fa-post").value = fa.postcode || ""; $("o-fa-gem").value = fa.gemeente || ""; $("o-fa-land").value = fa.land || "België";
     faTonen();
   }
-  function faTonen() { $("fa-blok").hidden = !$("o-fa").checked; ["o-fa-straat", "o-fa-post", "o-fa-gem"].forEach(function (i) { $(i).required = $("o-fa").checked; }); }
+  function faTonen() { var aan = $("o-fa").checked && !afhalenGekozen() && !alleenBonnen(); $("fa-blok").hidden = !aan; ["o-fa-straat", "o-fa-post", "o-fa-gem"].forEach(function (i) { $(i).required = aan; }); }
   $("o-fa").onchange = faTonen;
   function puntenBlok(j) {
     var b = $("pt-blok"), p = gebruiker.punten;
@@ -1081,13 +1240,35 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
       d.appendChild(el("span", "", pV(x.v, "prijs") + " " + btwLabel())); o.appendChild(d);
     });
   }
+  // ----- cadeaubon kopen -----
+  var bonKeuze = 0;
+  function openBon() {
+    if (!bonInst.actief) return;
+    sluitAlles(); var g = bonInst.geldigMaanden; $("bm-geldig").textContent = g % 12 === 0 ? g / 12 + " jaar" : g + " maanden";
+    var b = $("bm-bedragen"); b.innerHTML = "";
+    bonInst.bedragen.forEach(function (c) { var k = el("button", "", euro.format(c / 100).replace(",00", "")); k.type = "button"; k.setAttribute("aria-pressed", String(c === bonKeuze)); k.onclick = function () { bonKeuze = c; Array.prototype.forEach.call(b.children, function (x) { x.setAttribute("aria-pressed", "false"); }); k.setAttribute("aria-pressed", "true"); $("bm-fout").hidden = true; }; b.appendChild(k); });
+    $("bonmodal").hidden = false; $("bm-sluit").focus();
+  }
+  function sluitBon() { $("bonmodal").hidden = true; if (location.hash === "#cadeaubon") { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} } }
+  $("bm-sluit").onclick = sluitBon;
+  $("bonmodal").addEventListener("click", function (e) { if (e.target === $("bonmodal")) sluitBon(); });
+  $("bm-toe").onclick = function () {
+    var f = $("bm-fout"), email = $("bm-email").value.trim();
+    if (!bonKeuze) { f.hidden = false; f.textContent = "Kies eerst een bedrag."; return; }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { f.hidden = false; f.textContent = "Controleer het e-mailadres van de ontvanger."; return; }
+    mand.push({ url: "cadeaubon", bon_cent: bonKeuze, sku: "CADEAU-" + bonKeuze / 100, variant: "", aantal: 1, bon: { naam: $("bm-naam").value.trim(), email: email, boodschap: $("bm-tekst").value.trim() } });
+    bewaar(); var x = bonProduct(bonKeuze); sluitBon(); $("bm-naam").value = $("bm-email").value = $("bm-tekst").value = ""; bonKeuze = 0;
+    try { bevestigToevoegen(x.p, x.v, 1, $("bm-toe")); } catch (e) {}
+  };
+  document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href="#cadeaubon"]'); if (a) { e.preventDefault(); sluitMob(); openBon(); } });
+  window.addEventListener("hashchange", function () { if (location.hash === "#cadeaubon") openBon(); });
   var herrek;
   function herreken() { clearTimeout(herrek); herrek = setTimeout(function () { berekenOpServer($("mm-totaal2"), $("mm-fout2")); }, 450); }
   $("o-land").onchange = herreken; $("o-btw").oninput = herreken;
   $("mm-door").onclick = function () {
     if (!mand.length) return;
     if (!gebruiker.ingelogd) { sluitMand(); openLogin("Om te bestellen meld je je aan met je e-mailadres. Je winkelmand blijft bewaard."); return; }
-    toonStap(2); vulProfiel(); tekenOverzicht(); berekenOpServer($("mm-totaal2"), $("mm-fout2")); $("o-naam").focus();
+    toonStap(2); vulProfiel(); $("lev-keuze").hidden = $("afh-info").hidden = !CFG.AFHALEN; if (!CFG.AFHALEN) $("o-lev-l").checked = true; levTonen(); tekenOverzicht(); berekenOpServer($("mm-totaal2"), $("mm-fout2")); $("o-naam").focus();
   };
   $("mm-terug").onclick = function () { toonStap(1); tekenMand(); };
   $("mm-stap2").onsubmit = function (e) {
@@ -1098,7 +1279,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     if (!$("o-akkoord").checked) { fout.hidden = false; fout.textContent = "Ga akkoord met de algemene voorwaarden en de privacyverklaring om verder te gaan."; return; }
     knop.disabled = true; knop.textContent = "Even geduld…"; fout.hidden = true;
     fetch("/api/bestel", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ klant: o, akkoord: true, regels: regelsVoorServer(), punten: $("o-punten").checked }) })
+      body: JSON.stringify({ klant: o, akkoord: true, regels: regelsVoorServer(), code: codeIngevoerd, punten: $("o-punten").checked, afhalen: afhalenGekozen() }) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (j.checkoutUrl) { location.href = j.checkoutUrl; return; }
@@ -1244,11 +1425,12 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
   }
 
   // ===== catalogus =====
-  function gefilterd(zonderMerk, zonderSub) {
+  function gefilterd(zonderMerk, zonderSub, zonderOpt) {
     var w = st.q.toLowerCase().split(/\s+/).filter(Boolean);
     return data.filter(function (p) {
       return (!st.cat || p.categorie === st.cat) && (zonderSub || !st.sub || p.sub === st.sub) &&
              (zonderMerk || !st.merk || p.merk === st.merk) && (!st.voorraad || p.op_voorraad) &&
+             (zonderOpt || !st.dikte || (p.diktes || []).indexOf(st.dikte) > -1) && (zonderOpt || !st.kleur || (p.kleuren || []).indexOf(st.kleur) > -1) && (zonderOpt || !st.verp || (p.verpakkingen || []).indexOf(st.verp) > -1) &&
              w.every(function (x) { return p._h.indexOf(x) > -1; });
     });
   }
@@ -1295,7 +1477,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     b.onclick = function () {
       if (!kanBestellen) { offerte(); return; }
       var v = huidigeVariant(); if (!v.op_voorraad) return;
-      inMand(p, v, 1); b.textContent = "Toegevoegd \u2713"; setTimeout(bijwerken, 1200);
+      inMand(p, v, 1, b); b.textContent = "Toegevoegd \u2713"; setTimeout(bijwerken, 1500);
     };
     if (sel) { var oud = sel.onchange; sel.onchange = function () { oud(); bijwerken(); }; }
     bijwerken();
@@ -1376,7 +1558,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     knop.onclick = function () {
       var v = p.varianten[sel ? parseInt(sel.value, 10) : 0]; if (!v.op_voorraad) return;
       if (!kanBestellen) { offerte(); return; }
-      inMand(p, v, Math.max(1, parseInt(aantal.value, 10) || 1)); knop.textContent = "Toegevoegd \u2713"; setTimeout(function () { knop.textContent = "In winkelmand"; }, 1400);
+      inMand(p, v, Math.max(1, parseInt(aantal.value, 10) || 1), knop); knop.textContent = "Toegevoegd \u2713"; setTimeout(function () { knop.textContent = "In winkelmand"; }, 1400);
     };
     body.appendChild(links); body.appendChild(rechts);
     // alle gegevens onder elkaar
@@ -1406,7 +1588,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     if (velden.indexOf("cat") > -1) st.cat = "";
     if (velden.indexOf("sub") > -1) st.sub = "";
     if (velden.indexOf("q") > -1) { st.q = ""; $("zoek").value = ""; }
-    if (velden.indexOf("merk") > -1) st.merk = "";
+    if (velden.indexOf("merk") > -1) { st.merk = ""; st.dikte = ""; st.kleur = ""; st.verp = ""; }
     st.max = PER; teken(); zetHash(false);
   }
   function teken() {
@@ -1417,7 +1599,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     [""].concat(namen).forEach(function (c) {
       var t = el("button", "tab" + (st.cat === c ? " actief" : ""), c || "Alles");
       t.type = "button"; t.setAttribute("role", "tab"); t.setAttribute("aria-selected", st.cat === c);
-      t.onclick = function () { st.cat = c; st.sub = ""; st.merk = ""; st.max = PER; teken(); zetHash(false); };
+      t.onclick = function () { st.cat = c; st.sub = ""; st.merk = ""; st.dikte = ""; st.kleur = ""; st.verp = ""; st.max = PER; teken(); zetHash(false); };
       tabs.appendChild(t);
     });
     // subcategorieën
@@ -1438,7 +1620,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     }
     // kruimelpad
     var kr = $("kruimel"); kr.innerHTML = "";
-    var actief = st.cat || st.sub || st.q || st.merk;
+    var actief = st.cat || st.sub || st.q || st.merk || st.dikte || st.kleur || st.verp;
     kr.hidden = !actief;
     if (actief) {
       var b0 = el("button", "", "Assortiment"); b0.type = "button"; b0.onclick = function () { reset(["cat", "sub", "q", "merk"]); }; kr.appendChild(b0);
@@ -1456,6 +1638,18 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     var sm = $("merk"); sm.innerHTML = ""; var o0 = el("option", "", "Alle merken"); o0.value = ""; sm.appendChild(o0);
     Object.keys(ms).sort().forEach(function (m) { var o = el("option", "", m); o.value = m; sm.appendChild(o); });
     sm.value = st.merk;
+    // dikte en kleur (enkel als de getoonde artikelen die kenmerken hebben)
+    var basis = gefilterd(false, false, true), dk = {}, kl = {}, vp = {};
+    basis.forEach(function (p) { (p.diktes || []).forEach(function (x) { dk[x] = 1; }); (p.kleuren || []).forEach(function (x) { kl[x] = 1; }); (p.verpakkingen || []).forEach(function (x) { vp[x] = 1; }); });
+    function vulOpt(id, map, leeg, sleutel) {
+      var sel = $(id), lijst = Object.keys(map);
+      if (st[sleutel] && !map[st[sleutel]]) st[sleutel] = "";
+      sel.innerHTML = ""; var o = el("option", "", leeg); o.value = ""; sel.appendChild(o);
+      lijst.sort(function (a, b) { var x = parseFloat(a.replace(",", ".")), y = parseFloat(b.replace(",", ".")); return (isNaN(x) || isNaN(y)) ? a.localeCompare(b) : x - y; });
+      lijst.forEach(function (w) { var op = el("option", "", w); op.value = w; sel.appendChild(op); });
+      sel.value = st[sleutel]; sel.hidden = lijst.length < 2 && !st[sleutel];
+    }
+    vulOpt("f-dikte", dk, "Alle diktes", "dikte"); vulOpt("f-kleur", kl, "Alle kleuren", "kleur"); vulOpt("f-verp", vp, "Alle verpakkingen", "verp");
     // lijst
     var l = gefilterd(false, false).sort(function (a, b) {
       if (st.sort === "laag") return a.prijs - b.prijs;
@@ -1468,6 +1662,15 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     l.slice(0, st.max).forEach(function (p) { g.appendChild(kaart(p)); });
     $("meer").hidden = l.length <= st.max;
   }
+  var bonInst = { actief: true, bedragen: [2500, 5000, 7500, 10000, 12500, 15000, 17500, 20000], geldigMaanden: 24 };
+  function winkelToepassen(w) {
+    if (!w) return;
+    if (w.afhalen) { CFG.AFHALEN = w.afhalen.actief !== false; CFG.AFHAAL_UREN = w.afhalen.uren || ""; CFG.AFHAAL_INFO = w.afhalen.info || ""; }
+    if (w.leverKort) CFG.LEVER_KORT = w.leverKort;
+    if (w.bonnen) { bonInst = w.bonnen; $("nav-bon").hidden = !bonInst.actief; }
+    var gekozen = null; try { gekozen = localStorage.getItem("ts-btw"); } catch (e) {}
+    if (!gekozen && w.standaardBtw === "incl") { metBtw = true; zetBtwKnoppen(); }
+  }
   function zetBtwKnoppen() { $("btw-ex").setAttribute("aria-pressed", String(!metBtw)); $("btw-in").setAttribute("aria-pressed", String(metBtw)); }
   function kiesBtw(m) {
     metBtw = m; try { localStorage.setItem("ts-btw", m ? "incl" : "excl"); } catch (e) {}
@@ -1477,6 +1680,9 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
   $("btw-ex").onclick = function () { kiesBtw(false); }; $("btw-in").onclick = function () { kiesBtw(true); }; zetBtwKnoppen();
   $("zoek").oninput = function () { st.q = this.value; st.max = PER; teken(); zetHash(true); };
   $("merk").onchange = function () { st.merk = this.value; st.max = PER; teken(); };
+  $("f-dikte").onchange = function () { st.dikte = this.value; st.max = PER; teken(); };
+  $("f-kleur").onchange = function () { st.kleur = this.value; st.max = PER; teken(); };
+  $("f-verp").onchange = function () { st.verp = this.value; st.max = PER; teken(); };
   $("sort").onchange = function () { st.sort = this.value; teken(); };
   $("voorraad").onchange = function () { st.voorraad = this.checked; st.max = PER; teken(); };
   $("meer").onclick = function () { st.max += PER; teken(); };
@@ -1495,12 +1701,12 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
       .catch(function () { return fetch("prijsregels.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (pr) { return { prijsregels: pr, artikelen: {} }; }).catch(function () { return null; }); })
   ])
     .then(function (res) {
-      var inst = res[1] || {}, j = artikelenToepassen(res[0], inst.artikelen || {}); prijzenToepassen(j, inst.prijsregels); OMSCHR = (inst.prijsregels && inst.prijsregels.omschrijving) || "auto";
+      var inst = res[1] || {}; winkelToepassen(inst.winkel); var j = artikelenToepassen(res[0], inst.artikelen || {}).filter(function (p) { return !(/cadeau|geschenk|gift ?card/i.test(p.titel || "") && /tennispro/i.test(p.merk || "")); });   // de cadeaubon van tennispro is niet bruikbaar bij Torisport; we hebben een eigen prijzenToepassen(j, inst.prijsregels); OMSCHR = (inst.prijsregels && inst.prijsregels.omschrijving) || "auto";
       data = j;
       data.forEach(function (p) {
         p._h = [p.titel, p.merk, p.categorie, p.sub, p.type].concat((p.varianten || []).map(function (v) { return v.sku; }), p.punten || [], (p.specs || []).map(function (x) { return x[0] + " " + x[1]; })).join(" ").toLowerCase();
       });
-      bouwIdx(); bouwNav(); bouwMob(); tekenTegels();
+      bouwIdx(); bouwNav(); bouwMob(); tekenTegels(); $("mm-code").value = codeIngevoerd; if (location.hash === "#cadeaubon") openBon();
       laadGebruiker().then(function () {
         var q = location.search;
         if (q.indexOf("aangemeld=1") > -1) {

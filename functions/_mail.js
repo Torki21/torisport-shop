@@ -57,12 +57,22 @@ export function bestelTabel(o, euroTekst, metSku = false) {
     `<td style="padding:5px 0 5px 14px;font:${vet ? "bold 15px" : "14px"} ${FONT};color:${vet ? GROEN : INKT};text-align:right;white-space:nowrap">${esc(bedrag)}</td></tr>`;
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rijen}` +
     `<tr><td colspan="3" style="height:8px;line-height:8px;font-size:0">&nbsp;</td></tr>` +
-    tot("Subtotaal excl. BTW", euroTekst(o.subtotaal_cent)) + (o.puntenkorting_cent ? tot("Puntenkorting (" + o.punten_gebruikt + " spaarpunten)", "-" + euroTekst(o.puntenkorting_cent)) : "") + tot("Verzending excl. BTW", euroTekst(o.verzending_cent)) +
+    tot("Subtotaal excl. BTW", euroTekst(o.subtotaal_cent)) + (o.codekorting_cent ? tot("Kortingscode " + (o.code_korting ? o.code_korting.code : ""), "-" + euroTekst(o.codekorting_cent)) : "") + (o.puntenkorting_cent ? tot("Puntenkorting (" + o.punten_gebruikt + " spaarpunten)", "-" + euroTekst(o.puntenkorting_cent)) : "") + tot("Verzending excl. BTW", euroTekst(o.verzending_cent)) +
     tot(o.btw && o.btw.verlegd ? "BTW verlegd (0%)" : "BTW" + (o.btw ? " " + o.btw.percent + "%" : ""), euroTekst(o.btw_cent)) +
-    tot("Totaal incl. BTW", euroTekst(o.totaal_cent), true) + (o.tegoed_cent ? tot("Tegoed", "-" + euroTekst(o.tegoed_cent)) + tot("Betaald", euroTekst(o.te_betalen_cent), true) : "") + `</table>` +
+    tot("Totaal incl. BTW", euroTekst(o.totaal_cent), true) + (o.bon_cent ? tot("Cadeaubon", "-" + euroTekst(o.bon_cent)) : "") + (o.tegoed_cent ? tot("Tegoed", "-" + euroTekst(o.tegoed_cent)) : "") + (o.tegoed_cent || o.bon_cent ? tot("Betaald", euroTekst(o.te_betalen_cent), true) : "") + `</table>` +
     (o.btw && o.btw.verlegd ? `<p style="margin:10px 0 0;font:12px/1.5 ${FONT};color:${GRIJS}">${esc(o.btw.nota)}</p>` : "");
 }
 
+export function afhaalHtml(w) {
+  const d = { ...afgeleid(), afhaalUren: w ? w.uren : afgeleid().afhaalUren, afhaalInfo: w ? w.info : afgeleid().afhaalInfo };
+  return `<strong>Torisport – afhalen in de winkel</strong><br>${esc(d.straat)}<br>${esc(d.postcode)} ${esc(d.gemeente)}` +
+    (d.afhaalUren ? `<br>Openingsuren: ${esc(d.afhaalUren)}` : `<br>We mailen je zodra je bestelling klaarligt.`) +
+    (d.afhaalInfo ? `<br>${esc(d.afhaalInfo)}` : "");
+}
+export function afhaalTekst(w) {
+  const d = { ...afgeleid(), afhaalUren: w ? w.uren : afgeleid().afhaalUren, afhaalInfo: w ? w.info : afgeleid().afhaalInfo };
+  return `AFHALEN IN DE WINKEL\nTorisport, ${d.adres}\n` + (d.afhaalUren ? `Openingsuren: ${d.afhaalUren}\n` : "") + (d.afhaalInfo ? d.afhaalInfo + "\n" : "");
+}
 export function adresHtml(k) {
   return `${k.bedrijf ? `<strong>${esc(k.bedrijf)}</strong><br>` : ""}${esc(k.naam)}<br>${esc(k.straat)}<br>${esc(k.postcode)} ${esc(k.gemeente)}<br>${esc(k.land)}`;
 }

@@ -24,7 +24,7 @@ var t=document.getElementById("t"),p=document.getElementById("p"),n=0;
 try{localStorage.removeItem("ts-mand")}catch(e){}
 function check(){
   fetch("/api/status?ref="+encodeURIComponent(ref),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
-    if(j.status==="betaald"){t.textContent="Bedankt voor je bestelling!";p.textContent="We hebben je betaling ontvangen en sturen je een bevestiging per e-mail.";return}
+    if(j.status==="betaald"){t.textContent="Bedankt voor je bestelling!";p.textContent="We hebben je betaling ontvangen en sturen je een bevestiging per e-mail."+(j.afhalen?" Je haalt je bestelling af in de winkel: we mailen je zodra ze klaarligt.":"");return}
     if(j.status==="failed"||j.status==="canceled"||j.status==="expired"){t.textContent="De betaling is niet gelukt";p.textContent="Er is niets afgerekend. Je kan het opnieuw proberen via de winkelmand.";return}
     if(++n<12){setTimeout(check,2500)}else{t.textContent="We verwerken je betaling";p.textContent="Zodra de betaling bevestigd is, ontvang je een e-mail. Je hoeft niets meer te doen."}
   }).catch(function(){p.textContent="We konden de status niet ophalen. Je ontvangt een e-mail zodra de betaling bevestigd is."});

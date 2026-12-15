@@ -53,7 +53,7 @@ th{background:#f1f4ef;font-size:12.5px} tr.klik{cursor:pointer} tr.klik:hover{ba
   <div id="app" hidden>
     <h1>Beheer van de webshop</h1>
     <p class="sub">Wijzigingen staan meteen live op de site nadat je op Bewaren klikt. Prijzen en voorraad blijven die van tennispro.</p>
-    <div class="tabs" role="tablist"><button role="tab" id="t-kort" aria-selected="true">Kortingen en marge</button><button role="tab" id="t-art" aria-selected="false">Artikelen</button><button role="tab" id="t-grp" aria-selected="false">Klantgroepen</button><button role="tab" id="t-ret" aria-selected="false">Retouren <span id="ret-n"></span></button><button role="tab" id="t-pnt" aria-selected="false">Spaarpunten</button><button role="tab" id="t-aanv" aria-selected="false">Partneraanvragen <span id="aanv-n"></span></button></div>
+    <div class="tabs" role="tablist"><button role="tab" id="t-kort" aria-selected="true">Kortingen en marge</button><button role="tab" id="t-art" aria-selected="false">Artikelen</button><button role="tab" id="t-grp" aria-selected="false">Klantgroepen</button><button role="tab" id="t-ret" aria-selected="false">Retouren <span id="ret-n"></span></button><button role="tab" id="t-pnt" aria-selected="false">Spaarpunten</button><button role="tab" id="t-win" aria-selected="false">Website-instellingen</button><button role="tab" id="t-bon" aria-selected="false">Cadeaubonnen en codes</button><button role="tab" id="t-aanv" aria-selected="false">Partneraanvragen <span id="aanv-n"></span></button></div>
 
     <section id="p-kort">
       <div class="kaart">
@@ -79,6 +79,12 @@ th{background:#f1f4ef;font-size:12.5px} tr.klik{cursor:pointer} tr.klik:hover{ba
 
     <section id="p-ret" hidden>
       <p class="sub">Retouraanvragen van klanten. Stappen: goedkeuren (de klant krijgt het retouradres), en na ontvangst van het pakket afhandelen: terugbetaling via Mollie of tegoed voor een volgende bestelling. Daarna maak je een creditnota in ISCA. Spaarpunten worden automatisch verrekend.</p>
+      <div class="kaart" id="scanbox">
+        <p style="margin:0 0 6px"><label for="ret-scan"><strong>Scan de retourbon bij ontvangst</strong></label> <span class="zacht">Klik in het veld en scan de barcode (USB-scanner), of typ het retournummer of het bestelnummer.</span></p>
+        <input type="text" id="ret-scan" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Retournummer…" style="max-width:420px;width:100%;font-size:18px">
+        <p class="melding" id="scan-melding"></p>
+      </div>
+      <div id="ontvangst"></div>
       <p><input type="search" id="ret-zoek" placeholder="Zoek op retournummer, bestelnummer, naam of e-mail" aria-label="Zoek een retour" style="max-width:420px;width:100%"></p>
       <div id="retouren"></div>
       <p class="melding" id="r-melding"></p>
@@ -112,6 +118,69 @@ th{background:#f1f4ef;font-size:12.5px} tr.klik{cursor:pointer} tr.klik:hover{ba
           <div style="align-self:end"><button class="knop rand" id="pk-zoek" type="button">Saldo tonen</button></div></div>
         <div id="pk-uit"></div>
       </div>
+    </section>
+
+    <section id="p-win" hidden>
+      <p class="sub">Alle instellingen van de webshop op één plaats: verzendkosten, gratis verzending, toeslagen voor zware artikelen, afhalen en levertermijn. Bedragen vul je in <b>excl. BTW</b> in, tenzij erbij staat dat het incl. BTW is. Wijzigingen werken meteen na "Bewaren". Kortingen, artikelen, klantgroepen, spaarpunten en retouren staan in de andere tabbladen.</p>
+      <h3>Verzending</h3>
+      <div class="kaart">
+        <div class="rij">
+          <div><label for="w-basis">Standaard verzendkost (euro, excl. BTW)</label><input id="w-basis" type="number" min="0" step="0.01"><p class="zacht" id="w-basis-i"></p></div>
+          <div><label for="w-gratis">Gratis verzending vanaf (euro, 0 = nooit gratis)</label><input id="w-gratis" type="number" min="0" step="0.01"></div>
+          <div><label for="w-gbasis">Dat bedrag is</label><select id="w-gbasis"><option value="excl">excl. BTW</option><option value="incl">incl. BTW</option></select></div>
+        </div>
+        <p class="zacht" id="w-gratis-i"></p>
+      </div>
+      <h3>Toeslag voor zware of grote artikelen</h3>
+      <p class="zacht">Een toeslag wordt <b>per stuk</b> bijgeteld bij de verzendkost en blijft ook gelden als de bestelling boven de gratis-grens komt. Kies waarvoor hij geldt: een hele categorie (bv. Ballenmachines), een subcategorie (bv. Onderdelen) of één artikel (typ de referentie of een deel van de titel). Het meest specifieke wint: artikel, dan subcategorie, dan categorie. Afhalen in de winkel is altijd zonder toeslag.</p>
+      <div id="w-toes"></div>
+      <p><button class="knop rand" id="w-toes-nieuw" type="button">+ Toeslag toevoegen</button></p>
+      <h3>Afhalen in de winkel</h3>
+      <div class="kaart">
+        <label class="vink"><input type="checkbox" id="w-afh"><span>Klanten mogen kiezen voor afhalen in de winkel (gratis)</span></label>
+        <label for="w-uren">Openingsuren voor afhalen (komt in de mails; leeg = "we mailen je zodra je bestelling klaarligt")</label>
+        <input id="w-uren" type="text" placeholder="bv. ma-vr 9u-12u en 13u-17u, za 9u-12u">
+        <label for="w-afhinfo">Extra info voor de klant</label>
+        <input id="w-afhinfo" type="text" placeholder="bv. Breng je bestelnummer en een identiteitskaart mee.">
+      </div>
+      <h3>Cadeaubon</h3>
+      <div class="kaart">
+        <label class="vink"><input type="checkbox" id="w-bon"><span>Cadeaubonnen verkopen op de webshop (menu-item "Cadeaubon")</span></label>
+        <div class="rij">
+          <div><label for="w-bedragen">Bedragen om uit te kiezen (euro, gescheiden door een komma)</label><input id="w-bedragen" type="text" placeholder="25, 50, 75, 100"></div>
+          <div><label for="w-bongeldig">Geldig (maanden)</label><input id="w-bongeldig" type="number" min="1" max="120"></div>
+        </div>
+        <p class="zacht">De bon wordt aangerekend als verkoop met 21% BTW (enkelvoudige bon). Bespreek dit met je boekhouder.</p>
+      </div>
+      <h3>Weergave</h3>
+      <div class="kaart">
+        <div class="rij">
+          <div><label for="w-lever">Levertermijn in de winkelmand (artikelen op voorraad)</label><input id="w-lever" type="text" placeholder="bv. 5 tot 10 werkdagen"></div>
+          <div><label for="w-btw">Prijzen standaard tonen</label><select id="w-btw"><option value="excl">excl. BTW (zakelijke klanten)</option><option value="incl">incl. BTW (particulieren)</option></select></div>
+        </div>
+        <p class="zacht">De klant kan altijd zelf wisselen tussen excl. en incl. BTW. Deze keuze geldt voor wie nog niets koos. Winkelmand en totalen volgen de keuze van de klant.</p>
+      </div>
+      <p><button class="knop donker" id="w-bewaar" type="button">Bewaren</button> <span class="melding" id="w-melding"></span></p>
+    </section>
+
+    <section id="p-bon" hidden>
+      <h3>Cadeaubon voor de winkel aanmaken</h3>
+      <p class="sub">Verkoop je een fysieke bon in de winkel? Maak hier de code aan, druk ze af en geef ze mee. Het saldo staat meteen online. Voor de winkelverkoop reken je het bedrag zelf af in ISCA.</p>
+      <div class="kaart"><div class="rij">
+        <div><label for="b-cent">Bedrag (euro)</label><input id="b-cent" type="number" min="1" max="1000" step="1" value="50"></div>
+        <div><label for="b-naam">Voor wie (optioneel)</label><input id="b-naam" type="text" maxlength="80"></div>
+        <div><label for="b-not">Notitie voor jezelf (optioneel)</label><input id="b-not" type="text" maxlength="200" placeholder="bv. verkocht aan Jan"></div>
+      </div>
+      <p><button class="knop donker" id="b-maak" type="button">Cadeaubon aanmaken</button> <span class="melding" id="b-melding"></span></p></div>
+      <h3>Bon opzoeken</h3>
+      <div class="kaart"><div class="rij"><div><label for="b-zoek">Code</label><input id="b-zoek" type="text" placeholder="TORI-XXXX-XXXX"></div><div style="align-self:end"><button class="knop rand" id="b-zoekknop" type="button">Opzoeken</button></div></div><div id="b-uit"></div></div>
+      <h3>Alle cadeaubonnen</h3>
+      <p><button class="knop rand" id="b-lijstknop" type="button">Lijst tonen</button></p><div id="b-lijst"></div>
+
+      <h3>Kortingscodes</h3>
+      <p class="sub">Een klant typt de code in de winkelmand. Standaard geldt: één code per bestelling, niet op artikelen die al korting hebben (ook niet bovenop een korting uit het tabblad Kortingen), en niet te combineren met spaarpunten. Per code kan je dat aanpassen. Een cadeaubon kan altijd wel gebruikt worden, want dat is een betaalmiddel. Voor een korting zonder code (voor een klantgroep, in een periode) gebruik je het tabblad Kortingen.</p>
+      <div id="codes"></div>
+      <p><button class="knop rand" id="c-nieuw" type="button">+ Code toevoegen</button> <button class="knop donker" id="c-bewaar" type="button">Codes bewaren</button> <span class="melding" id="c-melding"></span></p>
     </section>
 
     <section id="p-aanv" hidden>
@@ -165,24 +234,163 @@ function laad() {
     var b = res[0];
     if (b._status === 401) { toonInlog(); return; }
     if (b._status === 403) { toonInlog("Je bent aangemeld als " + (b.email || "") + ", maar dit adres heeft geen toegang tot het beheer. Meld je aan met het beheerdersadres."); return; }
-    inst.prijsregels = b.prijsregels || { marge: 1, kortingen: [] }; inst.artikelen = b.artikelen || {}; inst.groepen = b.groepen || []; inst.aanvragen = b.aanvragen || []; inst.partnerinst = b.partnerinst || {}; inst.punten = b.punten || { regels: [] }; inst.retouren = b.retouren || [];
+    inst.prijsregels = b.prijsregels || { marge: 1, kortingen: [] }; inst.artikelen = b.artikelen || {}; inst.groepen = b.groepen || []; inst.aanvragen = b.aanvragen || []; inst.partnerinst = b.partnerinst || {}; inst.punten = b.punten || { regels: [] }; inst.retouren = b.retouren || []; inst.winkel = b.winkel || null; inst.codes = b.codes || [];
     if (!inst.prijsregels.kortingen) inst.prijsregels.kortingen = [];
     data = res[1] || [];
     $("wie").textContent = b.email;
     data.forEach(function (p) { if (takken.indexOf(p.categorie) < 0) takken.push(p.categorie); (subs[p.categorie] = subs[p.categorie] || []); if (p.sub && subs[p.categorie].indexOf(p.sub) < 0) subs[p.categorie].push(p.sub); });
     takken.sort();
     takken.forEach(function (t) { var o = el("option", "", t); o.value = t; $("cat").appendChild(o); });
-    toonApp(); tekenKortingen(); tekenLijst(); retTeller(); if (location.hash === "#retouren") { kiesTab("ret"); tekenRetouren(); } aanvTeller(); if (location.hash === "#aanvragen") { kiesTab("aanv"); tekenAanvragen(); }
+    toonApp(); tekenKortingen(); tekenLijst(); retTeller(); if (location.hash === "#retouren" || location.hash === "#scan") { kiesTab("ret"); tekenRetouren(); if (location.hash === "#scan") $("ret-scan").focus(); } aanvTeller(); if (location.hash === "#aanvragen") { kiesTab("aanv"); tekenAanvragen(); }
   }).catch(function () { toonInlog("Het beheer kon niet geladen worden. Probeer opnieuw."); });
 }
 
 // ---------- tabs ----------
-function kiesTab(t) { tab = t; ["kort", "art", "grp", "pnt", "ret", "aanv"].forEach(function (x) { $("t-" + x).setAttribute("aria-selected", String(t === x)); $("p-" + x).hidden = t !== x; }); $("balk").hidden = t !== "kort"; melding("", true); if (t === "kort") tekenKortingen(); }
+function kiesTab(t) { tab = t; ["kort", "art", "grp", "pnt", "ret", "win", "bon", "aanv"].forEach(function (x) { $("t-" + x).setAttribute("aria-selected", String(t === x)); $("p-" + x).hidden = t !== x; }); $("balk").hidden = t !== "kort"; melding("", true); if (t === "kort") tekenKortingen(); }
 $("t-kort").onclick = function () { kiesTab("kort"); }; $("t-art").onclick = function () { kiesTab("art"); }; $("t-grp").onclick = function () { kiesTab("grp"); tekenGroepen(); };
 $("t-ret").onclick = function () { kiesTab("ret"); tekenRetouren(); };
 $("ret-zoek").oninput = function () { tekenRetouren(); };
 $("t-pnt").onclick = function () { kiesTab("pnt"); tekenPunten(); };
 $("t-aanv").onclick = function () { kiesTab("aanv"); tekenAanvragen(); };
+$("t-win").onclick = function () { kiesTab("win"); tekenWinkel(); };
+$("t-bon").onclick = function () { kiesTab("bon"); tekenBonnen(); tekenCodes(); };
+
+
+// ---------- cadeaubonnen en kortingscodes ----------
+function bonApi(q) { return fetch("/api/beheer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bon: q }) }).then(function (r) { return r.json(); }); }
+var dNl = function (iso) { return iso ? new Date(iso).toLocaleDateString("nl-BE") : ""; };
+function bonKaart(bn, doel) {
+  doel.innerHTML = "";
+  var k = el("div", "kaart"); k.appendChild(el("p", "", bn.code + " · bedrag " + eurC(bn.bedrag_cent) + " · saldo " + eurC(bn.saldo_cent) + " · geldig tot " + dNl(bn.vervalt) + (bn.geldig ? "" : " (VERLOPEN)")));
+  if (bn.naam || bn.notitie || bn.koper_email) k.appendChild(el("p", "zacht", [bn.naam && "voor " + bn.naam, bn.notitie, bn.koper_email && "gekocht door " + bn.koper_email, bn.bron === "winkel" ? "winkelbon" : "webshop"].filter(Boolean).join(" · ")));
+  var print = el("a", "knop rand", "Afdrukken / bekijken"); print.href = "/bon.html?c=" + encodeURIComponent(bn.codeRuw); print.target = "_blank"; print.rel = "noopener"; k.appendChild(print);
+  var rij = el("div", "rij"), g = el("input"); g.type = "number"; g.min = 0; g.step = "0.01"; g.placeholder = "bv. 35";
+  rij.appendChild(veld("Gebruikt in de winkel (euro)", g));
+  var kn = el("button", "knop donker", "Saldo afboeken"); kn.type = "button"; kn.onclick = function () { bonApi({ actie: "winkel", code: bn.codeRuw, cent: centUit(g.value) }).then(function (j) { if (j.fout) { alert(j.fout); return; } bonKaart(j.bon, doel); }); };
+  var d = el("div"); d.style.alignSelf = "end"; d.appendChild(kn); rij.appendChild(d); k.appendChild(rij);
+  var rij2 = el("div", "rij"), c = el("input"); c.type = "number"; c.min = 0; c.step = "0.01"; var rd = el("input"); rd.placeholder = "Reden";
+  rij2.appendChild(veld("Saldo bijtellen (correctie, euro)", c)); rij2.appendChild(veld("Reden", rd));
+  var kn2 = el("button", "knop rand", "Bijtellen"); kn2.type = "button"; kn2.onclick = function () { bonApi({ actie: "correctie", code: bn.codeRuw, cent: centUit(c.value), reden: rd.value }).then(function (j) { if (j.fout) { alert(j.fout); return; } bonKaart(j.bon, doel); }); };
+  var d2 = el("div"); d2.style.alignSelf = "end"; d2.appendChild(kn2); rij2.appendChild(d2); k.appendChild(rij2);
+  var ul = el("ul"); bn.historiek.forEach(function (h) { ul.appendChild(el("li", "", new Date(h.t).toLocaleString("nl-BE") + " · " + (h.cent > 0 ? "+" : "") + eurC(h.cent) + " · " + ({ aankoop: "aangemaakt", gebruik: "gebruikt op de webshop" + (h.status === "gereserveerd" ? " (nog niet betaald)" : "") + " " + h.ref, winkel: "gebruikt in de winkel", correctie: "correctie " + h.reden }[h.type] || h.type))); });
+  k.appendChild(ul); doel.appendChild(k);
+}
+function tekenBonnen() {}
+$("b-maak").onclick = function () {
+  var m = $("b-melding"); m.textContent = "Bezig…"; m.className = "melding";
+  bonApi({ actie: "aanmaken", cent: centUit($("b-cent").value), naam: $("b-naam").value, notitie: $("b-not").value }).then(function (j) {
+    if (j.fout) { m.textContent = j.fout; m.className = "melding fout"; return; }
+    m.textContent = "Aangemaakt: " + j.bon.code + ". Klik op Afdrukken om de bon af te drukken."; m.className = "melding ok"; bonKaart(j.bon, $("b-uit")); $("b-zoek").value = j.bon.code;
+  });
+};
+$("b-zoekknop").onclick = function () { bonApi({ actie: "zoek", code: $("b-zoek").value }).then(function (j) { if (j.fout) { $("b-uit").innerHTML = ""; $("b-uit").appendChild(el("p", "melding fout", j.fout)); return; } bonKaart(j.bon, $("b-uit")); }); };
+$("b-lijstknop").onclick = function () {
+  bonApi({ actie: "lijst" }).then(function (j) {
+    var c = $("b-lijst"); c.innerHTML = ""; if (j.fout) { c.appendChild(el("p", "melding fout", j.fout)); return; }
+    if (!j.bonnen.length) { c.appendChild(el("p", "zacht", "Nog geen cadeaubonnen.")); return; }
+    var t = el("table"); t.style.width = "100%";
+    var h = el("tr"); ["Code", "Bedrag", "Saldo", "Geldig tot", "Herkomst", "Voor / notitie"].forEach(function (x) { h.appendChild(el("th", "", x)); }); t.appendChild(h);
+    j.bonnen.forEach(function (bn) { var r = el("tr"); [bn.code, eurC(bn.bedrag_cent), eurC(bn.saldo_cent), dNl(bn.vervalt), bn.bron === "winkel" ? "winkel" : "webshop", [bn.naam, bn.notitie].filter(Boolean).join(" · ")].forEach(function (x, i) { var td = el("td", "", x); if (i === 0) { td.style.cursor = "pointer"; td.style.textDecoration = "underline"; td.onclick = function () { $("b-zoek").value = bn.code; $("b-zoekknop").click(); window.scrollTo(0, 0); }; } r.appendChild(td); }); t.appendChild(r); });
+    c.appendChild(t);
+  });
+};
+
+function tekenCodes() {
+  var c = $("codes"); c.innerHTML = ""; var lijst = inst.codes;
+  if (!lijst.length) c.appendChild(el("p", "zacht", "Nog geen kortingscodes. Klik op + Code toevoegen."));
+  lijst.forEach(function (k, n) {
+    var kaart = el("div", "kaart"), r1 = el("div", "rij"), r2 = el("div", "rij"), r3 = el("div", "rij");
+    function inp(type, val, set, ph) { var i = el("input"); i.type = type; i.value = val == null ? "" : val; if (ph) i.placeholder = ph; i.oninput = function () { set(i.value); }; return i; }
+    r1.appendChild(veld("Code (wat de klant typt)", inp("text", k.code, function (v) { k.code = v.toUpperCase().replace(/[^A-Z0-9_-]/g, ""); }, "bv. SNAREN10")));
+    r1.appendChild(veld("Omschrijving (enkel voor jou)", inp("text", k.label, function (v) { k.label = v; }, "bv. Nieuwsbrief december")));
+    var soort = el("select"); [["percent", "Percentage"], ["bedrag", "Vast bedrag"]].forEach(function (x) { var o = el("option", "", x[1]); o.value = x[0]; soort.appendChild(o); }); soort.value = k.soort || "percent"; soort.onchange = function () { k.soort = soort.value; tekenCodes(); };
+    r1.appendChild(veld("Soort korting", soort));
+    r1.appendChild(k.soort === "bedrag" ? veld("Bedrag (euro, excl. BTW)", inp("number", (k.bedrag_cent || 0) / 100, function (v) { k.bedrag_cent = centUit(v); })) : veld("Percentage (%)", inp("number", k.percent, function (v) { k.percent = parseFloat(v) || 0; })));
+    var cat = el("select"), o0 = el("option", "", "Alle categorieën"); o0.value = ""; cat.appendChild(o0); takken.forEach(function (t) { var o = el("option", "", t); o.value = t; cat.appendChild(o); }); cat.value = k.categorie || ""; cat.onchange = function () { k.categorie = cat.value; };
+    r2.appendChild(veld("Geldt voor categorie", cat)); r2.appendChild(veld("Subcategorie (optioneel)", inp("text", k.sub, function (v) { k.sub = v; })));
+    r2.appendChild(veld("Merk (optioneel)", inp("text", k.merk, function (v) { k.merk = v; }))); r2.appendChild(veld("Enkel deze referenties (optioneel, komma)", inp("text", (k.refs || []).join(", "), function (v) { k.refs = v.split(/[,;\s]+/).filter(Boolean); })));
+    var grp = el("select"), g0 = el("option", "", "Alle klanten"); g0.value = ""; grp.appendChild(g0); inst.groepen.forEach(function (g) { var o = el("option", "", "Enkel groep " + g.naam); o.value = g.naam; grp.appendChild(o); }); grp.value = k.groep || ""; grp.onchange = function () { k.groep = grp.value; };
+    r3.appendChild(veld("Voor wie", grp)); r3.appendChild(veld("Geldig van", inp("date", k.van, function (v) { k.van = v; }))); r3.appendChild(veld("Geldig tot en met", inp("date", k.tot, function (v) { k.tot = v; })));
+    var r4 = el("div", "rij");
+    r4.appendChild(veld("Minimum bestelling (euro excl. BTW)", inp("number", (k.min_cent || 0) / 100, function (v) { k.min_cent = centUit(v); })));
+    r4.appendChild(veld("Max. aantal keer in totaal (0 = onbeperkt)", inp("number", k.max_totaal || 0, function (v) { k.max_totaal = parseInt(v, 10) || 0; })));
+    r4.appendChild(veld("Max. per klant (0 = onbeperkt)", inp("number", k.max_klant || 0, function (v) { k.max_klant = parseInt(v, 10) || 0; })));
+    function vink(txt, get, set) { var l = el("label", "vink"), i = el("input"); i.type = "checkbox"; i.checked = get; i.onchange = function () { set(i.checked); }; l.appendChild(i); l.appendChild(el("span", "", txt)); return l; }
+    [r1, r2, r3, r4].forEach(function (r) { kaart.appendChild(r); });
+    kaart.appendChild(vink("Niet op artikelen die al korting hebben (aanbevolen)", k.niet_op_korting !== false, function (v) { k.niet_op_korting = v; }));
+    kaart.appendChild(vink("Mag gecombineerd worden met spaarpunten", !!k.combineer_punten, function (v) { k.combineer_punten = v; }));
+    kaart.appendChild(vink("Code is actief", k.actief !== false, function (v) { k.actief = v; }));
+    kaart.appendChild(el("p", "zacht", "Al " + (k.gebruikt || 0) + " keer gebruikt."));
+    var del = el("button", "knop rood", "Code verwijderen"); del.type = "button"; del.onclick = function () { lijst.splice(n, 1); tekenCodes(); }; kaart.appendChild(del);
+    c.appendChild(kaart);
+  });
+}
+$("c-nieuw").onclick = function () { inst.codes.push({ code: "", label: "", soort: "percent", percent: 10, bedrag_cent: 0, categorie: "", sub: "", merk: "", groep: "", refs: [], van: "", tot: "", min_cent: 0, max_totaal: 0, max_klant: 0, niet_op_korting: true, combineer_punten: false, actief: true }); tekenCodes(); };
+$("c-bewaar").onclick = function () {
+  var m = $("c-melding"); m.textContent = "Bezig…"; m.className = "melding";
+  var leeg = inst.codes.filter(function (k) { return !k.code; }).length;
+  fetch("/api/beheer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ codes: inst.codes.filter(function (k) { return k.code; }) }) }).then(function (r) { return r.json(); }).then(function (j) {
+    if (j.fout) { m.textContent = j.fout; m.className = "melding fout"; return; }
+    inst.codes = j.codes; tekenCodes(); m.textContent = "Bewaard." + (leeg ? " (Codes zonder code-tekst zijn niet bewaard.)" : ""); m.className = "melding ok";
+  }).catch(function () { m.textContent = "Bewaren is niet gelukt."; m.className = "melding fout"; });
+};
+
+// ---------- website-instellingen ----------
+var eurIn = function (c) { return (c / 100).toFixed(2); }, centUit = function (v) { return Math.round((parseFloat(String(v).replace(",", ".")) || 0) * 100); };
+function incl21(c) { return " (= " + eurC(Math.round(c * 1.21)) + " incl. BTW)"; }
+function winHints() {
+  $("w-basis-i").textContent = "Klant betaalt" + incl21(centUit($("w-basis").value)) + ".";
+  var g = centUit($("w-gratis").value);
+  $("w-gratis-i").textContent = g ? ($("w-gbasis").value === "excl" ? "Gratis vanaf " + eurC(g) + " excl. BTW" + incl21(g) + "." : "Gratis vanaf " + eurC(g) + " incl. BTW (= " + eurC(Math.round(g / 1.21)) + " excl. BTW).") : "Verzending is nooit gratis.";
+}
+function tekenWinkel() {
+  var w = inst.winkel; if (!w) return;
+  $("w-basis").value = eurIn(w.verzending.basis_cent); $("w-gratis").value = eurIn(w.verzending.gratis_vanaf_cent); $("w-gbasis").value = w.verzending.gratis_basis;
+  $("w-afh").checked = w.afhalen.actief; $("w-uren").value = w.afhalen.uren; $("w-afhinfo").value = w.afhalen.info; $("w-lever").value = w.leverKort; $("w-btw").value = w.standaardBtw;
+  var bn = w.bonnen || { actief: true, bedragen: [], geldigMaanden: 24 };
+  $("w-bon").checked = bn.actief; $("w-bedragen").value = bn.bedragen.map(function (c) { return c / 100; }).join(", "); $("w-bongeldig").value = bn.geldigMaanden;
+  winHints(); tekenToeslagen();
+}
+function tekenToeslagen() {
+  var w = inst.winkel, c = $("w-toes"); c.innerHTML = "";
+  if (!w.verzending.toeslagen.length) c.appendChild(el("p", "zacht", "Nog geen toeslagen. Klik op + Toeslag toevoegen."));
+  w.verzending.toeslagen.forEach(function (t, n) {
+    var k = el("div", "kaart"), rij = el("div", "rij");
+    var naam = el("input"); naam.value = t.naam || ""; naam.placeholder = "bv. Ballenmachines"; naam.oninput = function () { t.naam = naam.value; };
+    var type = el("select"); [["categorie", "Categorie"], ["sub", "Subcategorie"], ["artikel", "Artikel (referentie of deel van titel)"]].forEach(function (x) { var o = el("option", "", x[1]); o.value = x[0]; type.appendChild(o); }); type.value = t.type;
+    var waardeBox = el("div");
+    var prijs = el("input"); prijs.type = "number"; prijs.min = 0; prijs.step = "0.01"; prijs.value = eurIn(t.per_stuk_cent);
+    var hint = el("p", "zacht"); function upd() { hint.textContent = "Per stuk" + incl21(centUit(prijs.value)); }
+    prijs.oninput = function () { t.per_stuk_cent = centUit(prijs.value); upd(); }; upd();
+    function vulWaarde() {
+      waardeBox.innerHTML = "";
+      if (t.type === "artikel") { var i = el("input"); i.value = t.waarde || ""; i.placeholder = "bv. 34010010 of Tutor Prolite"; i.oninput = function () { t.waarde = i.value; }; waardeBox.appendChild(veld("Welk artikel", i)); }
+      else {
+        var sl = el("select"), o0 = el("option", "", "(kies)"); o0.value = ""; sl.appendChild(o0);
+        var opties = []; if (t.type === "categorie") opties = takken.slice(); else takken.forEach(function (tk) { (subs[tk] || []).forEach(function (sb) { if (opties.indexOf(sb) < 0) opties.push(sb); }); }); opties.sort();
+        if (t.waarde && opties.indexOf(t.waarde) < 0) opties.push(t.waarde);
+        opties.forEach(function (x) { var o = el("option", "", x); o.value = x; sl.appendChild(o); }); sl.value = t.waarde || ""; sl.onchange = function () { t.waarde = sl.value; };
+        waardeBox.appendChild(veld(t.type === "sub" ? "Welke subcategorie" : "Welke categorie", sl));
+      }
+    }
+    type.onchange = function () { t.type = type.value; t.waarde = ""; vulWaarde(); }; vulWaarde();
+    var pr = el("div"); pr.appendChild(el("label", "", "Toeslag per stuk (euro, excl. BTW)")); pr.appendChild(prijs); pr.appendChild(hint);
+    rij.appendChild(veld("Soort", type)); rij.appendChild(waardeBox); rij.appendChild(pr); k.appendChild(rij);
+    var del = el("button", "knop rood", "Verwijderen"); del.type = "button"; del.onclick = function () { w.verzending.toeslagen.splice(n, 1); tekenToeslagen(); }; k.appendChild(del);
+    c.appendChild(k);
+  });
+}
+$("w-toes-nieuw").onclick = function () { inst.winkel.verzending.toeslagen.push({ naam: "", type: "categorie", waarde: "", per_stuk_cent: 0 }); tekenToeslagen(); };
+["w-basis", "w-gratis", "w-gbasis"].forEach(function (i) { $(i).addEventListener("input", winHints); $(i).addEventListener("change", winHints); });
+$("w-bewaar").onclick = function () {
+  var w = inst.winkel, m = $("w-melding"); m.textContent = "Bezig…"; m.className = "melding";
+  w.verzending.basis_cent = centUit($("w-basis").value); w.verzending.gratis_vanaf_cent = centUit($("w-gratis").value); w.verzending.gratis_basis = $("w-gbasis").value;
+  w.afhalen = { actief: $("w-afh").checked, uren: $("w-uren").value, info: $("w-afhinfo").value }; w.leverKort = $("w-lever").value; w.bonnen = { actief: $("w-bon").checked, bedragen: $("w-bedragen").value.split(/[;,\s]+/).map(centUit).filter(function (c) { return c >= 100; }), geldigMaanden: parseInt($("w-bongeldig").value, 10) || 24 }; w.standaardBtw = $("w-btw").value;
+  fetch("/api/beheer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ winkel: w }) }).then(function (r) { return r.json(); }).then(function (j) {
+    if (j.fout) { m.textContent = j.fout; m.className = "melding fout"; return; }
+    inst.winkel = j.winkel; tekenWinkel(); m.textContent = "Bewaard. De winkel gebruikt dit meteen."; m.className = "melding ok";
+  }).catch(function () { m.textContent = "Bewaren is niet gelukt."; m.className = "melding fout"; });
+};
 
 // ---------- kortingen ----------
 function veld(lbl, input) { var d = el("div"); d.appendChild(el("label", "", lbl)); d.appendChild(input); return d; }
@@ -305,13 +513,13 @@ function tekenAanvragen() {
 }
 
 // ---------- retouren ----------
-var RST = { aangevraagd: "Nieuw", goedgekeurd: "Goedgekeurd, wacht op pakket", afgewezen: "Afgewezen", terugbetaald: "Terugbetaald", tegoed: "Tegoed toegekend" };
-function retTeller() { var n = (inst.retouren || []).filter(function (r) { return r.status === "aangevraagd" || r.status === "goedgekeurd"; }).length; $("ret-n").textContent = n ? "(" + n + ")" : ""; }
-function retActie(r, actie, extra) {
+var RST = { aangevraagd: "Nieuw", goedgekeurd: "Goedgekeurd, wacht op pakket", ontvangen: "Ontvangen, te controleren of af te handelen", afgewezen: "Afgewezen", terugbetaald: "Terugbetaald", tegoed: "Tegoed toegekend" };
+function retTeller() { var n = (inst.retouren || []).filter(function (r) { return r.status === "aangevraagd" || r.status === "goedgekeurd" || r.status === "ontvangen"; }).length; $("ret-n").textContent = n ? "(" + n + ")" : ""; }
+function retActie(r, actie, extra, klaar) {
   var m = $("r-melding"); m.textContent = "Bezig…"; m.className = "melding";
   fetch("/api/beheer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ retour: Object.assign({ id: r.id, actie: actie }, extra || {}) }) }).then(function (x) { return x.json(); }).then(function (j) {
     if (j.fout) { m.textContent = j.fout; m.className = "melding fout"; return; }
-    inst.retouren = j.retouren || []; m.textContent = "Bewaard."; m.className = "melding ok"; retTeller(); tekenRetouren();
+    inst.retouren = j.retouren || []; m.textContent = "Bewaard."; m.className = "melding ok"; retTeller(); tekenRetouren(); if (ontvId) { if (!klaar) werk = null; tekenOntvangst(); } if (klaar) klaar();
   }).catch(function () { m.textContent = "Dat is niet gelukt."; m.className = "melding fout"; });
 }
 function tekenRetouren() {
@@ -329,8 +537,9 @@ function tekenRetouren() {
     k.appendChild(el("div", "", "Keuze klant: " + (r.afhandeling === "tegoed" ? "tegoed voor volgende bestelling" : "terugbetaling")));
     var rij = el("div"); rij.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px";
     var bed = el("input"); bed.type = "number"; bed.step = "0.01"; bed.style.width = "120px"; bed.setAttribute("aria-label", "Bedrag incl. BTW"); bed.value = ((r.bedrag_cent || r.voorstel_cent) / 100).toFixed(2);
+    if (["aangevraagd", "goedgekeurd", "ontvangen"].indexOf(r.status) > -1) { var oc = el("button", "knop donker", "Ontvangst controleren"); oc.type = "button"; oc.onclick = function () { openOntvangst(r.id); }; rij.appendChild(oc); }
     if (r.status === "aangevraagd") { var g = el("button", "knop donker", "Goedkeuren (retouradres sturen)"); g.type = "button"; g.onclick = function () { retActie(r, "goedkeuren"); }; rij.appendChild(g); }
-    if (r.status === "aangevraagd" || r.status === "goedgekeurd") {
+    if (r.status === "aangevraagd" || r.status === "goedgekeurd" || r.status === "ontvangen") {
       rij.appendChild(el("span", "zacht", "Bedrag incl. BTW (€):")); rij.appendChild(bed);
       var a = el("button", "knop donker", r.afhandeling === "tegoed" ? "Pakket ontvangen: tegoed toekennen" : "Pakket ontvangen: terugbetalen"); a.type = "button";
       a.onclick = function () { retActie(r, "afhandelen", { bedrag_cent: Math.round(parseFloat(bed.value) * 100) }); }; rij.appendChild(a);
@@ -339,6 +548,137 @@ function tekenRetouren() {
     var del = el("button", "knop rood", "Verwijderen"); del.type = "button"; del.onclick = function () { retActie(r, "verwijderen"); }; rij.appendChild(del);
     k.appendChild(rij); c.appendChild(k);
   });
+}
+
+// ---------- scan en ontvangst ----------
+var ontvId = "", werk = null;
+var STAAT_AFTREK = { ok: 0, geopend: 25, beschadigd: 50, onvolledig: 20, niet_terug: 100 };
+var STATEN_TEKST = { ok: "In orde (nieuw en volledig)", geopend: "Geopend of gebruikt", beschadigd: "Beschadigd", onvolledig: "Onvolledig (onderdelen of verpakking ontbreken)", niet_terug: "Niet verkoopbaar" };
+function eurC(c) { return "€ " + (c / 100).toFixed(2).replace(".", ","); }
+function zoekRetour(t) {
+  t = String(t || "").trim().toLowerCase(); if (!t) return null;
+  return (inst.retouren || []).filter(function (r) { return r.id.toLowerCase() === t || r.ref.toLowerCase() === t; })[0] || null;
+}
+$("ret-scan").onkeydown = function (e) {
+  if (e.key !== "Enter") return; e.preventDefault();
+  var m = $("scan-melding"), r = zoekRetour(this.value);
+  if (!r) { m.textContent = "Geen retour gevonden voor “" + this.value.trim() + "”."; m.className = "melding fout"; return; }
+  m.textContent = ""; this.value = ""; openOntvangst(r.id);
+};
+function openOntvangst(id) { ontvId = id; werk = null; tekenOntvangst(); var c = $("ontvangst"); if (c.scrollIntoView) c.scrollIntoView({ behavior: "smooth", block: "start" }); }
+function verkleinFoto(file, klaar) {
+  var img = new Image(), url = URL.createObjectURL(file);
+  img.onload = function () {
+    var sc = Math.min(1, 1280 / Math.max(img.width, img.height)), cv = document.createElement("canvas");
+    cv.width = Math.round(img.width * sc); cv.height = Math.round(img.height * sc); cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url);
+    var q = 0.8, d = cv.toDataURL("image/jpeg", q); while (d.length > 850000 && q > 0.4) { q -= 0.1; d = cv.toDataURL("image/jpeg", q); } klaar(d);
+  };
+  img.onerror = function () { klaar(null); }; img.src = url;
+}
+function tekenOntvangst() {
+  var c = $("ontvangst"); c.innerHTML = "";
+  var r = (inst.retouren || []).filter(function (x) { return x.id === ontvId; })[0]; if (!r) return;
+  var open = ["aangevraagd", "goedgekeurd", "ontvangen"].indexOf(r.status) > -1;
+  if (!werk) werk = {
+    items: r.items.map(function (it, n) { var x = r.ontvangst && r.ontvangst.items[n]; return x ? { ontvangen: x.ontvangen, staat: x.staat, aftrek_pct: x.aftrek_pct, opm: x.opm } : { ontvangen: it.aantal, staat: "ok", aftrek_pct: 0, opm: "" }; }),
+    conform: r.ontvangst ? r.ontvangst.conform : true, reden: r.ontvangst ? r.ontvangst.reden_niet_conform : "", opmerking: r.ontvangst ? r.ontvangst.opmerking : "", afhandeling: r.afhandeling };
+  var k = el("div", "kaart"); k.style.cssText = "border:2px solid var(--pg)";
+  var kop = el("div"); kop.style.cssText = "display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline";
+  var h = el("h3", "", "Retour " + r.id); h.style.margin = "0"; kop.appendChild(h);
+  kop.appendChild(el("span", "zacht", "Status: " + (RST[r.status] || r.status))); k.appendChild(kop);
+  var kl = r.klant || {};
+  var info = el("div"); info.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 18px;margin:10px 0;font-size:14px";
+  [["Klant", kl.naam + (kl.bedrijf ? " · " + kl.bedrijf : "")], ["E-mail", kl.email], ["Telefoon", kl.telefoon || "-"], ["Adres", kl.adres || "-"],
+   ["Bestelling", r.ref + (r.besteldatum ? " (" + new Date(r.besteldatum).toLocaleDateString("nl-BE") + ")" : "") + " · betaald " + eurC(kl.betaald_cent || 0)],
+   ["Type klant", kl.klanttype || "-"], ["Reden van de klant", r.reden + (r.opmerking ? " · " + r.opmerking : "")], ["Keuze klant", r.afhandeling === "tegoed" ? "tegoed voor volgende bestelling" : "terugbetaling"]].forEach(function (x) {
+    var d = el("div"); d.appendChild(el("span", "zacht", x[0] + ": ")); d.appendChild(el("strong", "", x[1] || "-")); info.appendChild(d);
+  });
+  k.appendChild(info);
+  k.appendChild(el("p", "zacht", "Controleer elk artikel: aantal dat toekwam en in welke staat. Bij een afwijking kan je een waardevermindering invullen of het aantal verlagen. Het bedrag onderaan past zich aan."));
+  r.items.forEach(function (it, n) {
+    var w = werk.items[n], rij = el("div", "rij"); rij.style.cssText += ";align-items:end;border-top:1px solid var(--lijn);padding-top:10px;margin-top:10px";
+    var t = el("div"); t.appendChild(el("strong", "", it.titel + (it.variant ? " (" + it.variant + ")" : ""))); t.appendChild(el("div", "zacht", "Ref " + (it.sku || "-") + " · aangevraagd: " + it.aantal + "×")); rij.appendChild(t);
+    var ont = el("input"); ont.type = "number"; ont.min = 0; ont.max = it.aantal; ont.value = w.ontvangen; ont.oninput = function () { w.ontvangen = Math.max(0, Math.min(it.aantal, parseInt(ont.value, 10) || 0)); };
+    var sta = el("select"); Object.keys(STATEN_TEKST).forEach(function (code) { var o = el("option", "", STATEN_TEKST[code]); o.value = code; sta.appendChild(o); }); sta.value = w.staat;
+    var af = el("input"); af.type = "number"; af.min = 0; af.max = 100; af.value = w.aftrek_pct;
+    sta.onchange = function () { w.staat = sta.value; w.aftrek_pct = STAAT_AFTREK[sta.value] || 0; af.value = w.aftrek_pct; };
+    af.oninput = function () { w.aftrek_pct = Math.max(0, Math.min(100, parseInt(af.value, 10) || 0)); };
+    var op = el("input"); op.type = "text"; op.maxLength = 300; op.value = w.opm; op.placeholder = "bv. ontbrekende grip, scheur in verpakking"; op.oninput = function () { w.opm = op.value; };
+    rij.appendChild(veld("Ontvangen (aantal)", ont)); rij.appendChild(veld("Staat", sta)); rij.appendChild(veld("Waardevermindering %", af)); rij.appendChild(veld("Opmerking", op));
+    k.appendChild(rij);
+  });
+  var rij2 = el("div", "rij"); rij2.style.marginTop = "14px";
+  var con = el("select"); [["ja", "Ja, conform de retourvoorwaarden"], ["nee", "Nee, niet conform"]].forEach(function (x) { var o = el("option", "", x[1]); o.value = x[0]; con.appendChild(o); }); con.value = werk.conform ? "ja" : "nee";
+  var red = el("input"); red.type = "text"; red.maxLength = 500; red.value = werk.reden; red.placeholder = "Reden (komt in de mail naar de klant)"; red.oninput = function () { werk.reden = red.value; };
+  con.onchange = function () { werk.conform = con.value === "ja"; };
+  var afh = el("select"); [["terugbetaling", "Terugbetaling (Mollie)"], ["tegoed", "Tegoed voor volgende bestelling"]].forEach(function (x) { var o = el("option", "", x[1]); o.value = x[0]; afh.appendChild(o); }); afh.value = werk.afhandeling; afh.onchange = function () { werk.afhandeling = afh.value; tekenOntvangst(); };
+  rij2.appendChild(veld("Conform de voorwaarden?", con)); rij2.appendChild(veld("Reden indien niet conform", red)); rij2.appendChild(veld("Afhandeling", afh)); k.appendChild(rij2);
+  var nt = el("textarea"); nt.rows = 2; nt.maxLength = 800; nt.value = werk.opmerking; nt.placeholder = "Opmerking voor de klant (optioneel, komt in de mail)"; nt.style.cssText = "width:100%;margin-top:10px"; nt.oninput = function () { werk.opmerking = nt.value; };
+  k.appendChild(nt);
+  // foto's
+  var fb = el("div"); fb.style.marginTop = "14px"; fb.appendChild(el("strong", "", "Foto's van de staat van het pakket (enkel zichtbaar voor jou)"));
+  var gal = el("div"); gal.style.cssText = "display:flex;gap:10px;flex-wrap:wrap;margin:8px 0";
+  (r.fotos || []).forEach(function (f) {
+    var d = el("div"); d.style.cssText = "position:relative";
+    var a = el("a"); a.href = "/api/retourfoto?id=" + encodeURIComponent(r.id) + "&f=" + encodeURIComponent(f.id); a.target = "_blank"; a.rel = "noopener";
+    var im = el("img"); im.src = a.href; im.alt = "Foto van retour " + r.id; im.style.cssText = "width:110px;height:110px;object-fit:cover;border-radius:10px;border:1px solid var(--lijn);display:block"; a.appendChild(im); d.appendChild(a);
+    var x = el("button", "knop rood", "Verwijder"); x.type = "button"; x.style.cssText = "padding:4px 10px;font-size:12px;margin-top:4px";
+    x.onclick = function () { fetch("/api/retourfoto?id=" + encodeURIComponent(r.id) + "&f=" + encodeURIComponent(f.id), { method: "DELETE" }).then(function (y) { return y.json(); }).then(function (j) { if (j.ok) { r.fotos = j.fotos; tekenOntvangst(); } }); };
+    d.appendChild(x); gal.appendChild(d);
+  });
+  fb.appendChild(gal);
+  var fi = el("input"); fi.type = "file"; fi.accept = "image/*"; fi.multiple = true; fb.appendChild(fi);
+  var fm = el("p", "melding"); fb.appendChild(fm);
+  fi.onchange = function () {
+    var files = Array.prototype.slice.call(fi.files || []), gedaan = 0; if (!files.length) return; fm.textContent = "Foto’s uploaden…"; fm.className = "melding";
+    (function volgende() {
+      var f = files.shift(); if (!f) { tekenOntvangst(); return; }
+      verkleinFoto(f, function (d) {
+        if (!d) { fm.textContent = "Een foto kon niet gelezen worden."; fm.className = "melding fout"; return volgende(); }
+        fetch("/api/retourfoto", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: r.id, data: d }) }).then(function (y) { return y.json(); })
+          .then(function (j) { if (j.fout) { fm.textContent = j.fout; fm.className = "melding fout"; } else r.fotos = j.fotos; volgende(); }).catch(function () { fm.textContent = "Upload mislukt."; fm.className = "melding fout"; });
+      });
+    })();
+  };
+  k.appendChild(fb);
+  // bedrag en acties
+  if (open) {
+    var vs = r.ontvangst ? r.ontvangst.voorstel_cent : r.voorstel_cent;
+    var rb = el("div"); rb.style.cssText = "display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px;border-top:1px solid var(--lijn);padding-top:14px";
+    rb.appendChild(el("strong", "", "Bedrag incl. BTW (€):"));
+    var bed = el("input"); bed.type = "number"; bed.step = "0.01"; bed.style.width = "130px"; bed.value = (vs / 100).toFixed(2); rb.appendChild(bed);
+    rb.appendChild(el("span", "zacht", r.ontvangst ? "Voorstel na de controle: " + eurC(vs) : "Voorstel (nog niet gecontroleerd): " + eurC(vs)));
+    k.appendChild(rb);
+    var split = el("div", "zacht"); split.style.marginTop = "8px"; k.appendChild(split);
+    var toonSplit = function () {
+      var ru = r.ruimte, bc = Math.round(parseFloat(bed.value) * 100) || 0; split.textContent = "";
+      if (!ru || werk.afhandeling === "tegoed" || (!ru.bon && !ru.tegoed)) return;
+      var m = Math.min(bc, ru.mollie), b = Math.min(bc - m, ru.bon), t = bc - m - b, d = [];
+      if (m) d.push(eurC(m) + " via Mollie"); if (b) d.push(eurC(b) + " terug op cadeaubon " + ru.bon_code + " (opnieuw geldig)"); if (t) d.push(eurC(t) + " als tegoed");
+      split.textContent = "Verdeling: " + d.join(" + ");
+    };
+    bed.oninput = toonSplit; toonSplit();
+    var acties = el("div"); acties.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;margin-top:12px";
+    var payload = function () { return { items: werk.items, conform: werk.conform, reden_niet_conform: werk.reden, opmerking: werk.opmerking, afhandeling: werk.afhandeling }; };
+    var bedragCent = function () { return Math.round(parseFloat(bed.value) * 100) || 0; };
+    var b1 = el("button", "knop donker", "Controle opslaan"); b1.type = "button"; b1.onclick = function () { retActie(r, "ontvangst", payload()); }; acties.appendChild(b1);
+    var b2 = el("button", "knop rand", "Opslaan en klant mailen"); b2.type = "button";
+    b2.onclick = function () { retActie(r, "ontvangst", payload(), function () { retActie(r, "mailontvangst", { bedrag_cent: bedragCent() }); }); }; acties.appendChild(b2);
+    var b3 = el("button", "knop", werk.afhandeling === "tegoed" ? "Tegoed toekennen" : "Terugbetalen via Mollie"); b3.type = "button";
+    b3.onclick = function () {
+      var bc = bedragCent(); if (!(bc > 0)) { alert("Vul een bedrag in."); return; }
+      if (!confirm((werk.afhandeling === "tegoed" ? "Tegoed van " : "Terugbetalen: ") + eurC(bc) + " voor retour " + r.id + "? Dit kan niet ongedaan gemaakt worden.")) return;
+      retActie(r, "ontvangst", payload(), function () { retActie(r, "afhandelen", { bedrag_cent: bc, afhandeling: werk.afhandeling }, function () { ontvId = ""; $("ontvangst").innerHTML = ""; $("ret-scan").focus(); }); });
+    }; acties.appendChild(b3);
+    var b4 = el("button", "knop rood", "Afwijzen"); b4.type = "button"; b4.onclick = function () { if (confirm("Retour " + r.id + " afwijzen?")) retActie(r, "afwijzen", { nota: werk.opmerking }); }; acties.appendChild(b4);
+    var b5 = el("button", "knop rand", "Sluiten"); b5.type = "button"; b5.onclick = function () { ontvId = ""; c.innerHTML = ""; $("ret-scan").focus(); }; acties.appendChild(b5);
+    k.appendChild(acties);
+    if (r.ontvangst && r.ontvangst.klant_gemaild) k.appendChild(el("p", "zacht", "De klant is gemaild over de controle op " + new Date(r.ontvangst.klant_gemaild).toLocaleString("nl-BE") + "."));
+  } else {
+    k.appendChild(el("p", "zacht", "Deze retour is " + (RST[r.status] || r.status).toLowerCase() + (r.bedrag_cent ? " voor " + eurC(r.bedrag_cent) : "") + "."));
+    var sl = el("button", "knop rand", "Sluiten"); sl.type = "button"; sl.onclick = function () { ontvId = ""; c.innerHTML = ""; $("ret-scan").focus(); }; k.appendChild(sl);
+  }
+  c.appendChild(k);
 }
 
 // ---------- spaarpunten ----------
@@ -430,6 +770,7 @@ function open_(p) {
   pin.appendChild(el("h3", "", p.titel));
   pin.appendChild(el("p", "zacht", (p.merk || "") + (p.varianten[0].sku ? " · Ref. " + p.varianten[0].sku : "") + " · " + eur(p.prijs_incl || p.prijs * 1.21) + " incl. BTW · Prijs en voorraad komen van tennispro"));
   var titel = el("input"); titel.type = "text"; titel.value = a.titel != null ? a.titel : p.titel;
+  var merk = el("input"); merk.type = "text"; merk.value = a.merk != null ? a.merk : (p.merk || ""); merk.placeholder = "bv. Torisport of Tennispro";
   var besch = el("textarea"); besch.rows = 5; besch.value = a.beschrijving != null ? a.beschrijving : (p.beschrijving || "");
   var punten = el("textarea"); punten.placeholder = "Eén kenmerk per regel"; punten.value = (a.punten != null ? a.punten : (p.punten || [])).join("\n");
   var specs = el("textarea"); specs.placeholder = "Eén per regel, zo: Gewicht: 3,2 kg"; specs.value = specsNaarTekst(a.specs != null ? a.specs : (p.specs || []));
@@ -439,6 +780,7 @@ function open_(p) {
   vulSubs(); cat.onchange = function () { a = Object.assign({}, a, { sub: "" }); vulSubs(); };
   var verberg = el("input"); verberg.type = "checkbox"; verberg.checked = !!a.verbergen;
   pin.appendChild(el("label", "", "Titel")); pin.appendChild(titel);
+  pin.appendChild(el("label", "", "Merk")); pin.appendChild(merk);
   pin.appendChild(el("label", "", "Omschrijving")); pin.appendChild(besch);
   pin.appendChild(el("label", "", "Kenmerken (opsommingstekens)")); pin.appendChild(punten);
   pin.appendChild(el("label", "", "Technische gegevens (gewicht, afmetingen, inhoud, …)")); pin.appendChild(specs);
@@ -461,6 +803,7 @@ function open_(p) {
   ok.onclick = function () {
     var n = {};   // enkel wat afwijkt van het origineel wordt bewaard, de rest blijft automatisch meebewegen met tennispro
     if (titel.value.trim() !== p.titel) n.titel = titel.value.trim();
+    if (merk.value.trim() !== (p.merk || "")) n.merk = merk.value.trim();
     if (besch.value.trim() !== (p.beschrijving || "")) n.beschrijving = besch.value.trim();
     var pu = lijnen(punten.value); if (!gelijk(pu, p.punten || [])) n.punten = pu;
     var sp = tekstNaarSpecs(specs.value); if (!gelijk(sp, p.specs || [])) n.specs = sp;

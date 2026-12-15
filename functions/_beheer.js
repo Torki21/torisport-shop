@@ -73,6 +73,7 @@ export function schoonArtikelen(a) {
     if (v.beschrijving != null) o.beschrijving = tekst(v.beschrijving, 3000);
     if (Array.isArray(v.punten)) o.punten = v.punten.map((x) => tekst(x, 200)).filter(Boolean).slice(0, 30);
     if (Array.isArray(v.specs)) o.specs = v.specs.map((x) => [tekst(x && x[0], 60), tekst(x && x[1], 200)]).filter((x) => x[0] && x[1]).slice(0, 40);
+    if (v.merk != null) o.merk = tekst(v.merk, 60);
     if (v.categorie != null) o.categorie = tekst(v.categorie, 60);
     if (v.sub != null) o.sub = tekst(v.sub, 80);
     if (v.verbergen) o.verbergen = true;

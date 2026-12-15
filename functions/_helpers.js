@@ -1,4 +1,6 @@
 import { INSTELLINGEN } from "./_instellingen.js";
+import { standaardWinkel, toeslagVoor } from "./_winkel.js";
+import { BON_BTW, bonExcl, schoneBonRegel } from "./_bonnen.js";
 import { laadPrijsregels, pasPrijsregelsToe } from "./_prijs.js";
 import { laadArtikelAanpassingen, pasArtikelenToe, groepenVanKlant } from "./_beheer.js";
 
@@ -17,12 +19,22 @@ export function nieuweRef() {
 }
 
 // Zoekt het product en de variant, en rekent alles opnieuw uit met de prijzen van de server.
-export function rekenMand(regels, producten, btwPercent = INSTELLINGEN.BTW_PERCENT, puntenKortingCent = 0) {
+// Cadeaubonnen (regel met bon_cent) zijn geen verzonden artikelen: geen verzending, geen punten, geen korting, altijd 21% BTW.
+export function rekenMand(regels, producten, btwPercent = INSTELLINGEN.BTW_PERCENT, puntenKortingCent = 0, afhalen = false, winkel = null, codeKortingCent = 0) {
+  const W = winkel || standaardWinkel();
   if (!Array.isArray(regels) || !regels.length) throw new Error("De winkelmand is leeg.");
   if (regels.length > INSTELLINGEN.MAX_REGELS) throw new Error("Te veel verschillende artikelen in de winkelmand.");
   const uit = [];
-  let subtotaal = 0;
+  let subtotaal = 0, bonEx = 0, bonIncl = 0;
   for (const r of regels) {
+    if (r && (r.bon_cent != null || r.bon)) {          // cadeaubon
+      const b = schoneBonRegel(r, W), aantal = Math.floor(Number(r.aantal));
+      if (!(aantal >= 1 && aantal <= 10)) throw new Error("Je kan maximaal 10 cadeaubonnen per regel bestellen.");
+      const ex = bonExcl(b.cent);
+      bonEx += ex * aantal; bonIncl += b.cent * aantal;
+      uit.push({ bon: true, bon_gegevens: { naam: b.naam, email: b.email, boodschap: b.boodschap }, bon_cent: b.cent, sub: "", merk: "Torisport", titel: "Torisport cadeaubon", variant: euroTekst(b.cent), sku: "CADEAU-" + b.cent / 100, url: "cadeaubon", aantal, stuk_cent: ex, totaal_cent: ex * aantal, categorie: "Cadeaubon", korting: 0 });
+      continue;
+    }
     const p = producten.find((x) => x.url === r.url);
     if (!p) throw new Error("Een artikel in je winkelmand bestaat niet meer. Ververs de pagina.");
     if (INSTELLINGEN.NIET_BESTELBAAR.includes(p.categorie)) throw new Error(`${p.titel} is enkel op offerte beschikbaar.`);
@@ -36,14 +48,27 @@ export function rekenMand(regels, producten, btwPercent = INSTELLINGEN.BTW_PERCE
     const stuk = cent(v.prijs);      // marge en korting zitten al in v.prijs (zie _prijs.js)
     const totaal = stuk * aantal;
     subtotaal += totaal;
-    uit.push({ titel: p.titel, variant: v.naam === "Default Title" ? "" : v.naam, sku: v.sku || "", url: p.url, aantal, stuk_cent: stuk, totaal_cent: totaal, categorie: p.categorie || "", korting: v.korting || 0 });
+    uit.push({ sub: p.sub || "", merk: p.merk || "", titel: p.titel, variant: v.naam === "Default Title" ? "" : v.naam, sku: v.sku || "", url: p.url, aantal, stuk_cent: stuk, totaal_cent: totaal, categorie: p.categorie || "", korting: v.korting || 0 });
   }
-  const gratis = INSTELLINGEN.GRATIS_VANAF_CENT > 0 && subtotaal >= INSTELLINGEN.GRATIS_VANAF_CENT;
-  const verzending = gratis ? 0 : INSTELLINGEN.VERZENDING_CENT;
-  const pk = Math.max(0, Math.min(Math.round(puntenKortingCent) || 0, subtotaal));
-  const exBtw = subtotaal - pk + verzending;
-  const btw = Math.round((exBtw * btwPercent) / 100);
-  return { regels: uit, subtotaal_cent: subtotaal, puntenkorting_cent: pk, verzending_cent: verzending, btw_cent: btw, totaal_cent: exBtw + btw };
+  const digitaal = subtotaal === 0 && bonEx > 0;      // enkel cadeaubonnen: niets te verzenden
+  const ck = Math.max(0, Math.min(Math.round(codeKortingCent) || 0, subtotaal));
+  // Gratis verzending: de grens staat in het beheer, excl. of incl. BTW. Intern vergelijken we excl. BTW (met het gewone tarief).
+  const V = W.verzending, g = V.gratis_vanaf_cent;
+  const vanafExcl = g > 0 ? (V.gratis_basis === "incl" ? Math.round(g / (1 + INSTELLINGEN.BTW_PERCENT / 100)) : g) : 0;
+  const gratis = vanafExcl > 0 && subtotaal - ck >= vanafExcl;
+  const geenVerz = afhalen || digitaal;
+  const toeslag = geenVerz ? 0 : uit.reduce((a, r) => a + (r.bon ? 0 : toeslagVoor(W, r) * r.aantal), 0);   // zware artikelen: altijd aangerekend
+  const verzending = geenVerz ? 0 : (gratis ? 0 : V.basis_cent) + toeslag;
+  const pk = Math.max(0, Math.min(Math.round(puntenKortingCent) || 0, subtotaal - ck));
+  const gewoonEx = subtotaal - ck - pk + verzending;
+  const btw = Math.round((gewoonEx * btwPercent) / 100) + Math.round((bonEx * BON_BTW) / 100);
+  const exBtw = gewoonEx + bonEx;
+  const f = 1 + btwPercent / 100, verzIncl = Math.round(verzending * f), pkIncl = Math.round(pk * f), ckIncl = Math.round(ck * f);
+  const totaalCent = exBtw + btw;
+  const gewoonIncl = totaalCent - bonIncl;       // wat er van het totaal niet voor cadeaubonnen is
+  return { afhalen: !!afhalen, digitaal, toeslag_cent: toeslag, gratis_vanaf_excl_cent: vanafExcl, gewoon_cent: subtotaal, bonnen_incl_cent: bonIncl, gewoon_incl_cent: gewoonIncl,
+    incl_cent: { subtotaal: (totaalCent - verzIncl + pkIncl + ckIncl), puntenkorting: pkIncl, codekorting: ckIncl, verzending: verzIncl },
+    regels: uit, subtotaal_cent: subtotaal + bonEx, codekorting_cent: ck, puntenkorting_cent: pk, verzending_cent: verzending, btw_cent: btw, totaal_cent: totaalCent };
 }
 
 export async function stuurMail(env, naar, onderwerp, tekst, htmlOpmaak) {
@@ -61,8 +86,8 @@ export async function stuurMail(env, naar, onderwerp, tekst, htmlOpmaak) {
 export function bestelTekst(o, metKlant = true) {
   const l = o.regels.map((r) => `${r.aantal} x ${r.titel}${r.variant ? " (" + r.variant + ")" : ""}\n   Ref/SKU: ${r.sku || "-"}   ${euroTekst(r.stuk_cent)} p/st excl. BTW\n   ${r.url}`).join("\n");
   const k = o.klant;
-  return `Bestelling ${o.ref}\n\n${l}\n\nSubtotaal excl. BTW: ${euroTekst(o.subtotaal_cent)}\n${o.puntenkorting_cent ? `Puntenkorting (${o.punten_gebruikt} spaarpunten): -${euroTekst(o.puntenkorting_cent)}\n` : ""}Verzending excl. BTW: ${euroTekst(o.verzending_cent)}\n${o.btw && o.btw.verlegd ? "BTW verlegd (0%)" : "BTW" + (o.btw ? " " + o.btw.percent + "%" : "")}: ${euroTekst(o.btw_cent)}\nTotaal incl. BTW: ${euroTekst(o.totaal_cent)}\n${o.tegoed_cent ? `Tegoed: -${euroTekst(o.tegoed_cent)}\nBetaald: ${euroTekst(o.te_betalen_cent)}\n` : ""}\n` +
-    (metKlant ? `KLANT\n${k.bedrijf ? k.bedrijf + "\n" : ""}${k.naam}\n${k.btwnr ? "BTW-nummer: " + k.btwnr + "\n" : ""}${k.email}${k.telefoon ? " / " + k.telefoon : ""}\n\nLEVERADRES\n${k.straat}\n${k.postcode} ${k.gemeente}\n${k.land}\n${k.opmerking ? "\nOpmerking: " + k.opmerking : ""}` : "");
+  return `Bestelling ${o.ref}\n\n${l}\n\nSubtotaal excl. BTW: ${euroTekst(o.subtotaal_cent)}\n${o.codekorting_cent ? `Kortingscode ${o.code_korting ? o.code_korting.code : ""}: -${euroTekst(o.codekorting_cent)}\n` : ""}${o.puntenkorting_cent ? `Puntenkorting (${o.punten_gebruikt} spaarpunten): -${euroTekst(o.puntenkorting_cent)}\n` : ""}Verzending excl. BTW: ${euroTekst(o.verzending_cent)}\n${o.btw && o.btw.verlegd ? "BTW verlegd (0%)" : "BTW" + (o.btw ? " " + o.btw.percent + "%" : "")}: ${euroTekst(o.btw_cent)}\nTotaal incl. BTW: ${euroTekst(o.totaal_cent)}\n${o.tegoed_cent ? `Tegoed: -${euroTekst(o.tegoed_cent)}\nBetaald: ${euroTekst(o.te_betalen_cent)}\n` : ""}\n` +
+    (o.afhalen ? "AFHALEN IN DE WINKEL\n" : "") + (metKlant ? `KLANT\n${k.bedrijf ? k.bedrijf + "\n" : ""}${k.naam}\n${k.btwnr ? "BTW-nummer: " + k.btwnr + "\n" : ""}${k.email}${k.telefoon ? " / " + k.telefoon : ""}\n\nLEVERADRES\n${k.straat}\n${k.postcode} ${k.gemeente}\n${k.land}\n${k.opmerking ? "\nOpmerking: " + k.opmerking : ""}` : "");
 }
 
 // Productgegevens: standaard het bestand dat mee online staat; of van PRODUCTS_URL (bv. raw.githubusercontent.com) als die ingesteld is.
