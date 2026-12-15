@@ -15,15 +15,21 @@ body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;ba
 .klein{font-size:13px;color:#cfe3da;margin:10px 0 0}
 .barcode{background:#fff;border-radius:10px;padding:10px 12px;margin:16px auto 6px;max-width:420px}
 .msg{margin:16px auto 0;max-width:460px;background:rgba(255,255,255,.1);border-radius:12px;padding:12px 14px;white-space:pre-line;text-align:left}
+.schrijf{background:#fff;border:2px dashed var(--pg);border-radius:14px;padding:14px 18px;margin:14px 0 0;color:var(--ink)}
+.schrijf .rg{display:flex;align-items:flex-end;gap:10px;margin:14px 0 0;font-size:14px;color:var(--zacht)}
+.schrijf .rg span{white-space:nowrap}.schrijf .rg i{flex:1;border-bottom:1px solid #8a968f;height:20px}
+.schrijf .vast{margin:10px 0 0;font-size:16px}.schrijf .vast b{color:var(--zacht);font-weight:600;font-size:14px}
+.opties{display:flex;gap:8px;align-items:center;margin:0 0 14px;font-size:14px;color:var(--zacht)}
 .uitleg{font-size:14px;color:var(--zacht);margin:16px 4px 0}
 .acties{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
 button,a.k{font:inherit;font-weight:700;border-radius:999px;padding:10px 20px;border:0;cursor:pointer;text-decoration:none;background:var(--volt);color:var(--pd)}
 a.k.r{background:transparent;border:1px solid var(--pd);color:var(--pd)}
 .fout{background:#fff;border:1px solid #d9b2a8;border-radius:12px;padding:16px}
 [hidden]{display:none!important}
-@media print{body{background:#fff}.acties,.uitleg.geenprint{display:none!important}.wrap{padding:0}.bon{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{body{background:#fff}.acties,.opties,.uitleg.geenprint{display:none!important}.wrap{padding:0}.bon{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body><div class="wrap">
 <div class="acties"><button type="button" id="print">Afdrukken</button><a class="k r" href="index.html">Naar de webshop</a></div>
+<label class="opties"><input type="checkbox" id="schrijf"> Schrijfruimte toevoegen (Voor, Van, Boodschap invullen met pen)</label>
 <div id="inhoud"><p>Even laden…</p></div>
 </div>
 <script>
@@ -55,9 +61,17 @@ fetch("/api/bon?c=" + encodeURIComponent(code)).then(function (r) { return r.jso
   bon.appendChild(el("div", "bedrag", euro.format(j.bedrag_cent / 100)));
   bon.appendChild(el("div", "code", j.code));
   var bc = el("div", "barcode"); bc.appendChild(barcode(j.codeRuw)); bon.appendChild(bc);
-  bon.appendChild(el("p", "klein", "Geldig tot " + new Date(j.vervalt).toLocaleDateString("nl-BE", { day: "numeric", month: "long", year: "numeric" }) + (j.naam ? " · voor " + j.naam : "")));
+  bon.appendChild(el("p", "klein", "Geldig tot " + new Date(j.vervalt).toLocaleDateString("nl-BE", { day: "numeric", month: "long", year: "numeric" }) + (j.naam ? " · voor " + j.naam : "") + (j.van ? " · van " + j.van : "")));
   if (j.boodschap) bon.appendChild(el("div", "msg", j.boodschap));
   c.appendChild(bon);
+  var sw = el("div", "schrijf"); sw.id = "schrijfblok"; sw.hidden = true;
+  [["Voor", j.naam, 1], ["Van", j.van, 1], ["Boodschap", j.boodschap, 3]].forEach(function (v) {
+    if (v[1]) { var p = el("p", "vast"); p.appendChild(el("b", "", v[0] + ": ")); p.appendChild(document.createTextNode(v[0] === "Boodschap" ? "(zie hierboven)" : v[1])); if (v[0] !== "Boodschap") sw.appendChild(p); return; }
+    for (var n = 0; n < v[2]; n++) { var r = el("div", "rg"); if (n === 0) r.appendChild(el("span", "", v[0] + ":")); else r.appendChild(el("span", "", "\u00a0")); r.appendChild(el("i")); sw.appendChild(r); }
+  });
+  c.appendChild(sw);
+  var sc = document.getElementById("schrijf"); sc.onchange = function () { sw.hidden = !sc.checked; };
+  if (j.bron === "winkel" && (!j.naam || !j.van || !j.boodschap)) { sc.checked = true; sw.hidden = false; }
   c.appendChild(el("p", "uitleg", "Te gebruiken op de webshop (vul de code in de winkelmand in) en in de winkel van Torisport, Heirweg 21, Kalken. Niet inruilbaar voor geld."));
   if (j.saldo_cent !== j.bedrag_cent) { var s = el("p", "uitleg geenprint", j.geldig ? "Huidig saldo: " + euro.format(j.saldo_cent / 100) : "Deze cadeaubon is verlopen."); c.appendChild(s); }
   else if (!j.geldig) c.appendChild(el("p", "uitleg geenprint", "Deze cadeaubon is verlopen."));

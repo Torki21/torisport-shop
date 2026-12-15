@@ -19,16 +19,17 @@ BTW_FACTOR = 1.21
 MARGE = 1.0                              # B2B-opslag: 1.10 = 10% bovenop de prijs van het hoofdkantoor
 HEADERS = {"User-Agent": "Mozilla/5.0 (franchise-sync)"}
 
-BESPAN_WOORDEN = ["bespanmachine", "snaarbespan", "machine à corder", "machines à corder", "stringing machine", "bespanapparaat",
+BESPAN_WOORDEN = ["bespanmachine", "bespanningsmachine", "bespaningsmachine", "snarenmachine", "snaarmachine", "stringmachine", "string machine", "stringer",
+                  "bespantafel", "elektronische bespan", "snaarbespan", "machine à corder", "machines à corder", "stringing machine", "bespanapparaat",
                   "bespangereedschap", "bespantang", "stringing tool"]
 # Woorden die zeggen dat het om een onderdeel, gereedschap of accessoire gaat (en niet om de machine zelf)
-ONDERDEEL_WOORDEN = ["onderdel", "gereedschap", "klem", "tang", "ankerpunt", "adapter", "reserve", "vervang", "accessoire", "pièces", "pieces"]
+ONDERDEEL_WOORDEN = ["onderdel", "gereedschap", "klem", "tang", "ankerpunt", "adapter", "reserve", "vervang", "accessoire", "pièces", "pieces", "optie", "stringmeter", "spanningsmeter", "voet", "dubbele klem"]
 
 # (tak, subcategorie, zoekwoorden). De zoekwoorden worden gezocht in naam + type + labels + adres van elk artikel.
 # Volgorde = voorrang: een artikel krijgt de eerste tak/subcategorie die past. Ballen krijgen apart hun tak
 # (zie BAL_WOORDEN), de subcategorieën van Ballen staan in REGELS.
 REGELS = [
-    ("Bespanmachines", "Bespanmachines", BESPAN_WOORDEN),     # splitst zelf in machines en onderdelen & gereedschap (zie deel_in)
+    ("Bespanmachines", "Manuele bespanmachines", BESPAN_WOORDEN),     # splitst zelf in machines en onderdelen & gereedschap (zie deel_in)
     # Ballenmachines: eerst de onderdelen (enkel als er ook een machinenaam in staat), dan de machines zelf
     ("Ballenmachines", "Onderdelen & accessoires", ["batterij voor", "batterij-voor", "externe batterij", "externe-batterij", "klep", "uitwerpwiel", "beschermhoes", "afstandsbediening", "oplader",
                                                     "netadapter", "snellader", "korte tube", "korte-tube", "accu voor", "accu-voor",
@@ -37,10 +38,11 @@ REGELS = [
                                           "lanceur", "ball machine", "tutor", "ecannon", "balwerp"]),
     ("Terreinmateriaal", "Borstels & sleepnetten", ["borstel", "brosse", "sleepnet", "veegnet", "trekker", "egaliseerder"]),
     ("Terreinmateriaal", "Netten & palen", ["netten", "tennisnet", "palen", "netpaal", "tennispaal", "poteaux", "filets", "netregelaar", "slalompaal"]),
-    ("Terreinmateriaal", "Lijnen", ["lijnen", "lignes", "zijlijn", "netlijn", "markeringslijn", "vloermarkering", "lijnrechter"]),
+    ("Terreinmateriaal", "Lijnen", ["lijnen", "lignes", "zijlijn", "netlijn", "markeringslijn", "vloermarkering", "lijnrechter", "speziala", "lijnanker", "snarenspanner",
+                                   "re:lijn(?:hamer)?(?![a-zà-ÿ])", "re:(?<![a-zà-ÿ])(?:achter|service|middel|mid|baan|zij|net)lijn"]),
     ("Terreinmateriaal", "Scoreborden", ["scorebord", "tableau"]),
     ("Terreinmateriaal", "Stoelen & banken", ["stoelen", "banken", "chaises", "bancs", "scheidsrecht", "zitting"]),
-    ("Terreinmateriaal", "Medailles & prijzen", ["medaille", "trofee", "trophée"]),
+    ("Trainersmateriaal", "Medailles & prijzen", ["medaille", "trofee", "trophée", "beker", "bekers", "re:(?<![a-zà-ÿ])cup(?![a-zà-ÿ])"]),
     ("Trainersmateriaal", "Ballenopvang & ophalers", ["verzamelmand", "oppakken", "ophaalmand", "ballenverzamel"]),
     ("Trainersmateriaal", "Ballenmanden & trolleys", ["ballenmand", "panier", "mand", "verzamelmand", "trolley voor", "trolley-voor", "trolley met", "trolley-met",
                                                        "ballenkar", "ball cart", "ball-cart", "ballentrolley"]),
@@ -281,12 +283,17 @@ def zoektekst(p):
 
 
 def is_onderdeel(t, machinewoorden):
-    """Onderdeel of gereedschap (en niet de machine zelf)? Bv. 'Klem voor bespanmachine X' of 'Onderdelen ...'."""
-    if any(w in t for w in ONDERDEEL_WOORDEN):
-        return True
-    pos = [t.find(w) for w in machinewoorden if w in t]
+    """Onderdeel of gereedschap (en niet de machine zelf)? Bv. 'Klem voor bespanmachine X', 'Optie Voet voor CB26' of 'Stringmeter'.
+    Een onderdeelwoord NA de machinenaam telt niet ('Bespanmachine CB-26 zonder voet' blijft een machine)."""
+    pos_m = [t.find(w) for w in machinewoorden if w in t]
+    eerste = min(pos_m) if pos_m else None
+    pos_o = [t.find(w) for w in ONDERDEEL_WOORDEN if w in t]
     voor = t.find(" voor ")
-    return bool(pos) and 0 <= voor < min(pos)
+    if voor >= 0 and (eerste is None or voor < eerste):
+        return bool(pos_m) or bool(pos_o)
+    if not pos_o:
+        return False
+    return eerste is None or min(pos_o) < eerste
 
 
 WOORDGRENS = {"pion"}      # moet aan het begin van een woord staan ('pion' zit ook in 'championship')
@@ -305,6 +312,26 @@ def treft(t, woorden):
         elif w in t:
             return True
     return False
+
+
+ONDERDEEL_BEGIN = ["batterij", "accu", "oplader", "afstandsbediening", "beschermhoes", "hoes", "wiel", "klep", "uitwerp", "snellader", "netadapter", "veer",
+                   "reserve", "vervang", "adapter", "kabel", "zekering", "motor", "riem", "tube"]
+
+
+def begint_onderdeel(p):
+    """Titel begint met een onderdeel ('Batterij Ballenmachine Wilson 1'): dat is een accessoire, niet de machine zelf."""
+    t = (p.get("title") or "").lower().strip()
+    return any(t.startswith(w) for w in ONDERDEEL_BEGIN)
+
+
+ELEKTRONISCH_WOORDEN = ["elektronisch", "elektrisch", "electronic", "électronique", "electronique", "computer", "constant pull", "constante", "automatisch", "digitaal"]
+
+
+def bespan_sub(t):
+    """Subcategorie van een bespanmachine: manueel, elektronisch, of accessoires en onderdelen."""
+    if is_onderdeel(t, BESPAN_WOORDEN):
+        return "Accessoires & onderdelen"
+    return "Elektronische bespanmachines" if any(w in t for w in ELEKTRONISCH_WOORDEN) else "Manuele bespanmachines"
 
 
 def deel_in(p):
@@ -332,18 +359,33 @@ def deel_in(p):
         if tak == "Bespanmachines":
             if not any(m in t for m in BESPAN_WOORDEN):
                 continue
-            return tak, ("Onderdelen & gereedschap" if is_onderdeel(t, BESPAN_WOORDEN) else "Bespanmachines")
+            return tak, bespan_sub(t)
         if tak == "Snaren" and not any(m in t for m in SNAREN_LABELS):
             continue
         if tak == "Accessoires" and not (any(m in t for m in ACCESSOIRE_LABELS) or any(w in t for w in ACCESSOIRE_WOORDEN)):
             continue
         if tak == "Ballenmachines" and not any(m in t for m in MACHINE_WOORDEN):
             continue
-        if tak == "Ballenmachines" and sub == "Onderdelen & accessoires" and not (" voor " in t or "-voor-" in t or " pour " in t):
+        if tak == "Ballenmachines" and sub == "Onderdelen & accessoires" and begint_onderdeel(p):
+            return tak, sub
+        if tak == "Ballenmachines" and sub == "Onderdelen & accessoires" and not (" voor " in t or "-voor-" in t or " pour " in t or begint_onderdeel(p)):
             continue      # 'batterij voor Tutor' is een onderdeel; 'Tutor op batterij' is de machine zelf
         if treft(t_zonder_tags if tak == "Accessoires" else t, woorden):     # bij accessoires tellen losse labels niet mee
             return tak, sub
     return None
+
+
+_deel_in_basis = deel_in
+
+
+def deel_in(p):
+    """Eerst op titel, type en adres (zonder labels) indelen: een label als 'netten en palen' mag een lijn of anker niet bij Netten & palen zetten.
+    Valt er niets te vinden, dan tellen ook de labels mee."""
+    t = zoektekst(p)
+    if any(m in t for m in SNAREN_LABELS + ACCESSOIRE_LABELS):      # snaren en accessoires herken je aan het label: gewone werkwijze
+        return _deel_in_basis(p)
+    plek = _deel_in_basis(dict(p, tags=[]))
+    return plek if plek and plek[0] in ("Terreinmateriaal", "Trainersmateriaal") else _deel_in_basis(p)
 
 
 # ---------- technische gegevens uit de beschrijving ----------
@@ -541,6 +583,13 @@ def bouw(p, tak, sub):
             m = re.search(r"(\d[.,]\d{1,2})\s*mm", titel_l)
             if m:
                 diktes = [_dikte(m.group(1))]
+            if not diktes:       # variant- of optiewaarden ('1.25mm', '16L'), daarna de beschrijving ('Dikte: 1,25 mm')
+                waarden = [str(x) for o in (p.get("options") or []) if isinstance(o, dict) for x in (o.get("values") or [])] + [v["naam"] for v in varianten]
+                gev = sorted({_dikte(mm.group(1)) for w in waarden for mm in [re.search(r"(\d[.,]\d{1,2})\s*mm", w.lower())] if mm})
+                if not gev:
+                    mm = re.search(r"(?:dikte|diameter|gauge|épaisseur)[^0-9]{0,20}(\d[.,]\d{1,2})\s*(?:mm)?", (p.get("body_html") or "").lower())
+                    gev = [_dikte(mm.group(1))] if mm else []
+                diktes = gev
         if not kleuren:
             gevonden = [k for k in KLEUR_WOORDEN if re.search(r"(?<![a-z])" + k + r"(?![a-z])", titel_l)]
             if gevonden:
@@ -611,6 +660,34 @@ def merk_omzetten(lijst):
             continue
         p["merk"] = nieuw; n += 1
     print(f"Merk omgezet naar Torisport bij {n} artikelen")
+    return lijst
+
+
+def pas_vertalingen_toe(lijst, pad="vertalingen.csv"):
+    """Verbetert foute vertalingen van tennispro (die is machinaal vertaald) in titels, beschrijving, kenmerken en specificaties.
+    vertalingen.csv: kolommen 'fout;juist'. Hoofdletters blijven behouden (Snarenspanner -> Lijnspanner)."""
+    rijen = [(r.get("fout", ""), r.get("juist", "")) for r in _lees_csv(pad) if r.get("fout")]
+    if not rijen:
+        return lijst
+    regels = [(re.compile(r"(?<![a-zà-ÿ])" + re.escape(f) + r"(?![a-zà-ÿ])", re.IGNORECASE), j) for f, j in rijen]
+
+    def fix(t):
+        if not isinstance(t, str) or not t:
+            return t
+        for rx, j in regels:
+            def vervang(m, j=j):
+                w = m.group(0)
+                return j.upper() if w.isupper() and len(w) > 1 else (j[:1].upper() + j[1:] if w[:1].isupper() else j)
+            t = rx.sub(vervang, t)
+        return t
+    n = 0
+    for p in lijst:
+        voor = (p.get("titel"), p.get("beschrijving"))
+        p["titel"] = fix(p.get("titel")); p["beschrijving"] = fix(p.get("beschrijving"))
+        p["punten"] = [fix(x) for x in (p.get("punten") or [])]
+        p["specs"] = [[fix(a), fix(b)] for a, b in (p.get("specs") or [])]
+        n += voor != (p["titel"], p["beschrijving"])
+    print(f"Vertalingen verbeterd bij {n} artikelen")
     return lijst
 
 
@@ -698,10 +775,10 @@ COLLECTIE_REGELS = [
     (["tennisnet", "netpalen", "tennispalen"], "Terreinmateriaal", "Netten & palen"),
     (["scorebord"], "Terreinmateriaal", "Scoreborden"),
     (["zijlijn", "netlijn", "markeringslijn", "vloermarkering", "re:(?<![a-zà-ÿ])lijnen"], "Terreinmateriaal", "Lijnen"),
-    (["medaille", "trofee", "trophée"], "Terreinmateriaal", "Medailles & prijzen"),
+    (["medaille", "trofee", "trophée", "beker", "beloning"], "Trainersmateriaal", "Medailles & prijzen"),
     (["scheidsrechter", "stoelen"], "Terreinmateriaal", "Stoelen & banken"),
     (["ballenmachine", "ballenkanon", "lance-balles", "ball machine", "balwerper"], "Ballenmachines", None),
-    (["bespanmachine", "machines à corder", "machine à corder", "stringing machine", "bespangereedschap", "bespantang"],
+    (["bespanmachine", "bespanmachines", "machines a corder", "machine a corder", "machines à corder", "machine à corder", "stringing machine", "bespangereedschap", "bespantang"],
      "Bespanmachines", None),
     # Accessoires voor rackets: de subcollecties van tennispro
     (["overgrip"], "Accessoires", "Overgrips"),
@@ -711,14 +788,26 @@ COLLECTIE_REGELS = [
     (["spanningsmeter", "gripvergroter", "handvatvergroter", "transpirant", "bespanaccessoire", "bespaaraccessoire"], "Accessoires", "Overig"),
     (["re:(?<![a-zà-ÿ])(?:basis|tennis)?grips?(?![a-zà-ÿ])"], "Accessoires", "Basisgrips"),
     (["spoel", "bobine", "bespanrol"], "Snaren", "Snaren op spoel"),
-    (["tennissnaren", "tennis snaren", "re:(?<![a-zà-ÿ])snaren"], "Snaren", None),
+    # Alleen echte snarencollecties: 'Rackets zonder snaren' of 'Rackets met snaren' horen hier NIET bij
+    (["tennissnaren", "tennis snaren", "re:^snaren", "re:(?<!zonder )(?<!met )(?<!voor )(?<!en )(?<!bespannen met )(?<![a-zà-ÿ])snaren(?![a-zà-ÿ])"], "Snaren", None),
     (["tennisballen", "balles de tennis"], "Ballen", None),
     (["terreinmateriaal", "kort materiaal", "clubmateriaal", "materiaal voor de baan"], "Terreinmateriaal", None),
     (["trainersmateriaal", "trainingsmateriaal"], "Trainersmateriaal", None),
     (["tennisaccessoires", "racketaccessoires", "accessoires voor rackets", "accessoires voor tennisrackets"], "Accessoires", None),
 ]
-COLLECTIE_NEGEREN = ["padel", "pickleball", "badminton", "squash", "tas", "rugzak", "kleding"]
+COLLECTIE_NEGEREN = ["padel", "pickleball", "badminton", "squash", "tas", "rugzak", "kleding", "racket", "rackets", "raquette", "raquettes", "schoenen", "chaussures"]
+SNAAR_WOORDEN = ["snaar", "snaren", "cordage", "string", "bespanning", "spoel", "bobine"]
+
+
+def geen_assortiment(p):
+    """Rackets, kleding, schoenen en tassen horen nooit in onze indeling, ook niet als ze in een collectie staan."""
+    t_zt = " ".join([p.get("title") or "", p.get("product_type") or "", p.get("handle") or ""]).lower()
+    soort = (p.get("product_type") or "").lower()
+    if any(x in soort for x in ("racket", "raquette", "schoen", "chaussure", "kleding", "vêtement", "tas", "sac")):
+        return True
+    return any(x in t_zt for x in NEGEREN_WOORDEN) and not any(w in t_zt for w in SNAAR_WOORDEN + ["ballen", "mand", "bespan"])
 MAX_PER_COLLECTIE = 600
+VASTE_COLLECTIES = [("tennisbespanmachines", "Tennisbespanmachines"), ("bespanmachines", "Bespanmachines")]
 
 
 def collecties():
@@ -801,9 +890,9 @@ def collectie_indeling(p, tak, sub):
                 return tk, sb
         return tak, "Overig"
     if tak == "Bespanmachines":
-        return tak, ("Onderdelen & gereedschap" if is_onderdeel(t, BESPAN_WOORDEN) else "Bespanmachines")
+        return tak, bespan_sub(t)
     if tak == "Ballenmachines":
-        return tak, ("Onderdelen & accessoires" if (is_onderdeel(t, MACHINE_WOORDEN) or " voor " in t) else "Ballenmachines")
+        return tak, ("Onderdelen & accessoires" if (is_onderdeel(t, MACHINE_WOORDEN) or " voor " in t or begint_onderdeel(p)) else "Ballenmachines")
     return tak, "Overig"
 
 
@@ -816,6 +905,11 @@ def collectie_stap(alle, items, teller, verslag):
         verslag.append(f"Collecties ophalen mislukt: {e}")
         return
     verslag.append(f"{len(cols)} collecties in de winkel")
+    # Vaste collecties die we altijd ophalen, ook als de winkel ze niet in de collectielijst toont (naam zoals op tennispro.nl)
+    for h, titel in VASTE_COLLECTIES:
+        if not any(c.get("handle") == h for c in cols):
+            cols.append({"handle": h, "title": titel})
+            verslag.append(f"  (vaste collectie toegevoegd: {h})")
     toegevoegd = gecorrigeerd = 0
     gekozen = []
     for c in cols:
@@ -839,7 +933,7 @@ def collectie_stap(alle, items, teller, verslag):
             p = per_handle.get(h)
             if not p or not p.get("variants"):
                 continue
-            if any(x in zoektekst(p) for x in UITSLUITEN):
+            if any(x in zoektekst(p) for x in UITSLUITEN) or geen_assortiment(p):
                 continue
             nt, ns = collectie_indeling(p, tak, sub)
             bestaand = items.get(p["id"])
@@ -953,6 +1047,7 @@ def main():
 
     lijst = sorted(items.values(), key=lambda x: (x["categorie"], x["sub"] or "", x["titel"]))
     lijst = merk_omzetten(lijst)
+    lijst = pas_vertalingen_toe(lijst)
     lijst, aangepast_n = pas_aanpassingen_toe(lijst)
     lijst.sort(key=lambda x: (x["categorie"], x["sub"] or "", x["titel"]))
     schrijf_overzicht(lijst, {p["titel"] for p in lijst if any(str(v.get("sku") or "").lower() in {r.get("ref", "").lower() for r in _lees_csv("aanpassingen.csv")} for v in p["varianten"])})

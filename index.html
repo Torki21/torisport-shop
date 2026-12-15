@@ -551,6 +551,7 @@
       <p style="margin:10px 0 0">Een cadeaubon voor tennismateriaal en bespanning. Na betaling ontvang je de code meteen per e-mail (of de ontvanger rechtstreeks). Geldig <span id="bm-geldig">24 maanden</span>, te gebruiken op de webshop en in de winkel.</p>
       <div class="bm-bedragen" id="bm-bedragen" role="group" aria-label="Bedrag"></div>
       <label for="bm-naam">Voor wie? (optioneel)</label><input id="bm-naam" type="text" maxlength="80" autocomplete="off">
+      <label for="bm-van">Van wie? (optioneel, staat op de bon en in de mail)</label><input id="bm-van" type="text" maxlength="80" autocomplete="off">
       <label for="bm-email">E-mailadres van de ontvanger (leeg = de bon komt bij jou)</label><input id="bm-email" type="email" maxlength="120" autocomplete="off">
       <label for="bm-tekst">Boodschap (optioneel)</label><textarea id="bm-tekst" rows="3" maxlength="400"></textarea>
       <div class="fout" id="bm-fout" hidden></div>
@@ -842,6 +843,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
       nav.appendChild(b);
     });
     var a = el("a", "nav-item", "Bespanservice"); a.href = "#bespanning"; nav.appendChild(a);
+    var cb = el("a", "nav-item", "Cadeaubon"); cb.href = "#cadeaubon"; cb.id = "nav-bon"; cb.hidden = !bonInst.actief; nav.appendChild(cb);
   }
   kop.addEventListener("mouseleave", function () { sluitTimer = setTimeout(sluitMega, 250); });
   kop.addEventListener("mouseenter", function () { clearTimeout(sluitTimer); });
@@ -1256,8 +1258,8 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     var f = $("bm-fout"), email = $("bm-email").value.trim();
     if (!bonKeuze) { f.hidden = false; f.textContent = "Kies eerst een bedrag."; return; }
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { f.hidden = false; f.textContent = "Controleer het e-mailadres van de ontvanger."; return; }
-    mand.push({ url: "cadeaubon", bon_cent: bonKeuze, sku: "CADEAU-" + bonKeuze / 100, variant: "", aantal: 1, bon: { naam: $("bm-naam").value.trim(), email: email, boodschap: $("bm-tekst").value.trim() } });
-    bewaar(); var x = bonProduct(bonKeuze); sluitBon(); $("bm-naam").value = $("bm-email").value = $("bm-tekst").value = ""; bonKeuze = 0;
+    mand.push({ url: "cadeaubon", bon_cent: bonKeuze, sku: "CADEAU-" + bonKeuze / 100, variant: "", aantal: 1, bon: { naam: $("bm-naam").value.trim(), van: $("bm-van").value.trim(), email: email, boodschap: $("bm-tekst").value.trim() } });
+    bewaar(); var x = bonProduct(bonKeuze); sluitBon(); $("bm-naam").value = $("bm-van").value = $("bm-email").value = $("bm-tekst").value = ""; bonKeuze = 0;
     try { bevestigToevoegen(x.p, x.v, 1, $("bm-toe")); } catch (e) {}
   };
   document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href="#cadeaubon"]'); if (a) { e.preventDefault(); sluitMob(); openBon(); } });
@@ -1654,7 +1656,8 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     var l = gefilterd(false, false).sort(function (a, b) {
       if (st.sort === "laag") return a.prijs - b.prijs;
       if (st.sort === "hoog") return b.prijs - a.prijs;
-      return a.titel.localeCompare(b.titel);
+      var oa = /^Onderdelen/.test(a.sub || "") ? 1 : 0, ob = /^Onderdelen/.test(b.sub || "") ? 1 : 0;     // machines eerst, onderdelen en accessoires daarna
+      return oa - ob || a.titel.localeCompare(b.titel);
     });
     $("aantal").textContent = l.length + " producten";
     var g = $("grid"); g.innerHTML = "";
@@ -1667,7 +1670,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     if (!w) return;
     if (w.afhalen) { CFG.AFHALEN = w.afhalen.actief !== false; CFG.AFHAAL_UREN = w.afhalen.uren || ""; CFG.AFHAAL_INFO = w.afhalen.info || ""; }
     if (w.leverKort) CFG.LEVER_KORT = w.leverKort;
-    if (w.bonnen) { bonInst = w.bonnen; $("nav-bon").hidden = !bonInst.actief; }
+    if (w.bonnen) { bonInst = w.bonnen; if ($("nav-bon")) $("nav-bon").hidden = !bonInst.actief; }
     var gekozen = null; try { gekozen = localStorage.getItem("ts-btw"); } catch (e) {}
     if (!gekozen && w.standaardBtw === "incl") { metBtw = true; zetBtwKnoppen(); }
   }

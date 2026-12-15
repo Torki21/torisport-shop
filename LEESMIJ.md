@@ -68,7 +68,7 @@ Klant meldt zich aan → kiest artikelen → winkelmand → de server rekent zel
 - Prijsweergave: klanten kiezen zelf "Excl. BTW" of "Incl. 21% BTW" (onthouden in de browser). Winkelmand en betaling blijven altijd het volledige overzicht tonen.
 
 ## Nieuwe indeling (december)
-- Terreinmateriaal: "Borstels & sleepnetten" (met veegnetten, trekkers), Medailles & prijzen.
+- Terreinmateriaal: "Borstels & sleepnetten" (met veegnetten, trekkers), Medailles & prijzen (nu bij Trainersmateriaal).
 - Trainersmateriaal: Ballenmanden & trolleys, Ballenopvang & ophalers, Kegels/pionnen/hoepels, Ladders & coördinatie, Minitennis, Radars, Opwarming.
 - Ballen: Gravel, Drukloos, Stage 1-2-3, Dozen, Kokers & bipacks, Overig.
 - **Snaren** en **Accessoires** (basisgrips, overgrips, trillingsdempers, tubings, tape) zijn nu aparte categorieën.
@@ -154,7 +154,7 @@ Het script leest nu ook de collecties van tennispro zelf uit (bv. "Mandjes voor 
 en deelt alle artikelen daarin in, ook artikelen die niet in de gewone productlijst staan. Onderaan `niet-ingedeeld.txt`
 staat onder "=== COLLECTIES ===" per collectie hoeveel artikelen gevonden zijn en waar ze terechtkomen. Collecties die we niet
 gebruiken staan er als "niet gebruikt" bij: ontbreekt er een categorie op de site, kijk daar eerst.
-Nieuw: Bespanmachines heeft de subcategorieën "Bespanmachines" en "Onderdelen & gereedschap".
+Bespanmachines heeft de subcategorieën "Manuele bespanmachines", "Elektronische bespanmachines" en "Accessoires & onderdelen". Een machine is elektronisch als de naam elektronisch/elektrisch bevat, anders manueel (aan te passen in aanpassingen.csv, kolommen categorie en sub).
 Een collectie toevoegen: zet in `fetch_products.py` bij `COLLECTIE_REGELS` een regel met een woord uit de collectienaam.
 
 ## Retourbon
@@ -227,3 +227,10 @@ Beheer → tabblad **Website-instellingen**: verzendkost, gratis vanaf (excl. of
 - Bij "Terugbetalen" verdeelt het systeem het bedrag automatisch: eerst via Mollie (maximaal wat Mollie echt ontving), de rest komt terug op dezelfde cadeaubon. Die bon wordt opnieuw 24 maanden geldig (instelbaar bij Website-instellingen).
 - Je ziet de verdeling vooraf op het retourscherm ("Verdeling: ...") en de klant krijgt een mail met uitleg.
 - Maak in ISCA de creditnota en let op de cadeaubon-boeking.
+
+**Layout cadeaubon**
+- Donkergroene kaart met logo, bedrag, code, barcode en geldig-tot-datum; daaronder "Voor", "Van" en boodschap. Digitaal: klant vult Voor/Van/Boodschap in bij het kopen. In de winkel: vul ze in bij Beheer > Cadeaubonnen en codes, of laat ze leeg.
+- Op de afdrukpagina (`bon.html`) staat het vakje "Schrijfruimte toevoegen": lege velden worden schrijflijnen om met pen in te vullen. Voor winkelbonnen staat dit standaard aan. Digitale klanten kunnen het ook aanvinken voor het afdrukken.
+
+## Foute vertalingen verbeteren
+Tennispro vertaalt machinaal, dus soms staat er een verkeerd woord (bv. "Snarenspanner" voor een lijnspanner). Voeg een regel toe in `vertalingen.csv` (kolommen `fout;juist`, een per lijn). Bij de volgende productupdate wordt het woord overal vervangen (titel, beschrijving, kenmerken). Voor één artikel kun je ook in Beheer > Artikelen de titel aanpassen.

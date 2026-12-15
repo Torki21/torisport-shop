@@ -161,6 +161,10 @@ th{background:#f1f4ef;font-size:12.5px} tr.klik{cursor:pointer} tr.klik:hover{ba
         <p class="zacht">De klant kan altijd zelf wisselen tussen excl. en incl. BTW. Deze keuze geldt voor wie nog niets koos. Winkelmand en totalen volgen de keuze van de klant.</p>
       </div>
       <p><button class="knop donker" id="w-bewaar" type="button">Bewaren</button> <span class="melding" id="w-melding"></span></p>
+      <h3>Testmail versturen</h3>
+      <p class="sub">Controleert of de webshop mails kan versturen (inloglinks, bestelbevestigingen, cadeaubonnen). Je krijgt hier de foutmelding van Sender.net te zien als het niet lukt.</p>
+      <div class="rij"><div><label for="mt-naar">Naar e-mailadres</label><input id="mt-naar" type="email"></div><div style="align-self:end"><button class="knop rand" id="mt-knop" type="button">Testmail sturen</button></div></div>
+      <p class="melding" id="mt-uit"></p>
     </section>
 
     <section id="p-bon" hidden>
@@ -169,6 +173,8 @@ th{background:#f1f4ef;font-size:12.5px} tr.klik{cursor:pointer} tr.klik:hover{ba
       <div class="kaart"><div class="rij">
         <div><label for="b-cent">Bedrag (euro)</label><input id="b-cent" type="number" min="1" max="1000" step="1" value="50"></div>
         <div><label for="b-naam">Voor wie (optioneel)</label><input id="b-naam" type="text" maxlength="80"></div>
+        <div><label for="b-van">Van wie (optioneel)</label><input id="b-van" type="text" maxlength="80"></div>
+        <div><label for="b-tekst">Boodschap (optioneel, leeg = schrijfruimte op de afdruk)</label><input id="b-tekst" type="text" maxlength="400"></div>
         <div><label for="b-not">Notitie voor jezelf (optioneel)</label><input id="b-not" type="text" maxlength="200" placeholder="bv. verkocht aan Jan"></div>
       </div>
       <p><button class="knop donker" id="b-maak" type="button">Cadeaubon aanmaken</button> <span class="melding" id="b-melding"></span></p></div>
@@ -276,9 +282,16 @@ function bonKaart(bn, doel) {
   k.appendChild(ul); doel.appendChild(k);
 }
 function tekenBonnen() {}
+$("mt-knop").onclick = function () {
+  var m = $("mt-uit"); m.textContent = "Bezig…"; m.className = "melding";
+  fetch("/api/beheer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mailtest: { naar: $("mt-naar").value } }) }).then(function (r) { return r.json(); }).then(function (j) {
+    if (j.ok) { m.textContent = "Verstuurd vanaf " + j.van + ". Controleer de inbox en de spam van dat adres."; m.className = "melding ok"; }
+    else { m.textContent = j.fout || "Niet gelukt."; m.className = "melding fout"; }
+  }).catch(function () { m.textContent = "Niet gelukt."; m.className = "melding fout"; });
+};
 $("b-maak").onclick = function () {
   var m = $("b-melding"); m.textContent = "Bezig…"; m.className = "melding";
-  bonApi({ actie: "aanmaken", cent: centUit($("b-cent").value), naam: $("b-naam").value, notitie: $("b-not").value }).then(function (j) {
+  bonApi({ actie: "aanmaken", cent: centUit($("b-cent").value), naam: $("b-naam").value, van: $("b-van").value, boodschap: $("b-tekst").value, notitie: $("b-not").value }).then(function (j) {
     if (j.fout) { m.textContent = j.fout; m.className = "melding fout"; return; }
     m.textContent = "Aangemaakt: " + j.bon.code + ". Klik op Afdrukken om de bon af te drukken."; m.className = "melding ok"; bonKaart(j.bon, $("b-uit")); $("b-zoek").value = j.bon.code;
   });
