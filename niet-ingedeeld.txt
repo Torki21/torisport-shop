@@ -2791,6 +2791,7 @@ msv-focus-hex-tennissnaar-12-meter-5
 msv-focus-hex-ultra-snaar-12-meter-2
 msv-focus-hex-ultra-spoel-200-meter
 msv-hepta-twist-snaar-12-meter
+msv-hepta-twist-snaar-12-meter-2
 msv-hepta-twist-spoel-200-meter
 msv-hepta-twist-spoel-200-meter-1
 msv-mid-tennispointer-59cm-310gr-10-jaar
