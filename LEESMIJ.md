@@ -286,3 +286,9 @@ De titel bepaalt de plek; ballen in een pack, zakje of emmer horen bij Ballen.
 
 ## Categorieën blijven staan
 Tijdens het scrollen blijven de categorieën en subcategorieën (één regel, zijwaarts te schuiven) onder de kop staan. Een knop "Filters en sorteren" brengt je terug naar de filters.
+
+## Leesbaarheid
+De site staat vast op het lichte Torisport-thema (een telefoon in donkere modus maakt de kleuren dus niet meer donker). Uitgeschakelde knoppen ("Niet op voorraad"), randen en kleine grijze tekst hebben meer contrast.
+
+## Tijdbudget van de update
+De update stopt elke stap op tijd (extra artikelen 35 min, collecties 75 min, voorraadaantallen 105 min), zodat GitHub de run nooit afbreekt (max. 150 min) en products.json altijd wordt opgeslagen. Wat niet meer lukte, volgt in de volgende run. Een run staat nu om de 3 uur gepland.

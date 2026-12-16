@@ -102,6 +102,17 @@ AANTAL_PATRONEN = [
     r"only\s+(\d+)\s+left",
 ]
 MAX_PAGINAS = 1500       # maximaal aantal productpagina's per run
+# Tijdbudget (seconden sinds start): de run mag nooit door de maximale looptijd van GitHub (150 min) worden afgebroken,
+# want dan wordt er niets opgeslagen. Elke stap stopt op tijd en de rest volgt in de volgende run.
+START = time.time()
+BUDGET_EXTRA = float(os.environ.get("TORI_BUDGET_EXTRA", "2100"))          # extra artikelen uit de sitemap: tot 35 min
+BUDGET_COLLECTIES = float(os.environ.get("TORI_BUDGET_COLLECTIES", "4500"))  # collecties: tot 75 min
+BUDGET_AANTALLEN = float(os.environ.get("TORI_BUDGET_AANTALLEN", "6300"))    # voorraadaantallen: tot 105 min
+
+
+def verstreken():
+    return time.time() - START
+
 PAUZE = float(os.environ.get("TORI_PAUZE", "0.6"))              # seconden tussen twee pagina's, om de winkel niet te belasten
 
 
@@ -119,6 +130,11 @@ _teller = {"n": 0}
 
 def haal_aantal(url, variant_id):
     if _teller["n"] >= MAX_PAGINAS:
+        return None
+    if verstreken() > BUDGET_AANTALLEN:
+        if not _teller.get("tijd_gemeld"):
+            _teller["tijd_gemeld"] = 1
+            print("Tijdbudget voor voorraadaantallen bereikt: de rest krijgt de standaardgrens.", flush=True)
         return None
     if _teller.get("geblokkeerd", 0) >= 5:      # tennispro remt ons af: voor deze run geen aantallen meer
         return None
@@ -264,10 +280,13 @@ def uit_js(j):
     }
 
 
-def haal_extra(handles):
-    """Haalt de artikelen op die niet in /products.json staan. Geeft (lijst, aantal_mislukt)."""
+def haal_extra(handles, tot=None):
+    """Haalt de artikelen op die niet in /products.json staan. Geeft (lijst, aantal_mislukt). Stopt als het tijdbudget `tot` bereikt is."""
     uit, mislukt = [], 0
     for h in handles:
+        if tot is not None and verstreken() > tot:
+            print("  ! Tijdbudget bereikt: de resterende extra artikelen volgen in de volgende run.", flush=True)
+            break
         try:
             uit.append(uit_js(vraag(f"/products/{h}.js")))
         except (requests.RequestException, ValueError, KeyError):
@@ -1371,9 +1390,12 @@ def collectie_stap(alle, items, teller, verslag):
     gekozen.sort(key=lambda x: x[1][1] is not None)       # eerst de algemene collecties, daarna de specifieke (die winnen)
     for c, plek in gekozen:
         tak, sub, _ = plek
+        if verstreken() > BUDGET_COLLECTIES:
+            verslag.append(f"  ! Tijdbudget bereikt: collectie {c.get('title')} en de volgende zijn overgeslagen (volgende run).")
+            continue
         handles, objecten = collectie_handles(c["handle"])
         nieuw_h = [h for h in handles if h not in per_handle and h not in objecten]
-        extra, mislukt = haal_extra(nieuw_h) if nieuw_h else ([], 0)
+        extra, mislukt = haal_extra(nieuw_h, BUDGET_COLLECTIES) if nieuw_h else ([], 0)
         for p in extra:
             per_handle[p["handle"]] = p
         for h, p in objecten.items():
@@ -1462,7 +1484,7 @@ def main():
         kandidaten = sorted((h for h in ontbreekt if any(w in h for w in EXTRA_WOORDEN) and not extra_negeren(h)),
                             key=lambda h: (extra_prioriteit(h), h))[:MAX_EXTRA]
         print(f"Extra artikelen uit de sitemap om op te halen: {len(kandidaten)}", flush=True)
-        extra_prod, fout = haal_extra(kandidaten)
+        extra_prod, fout = haal_extra(kandidaten, BUDGET_EXTRA)
         print(f"  opgehaald: {len(extra_prod)}, mislukt: {fout}", flush=True)
         for p in extra_prod:
             if not p.get("variants"):

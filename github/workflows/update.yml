@@ -2,7 +2,7 @@ name: Update producten
 
 on:
   schedule:
-    - cron: "7 */2 * * *"    # om de 2 uur (een run duurt nu langer door de extra artikelen)
+    - cron: "7 */3 * * *"    # om de 3 uur (een run duurt langer door de extra artikelen)
   workflow_dispatch:          # ook handmatig te starten
 
 permissions:
