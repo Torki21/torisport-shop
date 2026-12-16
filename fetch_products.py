@@ -463,6 +463,12 @@ def titel_plek(p):
     # banken en zitbanken voor op de tennisbaan
     if re.search(r"tennisbank|zitbank|spelersbank|bankje|(?<![a-zà-ÿ])bank(?![a-zà-ÿ])\s*(?:\d|voor|met|van)|(?:witte|groene|houten|aluminium|kunststof)\s+(?:tennis)?bank(?![a-zà-ÿ])", titel) and not re.search(r"bankschroef|bankstel|powerbank|racket|snaar|bespan", titel):
         return "Terreinmateriaal", "Stoelen & banken"
+    # borstels en vegers om de lijnen schoon te maken zijn onderhoudsmateriaal, geen lijnen
+    if re.search(r"lijnveger|lijnborstel|lijnbezem|brossligne|line\s?brush", titel):
+        return "Terreinmateriaal", "Borstels & sleepnetten"
+    # losse markeringslijnen (bv. Tretorn Court Lines) zijn trainingsmateriaal
+    if re.search(r"court\s?lines?(?![a-z])|training\s?lines?(?![a-z])", titel) and not re.search(r"tape|lijnband|speziala", titel):
+        return "Trainersmateriaal", "Kegels, pionnen & hoepels"
     # vloermarkering met lijnen en hoeken (bv. Wilson) is trainingsmateriaal om een speelveld af te bakenen
     if re.search(r"lijnen\s*(?:en|&|\+|met)\s*hoeken|hoeken\s*(?:en|&|\+)\s*lijnen|vloermarkering|vloerlijn|hoekmarkering|marker(?:ing)?s?\s?(?:lijnen|hoeken)", titel) and not re.search(r"tape|lijnband|lijnenband|\bnet\b", titel):
         return "Trainersmateriaal", "Kegels, pionnen & hoepels"
@@ -993,9 +999,24 @@ def pas_vertalingen_toe(lijst, pad="vertalingen.csv"):
         return lijst
     regels = [(re.compile(r"(?<![a-zà-ÿ])" + re.escape(f) + r"(?![a-zà-ÿ])", re.IGNORECASE), j) for f, j in rijen]
 
+    def eenheden(t):
+        # schrijfwijze: 2M -> 2 m, 50Cm -> 50 cm, 500Gr -> 500 g, 60Cm*46Cm -> 60 x 46 cm, Diam -> diameter
+        t = re.sub(r"(\d)\s*(?:Cm|CM)\s*[*xX]\s*(\d)", r"\1 x \2", t)
+        t = re.sub(r"(\d)\s*[*×]\s*(\d)", r"\1 x \2", t)
+        t = re.sub(r"\s+X\s+(?=\d)", " x ", t)
+        t = re.sub(r"(\d)\s*(Cm|CM)\b", r"\1 cm", t)
+        t = re.sub(r"(\d)\s*(Mm|MM)\b", r"\1 mm", t)
+        t = re.sub(r"(\d)\s*(Kg|KG)\b", r"\1 kg", t)
+        t = re.sub(r"(\d)\s*(Gr|GR|Gram)\b", r"\1 g", t)
+        t = re.sub(r"(\d)\s*M\b(?!\w)", r"\1 m", t)
+        t = re.sub(r"\bDiam\.?(?=\s)", "diameter", t)
+        return t
+
     def fix(t):
         if not isinstance(t, str) or not t:
             return t
+        if t is not None and len(t) < 160:
+            t = eenheden(t)
         for rx, j in regels:
             def vervang(m, j=j):
                 w = m.group(0)
