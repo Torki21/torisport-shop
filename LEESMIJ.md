@@ -280,7 +280,7 @@ De titel bepaalt de plek; ballen in een pack, zakje of emmer horen bij Ballen.
 
 - Ballen heeft ook een subcategorie Jumboballen (grote promotieballen).
 
-- Onderdelen van het racketframe (bruggen, grommets, tubings, joncs, bumpers) horen bij Accessoires > Tubings, joncs & bruggen en niet bij Snaren. In niet-ingedeeld.txt staat een lijst "Snaren zonder dikte" om de rest te controleren.
+- Onderdelen van het racketframe (bruggen, grommets, tubings, joncs, bumpers) horen bij Accessoires > Tubings, grommets & bumpers en niet bij Snaren. In niet-ingedeeld.txt staat een lijst "Snaren zonder dikte" om de rest te controleren.
 
 - Boeken, schriften, kalenders en tijdschriften komen niet op de site.
 
@@ -296,7 +296,7 @@ De update stopt elke stap op tijd (extra artikelen 35 min, collecties 75 min, vo
 ## Aanpassingen na de eerste echte run
 - Afgeknipte teksten: lange waarden worden nu op een zinseinde of woordgrens afgekort.
 - Rackets: eigen omschrijving uit de technische gegevens (geen kopie van Tennispro); lange leverancierteksten worden niet meer overgenomen; "Taille" heet nu "Grip"; juniorrackets staan in de subcategorie Juniorrackets (merk filterbaar); artikelen zonder racketgegevens (gewicht, kopgrootte, snarenpatroon) blijven geen racket.
-- Snaren: schaar, tester, snaargids e.d. staan bij Accessoires > Bespanaccessoires; "Spoel ... (200 Meter)" is een snaar op spoel.
+- Snaren: schaar, tester, snaargids e.d. staan bij Accessoires > Bespanaccessoires; "Spoel ... (200 Meter)" is een snaar op rol (Snaren op rol).
 - Ballen: filters Stage (rood, oranje, groen) en Soort (schuim, drukloos, met druk, gravel); jumbo- en mini-tennisballen en dozen komen niet meer onder Overig.
 - Basisgrips (Syntec, Cushion-Aire, leder, ...) apart van overgrips.
 - Het artikel "Bespanhandleiding" heet nu "Snaargids (bespanpriem)" met uitleg.
@@ -312,3 +312,27 @@ Badminton/squash-labels sluiten bespanmachines en bespanonderdelen niet meer uit
 
 ## Filter op reeks (Blade, Pro Staff, Pure Drive, ...)
 Bij Rackets staat een extra filter "Alle reeksen". Kies je eerst een merk (bv. Wilson), dan toont de filter enkel de reeksen van dat merk (Blade, Pro Staff, Clash, ...). De reeks wordt herkend uit de titel; staat een reeks er niet bij, voeg ze toe aan RACKET_SERIES in fetch_products.py.
+
+## Volgorde van de collecties
+Bespan- en ballenmachines worden altijd eerst verwerkt, de rackets-collecties als laatste. Bij een tijdbudget worden zo nooit de machines of accessoires afgesneden. De budgetten in update.yml zijn ruim (tot ongeveer 2,5 uur): dat is enkel gratis als de repository publiek is. Bij een private repository: zet ze terug op 1200 / 2700 / 4200 en timeout 100.
+
+## Kleding altijd weg
+Artikelen met jas, vest, polo, shirt, short, broek, rok, trui, pet en dergelijke in de titel horen nooit in de webshop, ook niet als er 'ballenraper' of 'tennis' in de titel staat (bv. Lacoste jas Ballenraper Roland Garros).
+
+## Kleurfilter
+De kleur wordt gehaald uit de variantopties, anders uit de titel, anders uit de bestandsnaam van de foto (Tennispro zet daar bv. 'rose' of 'noir' in), anders uit de kleurcodes in de labels (BK = zwart, WH = wit, enz.). Zo krijgen de meeste overgrips, basisgrips, ballen en accessoires een kleur en verschijnt de filter 'Alle kleuren' bij Accessoires. Artikelen waar geen kleur uit te halen valt, blijven zonder kleur.
+
+## Technische gegevens bij grips en overgrips
+Bij Basisgrips en Overgrips toont de shop: soort, dikte (in mm als die gekend is, anders dun/standaard/dik), oppervlak (geperforeerd / semi-geperforeerd / glad), gevoel (tacky / droog / zacht), materiaal, absorptie, gewicht en voor wie het geschikt is, met een korte uitleg ('Wat betekent dit voor jou?'). Dat wordt uit de titel en beschrijving van tennispro gehaald: er wordt niets verzonnen, wat er niet in staat blijft leeg. Je kan het per artikel aanvullen via aanpassingen.csv (kolom specificaties+). In de lijst zijn er filters op oppervlak, dikte, gevoel en kleur.
+
+## Bespanmachines: onderdelen en gereedschap
+Machineonderdelen en opties (klem, trommel, voeding, voet, delrin) staan onder Bespanmachines > Accessoires & onderdelen. Losse gereedschappen (schaar, kniptang, tang, stringmeter, startklem, beitel, priem, snaargids) staan onder Accessoires > Bespanaccessoires.
+
+## Gripprofielen (gripprofielen.csv)
+Gegevens van grips die ik op de site van het merk heb nagekeken (dikte, oppervlak, gevoel, materiaal, lengte, breedte, gewicht) staan in gripprofielen.csv. Kolom 'zoek' = woorden die in de titel moeten staan (meerdere woorden met +, bv. 'pro feel+tecnifibre'). Die gegevens gaan voor op wat uit de tekst van tennispro gehaald wordt, en de bron staat in het productvenster. Je kan zelf rijen toevoegen.
+
+## Bespanaccessoires samengevoegd
+Losse bespangereedschappen (schaar, kniptang, stringmeter, startklem, priem, snaargids) staan nu samen met de machineonderdelen onder Bespanmachines > Accessoires & onderdelen. De aparte groep Accessoires > Bespanaccessoires bestaat niet meer.
+
+## Accessoires verder onderverdeeld
+Overgrips, Basisgrips, Gripvergroters, Trillingsdempers, Tubings grommets & bumpers, Beschermtape, Loodband & balancer, Markeerstiften, Sjablonen, Verzorging & onderhoud (bv. String Glide, kleefspray), Merchandise (bv. Roland Garros mok) en Overig. De groepen worden op titel bepaald (zie titel_plek in fetch_products.py).

@@ -51,7 +51,7 @@
     ["controle", "kracht", "comfort", "spin"].forEach(function (k) { if (o[k]) pr[k] = +o[k]; }); if (o.duurzaamheid) pr.duur = +o.duurzaamheid;
     DIM.forEach(function (x) { pr[x[0]] = klem(pr[x[0]]); });
     return { u: b.u, p: p, soort: soort, dikte: d, pr: pr, v: (o.voordelen && o.voordelen.length) ? o.voordelen : b.v, n: (o.nadelen && o.nadelen.length) ? o.nadelen : b.n,
-             spoel: p.sub === "Snaren op spoel", eigen: !!(o.controle || o.voordelen) };
+             spoel: p.sub === "Snaren op rol", eigen: !!(o.controle || o.voordelen) };
   }
   window.SnarenProfiel = { DIM: DIM, BASIS: BASIS, verrijk: verrijk, soortVan: soortVan };
 })();

@@ -64,12 +64,16 @@ REGELS = [
     ("Terreinmateriaal", "Overig", ["kort materiaal", "matériel de court", "terreinmateriaal", "matériel de club", "materiel de club"]),
     ("Trainersmateriaal", "Overig", ["trainingsmateriaal", "matériel d'entraînement"]),
     # Snaren (enkel artikelen met het label Cordages) en Accessoires (label Accessoires, of duidelijke woorden zoals overgrip)
-    ("Snaren", "Snaren op spoel", ["spoel", "bobine", "bespanrol", "bespanningsrol", "100 meter", "200 meter"]),
+    ("Snaren", "Snaren op rol", ["spoel", "bobine", "bespanrol", "bespanningsrol", "100 meter", "200 meter"]),
     ("Snaren", "Snaren per set", ["snaar", "snaren", "cordages", "bespanning", "12 meter", "6 meter", "set"]),
     ("Accessoires", "Overgrips", ["overgrip"]),
     ("Accessoires", "Trillingsdempers", ["trillingsdemper", "demper", "vibra", "damp"]),
-    ("Accessoires", "Tubings, joncs & bruggen", ["tubing", "jonc", "brug", "grommet", "bumper", "uiteinden", "eindstuk"]),
-    ("Accessoires", "Tape & loodband", ["tape", "loodband", "loodrol", "loodstrip", "balancer", "plomb", "bande", "beschermband", "beschermingsband"]),
+    ("Accessoires", "Tubings, grommets & bumpers", ["tubing", "jonc", "brug", "grommet", "bumper", "uiteinden", "eindstuk"]),
+    ("Accessoires", "Loodband & balancer", ["loodband", "loodrol", "loodstrip", "lead tape", "tungsten", "balancer", "plomb"]),
+    ("Accessoires", "Beschermtape", ["tape", "bande", "beschermband", "beschermingsband", "beschermstrip", "protection"]),
+    ("Accessoires", "Gripvergroters", ["handvatvergroter", "gripvergroter", "vergroter", "siz-up", "size-up"]),
+    ("Accessoires", "Markeerstiften", ["markeerstift", "markeerpen"]),
+    ("Accessoires", "Sjablonen", ["sjabloon", "stencil", "pochoir"]),
     ("Accessoires", "Basisgrips", ["basisgrip", "basis grip", "replacement grip", "base grip", "syntec", "re:(?<![a-zà-ÿ])grips?(?![a-zà-ÿ])"]),
     ("Accessoires", "Overig", ["sjabloon", "markeerstift", "kleefspray", "spray", "accessoires de tennis"]),
 ]
@@ -438,7 +442,7 @@ def titel_plek(p):
     if not titel or is_racket(p):
         return None
     if TITEL_SNAAR.search(titel) and not any(x in titel + " " for x in TITEL_GEEN_SNAAR) and not any(x in titel for x in UITSLUITEN):
-        return "Snaren", ("Snaren op spoel" if re.search(r"spoel|bobine|\b(?:100|200)\s?m(?:eter)?\b|(?<![a-zà-ÿ])rol\b", titel) else "Snaren per set")
+        return "Snaren", ("Snaren op rol" if re.search(r"spoel|bobine|\b(?:100|200)\s?m(?:eter)?\b|(?<![a-zà-ÿ])rol\b", titel) else "Snaren per set")
     # markeerstokken en afbakening horen bij trainersmateriaal (kegels, pionnen & hoepels), niet bij netten & palen
     if (re.match(r"markering\b", titel) and "lijn" not in titel) or re.search(r"markeer(?:stok|stokken|staaf|paal|palen)|markeringsstok|markeringspaal", titel):
         return "Trainersmateriaal", "Kegels, pionnen & hoepels"
@@ -460,12 +464,30 @@ def titel_plek(p):
         if re.search(r"baril|barrel|emmer|bucket|doos", titel):
             return "Ballen", "Dozen (18 tot 36 kokers)"
         return "Ballen", "Kokers & bipacks"
+    # onderdelen en opties van een bespanmachine (klem, trommel, voeding, voet): bij de bespanmachines
+    if re.search(r"delrin|dubbele klem|centrale klem|trommel|voeding voor|optie .*voet|optie voet|reserve |vervangende ", titel) and not re.search(r"snaar |snaren |overgrip", titel):
+        return "Bespanmachines", "Accessoires & onderdelen"
     # gereedschap voor het bespannen: bespanaccessoires (geen snaren en geen machine)
-    if "machine" not in titel and re.search(r"(?<![a-zà-ÿ])(?:schaar|snijtang|knijptang|tang|klem|klemmen|spanningstester|spanning ?tester|tester|stringmeter|spanningsmeter|snaargids|priem|bespanhandleiding|bespanpen|bespanalen|alen|spanner|bespanhulp|starter ?klem|kalibratie|trekker)(?![a-zà-ÿ])", titel):
-        return "Accessoires", "Bespanaccessoires"
+    if "machine" not in titel and re.search(r"(?<![a-zà-ÿ])(?:schaar|snijtang|knijptang|kniptang|beitel|startklem|starttang|tang|klem|klemmen|spanningstester|spanning ?tester|tester|stringmeter|spanningsmeter|snaargids|priem|bespanhandleiding|bespanpen|bespanalen|alen|spanner|bespanhulp|starter ?klem|kalibratie|trekker)(?![a-zà-ÿ])", titel):
+        return "Bespanmachines", "Accessoires & onderdelen"
+    # accessoires voor het racket en de speler: duidelijke groepen op titel
+    if re.search(r"handvatvergroter|gripvergroter|handvat vergroter|grip vergroter|siz-?up|size-?up|handvatverkleiner|gripverkleiner", titel):
+        return "Accessoires", "Gripvergroters"
+    if re.search(r"markeer ?stift|markeer ?pen|marker pen|(?<![a-zà-ÿ])marker(?![a-zà-ÿ])", titel):
+        return "Accessoires", "Markeerstiften"
+    if re.search(r"sjabloon|stencil|pochoir", titel):
+        return "Accessoires", "Sjablonen"
+    if re.search(r"loodband|loodrol|loodstrip|lead tape|tungsten|plomb|balancer", titel):
+        return "Accessoires", "Loodband & balancer"
+    if re.search(r"beschermband|beschermingsband|beschermingstape|beschermtape|beschermstrip|protection tape|protect tape|suptape|bande de protection", titel):
+        return "Accessoires", "Beschermtape"
+    if re.search(r"string ?glide|kleefspray|grip ?spray|(?<![a-zà-ÿ])spray(?![a-zà-ÿ])", titel) and "bal" not in titel:
+        return "Accessoires", "Verzorging & onderhoud"
+    if re.search(r"(?<![a-zà-ÿ])(?:mok|pen|handdoek|magneet|magnet|sleutelhanger|bidon|beker|poster|sticker)(?![a-zà-ÿ])", titel) and not re.search(r"bespan|snaar|grip|racket|bal", titel):
+        return "Accessoires", "Merchandise"
     # spoelen: 'Spoel Polyfibre Grip Spider (200 Meter)'
     if re.match(r"spoel\b", titel) and re.search(r"\d+\s*(?:m|meter)\b", titel):
-        return "Snaren", "Snaren op spoel"
+        return "Snaren", "Snaren op rol"
     # ballen die onder 'Overig' belanden
     if re.search(r"giant|jumbo|reuzen|maxi.?bal|medium .*bal\b|promo.?bal|logo.?bal", titel) and re.search(r"bal", titel) and not any(x in titel for x in BAL_MAND_WOORDEN) and "tas " not in titel:
         return "Ballen", "Jumboballen"
@@ -479,8 +501,8 @@ def titel_plek(p):
     if "overgrip" not in titel and re.search(r"basisgrip|replacement grip|base grip|syntec|cushion.?aire|premium leather|lederen grip|leather grip|hydrosorb pro", titel):
         return "Accessoires", "Basisgrips"
     # onderdelen van het racketframe zijn geen snaren
-    if re.search(r"(?<![a-zà-ÿ])(?:brug|bruggen|grommets?|tubings?|joncs?|bumpers?|uiteinden|eindstuk(?:ken)?)(?![a-zà-ÿ])", titel) and "racket" not in titel:
-        return "Accessoires", "Tubings, joncs & bruggen"
+    if re.search(r"(?<![a-zà-ÿ])(?:brug|bruggen|grommets?|tubings?|joncs?|bumpers?|uiteinden?|eindstuk(?:ken)?)(?![a-zà-ÿ])", titel) and "racket" not in titel:
+        return "Accessoires", "Tubings, grommets & bumpers"
     if re.search(r"gripvergroter|handvatvergroter", titel):
         return "Accessoires", "Overig"
     if re.search(r"aanbrengen|plaatsen van|instructie|handleiding", titel):
@@ -527,7 +549,7 @@ def corrigeer_op_titel(items, teller, verslag):
         if not plek or (it["categorie"], it.get("sub")) == plek:
             continue
         if it["categorie"] == plek[0] == "Snaren":
-            continue          # snaren: bestaande subcategorie (per set of op spoel) laten staan
+            continue          # snaren: bestaande subcategorie (per set of op rol) laten staan
         teller[(it["categorie"], it.get("sub"))] = teller.get((it["categorie"], it.get("sub")), 1) - 1
         items[pid] = bouw(raw, *plek)
         teller[plek] = teller.get(plek, 0) + 1
@@ -702,6 +724,54 @@ KLEUR_NAMEN = ["kleur", "color", "colour", "couleur"]
 KLEUR_WOORDEN = ["zwart", "wit", "geel", "rood", "blauw", "groen", "oranje", "roze", "zilver", "grijs", "paars", "naturel", "goud", "bruin"]
 
 
+KLEUR_VERTALING = {
+    "noir": "Zwart", "black": "Zwart", "zwart": "Zwart", "blanc": "Wit", "white": "Wit", "wit": "Wit", "jaune": "Geel", "yellow": "Geel", "geel": "Geel",
+    "rouge": "Rood", "red": "Rood", "rood": "Rood", "bleu": "Blauw", "blue": "Blauw", "blauw": "Blauw", "vert": "Groen", "green": "Groen", "groen": "Groen",
+    "orange": "Oranje", "oranje": "Oranje", "rose": "Roze", "pink": "Roze", "roze": "Roze", "fuchsia": "Roze", "violet": "Paars", "mauve": "Paars", "purple": "Paars", "paars": "Paars",
+    "gris": "Grijs", "grey": "Grijs", "gray": "Grijs", "grijs": "Grijs", "argent": "Zilver", "silver": "Zilver", "zilver": "Zilver", "or": "", "gold": "Goud", "goud": "Goud",
+    "marron": "Bruin", "brun": "Bruin", "brown": "Bruin", "bruin": "Bruin", "marine": "Marineblauw", "navy": "Marineblauw", "turquoise": "Turquoise", "fluo": "Fluo",
+    "lime": "Lime", "beige": "Beige", "bordeaux": "Bordeaux", "anthracite": "Antraciet", "multicolore": "Meerkleurig", "multicolor": "Meerkleurig", "multi": "Meerkleurig",
+    "mix": "Meerkleurig", "assorti": "Meerkleurig", "assortis": "Meerkleurig", "camo": "Camouflage", "transparent": "Transparant", "natural": "Naturel", "naturel": "Naturel",
+}
+
+
+def kleur_uit_foto(url):
+    """Tennispro zet de kleur in de bestandsnaam van de foto, bv. '..._312400080_rose_1.webp' of '..._noir-blanc_1.webp'."""
+    naam = (url or "").split("?")[0].rsplit("/", 1)[-1].lower()
+    m = re.search(r"_\d{5,}_([a-z]+(?:[-_][a-z]+)*)_\d+\.(?:webp|jpe?g|png)$", naam)
+    if not m:
+        return []
+    uit = []
+    for w in re.split(r"[-_]", m.group(1)):
+        k = KLEUR_VERTALING.get(w, "")
+        if k and k not in uit:
+            uit.append(k)
+    return uit
+
+
+KLEUR_CODES = {"BK": "Zwart", "WH": "Wit", "BL": "Blauw", "GN": "Groen", "OR": "Oranje", "PK": "Roze", "YE": "Geel", "YW": "Geel", "RD": "Rood", "PU": "Paars",
+               "NV": "Marineblauw", "GR": "Grijs", "MX": "Meerkleurig", "MIX": "Meerkleurig", "WHT": "Wit", "BLK": "Zwart", "SL": "Zilver", "GD": "Goud"}
+
+
+def kleur_uit_tags(tags):
+    """Kleurcodes in de labels, bv. ['285345-BK', '285345-WH', 'YGroup_285345-BK']: de groepscode (YGroup_) is de basiskleur, een andere code
+    met dezelfde voorloper is de kleur van dit artikel."""
+    tags = [str(t) for t in (tags or [])]
+    basis = next((t[len("YGroup_"):] for t in tags if t.startswith("YGroup_")), "")
+    if not basis:
+        return []
+    def deel(t):
+        m = re.match(r"^(.*?)-([A-Za-z]{2,7})(?:-\d+)?$", t)
+        return (m.group(1), m.group(2).upper()) if m else None
+    b = deel(basis)
+    if not b:
+        return []
+    codes = [c for t in tags if not t.startswith("YGroup_") and t != basis for d in [deel(t)] if d and d[0] == b[0] for c in [d[1]]]
+    code = codes[0] if codes else b[1]
+    naam = KLEUR_CODES.get(code) or KLEUR_VERTALING.get(code.lower(), "")
+    return [naam] if naam else []
+
+
 def _dikte(w):
     m = re.search(r"(\d)[.,](\d{1,2})", str(w))
     if not m:
@@ -777,6 +847,10 @@ def bouw(p, tak, sub):
             gevonden = [k for k in KLEUR_WOORDEN if re.search(r"(?<![a-z])" + k + r"(?![a-z])", titel_l)]
             if gevonden:
                 kleuren = [gevonden[0].capitalize()]
+        if not kleuren and tak in ("Accessoires", "Ballen", "Snaren") and p.get("images"):
+            kleuren = kleur_uit_foto(p["images"][0].get("src"))
+        if not kleuren and tak in ("Accessoires", "Ballen", "Snaren"):
+            kleuren = kleur_uit_tags(p.get("tags") if isinstance(p.get("tags"), list) else str(p.get("tags") or "").split(","))
     return {
         "titel": p["title"],
         "merk": p.get("vendor"),
@@ -998,11 +1072,12 @@ COLLECTIE_REGELS = [
     # Accessoires voor rackets: de subcollecties van tennispro
     (["overgrip"], "Accessoires", "Overgrips"),
     (["trillingsdemper", "vibrastop"], "Accessoires", "Trillingsdempers"),
-    (["beschermstrip", "beschermband", "beschermingsband", "loodstrip", "loodband"], "Accessoires", "Tape & loodband"),
-    (["tubingset", "vervangende tubing", "tubing", "doppen", "uiteinden"], "Accessoires", "Tubings, joncs & bruggen"),
+    (["loodstrip", "loodband", "loodrol"], "Accessoires", "Loodband & balancer"),
+    (["beschermstrip", "beschermband", "beschermingsband"], "Accessoires", "Beschermtape"),
+    (["tubingset", "vervangende tubing", "tubing", "doppen", "uiteinden"], "Accessoires", "Tubings, grommets & bumpers"),
     (["spanningsmeter", "gripvergroter", "handvatvergroter", "transpirant", "bespanaccessoire", "bespaaraccessoire"], "Accessoires", "Overig"),
     (["re:(?<![a-zà-ÿ])(?:basis|tennis)?grips?(?![a-zà-ÿ])"], "Accessoires", "Basisgrips"),
-    (["spoel", "bobine", "bespanrol"], "Snaren", "Snaren op spoel"),
+    (["spoel", "bobine", "bespanrol"], "Snaren", "Snaren op rol"),
     # Alleen echte snarencollecties: 'Rackets zonder snaren' of 'Rackets met snaren' horen hier NIET bij
     (["tennissnaren", "tennis snaren", "re:^snaren", "re:(?<!zonder )(?<!met )(?<!voor )(?<!en )(?<!bespannen met )(?<![a-zà-ÿ])snaren(?![a-zà-ÿ])"], "Snaren", None),
     (["tennisballen", "balles de tennis"], "Ballen", None),
@@ -1017,11 +1092,17 @@ SNAAR_WOORDEN = ["snaar", "snaren", "cordage", "string", "bespanning", "spoel", 
 BOEK_RE = re.compile(r"(?:boek|boeken|boekje|boekjes|schrift|schriften|(?<![a-zà-ÿ])(?:livre|livres|cahier|cahiers|roman|magazine|tijdschrift|agenda|kalender|calendrier))(?![a-zà-ÿ])")
 
 
+KLEDING_RE = re.compile(r"(?<![a-zà-ÿ])(jas|jassen|jack|jacket|veste|vest|trainingsjas|trainingspak|polo|t-shirt|shirt|short|shorts|broek|rok|jurk|trui|sweater|sweat|hoodie|cap|pet|muts|sjaal|handschoenen|sokken|chaussettes|legging|tanktop|windjack|regenjas|parka|bodywarmer|survetement|survêtement)(?![a-zà-ÿ])", re.I)
+
+
 def geen_assortiment(p):
     """Rackets, kleding, schoenen en tassen horen nooit in onze indeling, ook niet als ze in een collectie staan."""
     t_zt = " ".join([p.get("title") or "", p.get("product_type") or "", p.get("handle") or ""]).lower()
     if BOEK_RE.search(t_zt):
         return True          # boeken, schriften en dergelijke (vaak Franstalig) komen niet op de site
+    titel_l = (p.get("title") or "").lower()
+    if KLEDING_RE.search(titel_l) and not re.search(r"grip|snaar|string|bespan", titel_l):
+        return True          # kleding blijft kleding, ook als er 'ballenraper' of 'tennis' in de titel staat (bv. Lacoste jas Ballenraper)
     if is_racket(p):
         return False
     soort = (p.get("product_type") or "").lower()
@@ -1390,6 +1471,146 @@ def pas_rackets_toe(lijst):
 
 
 # ---------- ballen: stage en soort als filters ----------
+def grip_gegevens(it):
+    """Technische gegevens van een grip of overgrip, uit titel, beschrijving en specs. Enkel wat er echt in staat; niets wordt verzonnen."""
+    t = " ".join([it.get("titel") or "", it.get("beschrijving") or "", " ".join(str(x) for sp in (it.get("specs") or []) for x in sp)]).lower()
+    titel = (it.get("titel") or "").lower()
+    over = it.get("sub") == "Overgrips"
+    g = {"soort": "Overgrip" if over else "Basisgrip"}
+    if re.search(r"semi[- ]?perfor|semi[- ]?gaatjes", t):
+        g["oppervlak"] = "Semi-geperforeerd"
+    elif re.search(r"perfor|gaatjes|geperf|holes|trous", t):
+        g["oppervlak"] = "Geperforeerd"
+    elif re.search(r"(?<![a-z])(glad|lisse|smooth)(?![a-z])", t):
+        g["oppervlak"] = "Glad"
+    dm = re.search(r"(\d[.,]\d{1,2})\s*mm", " ".join(str(x) for sp in (it.get("specs") or []) if re.search(r"dikte|épaisseur", str(sp[0]), re.I) for x in sp) + " " + t)
+    if dm:
+        mm = float(dm.group(1).replace(",", "."))
+        g["dikte_mm"] = f"{mm:.2f}".replace(".", ",") + " mm"
+        g["dikte"] = ("Dun" if mm < (0.5 if over else 1.6) else "Dik" if mm > (0.7 if over else 2.2) else "Standaard")
+    elif re.search(r"(?<![a-z])(zeer |extra |ultra )?dun(heid|ne)?(?![a-z])|thin|slim|mince", t):
+        g["dikte"] = "Dun"
+    elif re.search(r"(?<![a-z])(zeer |extra )?dik(ke)?(?![a-z])|thick|épais|cushion|xl comfort", t):
+        g["dikte"] = "Dik"
+    if re.search(r"tacky|plakkerig|kleverig|klevend|tac(?![a-z])|gecko", t):
+        g["gevoel"] = "Tacky (kleverig)"
+    elif re.search(r"droog|dry|absorb|zweet|badstof|fluweel|towel|sweat", t):
+        g["gevoel"] = "Droog (zuigt zweet op)"
+    elif re.search(r"comfort|zacht|soft|schok|demping|cushion|gel(?![a-z])|skin feel", t):
+        g["gevoel"] = "Zacht en comfortabel"
+    elif re.search(r"leder|leather|cuir", t):
+        g["gevoel"] = "Leder"
+    if re.search(r"leder|leather|cuir", t):
+        g["materiaal"] = "Leder"
+    elif re.search(r"polyurethaan|(?<![a-z])pu(?![a-z])", t):
+        g["materiaal"] = "Polyurethaan (PU)"
+    elif re.search(r"badstof|towel", t):
+        g["materiaal"] = "Badstof"
+    ab = re.search(r"absorptie[^.]{0,40}?(\d{2,3})\s*%", t)
+    if ab:
+        g["absorptie"] = ab.group(1) + " %"
+    gw = re.search(r"(\d{1,2}(?:[.,]\d)?)\s*(?:g|gr|gram)(?![a-z])", t)
+    if gw and float(gw.group(1).replace(",", ".")) < 60:
+        g["gewicht"] = gw.group(1).replace(".", ",") + " g"
+    return g
+
+
+GRIP_UITLEG_SOORT = {
+    "Overgrip": "Een overgrip wikkel je over je bestaande grip. Je vervangt hem snel en goedkoop, en hij bepaalt hoe stroef en droog je racket aanvoelt. Hoe vaker je speelt of zweet, hoe vaker je hem vervangt.",
+    "Basisgrip": "Een basisgrip vervangt de originele grip van je racket en bepaalt de dikte en demping van je handvat. Je legt er eventueel een overgrip over voor extra stroefheid.",
+}
+GRIP_UITLEG_DIKTE = {
+    "Dun": "Dun: je voelt je racket directer en je handvat wordt nauwelijks dikker. Kies dit als je meer gevoel wilt of liever een kleinere gripmaat houdt.",
+    "Standaard": "Standaarddikte: een goede balans tussen gevoel en demping.",
+    "Dik": "Dik: meer demping en comfort, en je handvat wordt iets dikker. Handig voor wie schokken en druk op de hand wil verminderen.",
+}
+GRIP_UITLEG_OPPERVLAK = {
+    "Geperforeerd": "Geperforeerd: de gaatjes voeren zweet af en zorgen voor extra grip bij warm weer of bij een zweterige hand.",
+    "Semi-geperforeerd": "Semi-geperforeerd: minder gaatjes, een compromis tussen zweetafvoer en een gelijkmatig oppervlak.",
+    "Glad": "Glad oppervlak: gelijkmatig aanvoelend, meestal met meer tack (kleefkracht).",
+}
+GRIP_UITLEG_GEVOEL = {
+    "Tacky (kleverig)": "Tacky: kleverig en veel grip. Ideaal voor spelers die weinig zweten en een stevige greep willen.",
+    "Droog (zuigt zweet op)": "Droog: zuigt zweet op en blijft stroef. Ideaal voor wie veel zweet of in warme omstandigheden speelt.",
+    "Zacht en comfortabel": "Zacht: dempt schokken en voelt aangenaam aan. Ideaal voor wie comfort zoekt of gevoelige polsen of ellebogen heeft.",
+    "Leder": "Leder: klassiek, stevig en natuurlijk gevoel.",
+}
+
+
+def voor_wie_grip(g):
+    d = []
+    if g.get("gevoel") == "Tacky (kleverig)":
+        d.append("spelers die veel grip willen en weinig zweten")
+    if g.get("gevoel") == "Droog (zuigt zweet op)" or g.get("oppervlak") == "Geperforeerd":
+        d.append("spelers met een zweterige hand of die in warm weer spelen")
+    if g.get("gevoel") == "Zacht en comfortabel" or g.get("dikte") == "Dik":
+        d.append("spelers die comfort en demping zoeken")
+    if g.get("dikte") == "Dun":
+        d.append("spelers die veel racketgevoel willen")
+    return d
+
+
+def _grip_profiel(titel, rijen):
+    """Meest specifieke rij uit gripprofielen.csv waarvan alle zoekwoorden (gescheiden door +) in de titel staan."""
+    t = (titel or "").lower()
+    beste, score = None, 0
+    for r in rijen:
+        woorden = [w.strip().lower() for w in (r.get("zoek") or "").split("+") if w.strip()]
+        if woorden and all(w in t for w in woorden) and sum(len(w) for w in woorden) > score:
+            beste, score = r, sum(len(w) for w in woorden)
+    return beste
+
+
+def pas_grips_toe(lijst, pad="gripprofielen.csv"):
+    """Technische gegevens en uitleg bij grips en overgrips (dikte, oppervlak, gevoel, voor wie).
+    Gegevens uit gripprofielen.csv (nagekeken op de site van het merk) gaan voor op wat uit de tekst van tennispro gehaald wordt."""
+    n = 0
+    profielen = _lees_csv(pad) or []
+    for it in lijst:
+        if not (it.get("categorie") == "Accessoires" and it.get("sub") in ("Basisgrips", "Overgrips")):
+            continue
+        g = grip_gegevens(it)
+        prof = _grip_profiel(it.get("titel"), profielen)
+        if prof:
+            for k in ("oppervlak", "gevoel", "materiaal", "absorptie", "gewicht", "lengte", "breedte", "dikte_mm", "bron"):
+                if (prof.get(k) or "").strip():
+                    g[k] = prof[k].strip()
+            if g.get("dikte_mm"):
+                try:
+                    mm = float(re.search(r"\d+[.,]?\d*", g["dikte_mm"]).group(0).replace(",", "."))
+                    over = it.get("sub") == "Overgrips"
+                    g["dikte_mm"] = f"{mm:.2f}".replace(".", ",") + " mm"
+                    g["dikte"] = ("Dun" if mm < (0.5 if over else 1.6) else "Dik" if mm > (0.7 if over else 2.2) else "Standaard")
+                except Exception:
+                    pass
+            if (prof.get("dikte") or "").strip():
+                g["dikte"] = prof["dikte"].strip()
+        it["grip"] = g
+        bestaand = {str(x[0]).lower() for x in (it.get("specs") or [])}
+        rijen = []
+        for label, sleutel in (("Soort", "soort"), ("Dikte", "dikte_mm"), ("Diktegroep", "dikte"), ("Oppervlak", "oppervlak"), ("Gevoel", "gevoel"), ("Materiaal", "materiaal"), ("Absorptie", "absorptie"), ("Gewicht", "gewicht"), ("Lengte", "lengte"), ("Breedte", "breedte"), ("Gegevens nagekeken bij", "bron")):
+            if g.get(sleutel) and label.lower() not in bestaand and not (label == "Dikte" and "dikte" in bestaand):
+                rijen.append([label, g[sleutel]])
+        wie = voor_wie_grip(g)
+        if wie:
+            rijen.append(["Geschikt voor", "; ".join(wie)])
+        it["specs"] = rijen + list(it.get("specs") or [])
+        uitleg = [GRIP_UITLEG_SOORT[g["soort"]]]
+        for sl, tabel in (("dikte", GRIP_UITLEG_DIKTE), ("oppervlak", GRIP_UITLEG_OPPERVLAK), ("gevoel", GRIP_UITLEG_GEVOEL)):
+            if g.get(sl) in tabel:
+                uitleg.append(tabel[g[sl]])
+        if wie:
+            uitleg.append("Past bij: " + "; ".join(wie) + ".")
+        it["punten"] = uitleg[1:] if len(uitleg) > 1 else []
+        if uitleg and not (it.get("beschrijving") or "").strip():
+            it["beschrijving"] = uitleg[0]
+        elif uitleg:
+            it["uitleg"] = uitleg[0]
+        n += 1
+    print(f"Grips en overgrips: technische gegevens bij {n} artikelen")
+    return lijst
+
+
 def pas_ballen_toe(lijst):
     n = 0
     for it in lijst:
@@ -1417,7 +1638,7 @@ def pas_ballen_toe(lijst):
 EIGEN_TEKSTEN = [
     (re.compile(r"bespanhandleiding|snaargids"), {
         "titel": "Snaargids (bespanpriem)",
-        "categorie": "Accessoires", "sub": "Bespanaccessoires",
+        "categorie": "Bespanmachines", "sub": "Accessoires & onderdelen",
         "beschrijving": "De snaargids, ook bespanpriem of bespanalen genoemd, is een klein gereedschap voor wie rackets bespant. Het is een dunne metalen pen met een handgreep. "
                         "Hij zorgt dat de snaar makkelijk door de oogjes (de gaatjes in het frame) glijdt, zodat je minder moet duwen en wringen en de snaar niet beschadigt. "
                         "Dat werkt vooral prettig bij een volle bespanning, dikke snaren of kleine oogjes.",
@@ -1509,7 +1730,7 @@ def collectie_handles(handle):
     return gevonden[:MAX_PER_COLLECTIE], objecten
 
 
-BESPAN_GEREEDSCHAP = re.compile(r"schaar|(?<![a-z])tang|stringmeter|spanningsmeter|handleiding|snaargids|priem|alene|beitel|boormachine|boor\b|oogjes|knip", re.I)
+BESPAN_GEREEDSCHAP = re.compile(r"schaar|kniptang|startklem|starttang|(?<![a-z])tang|stringmeter|spanningsmeter|handleiding|snaargids|priem|alene|beitel|boormachine|boor\b|oogjes|knip", re.I)
 
 
 def collectie_indeling(p, tak, sub):
@@ -1517,7 +1738,7 @@ def collectie_indeling(p, tak, sub):
     t = zoektekst(p)
     tp = titel_plek(p)
     if tak == "Bespanmachines" and BESPAN_GEREEDSCHAP.search((p.get("title") or "").lower()) and not re.search(r"machine\s+(cb|met)", (p.get("title") or "").lower()):
-        return "Accessoires", "Bespanaccessoires"
+        return "Bespanmachines", "Accessoires & onderdelen"
     if tp and tak not in ("Rackets", "Ballenmachines", "Bespanmachines"):
         return tp
     if sub:
@@ -1528,7 +1749,7 @@ def collectie_indeling(p, tak, sub):
     if tak == "Snaren":
         if plek and plek[0] == "Snaren":
             return plek
-        return tak, ("Snaren op spoel" if re.search(r"spoel|bobine|(?<![a-zà-ÿ])rol\b|\b(?:100|200)\s?m", t) else "Snaren per set")
+        return tak, ("Snaren op rol" if re.search(r"spoel|bobine|(?<![a-zà-ÿ])rol\b|\b(?:100|200)\s?m", t) else "Snaren per set")
     if tak == "Ballen":
         return plek if plek and plek[0] == "Ballen" else (tak, "Overig")
     if tak in ("Terreinmateriaal", "Trainersmateriaal") and plek:
@@ -1543,7 +1764,7 @@ def collectie_indeling(p, tak, sub):
         return tak, racket_merk(p)
     if tak == "Bespanmachines":
         if BESPAN_GEREEDSCHAP.search((p.get("title") or "").lower()):
-            return "Accessoires", "Bespanaccessoires"      # losse gereedschappen die bij elke machine passen
+            return "Bespanmachines", "Accessoires & onderdelen"      # losse gereedschappen die bij elke machine passen
         return tak, bespan_sub(t)
     if tak == "Ballenmachines":
         return tak, ("Onderdelen & accessoires" if (is_onderdeel(t, MACHINE_WOORDEN) or " voor " in t or begint_onderdeel(p)) else "Ballenmachines")
@@ -1573,7 +1794,9 @@ def collectie_stap(alle, items, teller, verslag):
             verslag.append(f"  - {c.get('title')} ({c.get('handle')}): niet gebruikt")
             continue
         gekozen.append((c, plek))
-    gekozen.sort(key=lambda x: x[1][1] is not None)       # eerst de algemene collecties, daarna de specifieke (die winnen)
+    # eerst de algemene collecties, daarna de specifieke (die winnen); binnen elk deel eerst de machines en de rest, de rackets-collecties helemaal achteraan
+    # (rackets komen al uit de productlijst), zodat een tijdbudget nooit de bespan- en ballenmachines of accessoires afsnijdt
+    gekozen.sort(key=lambda x: (x[1][1] is not None, x[1][0] == "Rackets", x[1][0] not in ("Bespanmachines", "Ballenmachines")))
     for c, plek in gekozen:
         tak, sub, _ = plek
         if verstreken() > BUDGET_COLLECTIES:
@@ -1779,6 +2002,7 @@ def main():
     lijst = pas_snarenprofielen_toe(lijst)
     lijst = pas_rackets_toe(lijst)
     lijst = pas_ballen_toe(lijst)
+    lijst = pas_grips_toe(lijst)
     lijst = pas_eigen_teksten_toe(lijst)
     try:
         with open("niet-ingedeeld.txt", "a", encoding="utf-8") as f:

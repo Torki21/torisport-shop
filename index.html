@@ -147,15 +147,16 @@
   .chip.actief small { color:var(--pd); }
 
   /* categorieën blijven zichtbaar onder de kop tijdens het scrollen: één regel per rij, zijwaarts te schuiven */
-  .kiesbalk { position:sticky; top:var(--hh,70px); z-index:25; background:var(--ivory); margin:14px 0 0; padding:8px 0 10px; border-bottom:1px solid var(--lijn); }
-  .kiesbalk .tabs, .kiesbalk .chips { flex-wrap:nowrap; overflow-x:auto; margin:0; padding:2px 2px 4px; scrollbar-width:thin; -webkit-overflow-scrolling:touch; }
-  .kiesbalk .chips { margin-top:8px; }
-  .kiesbalk .tabs > *, .kiesbalk .chips > * { flex:none; }
+  .kiesbalk { background:transparent; margin:14px 0 0; padding:8px 0 4px; }
+  .kiesbalk .tabs, .kiesbalk .chips { flex-wrap:wrap; justify-content:center; overflow:visible; margin:0; padding:2px; }
+  .kiesbalk .chips { margin-top:10px; }
   .kiesbalk .chips[hidden] { display:none; }
-  #assortiment, #grid { scroll-margin-top:calc(var(--hh,70px) + 8px); }
+  #assortiment, #grid, #kiesbalk { scroll-margin-top:calc(var(--hh,70px) + 8px); }
   .filterknop { position:fixed; right:max(16px,env(safe-area-inset-right,0px)); bottom:max(16px,env(safe-area-inset-bottom,0px)); z-index:28; background:var(--pd); color:var(--volt,#E2F707); border:0; border-radius:999px; padding:12px 18px; font:700 14px inherit; font-family:inherit; box-shadow:0 8px 24px rgba(0,0,0,.28); cursor:pointer; }
   .filterknop[hidden] { display:none; }
   @media (max-width:640px){ .kiesbalk .tabs button, .kiesbalk .chips button { padding:8px 13px; font-size:13.5px; } }
+  .mega-lijst li.kop:not(:first-child) { break-before:column; }
+  .mega-lijst li.kop a, .mob-lijst li.kop a { font-weight:800; color:var(--pd); } .mega-lijst li.sub a, .mob-lijst li.sub a { padding-left:14px; font-size:.95em; }
   .kruimel { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:14px 0 0; font-size:13px; color:#4b5a54; }
   .kruimel button { background:none; border:0; padding:0; font-weight:700; color:var(--p); cursor:pointer; text-decoration:underline; font-size:13px; }
   .kruimel .nu { font-weight:700; color:var(--ink); }
@@ -173,7 +174,7 @@
   .titel { font-weight:700; font-size:15px; line-height:1.35; }
   .kaart .prijs { margin-top:auto; padding-top:4px; }
   .prijs { font-size:19px; font-weight:800; }
-  .vm.vmk .vm-t, .vm.vmk form { display:none; } .vm.vmk.open .vm-t, .vm.vmk.open form { display:block; } .vm.vmk { padding:0; border:0; background:none; margin-top:0; } .vm-open { background:none; border:0; padding:4px 0; color:var(--p); font-weight:700; font-size:13px; text-decoration:underline; cursor:pointer; } .vm.vmk.open .vm-open { display:none; } .vm.vmk.open { margin-top:4px; padding:10px 12px; background:#f3f7f4; border:1px solid var(--lijn); }
+  .vm.vmk .vm-t, .vm.vmk form { display:none; } .vm.vmk.open .vm-t, .vm.vmk.open form { display:block; } .vm.vmk { padding:0; border:0; background:none; margin-top:0; } .vm-open { display:block; width:100%; background:#fff; border:2px solid var(--p); border-radius:999px; padding:10px 14px; color:var(--p); font:inherit; font-weight:800; font-size:14px; cursor:pointer; text-align:center; } .vm-open:hover { background:#f3f7f4; } .vm.vmk.open .vm-open { display:none; } .vm.vmk.open { margin-top:4px; padding:10px 12px; background:#f3f7f4; border:1px solid var(--lijn); }
   .prijs small { font-weight:500; color:#4b5a54; font-size:12px; }
   .actie { color:#b45309; font-weight:800; font-size:12.5px; min-height:0; } .actie:empty { display:none; }
   .oud { text-decoration:line-through; color:#55625c; font-weight:400; font-size:14px; margin-left:6px; }
@@ -431,6 +432,9 @@
         <select id="f-kop" aria-label="Kopgrootte" hidden><option value="">Alle kopgroottes</option></select>
         <select id="f-maat" aria-label="Juniormaat" hidden><option value="">Alle juniormaten</option></select>
         <select id="f-leeftijd" aria-label="Leeftijd" hidden><option value="">Alle leeftijden</option></select>
+        <select id="f-goppervlak" aria-label="Oppervlak" hidden><option value="">Alle oppervlakken</option></select>
+        <select id="f-gdikte" aria-label="Dikte grip" hidden><option value="">Alle diktes</option></select>
+        <select id="f-ggevoel" aria-label="Gevoel" hidden><option value="">Elk gevoel</option></select>
         <select id="f-bstage" aria-label="Stage" hidden><option value="">Alle stages</option></select>
         <select id="f-bsoort" aria-label="Soort bal" hidden><option value="">Alle soorten</option></select>
         <select id="sort" aria-label="Sorteren">
@@ -692,7 +696,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     { naam: "Trainersmateriaal", cls: "b-tra",  tekst: "Ballenmanden, radars en opwarmingsmateriaal.",   product: true },
     { naam: "Rackets",           cls: "b-rac",  tekst: "Tennisrackets van alle grote merken, met alle technische kenmerken.", product: true },
     { naam: "Ballen",           cls: "b-bal",  tekst: "Tennisballen per merk, type en verpakking.",     product: true },
-    { naam: "Snaren",            cls: "b-sna",  tekst: "Snaren op spoel of per set, van alle grote merken.", product: true },
+    { naam: "Snaren",            cls: "b-sna",  tekst: "Snaren op rol of per set, van alle grote merken.", product: true },
     { naam: "Accessoires",       cls: "b-acc",  tekst: "Grips, overgrips, trillingsdempers, tubings en tape.", product: true },
     { naam: "Bespanmachines",    cls: "b-mach", tekst: "Machines voor clubs en winkels. Vraag advies.",   product: true },
     { naam: "Ballenmachines",    cls: "b-mach", tekst: "Ballenmachines voor training. Vraag advies.",     product: true }
@@ -703,7 +707,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     { naam: "Trainersmateriaal", kort: "Trainers", cats: ["Trainersmateriaal"], tekst: "Materiaal voor trainers en lessen." },
     { naam: "Rackets",           cats: ["Rackets"], tekst: "Tennisrackets per merk, niveau en type." },
     { naam: "Ballen",            cats: ["Ballen"], tekst: "Tennisballen voor clubs en trainers." },
-    { naam: "Snaren",            cats: ["Snaren"], tekst: "Snaren per set of op spoel." },
+    { naam: "Snaren",            cats: ["Snaren"], tekst: "Snaren per set of op rol." },
     { naam: "Accessoires",       cats: ["Accessoires"], tekst: "Grips, overgrips, dempers, tubings en tape." },
     { naam: "Machines",          cats: ["Bespanmachines", "Ballenmachines"], tekst: "Bespan- en ballenmachines. Vraag advies of een offerte." }
   ];
@@ -763,11 +767,12 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
   var RF = [["genre", "f-genre", "Alle spelers", ["Volwassenen", "Junior"]], ["serie", "f-serie", "Alle reeksen (bv. Blade)", []], ["niveau", "f-niveau", "Alle niveaus", ["Beginner / Vrije tijd", "Gemiddeld", "Gevorderd", "Senior"]], ["rtype", "f-rtype", "Alle types", ["Power", "Spin", "Veelzijdigheid", "Controle"]],
     ["gewicht", "f-gewicht", "Alle gewichten", ["Licht (tot 280 g)", "Medium (281 tot 300 g)", "Zwaar (meer dan 300 g)"]], ["kop", "f-kop", "Alle kopgroottes", ["Klein (tot 630 cm²)", "Medium (630 tot 660 cm²)", "Groot (meer dan 660 cm²)"]],
     ["maat", "f-maat", "Alle juniormaten", ["19 inch", "21 inch", "23 inch", "25 inch", "26 inch"]], ["leeftijd", "f-leeftijd", "Alle leeftijden", ["3 tot 4 jaar", "5 tot 6 jaar", "7 tot 8 jaar", "9 tot 10 jaar", "10 tot 12 jaar"]],
+    ["goppervlak", "f-goppervlak", "Alle oppervlakken (geperforeerd, glad)", ["Geperforeerd", "Semi-geperforeerd", "Glad"]], ["gdikte", "f-gdikte", "Alle diktes", ["Dun", "Standaard", "Dik"]], ["ggevoel", "f-ggevoel", "Elk gevoel", ["Tacky (kleverig)", "Droog (zuigt zweet op)", "Zacht en comfortabel", "Leder"]],
     ["bstage", "f-bstage", "Alle stages", ["Stage 3 (rood)", "Stage 2 (oranje)", "Stage 1 (groen)", "Volledige bal (geel)"]], ["bsoort", "f-bsoort", "Alle soorten", ["Schuim", "Drukloos", "Met druk", "Gravel (terre battue)"]]];
-  function rfWaarden(p, k) { if (k === "bstage") return p.bal && p.bal.stage ? [p.bal.stage] : []; if (k === "bsoort") return p.bal && p.bal.soort ? [p.bal.soort] : []; var r = p.racket; if (!r) return []; return k === "genre" ? [r.genre] : k === "serie" ? [r.serie || ""] : k === "niveau" ? (r.niveau || []) : k === "rtype" ? (r.type || []) : k === "gewicht" ? [r.gewicht_klasse] : k === "maat" ? [r.maat_inch ? r.maat_inch + " inch" : ""] : k === "leeftijd" ? [r.leeftijd || ""] : [r.kop_klasse]; }
+  function rfWaarden(p, k) { if (k === "goppervlak") return p.grip && p.grip.oppervlak ? [p.grip.oppervlak] : []; if (k === "gdikte") return p.grip && p.grip.dikte ? [p.grip.dikte] : []; if (k === "ggevoel") return p.grip && p.grip.gevoel ? [p.grip.gevoel] : []; if (k === "bstage") return p.bal && p.bal.stage ? [p.bal.stage] : []; if (k === "bsoort") return p.bal && p.bal.soort ? [p.bal.soort] : []; var r = p.racket; if (!r) return []; return k === "genre" ? [r.genre] : k === "serie" ? [r.serie || ""] : k === "niveau" ? (r.niveau || []) : k === "rtype" ? (r.type || []) : k === "gewicht" ? [r.gewicht_klasse] : k === "maat" ? [r.maat_inch ? r.maat_inch + " inch" : ""] : k === "leeftijd" ? [r.leeftijd || ""] : [r.kop_klasse]; }
   function wisOpt() { st.dikte = ""; st.kleur = ""; st.verp = ""; RF.forEach(function (f) { st[f[0]] = ""; }); }
   var rackInst = { test: false, tweedehands: false };
-  var st = { cat: "", sub: "", merk: "", dikte: "", kleur: "", verp: "", genre: "", serie: "", niveau: "", rtype: "", gewicht: "", kop: "", maat: "", leeftijd: "", bstage: "", bsoort: "", q: "", voorraad: false, sort: "naam", max: PER };
+  var st = { cat: "", sub: "", merk: "", dikte: "", kleur: "", verp: "", genre: "", serie: "", niveau: "", rtype: "", gewicht: "", kop: "", maat: "", leeftijd: "", bstage: "", bsoort: "", goppervlak: "", gdikte: "", ggevoel: "", q: "", voorraad: false, sort: "naam", max: PER };
   var laatsteFocus = null;
 
   function el(tag, cls, tekst) { var e = document.createElement(tag); if (cls) e.className = cls; if (tekst !== undefined) e.textContent = tekst; return e; }
@@ -865,13 +870,20 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     document.querySelectorAll(".nav-item[aria-haspopup]").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
   }
   function itemsVan(m) {
-    if (m.cats.length > 1) return m.cats.filter(function (c) { return IDX[c]; }).map(function (c) { return { label: c, n: IDX[c].n, o: { cat: c } }; });
+    if (m.cats.length > 1) {
+      var uit = [];
+      m.cats.filter(function (c) { return IDX[c]; }).forEach(function (c) {
+        uit.push({ label: c, n: IDX[c].n, o: { cat: c }, kop: true });
+        subsVan(c).forEach(function (s) { uit.push({ label: s.naam, n: s.n, o: { cat: c, sub: s.naam }, sub: true }); });
+      });
+      return uit;
+    }
     return subsVan(m.cats[0]).map(function (s) { return { label: s.naam, n: s.n, o: { cat: m.cats[0], sub: s.naam } }; });
   }
   function lijstDOM(m, cls) {
     var ul = el("ul", cls);
     itemsVan(m).forEach(function (it) {
-      var li = el("li"); li.appendChild(linkNaar(it.o, [document.createTextNode(it.label), el("small", "", String(it.n))])); ul.appendChild(li);
+      var li = el("li", it.kop ? "kop" : it.sub ? "sub" : ""); li.appendChild(linkNaar(it.o, [document.createTextNode(it.label), el("small", "", String(it.n))])); ul.appendChild(li);
     });
     return ul;
   }
@@ -1102,7 +1114,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
   // "Verwittig mij" voor een variant die niet op voorraad is. gv() geeft de gekozen variant.
   function maakMelding(p, gv, kort) {
     var d = el("div", "vm" + (kort ? " vmk" : "")); d.hidden = true;
-    if (kort) { var ob = el("button", "vm-open", "Verwittig mij als het terug op voorraad is"); ob.type = "button"; ob.onclick = function () { d.classList.add("open"); var inp = d.querySelector("input"); if (inp) inp.focus(); }; d.appendChild(ob); }
+    if (kort) { var ob = el("button", "vm-open", "Mail mij als het terug op voorraad is"); ob.type = "button"; ob.onclick = function () { d.classList.add("open"); var inp = d.querySelector("input"); if (inp) inp.focus(); }; d.appendChild(ob); }
     d.appendChild(el("div", "vm-t", "Niet op voorraad? Laat je e-mailadres achter, dan mailen we je eenmalig zodra het terug beschikbaar is (zie de privacyverklaring)."));
     var f = el("form"); var i = el("input"); i.type = "email"; i.required = true; i.placeholder = "Je e-mailadres"; i.autocomplete = "email"; i.setAttribute("aria-label", "E-mailadres voor de melding");
     var ok = el("button", "knop klein donker", "Verwittig mij"); ok.type = "submit"; f.appendChild(i); f.appendChild(ok); d.appendChild(f);
@@ -1536,7 +1548,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     var beperkt = el("div", "beperkt");
     function toonBeperkt() { var v = huidigeVariant(); beperkt.textContent = (v.op_voorraad && typeof v.voorraad === "number" && v.voorraad <= 5) ? "Nog maar " + v.voorraad + " op voorraad" : ""; }
     var b = el("button", "knop klein donker", kanBestellen ? "In winkelmand" : "Offerte aanvragen"); b.type = "button";
-    function bijwerken() { toonBeperkt(); if (!kanBestellen) return; var v = huidigeVariant(); b.disabled = !v.op_voorraad; b.textContent = v.op_voorraad ? "In winkelmand" : "Niet op voorraad"; }
+    function bijwerken() { toonBeperkt(); if (!kanBestellen) return; var v = huidigeVariant(); b.disabled = !v.op_voorraad; b.hidden = !v.op_voorraad; b.textContent = "In winkelmand"; }
     b.onclick = function () {
       if (!kanBestellen) { offerte(); return; }
       var v = huidigeVariant(); if (!v.op_voorraad) return;
@@ -1600,7 +1612,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     var kanBestellen = BESTELBAAR_NIET.indexOf(p.categorie) < 0;
     var vm = maakMelding(p, function () { return p.varianten[sel ? parseInt(sel.value, 10) : 0]; }); rechts.appendChild(vm);
     var q = el("button", "klein-link", "Offerte op maat of grotere hoeveelheid"); q.type = "button"; rechts.appendChild(q);
-    var heeftGegevens = (p.specs && p.specs.length) || (p.punten && p.punten.length);
+    var heeftGegevens = (p.specs && p.specs.length) || (p.punten && p.punten.length) || p.uitleg;
     if (p.beschrijving && (p._eigenBesch || OMSCHR === "altijd" || (OMSCHR === "auto" && !heeftGegevens))) rechts.appendChild(el("p", "besch", p.beschrijving));
     function vul() {
       var v = p.varianten[sel ? parseInt(sel.value, 10) : 0], mx = maxVan(v);
@@ -1627,7 +1639,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     body.appendChild(links); body.appendChild(rechts);
     // alle gegevens onder elkaar
     var onder = el("div", "dm-onder");
-    if (p.categorie === "Snaren" && khInst.snaren && window.SnarenProfiel && p.sub !== "Snaren op spoel") {
+    if (p.categorie === "Snaren" && khInst.snaren && window.SnarenProfiel && p.sub !== "Snaren op rol") {
       var sx = SnarenProfiel.verrijk(p), sb = el("div", "sn-blok");
       sb.appendChild(el("h4", "", "Deze snaar in het kort"));
       if (sx.u) sb.appendChild(el("p", "sn-uitleg", sx.u));
@@ -1658,7 +1670,9 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
       dt.appendChild(ul2); rb.appendChild(dt); onder.appendChild(rb);
     }
     if (p.punten && p.punten.length) {
-      onder.appendChild(el("h4", "", "Kenmerken")); var ul = el("ul", "dm-punten");
+      onder.appendChild(el("h4", "", p.grip ? "Wat betekent dit voor jou?" : "Kenmerken"));
+      if (p.grip && p.uitleg) onder.appendChild(el("p", "", p.uitleg));
+      var ul = el("ul", "dm-punten");
       p.punten.forEach(function (x) { ul.appendChild(el("li", "", x)); }); onder.appendChild(ul);
     }
     var rijen = [];
@@ -1816,6 +1830,9 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
       var inst = res[1] || {}; winkelToepassen(inst.winkel); var j = artikelenToepassen(res[0], inst.artikelen || {}).filter(function (p) { return !(/cadeau|geschenk|gift ?card/i.test(p.titel || "") && /tennispro/i.test(p.merk || "")); });   // de cadeaubon van tennispro is niet bruikbaar bij Torisport; we hebben een eigen prijzenToepassen(j, inst.prijsregels); OMSCHR = (inst.prijsregels && inst.prijsregels.omschrijving) || "auto";
       data = j.filter(function (p) { return !((p.rtype === "test" && !rackInst.test) || (p.rtype === "tweedehands" && !rackInst.tweedehands)); });
       data.forEach(function (p) {
+        if (p.sub === "Snaren op spoel") p.sub = "Snaren op rol";
+        if (p.categorie === "Accessoires" && p.sub === "Bespanaccessoires") { p.categorie = "Bespanmachines"; p.sub = "Accessoires & onderdelen"; }
+        if (p.sub === "Tubings, joncs & bruggen" || p.sub === "Tubings & uiteinden") p.sub = "Tubings, grommets & bumpers";
         p._h = [p.titel, p.merk, p.categorie, p.sub, p.type].concat((p.varianten || []).map(function (v) { return v.sku; }), p.punten || [], (p.specs || []).map(function (x) { return x[0] + " " + x[1]; })).join(" ").toLowerCase();
       });
       bouwIdx(); bouwNav(); bouwMob(); tekenTegels(); $("mm-code").value = codeIngevoerd; if (location.hash === "#cadeaubon") openBon();
@@ -1834,18 +1851,18 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     .catch(function () { $("grid").textContent = "Producten konden niet geladen worden. Vraag gerust een offerte aan via de knop bovenaan."; });
 })();
 </script>
-<button type="button" class="filterknop" id="filterknop" hidden>Filters en sorteren</button>
+<button type="button" class="filterknop" id="filterknop" hidden>Categorie en filters</button>
 <script>
 (function () {
-  var kop = document.querySelector("header.top"), fk = document.getElementById("filterknop"), fb = document.getElementById("filterbalk"), sec = document.getElementById("assortiment");
+  var kop = document.querySelector("header.top"), fk = document.getElementById("filterknop"), fb = document.getElementById("kiesbalk"), sec = document.getElementById("assortiment");
   function hoogte() { try { document.documentElement.style.setProperty("--hh", (kop ? kop.offsetHeight : 70) + "px"); } catch (e) {} }
   hoogte(); window.addEventListener("resize", hoogte); window.addEventListener("load", hoogte);
   if (!fk || !fb || !sec || !("IntersectionObserver" in window)) return;
   var filtersZichtbaar = true, secZichtbaar = false;
   function zet() { fk.hidden = !(secZichtbaar && !filtersZichtbaar); }
-  new IntersectionObserver(function (e) { filtersZichtbaar = e[0].isIntersecting; zet(); }, { rootMargin: "-120px 0px 0px 0px" }).observe(fb);
+  new IntersectionObserver(function (e) { filtersZichtbaar = e[0].isIntersecting; zet(); }, { rootMargin: "-60px 0px 0px 0px" }).observe(fb);
   new IntersectionObserver(function (e) { secZichtbaar = e[0].isIntersecting; zet(); }, { threshold: 0.05 }).observe(sec);
-  fk.onclick = function () { var r = fb.getBoundingClientRect(); window.scrollTo({ top: window.pageYOffset + r.top - (kop ? kop.offsetHeight : 70) - 130, behavior: "smooth" }); };
+  fk.onclick = function () { var r = fb.getBoundingClientRect(); window.scrollTo({ top: window.pageYOffset + r.top - (kop ? kop.offsetHeight : 70) - 12, behavior: "smooth" }); };
 })();
 </script>
 </body>
