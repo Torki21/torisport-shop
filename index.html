@@ -52,6 +52,31 @@
   .nav-item:hover, .nav-item[aria-expanded="true"] { background:rgba(255,255,255,.1); color:var(--volt); opacity:1; }
   .nav-dd { position:relative; } .nav-dd-lijst { position:absolute; top:100%; left:0; min-width:190px; background:#fff; color:var(--ink); border-radius:14px; box-shadow:0 16px 40px rgba(12,53,42,.3); border-bottom:4px solid var(--volt); padding:6px; z-index:46; } .nav-dd-lijst[hidden] { display:none; } .nav-dd-lijst a { display:block; padding:10px 14px; border-radius:10px; color:var(--ink); font-weight:700; font-size:14px; text-decoration:none; white-space:nowrap; } .nav-dd-lijst a:hover, .nav-dd-lijst a:focus { background:var(--ivory); color:var(--p); outline:none; } .nav-dd-lijst a[hidden] { display:none; }
   header.top .wrap.rij { max-width:1600px; } @media (min-width:1440px){ header.top .logo img, header.top.compact .logo img { width:190px; } .hzoekwrap input { transition:width .2s; } .hzoekwrap { width:130px !important; } .hzoekwrap:focus-within { width:260px !important; } }
+  .mobbar { display:none; } .fpaneel { display:none; }
+  @media (max-width:700px) {
+    .mobbar { display:flex; position:sticky; top:var(--hh,64px); z-index:26; align-items:center; gap:10px; margin:12px 0 0; padding:8px 0; background:var(--ivory,#faf8f3); }
+    .mobbar button { flex:0 0 auto; display:inline-flex; align-items:center; gap:8px; background:var(--pd,#0C352A); color:#fff; border:0; border-radius:999px; padding:11px 16px; font:inherit; font-weight:800; font-size:14px; cursor:pointer; }
+    .mobbar button em { font-style:normal; background:var(--volt,#E2F707); color:var(--pd,#0C352A); border-radius:999px; min-width:20px; height:20px; display:inline-flex; align-items:center; justify-content:center; font-size:12px; padding:0 6px; }
+    .mobbar button em:empty { display:none; }
+    .mobbar span { font-size:13px; color:#4b5a54; line-height:1.3; min-width:0; }
+    .mobbar span b { display:block; color:var(--ink,#17201D); font-size:14px; }
+    .filterknop { display:none !important; }
+    .fpaneel { position:fixed; inset:0; z-index:90; background:var(--ivory,#faf8f3); color:var(--ink,#17201D); display:flex; flex-direction:column; }
+    .fpaneel[hidden] { display:none; }
+    .fp-kop { display:flex; justify-content:space-between; align-items:center; padding:14px 16px; background:var(--pd,#0C352A); color:#fff; padding-top:max(14px, env(safe-area-inset-top, 0px)); }
+    .fp-kop button { background:rgba(255,255,255,.14); color:#fff; border:0; border-radius:50%; width:36px; height:36px; font-size:16px; cursor:pointer; }
+    .fp-body { flex:1; overflow:auto; padding:6px 16px 16px; -webkit-overflow-scrolling:touch; }
+    .fp-body .kiesbalk { margin:6px 0 0; padding:0; }
+    .fp-body .kiesbalk .tabs, .fp-body .kiesbalk .chips { justify-content:flex-start; }
+    .fp-body .filters { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0 0; }
+    .fp-body .filters select { width:100%; }
+    .fp-body .filters select[hidden] { display:none; }
+    .fp-body .filters label, .fp-body .filters .aantal { grid-column:1 / -1; }
+    .fp-body .kruimel { margin-top:12px; }
+    .fp-voet { display:flex; gap:12px; align-items:center; padding:12px 16px; padding-bottom:max(12px, env(safe-area-inset-bottom, 0px)); background:#fff; border-top:1px solid var(--lijn); box-shadow:0 -6px 18px rgba(0,0,0,.08); }
+    .fp-voet .knop { flex:1; }
+    body.fp-open { overflow:hidden; }
+  }
   .zoekwrap { position:relative; width:210px; flex:none; }
   .zoekwrap input { width:100%; padding:9px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.08); color:#fff; font-size:13.5px; }
   .zoekwrap input::placeholder { color:rgba(255,255,255,.7); }
@@ -1147,7 +1172,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
   }
   function bestelbaar(p, v) { return BESTELBAAR_NIET.indexOf(p.categorie) < 0 && v && v.op_voorraad; }
   function inMand(p, v, aantal, bron) {
-    var r = { url: v.url || p.url, sku: v.sku || "", variant: v.naam, aantal: aantal || 1 };
+    var r = { url: v.url || p.url, sku: v.sku || "", variant: v.naam, titel: p.titel, aantal: aantal || 1 };
     var bestaand = mand.filter(function (x) { return sleutelVan(x) === sleutelVan(r); })[0];
     var max = maxVan(v);
     if (bestaand) bestaand.aantal = Math.min(max, bestaand.aantal + r.aantal); else mand.push(r);
@@ -1221,6 +1246,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     mand = mand.filter(function (r) { var x = varVan(r); if (!x) { weg.push(r); return false; } return true; });
     bewaar();
     var l = $("mm-lijnen"); l.innerHTML = ""; $("mm-fout1").hidden = true;
+    if (weg.length) { var f1 = $("mm-fout1"); f1.textContent = (weg.length === 1 ? "Dit artikel is niet meer beschikbaar en werd uit je winkelmand gehaald: " : "Deze artikelen zijn niet meer beschikbaar en werden uit je winkelmand gehaald: ") + weg.map(function (r) { return r.titel || "een artikel"; }).join(", ") + "."; f1.hidden = false; }
     if (!mand.length) { l.appendChild(el("p", "", "Je winkelmand is leeg.")); $("mm-totaal").innerHTML = ""; $("mm-door").disabled = true; return; }
     $("mm-door").disabled = false;
     mand.forEach(function (r) {
@@ -1931,6 +1957,54 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
   new IntersectionObserver(function (e) { filtersZichtbaar = e[0].isIntersecting; zet(); }, { rootMargin: "-60px 0px 0px 0px" }).observe(fb);
   new IntersectionObserver(function (e) { secZichtbaar = e[0].isIntersecting; zet(); }, { threshold: 0.05 }).observe(sec);
   fk.onclick = function () { var r = fb.getBoundingClientRect(); window.scrollTo({ top: window.pageYOffset + r.top - (kop ? kop.offsetHeight : 70) - 12, behavior: "smooth" }); };
+})();
+</script>
+<div class="mobbar" id="mobbar" hidden><button type="button" id="mobknop">&#9776; Categorie &amp; filters <em id="mobn"></em></button><span id="mobinfo"></span></div>
+<div class="fpaneel" id="fpaneel" hidden role="dialog" aria-modal="true" aria-label="Categorie en filters"><div class="fp-kop"><b>Categorie en filters</b><button type="button" id="fp-x" aria-label="Sluiten">&#10005;</button></div><div class="fp-body" id="fp-body"></div><div class="fp-voet"><button type="button" class="knop donker" id="fp-toon">Toon producten</button><button type="button" class="klein-link" id="fp-wis">Wissen</button></div></div>
+<script>
+(function () {
+  var mq = window.matchMedia("(max-width:700px)");
+  var kb = document.getElementById("kiesbalk"), kr = document.getElementById("kruimel"), fl = document.getElementById("filterbalk"), gr = document.getElementById("grid");
+  var bar = document.getElementById("mobbar"), pn = document.getElementById("fpaneel"), body = document.getElementById("fp-body");
+  if (!kb || !kr || !fl || !gr || !bar || !pn) return;
+  var anker = document.createComment("filters"); kb.parentNode.insertBefore(anker, kb);
+  function sluit() { pn.hidden = true; document.body.classList.remove("fp-open"); }
+  function open() { pn.hidden = false; document.body.classList.add("fp-open"); body.scrollTop = 0; info(); }
+  function plaats() {
+    if (mq.matches) {
+      if (kb.parentNode !== body) { body.appendChild(kb); body.appendChild(kr); body.appendChild(fl); }
+      gr.parentNode.insertBefore(bar, gr); bar.hidden = false;
+    } else {
+      sluit(); bar.hidden = true;
+      if (kb.parentNode === body) { var p = anker.parentNode; p.insertBefore(kb, anker.nextSibling); p.insertBefore(kr, kb.nextSibling); p.insertBefore(fl, kr.nextSibling); }
+    }
+    info();
+  }
+  function tx(n) { var x = n.cloneNode(true), sm = x.querySelector("small"); if (sm) sm.remove(); return x.textContent.trim(); }
+  function info() {
+    try {
+      var t = kb.querySelector('#tabs [aria-selected="true"]'), c = kb.querySelector("#subs .chip.actief"), d = [], n = 0;
+      if (t && tx(t) !== "Alles") { d.push(tx(t)); n++; }
+      if (c && tx(c) !== "Alle") { d.push(tx(c)); n++; }
+      fl.querySelectorAll("select").forEach(function (s) { if (!s.hidden && s.id !== "sort" && s.value) n++; });
+      var vr = document.getElementById("voorraad"); if (vr && vr.checked) n++;
+      var q = document.getElementById("zoek") || document.querySelector('input[type="search"]'); 
+      var a = (document.getElementById("aantal") || {}).textContent || "";
+      document.getElementById("mobn").textContent = n ? String(n) : "";
+      var sp = document.getElementById("mobinfo"); sp.innerHTML = ""; var b = document.createElement("b"); b.textContent = d.length ? d.join(" \u203a ") : "Alle producten"; sp.appendChild(b); sp.appendChild(document.createTextNode(a));
+      document.getElementById("fp-toon").textContent = "Toon " + (a || "producten");
+    } catch (e) {}
+  }
+  document.getElementById("mobknop").onclick = open;
+  document.getElementById("fp-x").onclick = sluit;
+  document.getElementById("fp-toon").onclick = function () { sluit(); var r = bar.getBoundingClientRect(); window.scrollTo({ top: window.pageYOffset + r.top - 70, behavior: "smooth" }); };
+  document.getElementById("fp-wis").onclick = function () { var w = kr.querySelector("a, button"); var l = Array.prototype.filter.call(kr.querySelectorAll("a, button"), function (x) { return /wissen/i.test(x.textContent); })[0]; if (l) l.click(); setTimeout(info, 50); };
+  new MutationObserver(info).observe(document.getElementById("aantal") || gr, { childList: true, characterData: true, subtree: true });
+  new MutationObserver(info).observe(kb, { childList: true, subtree: true, attributes: true });
+  fl.addEventListener("change", info);
+  if (mq.addEventListener) mq.addEventListener("change", plaats); else mq.addListener(plaats);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !pn.hidden) sluit(); });
+  plaats();
 })();
 </script>
 </body>
