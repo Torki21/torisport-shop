@@ -1126,7 +1126,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
   // "Verwittig mij" voor een variant die niet op voorraad is. gv() geeft de gekozen variant.
   function maakMelding(p, gv, kort) {
     var d = el("div", "vm" + (kort ? " vmk" : "")); d.hidden = true;
-    if (kort) { var ob = el("button", "vm-open", "Mail mij bij voorraad"); ob.type = "button"; ob.onclick = function () { d.classList.add("open"); var inp = d.querySelector("input"); if (inp) inp.focus(); }; d.appendChild(ob); }
+    if (kort) { var ob = el("button", "vm-open", "Mail mij bij voorraad"); ob.type = "button"; ob.onclick = function () { var i = p.varianten.indexOf(gv()); toonDetail(p, i > 0 ? i : undefined); }; d.appendChild(ob); }
     d.appendChild(el("div", "vm-t", "Niet op voorraad? Laat je e-mailadres achter, dan mailen we je eenmalig zodra het terug beschikbaar is (zie de privacyverklaring)."));
     var f = el("form"); var i = el("input"); i.type = "email"; i.required = true; i.placeholder = "Je e-mailadres"; i.autocomplete = "email"; i.setAttribute("aria-label", "E-mailadres voor de melding");
     var ok = el("button", "knop klein donker", "Verwittig mij"); ok.type = "submit"; f.appendChild(i); f.appendChild(ok); d.appendChild(f);
