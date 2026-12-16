@@ -463,6 +463,15 @@ def titel_plek(p):
     # banken en zitbanken voor op de tennisbaan
     if re.search(r"tennisbank|zitbank|spelersbank|bankje|(?<![a-zà-ÿ])bank(?![a-zà-ÿ])\s*(?:\d|voor|met|van)|(?:witte|groene|houten|aluminium|kunststof)\s+(?:tennis)?bank(?![a-zà-ÿ])", titel) and not re.search(r"bankschroef|bankstel|powerbank|racket|snaar|bespan", titel):
         return "Terreinmateriaal", "Stoelen & banken"
+    # tennisnetten die niet "tennisnet" heten, en vervangnetten
+    if re.search(r"^(?:vervangend(?:e)?\s+|reserve\s+)?net(?:ten)?\s+(?:model|toernooi|club|competition|voor een|\d|van)|^vervangend(?:e)?\s+net(?![a-zà-ÿ])|^(?:vervang|reserve)net(?:ten)?(?![a-zà-ÿ])|^net\s+model", titel) and not re.search(r"ballenmachine|bespan|racket|snaar|adapter|bal(?:len)?\s", titel):
+        return "Terreinmateriaal", "Netten & palen"
+    # waterschuivers (chasse-eau) en onderdelen: onderhoud van de baan
+    if re.search(r"chasse.?eau|waterschuiver|waterafvoer|vervangingsmessen|vervangrubbers?", titel):
+        return "Terreinmateriaal", "Borstels & sleepnetten"
+    # prullenbakken en ander baan- en clubmateriaal
+    if re.search(r"prullenbak|afvalbak|vuilnisbak|vuilbak", titel):
+        return "Terreinmateriaal", "Baanaccessoires"
     # borstels en vegers om de lijnen schoon te maken zijn onderhoudsmateriaal, geen lijnen
     if re.search(r"lijnveger|lijnborstel|lijnbezem|brossligne|line\s?brush", titel):
         return "Terreinmateriaal", "Borstels & sleepnetten"
@@ -1184,6 +1193,8 @@ KLEDING_RE = re.compile(r"(?<![a-zà-ÿ])(jas|jassen|jack|jacket|veste|vest|trai
 def geen_assortiment(p):
     """Rackets, kleding, schoenen en tassen horen nooit in onze indeling, ook niet als ze in een collectie staan."""
     t_zt = " ".join([p.get("title") or "", p.get("product_type") or "", p.get("handle") or ""]).lower()
+    if re.search(r"(?<![a-zà-ÿ])(collier|colliers|halsketting|halskettingen|bijou|bijoux|juweel|juwelen|pendentif|terra access|terra by)(?![a-zà-ÿ])", t_zt + " " + (p.get("vendor") or "").lower()):
+        return True          # juwelen (bv. Terra by Roland Garros collier en medaille) horen niet in de winkel
     if BOEK_RE.search(t_zt):
         return True          # boeken, schriften en dergelijke (vaak Franstalig) komen niet op de site
     titel_l = (p.get("title") or "").lower()
@@ -1204,7 +1215,7 @@ RACKET_COLS = {}        # handle -> namen van collecties waarin het racket zit (
 RACKET_NIET = ["hoes", "rackettas", "racket tas", "racketbag", "racket bag", "tennistas", "tas ", "bag", "rugzak", "cover", "beschermband", "beschermtape", "bescherm",
                "overgrip", "basisgrip", "demper", "vibra", "snaar", "snaren", "string", "bespanning", "cordage", "bespanmachine", "accessoire", "armband",
                "polsband", "schoen", "shirt", "short", "kleding", "pet ", "ballen", "bal ", "net ", "stringer", "gewicht voor", "lood", "tape", "sleeve",
-               "sticker", "sleutelhanger", "keyring", "gripmaat", "grip size", "gripsize", "verkleiner", "vergroter", "handvat", "pommel", "eindkap", "gauge", "sensor", "tracker", "stand ", "display", "houder", "hanger", "poster", "stencil", "label", "onderdeel", "reservedeel", "miniracket", "mini racket", "mini-racket", "signed", "gesigneerd", "cadeau"]
+               "tubing", "grommet", "sticker", "sleutelhanger", "keyring", "gripmaat", "grip size", "gripsize", "verkleiner", "vergroter", "handvat", "pommel", "eindkap", "gauge", "sensor", "tracker", "stand ", "display", "houder", "hanger", "poster", "stencil", "label", "onderdeel", "reservedeel", "miniracket", "mini racket", "mini-racket", "signed", "gesigneerd", "cadeau"]
 RACKET_NIET_RE = re.compile(r"(?<![a-z])(?:" + "|".join(re.escape(x.strip()) for x in RACKET_NIET) + r")")
 RACKET_MERKEN = ["Babolat", "Head", "Wilson", "Yonex", "Tecnifibre", "Prince", "Dunlop", "Pro Kennex", "Solinco", "Lacoste", "Gamma", "Volkl", "Völkl", "Slazenger",
                  "Artengo", "Tennispro", "Donnay", "Diadem", "Mantis", "Oliver", "Technifibre", "Fischer", "Gosen", "Wilson Junior", "Black Crown", "Tretorn"]
@@ -1354,6 +1365,8 @@ def racket_specs(p, specs, titel, tekst):
     for sl in ("materiaal", "grip", "snaar"):
         if gev.get(sl):
             uit[sl] = gev[sl].strip(" .,;:")[:60]
+    if uit.get("materiaal") and not re.search(r"graphi|grafiet|carbon|koolstof|aluminium|composi|titan|basalt|vezel|fib(?:er|re)|kevlar|hout|staal|magnesium|graphene", uit["materiaal"], re.I):
+        del uit["materiaal"]      # losse zin uit de tekst, geen materiaal
     return uit
 
 
@@ -2051,6 +2064,36 @@ def licht_update():
     return 0
 
 
+_TAGKLEUR = {"ROUGE": "Rood", "JAUNE": "Geel", "BLEU": "Blauw", "VERT": "Groen", "ORANGE": "Oranje", "NOIR": "Zwart", "BLANC": "Wit",
+             "ROSE": "Roze", "VIOLET": "Paars", "GRIS": "Grijs", "FLUO": "Fluo", "MARINE": "Marineblauw"}
+
+
+def _tagkleuren(m):
+    uit = []
+    for t in (m.get("tags") or []):
+        mm = re.match(r"^[A-Z]{2,4}\d{2,4}[A-Z]?-([A-Z]+)$", str(t))
+        if mm and mm.group(1) in _TAGKLEUR and _TAGKLEUR[mm.group(1)] not in uit:
+            uit.append(_TAGKLEUR[mm.group(1)])
+    return uit
+
+
+def _eigen_kleur_uit_tags(m, leden):
+    """Tennispro zet bij elke kleurversie de tags van de hele reeks. De kleur die enkel bij dit artikel staat is de zijne;
+    heeft het er geen extra, dan is het de kleur die alle leden delen."""
+    eigen = _tagkleuren(m)
+    if not eigen:
+        return ""
+    gedeeld = set(eigen)
+    for o in leden:
+        gedeeld &= set(_tagkleuren(o))
+    uniek = [k for k in eigen if k not in gedeeld]
+    if len(uniek) == 1:
+        return uniek[0]
+    if not uniek and len(gedeeld) == 1:
+        return next(iter(gedeeld))
+    return ""
+
+
 def bundel_kleuren(lijst):
     """Tennispro zet elke kleur als apart product online (zelfde titel, eigen link). Wij bundelen die tot 1 artikel met een kleurkeuze."""
     groepen = {}
@@ -2079,7 +2122,7 @@ def bundel_kleuren(lijst):
         basis = leden[0]
         varianten, namen, skus = [], set(), set()
         for m in leden:
-            kl = (m.get("kleuren") or [""])[0]
+            kl = (m.get("kleuren") or [""])[0] or _eigen_kleur_uit_tags(m, leden)
             for v in m["varianten"]:
                 sku = str(v.get("sku") or "")
                 if sku and sku in skus:
@@ -2133,6 +2176,286 @@ def bundel_kleuren(lijst):
     uit = [p for p in lijst if id(p) not in weg]
     print(f"Kleuren gebundeld: {gebundeld} dubbele artikelen samengevoegd")
     return uit
+
+
+ONDERDEEL_RE = re.compile(r"vervang|reserve|onderdel|zitting|beschermhoes|^batterij|^accu(?![a-zà-ÿ])|netadapter|(?<![a-zà-ÿ])optie|trommel|voeding|klep|(?<![a-zà-ÿ])veer(?![a-zà-ÿ])|uittrekhamer|o-ring|delrin|messen|rubbers?\b|tas voor|hoes voor|kit voor", re.I)
+LINK_STOP = {"voor", "met", "van", "de", "het", "een", "set", "stuks", "tennis", "ref", "model", "type", "breedte", "lengte", "hoogte", "super", "pro", "plus"}
+
+
+def _linkwoorden(t):
+    t = (t or "").lower()
+    t = re.sub(r"chasse.?eau apparaat", "waterschuiver", t)
+    return {w for w in re.split(r"[^a-z0-9à-ÿ]+", t) if len(w) >= 3 and w not in LINK_STOP and not w.isdigit()}
+
+
+def koppel_onderdelen(lijst):
+    """Koppelt onderdelen en vervangstukken ("... voor <artikel>") aan het artikel waarvoor ze dienen, in beide richtingen."""
+    n = 0
+    hoofd = [p for p in lijst if not ONDERDEEL_RE.search(p.get("titel") or "") and p.get("categorie") not in ("Rackets", "Snaren")]
+    freq = {}
+    for h in hoofd:
+        for w in _linkwoorden(h.get("titel")):
+            freq[w] = freq.get(w, 0) + 1
+    for p in lijst:
+        t = p.get("titel") or ""
+        if not ONDERDEEL_RE.search(t):
+            continue
+        m = re.search(r"\bvoor\b\s+(.+)$", t, re.I)
+        if not m:
+            continue
+        doel = _linkwoorden(m.group(1))
+        if len(doel) < 1 or not any(freq.get(w, 99) <= 3 for w in doel):      # minstens 1 onderscheidend woord, anders raden we maar
+            continue
+        beste = []
+        for h in hoofd:
+            if h is p:
+                continue
+            hw = _linkwoorden(h.get("titel"))
+            if not hw:
+                continue
+            gemeen = doel & hw
+            cd = {x for x in re.findall(r"(?<![\d.,])\b\d\b(?![\d.,])", m.group(1))}
+            if cd and not (cd & set(re.findall(r"(?<![\d.,])\b\d\b(?![\d.,])", h.get("titel") or ""))):
+                continue
+            score = len(gemeen) / len(doel)
+            if score >= 0.99 and (len(gemeen) >= 2 or (len(doel) == 1 and len(next(iter(doel))) >= 5)):
+                beste.append((len(hw), h))
+        if not beste:
+            continue
+        beste.sort(key=lambda x: x[0])
+        gekozen = [h for _, h in beste[:3]]
+        p["past_op"] = [{"titel": h["titel"], "url": h["url"]} for h in gekozen]
+        for h in gekozen:
+            h.setdefault("onderdelen", [])
+            if len(h["onderdelen"]) < 12 and all(o["url"] != p["url"] for o in h["onderdelen"]):
+                h["onderdelen"].append({"titel": p["titel"], "url": p["url"]})
+        n += 1
+    print(f"Onderdelen gekoppeld aan hun artikel: {n}")
+    return lijst
+
+
+STOK_RE = re.compile(r"^(slalom|markeer|gleuf)?\s*(stok|stokken|stang|staaf|slalompaal|slalomstok|slalomstokken|baton|jalon|piket)\b|\b(slalompaal|slalomstok|slalomstokken|jalons?)\b", re.I)
+GATKEGEL_RE = re.compile(r"\b(kegel|cone|kegels|cones)\b.*\b(gat|gaten|trous|inkeping)\b|\b(gat|gaten)\b.*\b(kegel|cone)\b", re.I)
+
+
+def koppel_stokken(lijst):
+    """Stokken/slalompalen worden in de gaten van kegels met gaten gestoken: koppel ze in beide richtingen."""
+    stokken = [p for p in lijst if p.get("categorie") in ("Trainersmateriaal", "Terreinmateriaal") and STOK_RE.search(p.get("titel") or "")
+               and not re.search(r"kegel|cone|hoepel|ladder|touw", p.get("titel") or "", re.I)]
+    kegels = [p for p in lijst if GATKEGEL_RE.search(p.get("titel") or "") and p.get("categorie") in ("Trainersmateriaal", "Terreinmateriaal")]
+    n = 0
+    if not stokken or not kegels:
+        return lijst
+    for st in stokken:
+        st["past_op"] = [{"titel": k["titel"], "url": k["url"]} for k in kegels[:3]]
+        for k in kegels:
+            k.setdefault("onderdelen", [])
+            if len(k["onderdelen"]) < 12 and all(o["url"] != st["url"] for o in k["onderdelen"]):
+                k["onderdelen"].append({"titel": st["titel"], "url": st["url"]})
+        n += 1
+    print(f"Stokken gekoppeld aan kegels met gaten: {n}")
+    return lijst
+
+
+def koppel_ballentassen(lijst):
+    """Een losse ballentas/-mand (zonder frame) en de volledige trolley van hetzelfde merk en dezelfde capaciteit horen bij elkaar."""
+    sub = [p for p in lijst if p.get("sub") == "Ballenmanden & trolleys"]
+    trol_re = re.compile(r"wieltjes|trolley|karretje|\bcart\b|onderstel|opvouw|frame", re.I)
+    def cap(p):
+        m = re.search(r"\b(\d{2,3})\s*(?:ballen|balls|balles)\b|capaciteit\s*(\d{2,3})", p.get("titel") or "", re.I)
+        return int(m.group(1) or m.group(2)) if m else 0
+    n = 0
+    tas_re = re.compile(r"\btas\b|ballentas|tennistas|\bbag\b|vervanging", re.I)
+    for tr in [p for p in sub if trol_re.search(p.get("titel") or "") and cap(p)]:
+        for tas in sub:
+            if tas is tr or trol_re.search(tas.get("titel") or "") or tas.get("merk") != tr.get("merk"):
+                continue
+            pt, ptr = (tas.get("prijs") or 0), (tr.get("prijs") or 0)
+            if cap(tas):
+                if cap(tas) != cap(tr) or not (pt and ptr and pt < ptr * 0.6):
+                    continue
+            else:      # tas zonder aantal in de titel (bv. "Tennistas Ballen Head - Vervanging Ballenmand"): enkel bij duidelijk duurdere trolleys
+                if not (tas_re.search(tas.get("titel") or "") and pt and ptr and ptr > pt * 2.5 and cap(tr) >= 100):
+                    continue
+            tas.setdefault("past_op", [])
+            tr.setdefault("onderdelen", [])
+            if all(o["url"] != tr["url"] for o in tas["past_op"]):
+                tas["past_op"].append({"titel": tr["titel"], "url": tr["url"]})
+            if all(o["url"] != tas["url"] for o in tr["onderdelen"]):
+                tr["onderdelen"].append({"titel": tas["titel"], "url": tas["url"]})
+            n += 1
+    if n:
+        print(f"Ballentassen gekoppeld aan hun trolley: {n}")
+    return lijst
+
+
+def hernoem_ballenrapers(lijst):
+    """Geeft de artikelen onder 'Ballenrappers & ballenvangers' hun gangbare naam: tennistube, ballenmand pick-up of ballenkar."""
+    n = 0
+    for p in lijst:
+        if p.get("sub") != "Ballenrappers & ballenvangers":
+            continue
+        t = p.get("titel") or ""
+        tl = t.lower()
+        if KLEDING_RE.search(tl):
+            continue
+        prijs = p.get("prijs") or 0
+        if re.search(r"\bkar\b|\bcart\b|trolley|wiel", tl):
+            soort = "Ballenkar"
+        elif re.search(r"\btube\b|tennistube|ballenbuis|\bbuis\b", tl):
+            soort = "Tennistube"
+        elif re.search(r"\bmand\b|panier|opvang|hi-?rise|whopper|pick-?\s?up|\bkorf\b", tl):
+            soort = "Ballenmand pick-up"
+        elif prijs >= 100:
+            soort = "Ballenkar"
+        else:
+            soort = "Tennistube"
+        rest = re.sub(r"(?<![a-zà-ÿ])(ballenvangers?|ballenrapers?|ballenopraper|ballenopvangmand|ballenopvanger|tubes?|tennistubes?|mand|panier|pick-?\s?up|korf|kar)(?![a-zà-ÿ])", " ", t, flags=re.I)
+        rest = re.sub(r"\s+", " ", rest).strip(" -")
+        nieuw = f"{soort} {rest}".strip()
+        if nieuw != t:
+            p["titel"] = nieuw
+            n += 1
+    if n:
+        print(f"Ballenrapers hernoemd: {n}")
+    return lijst
+
+
+KLEUR_TITEL = [("Roze", r"pink|roze|rose|rosa|fuchsia|fushia|magenta"), ("Paars", r"paars|purple|violet|lila|lavend"), ("Rood", r"(?<![a-z])(red|rood|rouge)(?![a-z])"),
+               ("Blauw", r"(?<![a-z])(blue|blauw|bleu|navy|marine)(?![a-z])"), ("Groen", r"(?<![a-z])(green|groen|vert|lime)(?![a-z])"),
+               ("Geel", r"(?<![a-z])(yellow|geel|jaune|fluo)(?![a-z])"), ("Oranje", r"(?<![a-z])(orange|oranje)(?![a-z])"), ("Zwart", r"(?<![a-z])(black|zwart|noir)(?![a-z])")]
+
+
+def kleur_uit_foto(url):
+    """Hoofdkleur van het frame op de productfoto. Werkt enkel als Pillow beschikbaar is (anders geen kleur, geen fout)."""
+    try:
+        from PIL import Image
+        import io, colorsys
+        r = requests.get(url + ("&" if "?" in url else "?") + "width=120", timeout=15)
+        r.raise_for_status()
+        im = Image.open(io.BytesIO(r.content)).convert("RGB").resize((60, 60))
+        tel, donker, tot = {}, 0, 0
+        for (rr, gg, bb) in im.getdata():
+            h, sat, v = colorsys.rgb_to_hsv(rr / 255, gg / 255, bb / 255)
+            if v > 0.92 and sat < 0.12:
+                continue          # witte achtergrond
+            tot += 1
+            if v < 0.22:
+                donker += 1
+                continue
+            if sat < 0.22 or v < 0.3:
+                continue
+            d = h * 360
+            k = "Rood" if (d < 12 or d >= 345) else "Oranje" if d < 40 else "Geel" if d < 72 else "Groen" if d < 170 else "Blauw" if d < 262 else "Paars" if d < 300 else "Roze"
+            if k == "Rood" and sat < 0.55 and v > 0.8:
+                k = "Roze"        # lichtrood is roze
+            tel[k] = tel.get(k, 0) + 1
+        if not tot:
+            return ""
+        if tel:
+            top, n = max(tel.items(), key=lambda x: x[1])
+            if n >= 0.04 * tot and n >= donker * 0.5:
+                return top
+        return "Zwart" if donker >= 0.12 * tot else ""
+    except Exception:
+        return ""
+
+
+def verrijk_juniorrackets(lijst):
+    """Kleur (uit titel of foto) en kwaliteitsniveau van juniorrackets, voor de racketmaat-tool."""
+    n = k = 0
+    for p in lijst:
+        if p.get("sub") != "Juniorrackets" or not p.get("racket"):
+            continue
+        r = p["racket"]
+        kl = ""
+        t = (p.get("titel") or "").lower()
+        for naam, pat in KLEUR_TITEL:
+            if re.search(pat, t):
+                kl = naam; break
+        if not kl and p.get("foto") and k < 120:
+            kl = kleur_uit_foto(p["foto"]); k += 1
+        if kl:
+            r["kleur"] = kl; n += 1
+        prijs = (p.get("prijs_incl") or p.get("prijs") or 0)
+        r["niveau_prijs"] = "Instap" if prijs < 45 else ("Gemiddeld" if prijs < 90 else "Performance")
+    print(f"Juniorrackets met kleur: {n}")
+    return lijst
+
+
+_TUB_STOP = set("tubings tubing vervangende vervangend set voor van met en de het doos zwarte kleur rood zwart blue blast brown beige sand espresso midnight navy dark red atp".split())
+_RK_RUIS = set("racket rackets test van gr gram gesnaard gesnared tennisracket tennissracket set occasionele occasion".split())
+
+
+def _woorden(t, merk=""):
+    t = re.sub(r"\(.*?\)", " ", t.lower())
+    return [w for w in re.findall(r"[a-z]+\d*|\d+[a-z]?", t) if w != merk and w not in _TUB_STOP and w not in _RK_RUIS]
+
+
+def koppel_tubings(lijst):
+    """Koppelt een tubingset aan de rackets waarop hij past: zelfde merk, alle modelwoorden en versie komen overeen. In beide richtingen."""
+    tub = [p for p in lijst if p.get("categorie") == "Accessoires" and p.get("sub") == "Tubings, joncs & bruggen"
+           and re.search(r"tubings?", p.get("titel") or "", re.I) and not re.search(r"universele|doos van", p.get("titel") or "", re.I)]
+    rk = [p for p in lijst if p.get("categorie") == "Rackets" and p.get("racket") and p.get("sub") != "Juniorrackets" or (p.get("categorie") == "Rackets" and p.get("racket"))]
+    rk = [r for r in rk if not re.search(r"\btest\b|set van|occasion|tweedehands|gesnaard|gesnared|\bsigned\b|gesigneerd", (r.get("titel") or "").lower())]
+    if not tub or not rk:
+        return lijst
+    n = 0
+    for tb in tub:
+        merk = (tb.get("merk") or "").lower()
+        tw = _woorden(tb["titel"], merk)
+        tjaren = {w for w in tw if re.fullmatch(r"20\d\d", w)}
+        tkern = {w for w in tw if w not in tjaren}
+        tgen = {w for w in tkern if re.fullmatch(r"(gen\d+|v\d+)", w)}
+        # delen van de titel ("A / B / C"): latere delen erven het begin (de familie) van het eerste deel
+        ruw = re.sub(r"\(.*?\)", " ", tb["titel"].lower())
+        delen = [_woorden(x, merk) for x in re.split(r"\s*(?:/|&|:|,|\ben\b)\s*", ruw)]
+        delen = [[w for w in d if not re.fullmatch(r"20\d\d", w)] for d in delen if d]
+        delen = [d for d in delen if d]
+        VAR = {"team", "lite", "mp", "pro", "tour", "s", "ul", "super", "junior", "jr", "l", "t", "si"}
+        fam = list(delen[0]) if delen else []
+        while fam and (fam[-1] in VAR or fam[-1].isdigit()) and len(fam) > 1:
+            fam.pop()
+        volledig = []
+        for i, d in enumerate(delen):
+            volledig.append(set(d if (i == 0 or (fam and d[0] == fam[0])) else fam + d))
+        gekozen, gezien = [], set()
+        for r in rk:
+            if (r.get("merk") or "").lower() != merk:
+                continue
+            rw = _woorden(r["titel"], merk)
+            rjaren = {w for w in rw if re.fullmatch(r"20\d\d", w)}
+            rkern = {w for w in rw if w not in rjaren and not re.fullmatch(r"gen\d+", w)}
+            rgen = {w for w in rw if re.fullmatch(r"(gen\d+|v\d+)", w)}
+            if len(rkern) < 2 or not rkern <= tkern:
+                continue
+            if not any(len(w) >= 4 or w.isdigit() for w in rkern):
+                continue
+            if not any(dl <= (rkern | rgen) for dl in volledig):
+                continue
+            KL = {"blue", "blast", "brown", "espresso", "beige", "sand", "midnight", "navy", "dark", "red"}
+            tc = set(re.findall(r"[a-z]+", tb["titel"].lower())) & KL; rc = set(re.findall(r"[a-z]+", r["titel"].lower())) & KL
+            if tc and rc and not (tc & rc):
+                continue
+            if tgen and not (tgen <= rgen | set()):
+                if any(g for g in tgen if g.startswith("v")) or not rgen:
+                    continue
+            if tjaren and rjaren and not (tjaren & rjaren):
+                continue
+            sl = " ".join(sorted(rkern | rjaren))
+            if sl in gezien:
+                continue
+            gezien.add(sl); gekozen.append(r)
+        if not gekozen:
+            continue
+        tb["past_op"] = [{"titel": r["titel"], "url": r["url"]} for r in gekozen[:3]]
+        for r in gekozen:
+            r.setdefault("onderdelen", [])
+            if len(r["onderdelen"]) < 8 and all(o["url"] != tb["url"] for o in r["onderdelen"]):
+                r["onderdelen"].append({"titel": tb["titel"], "url": tb["url"]})
+        n += 1
+    print(f"Tubingsets gekoppeld aan rackets: {n}")
+    return lijst
 
 
 def main():
@@ -2237,6 +2560,7 @@ def main():
     lijst = sorted(items.values(), key=lambda x: (x["categorie"], x["sub"] or "", x["titel"]))
     lijst = merk_omzetten(lijst)
     lijst = pas_vertalingen_toe(lijst)
+    lijst = hernoem_ballenrapers(lijst)
     lijst, aangepast_n = pas_aanpassingen_toe(lijst)
     lijst = pas_snarenprofielen_toe(lijst)
     lijst = pas_rackets_toe(lijst)
@@ -2245,6 +2569,11 @@ def main():
     lijst = pas_eigen_teksten_toe(lijst)
     lijst = herschrijf_omschrijvingen(lijst, set())
     lijst = bundel_kleuren(lijst)
+    lijst = koppel_onderdelen(lijst)
+    lijst = koppel_stokken(lijst)
+    lijst = koppel_ballentassen(lijst)
+    lijst = koppel_tubings(lijst)
+    lijst = verrijk_juniorrackets(lijst)
     try:
         with open("niet-ingedeeld.txt", "a", encoding="utf-8") as f:
             f.write("\n\n=== RACKETS ===\n" + "\n".join(RACKET_VERSLAG))

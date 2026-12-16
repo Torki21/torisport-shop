@@ -343,3 +343,20 @@ Bestanden: `fetch_products.py` (functie `bundel_kleuren`), `index.html`, `functi
 
 ## Eigen omschrijvingen (nieuw)
 De omschrijving van tennispro wordt niet meer getoond. `fetch_products.py` bouwt per artikel een eigen tekst (functie `eigen_omschrijving`) uit het doel van de categorie (`SUB_DOEL`) en de gegevens van het artikel (materiaal, afmetingen, gewicht, capaciteit, kleuren). Rackets, snaren en grips hadden al een eigen tekst. Wil je voor één artikel een eigen tekst? Zet die in `aanpassingen.csv` (kolom `beschrijving`): die wint altijd.
+
+## Namen en schrijfwijze (nieuw)
+`vertalingen.csv` bevat nu ook: veegnet → sleepnet, scheidsrechterstoel → scheidsrechtersstoel, brossligne → lijnborstel, panier → mand, cone(s) → kegel(s), wendbaarheidsschaal → behendigheidsladder, ritmeschaal → ritmeladder, medailleband → medaillelint. Eenheden worden netjes geschreven (2M → 2 m, 50Cm → 50 cm, 60Cm*46Cm → 60 x 46 cm). Voeg zelf regels toe in de vorm `fout;juist`.
+
+## Onderdelen gekoppeld aan hun artikel (nieuw)
+Artikelen als "Vervangrubbers voor Super Waterschuiver" of "Uittrekhamer voor Tennis Twist Ballenmachine" tonen in het artikelvenster "Te gebruiken voor" met een link naar het hoofdartikel. Dat artikel toont omgekeerd "Onderdelen en accessoires voor dit artikel". De koppeling (`past_op` en `onderdelen`, functie `koppel_onderdelen` in `fetch_products.py`) gebeurt automatisch uit de titel ("... voor <artikel>") en alleen als de match duidelijk is.
+
+## Racketmaat kind (racketmaat.html)
+Digitale proef: de lengte van het kind invullen, een racketmaat (19 tot 27 inch) proberen en zien of de kop te hoog hangt (te klein), net bij de grond komt (ideaal) of op de grond staat met een geplooide arm (te groot). Rekenregel: hand/dop op 46,5 % van de lichaamslengte. Zit in het menu Service, als banner bij Juniorrackets en als knop in het detailvenster van een juniorracket. Aanpassen kan bovenaan in het script (HAND, TOL_BOVEN, TOL_ONDER en de lijst MATEN).
+
+Racketmaat: jongen/meisje-figuur, voorstellen met kleur (uit titel of foto; vereist Pillow in update.yml: pip install requests pillow) en uitleg over kader en kwaliteit.
+
+## Gripmaat en tubings bij rackets
+Bij volwassen rackets staat in het detailvenster een uitklapbare uitleg met tekening over de gripmaat (meten van handlijn tot ringvinger, vingertest, rekenhulp en tabel L0 tot L5). Tubingsets worden aan het bijpassende racket gekoppeld (zelfde merk, model en versie); tubings horen niet meer onder Rackets maar onder Accessoires.
+
+## Gripmaat-wijzer (gripmaat.html)
+Interactieve pagina: de klant geeft de afstand van de onderste handlijn tot de top van de ringvinger in (schuifbalk, cm-veld of maatknoppen L0–L5) en ziet maat, tabel, doorsnede van de grip en de vingertest. De twee tekeningen zitten in het bestand zelf. Bereikbaar via Service > "Gripmaat kiezen", het hamburgermenu en de uitleg bij volwassen rackets. Grenzen staan bovenaan het script (`GRENS`, `MATEN`). Werkt na de Cloudflare-build; geen run nodig.
