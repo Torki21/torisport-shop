@@ -1651,7 +1651,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     body.appendChild(links); body.appendChild(rechts);
     // alle gegevens onder elkaar
     var onder = el("div", "dm-onder");
-    if (p.categorie === "Snaren" && khInst.snaren && window.SnarenProfiel && p.sub !== "Snaren op rol") {
+    if (p.categorie === "Snaren" && khInst.snaren && window.SnarenProfiel) {
       var sx = SnarenProfiel.verrijk(p), sb = el("div", "sn-blok");
       sb.appendChild(el("h4", "", "Deze snaar in het kort"));
       if (sx.u) sb.appendChild(el("p", "sn-uitleg", sx.u));
