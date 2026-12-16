@@ -449,6 +449,9 @@ def titel_plek(p):
     # ballenrappers en ballenvangers (ballen oprapen) versus ballenmanden en trolleys (ballen bewaren en vervoeren)
     if re.search(r"rapper|raper|ophaler|opraper|ballenvanger|ballenbuis|ballenopvang|ramasse|ballenverzamelaar", titel):
         return "Trainersmateriaal", "Ballenrappers & ballenvangers"
+    # een tas of rugzak om ballen in te dragen (bv. balleentas voor scheidsrechters) is geen stoel
+    if re.search(r"ballee?n-?(?:tas|rugzak)|ball(?:s)?\s?bag|ballenzak\b|ballen\s?rugzak", titel):
+        return "Trainersmateriaal", "Ballenmanden & trolleys"
     if re.search(r"ballenmand|(?<![a-zà-ÿ])mand(?![a-zà-ÿ])|trolley|ballenkar|ball cart|ballenwagen|ballen-?trolley|ballenbak", titel):
         return "Trainersmateriaal", "Ballenmanden & trolleys"
     if re.match(r"ballon\b", titel) or re.search(r"gymbal|pilatesbal|oefenbal", titel):
