@@ -443,6 +443,9 @@ def titel_plek(p):
         return None
     if TITEL_SNAAR.search(titel) and not any(x in titel + " " for x in TITEL_GEEN_SNAAR) and not any(x in titel for x in UITSLUITEN):
         return "Snaren", ("Snaren op rol" if re.search(r"spoel|bobine|\b(?:100|200)\s?m(?:eter)?\b|(?<![a-zà-ÿ])rol\b", titel) else "Snaren per set")
+    # banken en zitbanken voor op de tennisbaan
+    if re.search(r"tennisbank|zitbank|spelersbank|bankje|(?<![a-zà-ÿ])bank(?![a-zà-ÿ])\s*(?:\d|voor|met|van)|(?:witte|groene|houten|aluminium|kunststof)\s+(?:tennis)?bank(?![a-zà-ÿ])", titel) and not re.search(r"bankschroef|bankstel|powerbank|racket|snaar|bespan", titel):
+        return "Terreinmateriaal", "Stoelen & banken"
     # vloermarkering met lijnen en hoeken (bv. Wilson) is trainingsmateriaal om een speelveld af te bakenen
     if re.search(r"lijnen\s*(?:en|&|\+|met)\s*hoeken|hoeken\s*(?:en|&|\+)\s*lijnen|vloermarkering|vloerlijn|hoekmarkering|marker(?:ing)?s?\s?(?:lijnen|hoeken)", titel) and not re.search(r"tape|lijnband|lijnenband|\bnet\b", titel):
         return "Trainersmateriaal", "Kegels, pionnen & hoepels"
