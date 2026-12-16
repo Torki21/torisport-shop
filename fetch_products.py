@@ -446,6 +446,14 @@ def titel_plek(p):
     # bekers en trofeeën voor toernooien (bv. "Beker Cp5232 C 22Cm") zijn geen drinkbekers
     if re.search(r"(?<![a-zà-ÿ])beker\s+[a-z]{1,3}\s?\d|trofee|trofeeën|trophy|(?<![a-zà-ÿ])coupe(?![a-zà-ÿ])|(?<![a-zà-ÿ])beker\b.*\d\s?cm|\bhars(?:en)?\b.*(?:trofee|beeld)", titel) and not re.search(r"bidon|drink|koffie|thermo|reis", titel):
         return "Trainersmateriaal", "Medailles & prijzen"
+    # pedagogisch materiaal: soloboard met bal aan touw en reactieballen
+    if re.search(r"tennis\s?trainer|solo\s?trainer|bal\s+(?:met|aan)\s+(?:touw|koord|elastiek)|rebound\s?(?:bal|trainer)", titel) and not re.search(r"racket|snaar|bespan|grip", titel):
+        return "Trainersmateriaal", "Opwarming & pedagogisch"
+    if re.search(r"reactive\s?bal|reactie\s?bal|reactiebal|reaction\s?ball|reflex\s?bal", titel):
+        return "Trainersmateriaal", "Ladders & coördinatie"
+    # haringen om lijnen en matten vast te zetten
+    if re.search(r"(?<![a-zà-ÿ])haring(?:en)?(?![a-zà-ÿ])|lijnnagel|nagels voor lijn", titel):
+        return "Terreinmateriaal", "Lijnen"
     # banken en zitbanken voor op de tennisbaan
     if re.search(r"tennisbank|zitbank|spelersbank|bankje|(?<![a-zà-ÿ])bank(?![a-zà-ÿ])\s*(?:\d|voor|met|van)|(?:witte|groene|houten|aluminium|kunststof)\s+(?:tennis)?bank(?![a-zà-ÿ])", titel) and not re.search(r"bankschroef|bankstel|powerbank|racket|snaar|bespan", titel):
         return "Terreinmateriaal", "Stoelen & banken"
