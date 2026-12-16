@@ -443,6 +443,9 @@ def titel_plek(p):
         return None
     if TITEL_SNAAR.search(titel) and not any(x in titel + " " for x in TITEL_GEEN_SNAAR) and not any(x in titel for x in UITSLUITEN):
         return "Snaren", ("Snaren op rol" if re.search(r"spoel|bobine|\b(?:100|200)\s?m(?:eter)?\b|(?<![a-zà-ÿ])rol\b", titel) else "Snaren per set")
+    # bekers en trofeeën voor toernooien (bv. "Beker Cp5232 C 22Cm") zijn geen drinkbekers
+    if re.search(r"(?<![a-zà-ÿ])beker\s+[a-z]{1,3}\s?\d|trofee|trofeeën|trophy|(?<![a-zà-ÿ])coupe(?![a-zà-ÿ])|(?<![a-zà-ÿ])beker\b.*\d\s?cm|\bhars(?:en)?\b.*(?:trofee|beeld)", titel) and not re.search(r"bidon|drink|koffie|thermo|reis", titel):
+        return "Trainersmateriaal", "Medailles & prijzen"
     # banken en zitbanken voor op de tennisbaan
     if re.search(r"tennisbank|zitbank|spelersbank|bankje|(?<![a-zà-ÿ])bank(?![a-zà-ÿ])\s*(?:\d|voor|met|van)|(?:witte|groene|houten|aluminium|kunststof)\s+(?:tennis)?bank(?![a-zà-ÿ])", titel) and not re.search(r"bankschroef|bankstel|powerbank|racket|snaar|bespan", titel):
         return "Terreinmateriaal", "Stoelen & banken"
