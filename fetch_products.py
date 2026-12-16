@@ -1937,6 +1937,77 @@ def licht_update():
     return 0
 
 
+def bundel_kleuren(lijst):
+    """Tennispro zet elke kleur als apart product online (zelfde titel, eigen link). Wij bundelen die tot 1 artikel met een kleurkeuze."""
+    groepen = {}
+    for p in lijst:
+        if p.get("racket") or not p.get("varianten"):
+            continue
+        sl = ((p.get("titel") or "").strip().lower(), (p.get("merk") or "").strip().lower(), p.get("categorie"), p.get("sub"))
+        groepen.setdefault(sl, []).append(p)
+    weg = set(); gebundeld = 0
+    for leden in groepen.values():
+        if len(leden) < 2:
+            continue
+        basis = leden[0]
+        varianten, namen, skus = [], set(), set()
+        for m in leden:
+            kl = (m.get("kleuren") or [""])[0]
+            for v in m["varianten"]:
+                sku = str(v.get("sku") or "")
+                if sku and sku in skus:
+                    continue
+                nv = dict(v); nv["url"] = m["url"]; nv["foto"] = m.get("foto") or ""
+                naam = v.get("naam") or ""
+                if naam in ("", "Default Title"):
+                    naam = kl
+                elif kl and kl.lower() not in naam.lower():
+                    naam = f"{kl} / {naam}"
+                if not naam:
+                    naam = "Andere kleur"
+                basisnaam, n = naam, 2
+                while naam in namen:
+                    naam = f"{basisnaam} ({n})"; n += 1
+                namen.add(naam); nv["naam"] = naam
+                if kl and not nv.get("kleur"):
+                    nv["kleur"] = kl
+                if sku:
+                    skus.add(sku)
+                varianten.append(nv)
+        if len(varianten) < 2:
+            continue
+        def uniek(sleutel):
+            uit = []
+            for m in leden:
+                for x in (m.get(sleutel) or []):
+                    if x not in uit:
+                        uit.append(x)
+            return uit
+        fotos = []
+        for m in leden:
+            for f_ in [m.get("foto")] + list((m.get("fotos") or [])[:1]):
+                if f_ and f_ not in fotos:
+                    fotos.append(f_)
+        voorraad = [v for v in varianten if v.get("op_voorraad")]
+        eerste = (voorraad or varianten)[0]
+        basis["varianten"] = varianten
+        basis["fotos"] = fotos[:14]
+        basis["urls"] = [m["url"] for m in leden]
+        for sl in ("kleuren", "diktes", "verpakkingen"):
+            basis[sl] = uniek(sl)
+        basis["op_voorraad"] = bool(voorraad)
+        for sl in ("prijs", "prijs_incl", "oude_prijs"):
+            basis[sl] = eerste.get(sl)
+        if basis["kleuren"]:
+            basis["specs"] = [x for x in (basis.get("specs") or []) if str(x[0]).lower() != "kleur"] + [["Kleur", ", ".join(basis["kleuren"])]]
+        for m in leden[1:]:
+            weg.add(id(m))
+        gebundeld += len(leden) - 1
+    uit = [p for p in lijst if id(p) not in weg]
+    print(f"Kleuren gebundeld: {gebundeld} dubbele artikelen samengevoegd")
+    return uit
+
+
 def main():
     if "--licht" in sys.argv:
         return licht_update()
@@ -2045,6 +2116,7 @@ def main():
     lijst = pas_ballen_toe(lijst)
     lijst = pas_grips_toe(lijst)
     lijst = pas_eigen_teksten_toe(lijst)
+    lijst = bundel_kleuren(lijst)
     try:
         with open("niet-ingedeeld.txt", "a", encoding="utf-8") as f:
             f.write("\n\n=== RACKETS ===\n" + "\n".join(RACKET_VERSLAG))

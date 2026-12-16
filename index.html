@@ -1113,7 +1113,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
   function aantalInMand() { return mand.reduce(function (a, r) { return a + r.aantal; }, 0); }
   function telMand() { var n = aantalInMand(), e = $("mandn"); e.textContent = n; e.className = "n" + (n ? "" : " leeg"); }
   function sleutelVan(r) { return r.url + "|" + (r.sku || r.variant); }
-  function productVan(r) { return data.filter(function (p) { return p.url === r.url; })[0]; }
+  function productVan(r) { return data.filter(function (p) { return p.url === r.url || (p.varianten || []).some(function (v) { return v.url === r.url; }); })[0]; }
   function bonProduct(cent) {      // een cadeaubon is geen artikel uit products.json: we bouwen het uit het bedrag
     var BON_FOTO = "data:image/svg+xml;utf8," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='300' height='200'><rect width='300' height='200' rx='18' fill='#0C352A'/><rect x='8' y='8' width='284' height='184' rx='12' fill='none' stroke='#E2F707' stroke-width='3'/><text x='150' y='88' font-family='Arial' font-weight='700' font-size='20' letter-spacing='4' fill='#E2F707' text-anchor='middle'>CADEAUBON</text><text x='150' y='142' font-family='Arial' font-weight='800' font-size='46' fill='#fff' text-anchor='middle'>" + Math.round(cent / 100) + " \u20ac</text></svg>");
     return { p: { titel: "Torisport cadeaubon", url: "cadeaubon", foto: BON_FOTO, merk: "Torisport" }, v: { naam: euro.format(cent / 100), sku: "CADEAU-" + cent / 100, prijs: Math.round(cent / 1.21) / 100, prijs_incl: cent / 100, op_voorraad: true, bon: true } };
@@ -1135,7 +1135,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     var m = el("div"); m.setAttribute("role", "status"); d.appendChild(m);
     f.onsubmit = function (e) {
       e.preventDefault(); var v = gv(); ok.disabled = true; m.className = ""; m.textContent = "";
-      fetch("/api/voorraadmelding", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: i.value, url: p.url, variantId: v.id, titel: p.titel, variant: v.naam, sku: v.sku }) })
+      fetch("/api/voorraadmelding", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: i.value, url: v.url || p.url, variantId: v.id, titel: p.titel, variant: v.naam, sku: v.sku }) })
         .then(function (r) { return r.json(); }).then(function (j) {
           ok.disabled = false;
           if (j.fout) { m.className = "fout"; m.textContent = j.fout; return; }
@@ -1147,7 +1147,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
   }
   function bestelbaar(p, v) { return BESTELBAAR_NIET.indexOf(p.categorie) < 0 && v && v.op_voorraad; }
   function inMand(p, v, aantal, bron) {
-    var r = { url: p.url, sku: v.sku || "", variant: v.naam, aantal: aantal || 1 };
+    var r = { url: v.url || p.url, sku: v.sku || "", variant: v.naam, aantal: aantal || 1 };
     var bestaand = mand.filter(function (x) { return sleutelVan(x) === sleutelVan(r); })[0];
     var max = maxVan(v);
     if (bestaand) bestaand.aantal = Math.min(max, bestaand.aantal + r.aantal); else mand.push(r);
@@ -1536,6 +1536,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     var oud = el("span", "oud"); pr.appendChild(oud); k.appendChild(pr);
     var actie = el("div", "actie"); k.appendChild(actie);
     function toonPrijs(v) {
+      if (v.foto && k.firstChild && k.firstChild.tagName === "IMG") k.firstChild.src = v.foto;
       pr.firstChild.nodeValue = pV(v, "prijs");
       oud.textContent = v.oude_prijs && v.oude_prijs > v.prijs ? pV(v, "oude_prijs") : "";
       actie.textContent = v.korting ? "−" + v.korting + "% " + (v._actie || "actie") : "";
@@ -1630,6 +1631,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     if (p.beschrijving && (p._eigenBesch || OMSCHR === "altijd" || (OMSCHR === "auto" && !heeftGegevens))) rechts.appendChild(el("p", "besch", p.beschrijving));
     function vul() {
       var v = p.varianten[sel ? parseInt(sel.value, 10) : 0], mx = maxVan(v);
+      if (v.foto && typeof groot !== "undefined" && groot) { groot.src = v.foto; try { var nn = fotos.indexOf(v.foto); links.querySelectorAll(".dm-thumbs button").forEach(function (x, n2) { x.setAttribute("aria-pressed", String(n2 === nn)); }); } catch (e3) {} }
       ref.textContent = (v.naam && v.naam !== "Default Title" ? v.naam + " · " : "") + (v.sku ? "Ref. " + v.sku : "");
       pr.firstChild.nodeValue = pV(v, "prijs"); prKlein.textContent = " " + btwLabel();
       oud.textContent = v.oude_prijs && v.oude_prijs > v.prijs ? pV(v, "oude_prijs") : "";

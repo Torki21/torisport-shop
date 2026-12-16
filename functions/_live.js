@@ -29,9 +29,9 @@ export async function verversLive(env, regels, producten) {
     const live = new Map((await Promise.all(uniek.map(async (h) => [h, await haalLive(env, h)]))).filter((x) => x[1]));
     if (!live.size) return producten;
     return producten.map((p) => {
-      const h = handles.get(p.url); const l = h && live.get(h);
-      if (!l) return p;
       return { ...p, varianten: (p.varianten || []).map((v) => {
+        const h = handles.get(v.url || p.url); const l = h && live.get(h);      // bij gebundelde kleuren heeft elke variant zijn eigen link
+        if (!l) return v;
         const lv = l.varianten.find((x) => x.id === v.id);
         if (!lv) return v;
         const nieuw = { ...v, op_voorraad: lv.available };

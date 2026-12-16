@@ -35,7 +35,7 @@ export function rekenMand(regels, producten, btwPercent = INSTELLINGEN.BTW_PERCE
       uit.push({ bon: true, bon_gegevens: { van: b.van, naam: b.naam, email: b.email, boodschap: b.boodschap }, bon_cent: b.cent, sub: "", merk: "Torisport", titel: "Torisport cadeaubon", variant: euroTekst(b.cent), sku: "CADEAU-" + b.cent / 100, url: "cadeaubon", aantal, stuk_cent: ex, totaal_cent: ex * aantal, categorie: "Cadeaubon", korting: 0 });
       continue;
     }
-    const p = producten.find((x) => x.url === r.url);
+    const p = producten.find((x) => x.url === r.url) || producten.find((x) => (x.varianten || []).some((vv) => vv.url === r.url));
     if (!p) throw new Error("Een artikel in je winkelmand bestaat niet meer. Ververs de pagina.");
     if (INSTELLINGEN.NIET_BESTELBAAR.includes(p.categorie)) throw new Error(`${p.titel} is enkel op offerte beschikbaar.`);
     const v = (p.varianten || []).find((x) => (x.sku && x.sku === r.sku) || x.naam === r.variant) || (p.varianten || [])[0];

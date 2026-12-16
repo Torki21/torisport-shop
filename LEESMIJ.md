@@ -336,3 +336,7 @@ Losse bespangereedschappen (schaar, kniptang, stringmeter, startklem, priem, sna
 
 ## Accessoires verder onderverdeeld
 Overgrips, Basisgrips, Gripvergroters, Trillingsdempers, Tubings grommets & bumpers, Beschermtape, Loodband & balancer, Markeerstiften, Sjablonen, Verzorging & onderhoud (bv. String Glide, kleefspray), Merchandise (bv. Roland Garros mok) en Overig. De groepen worden op titel bepaald (zie titel_plek in fetch_products.py).
+
+## Kleuren gebundeld (nieuw)
+Tennispro zet elke kleur als apart product online. `fetch_products.py` bundelt die nu tot 1 artikel (zelfde titel, merk, categorie en subcategorie) met een kleurkeuze. Elke variant onthoudt zijn eigen tennispro-link (`url`) en foto, zodat de live voorraadcontrole en de winkelmand blijven werken. Kleur onbekend: de variant heet "Andere kleur". Op de echte gegevens gaat het om ongeveer 340 dubbele artikelen minder.
+Bestanden: `fetch_products.py` (functie `bundel_kleuren`), `index.html`, `functions/_helpers.js`, `functions/_live.js`.
