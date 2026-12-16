@@ -457,6 +457,13 @@ def titel_plek(p):
         return "Trainersmateriaal", "Ballenmanden & trolleys"
     if re.search(r"ballenmand|(?<![a-zà-ÿ])mand(?![a-zà-ÿ])|trolley|ballenkar|ball cart|ballenwagen|ballen-?trolley|ballenbak", titel):
         return "Trainersmateriaal", "Ballenmanden & trolleys"
+    if re.search(r"tretorn", titel) and re.search(r"academy|micro", titel):
+        return "Ballen", "Stage 1, 2 en 3"
+    if re.search(r"tretorn", titel) and re.search(r"x.?trainer", titel):
+        return "Ballen", "Drukloos"
+    # gewone drukballen van Tretorn (Serie+, Tournament, Club, Control) zijn geen stage-ballen
+    if re.search(r"tretorn", titel) and re.search(r"serie\s?\+|tournament|(?<![a-zà-ÿ])club|control", titel) and not re.search(r"academy|micro|stage|foam|schuim|x trainer|trainer", titel):
+        return "Ballen", ("Dozen (18 tot 36 kokers)" if re.search(r"doos|dozen|(?<![a-zà-ÿ])vat(?![a-zà-ÿ])|ton\b|karton", titel) else "Kokers & bipacks")
     # middelgrote en reusachtige (souvenir)ballen
     if re.search(r"middelgrote?\s+(?:\w+\s+)?bal|(?<![a-zà-ÿ])mid\s?\d?\s+bal|midi.?bal|reusacht\w*\s*\w*bal|reusachtige", titel) and not re.search(r"ballen|doos|tas|mand", titel):
         return "Ballen", "Jumbo- & souvenirballen"
@@ -473,9 +480,9 @@ def titel_plek(p):
     if (re.search(r"(?<![a-zà-ÿ])(?:ballen|balles|schuimballen|foamballen)(?![a-zà-ÿ])", titel) and "tennisbal" not in titel
             and not any(x in titel for x in BAL_MAND_WOORDEN)
             and re.search(r"baril|barrel|emmer|bucket|zakje|zipzak|(?<![a-zà-ÿ])zak(?![a-zà-ÿ])|tas met|doos|koker|bipack|pack|set van|(?:van|met)\s*\d{1,3}\s|(?<!\d)\d{1,3}\s*(?:stuks|ballen)|schuim|foam|soft|red felt|stage", titel)):
-        if re.search(r"foam|schuim|soft|red felt|stage|orange|oranje|groen|green|tretorn|shortex|mousse", titel):
+        if re.search(r"foam|schuim|soft|red felt|stage|orange|oranje|groen|green|micro.?x|shortex|mousse", titel):
             return "Ballen", "Stage 1, 2 en 3"
-        if re.search(r"baril|barrel|emmer|bucket|doos", titel):
+        if re.search(r"baril|barrel|emmer|bucket|doos|dozen", titel):
             return "Ballen", "Dozen (18 tot 36 kokers)"
         return "Ballen", "Kokers & bipacks"
     # onderdelen en opties van een bespanmachine (klem, trommel, voeding, voet): bij de bespanmachines
