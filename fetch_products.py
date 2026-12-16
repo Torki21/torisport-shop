@@ -723,6 +723,30 @@ def kenmerken(p, tak=None):
     titel(r"(\d+(?:[.,]\d+)?)\s*kg\b", "Gewicht", lambda m: f"{m.group(1)} kg")
     if "afmetingen" not in gezien:
         titel(r"(\d+(?:[.,]\d+)?)\s*cm\b", "Afmeting", lambda m: f"{m.group(1)} cm")
+    # materiaal, capaciteit en afmetingen uit de beschrijving (enkel als het artikel ze nog niet heeft)
+    if tak != "Snaren" and tak != "Rackets":
+        bron2 = (re.sub(r"<[^>]+>", " ", p.get("body_html") or "") + " " + t).lower()
+        if "materiaal" not in gezien and "materialen" not in gezien:
+            MAT = [("roestvrij staal", "Roestvrij staal"), ("rvs", "Roestvrij staal"), ("gegalvaniseerd", "Gegalvaniseerd staal"), ("staal", "Staal"), ("aluminium", "Aluminium"),
+                   ("polyethyleen", "Polyethyleen"), ("polypropyleen", "Polypropyleen"), ("pvc", "PVC"), ("kunststof", "Kunststof"), ("plastic", "Kunststof"), ("rubber", "Rubber"),
+                   ("hout", "Hout"), ("beuken", "Beukenhout"), ("katoen", "Katoen"), ("nylon", "Nylon"), ("polyester", "Polyester"), ("neopreen", "Neopreen"), ("schuim", "Schuim"),
+                   ("eva", "EVA-schuim"), ("siliconen", "Siliconen"), ("leder", "Leder"), ("carbon", "Carbon"), ("glasvezel", "Glasvezel"), ("hars", "Hars"), ("metaal", "Metaal"), ("beton", "Beton")]
+            gev = []
+            for w, naam in MAT:
+                if re.search(r"(?<![a-zà-ÿ])" + re.escape(w) + r"(?![a-zà-ÿ])", bron2) and naam not in gev and not any(naam != g and naam.split()[-1].lower() in g.lower() for g in gev):
+                    gev.append(naam)
+            if gev:
+                voeg("Materiaal", ", ".join(gev[:3]))
+        m2 = re.search(r"(?:capaciteit|bevat|biedt plaats aan|ruimte voor|tot)\s*(?:van\s*)?(?:ongeveer\s*|circa\s*|ca\.?\s*)?(\d{2,3})\s*(?:tennis)?ballen", bron2)
+        if m2 and "capaciteit" not in gezien:
+            voeg("Capaciteit", f"{m2.group(1)} ballen")
+        if "afmetingen" not in gezien:
+            m3 = re.search(r"(\d+(?:[.,]\d+)?)\s*(?:x|×)\s*(\d+(?:[.,]\d+)?)(?:\s*(?:x|×)\s*(\d+(?:[.,]\d+)?))?\s*(mm|cm|m)\b", bron2)
+            if m3:
+                voeg("Afmetingen", " x ".join(x for x in m3.groups()[:3] if x) + " " + m3.group(4))
+        m4 = re.search(r"(?:gewicht|weegt|weight)[^0-9]{0,20}(\d+(?:[.,]\d+)?)\s*(kg|g|gram)\b", bron2)
+        if m4 and "gewicht" not in gezien:
+            voeg("Gewicht", f"{m4.group(1)} {'g' if m4.group(2) in ('g', 'gram') else 'kg'}")
     # opties van het artikel (dikte, kleur, maat, ...): geven vaak de belangrijkste technische keuze
     for o in (p.get("options") or []):
         naam = o.get("name") if isinstance(o, dict) else None
@@ -1012,7 +1036,7 @@ def pas_aanpassingen_toe(lijst, pad="aanpassingen.csv"):
                 verberg.add(n); continue
             if rij.get("titel"): p["titel"] = rij["titel"]
             if rij.get("merk"): p["merk"] = rij["merk"]
-            if rij.get("beschrijving"): p["beschrijving"] = rij["beschrijving"]
+            if rij.get("beschrijving"): p["beschrijving"] = rij["beschrijving"]; p["_eigen_besch"] = True
             if rij.get("kenmerken"): p["punten"] = [x.strip() for x in rij["kenmerken"].split("|") if x.strip()]
             if rij.get("specificaties"):
                 p["specs"] = [[a.strip(), b.strip()] for a, _, b in (x.partition("=") for x in rij["specificaties"].split("|")) if a.strip() and b.strip()]
@@ -1693,6 +1717,74 @@ EIGEN_TEKSTEN = [
 ]
 
 
+SUB_DOEL = {
+    "Kegels, pionnen & hoepels": "om oefenzones af te bakenen en loop- en coördinatieoefeningen op te zetten",
+    "Ballenmanden & trolleys": "om ballen vlot te verzamelen, te bewaren en te verplaatsen tijdens de training",
+    "Ballenrappers & ballenvangers": "om ballen snel van de grond op te rapen zonder te bukken",
+    "Opwarming & pedagogisch": "om techniek, reactie en balgevoel op een speelse manier te trainen",
+    "Ladders & coördinatie": "om voetenwerk, snelheid en coördinatie te trainen",
+    "Medailles & prijzen": "als prijs of herinnering bij toernooien en clubactiviteiten",
+    "Borstels & sleepnetten": "om de gravelbaan na het spelen glad en speelklaar te maken",
+    "Netten & palen": "om een tennisbaan of oefenveld correct in te richten",
+    "Lijnen": "om de lijnen van de tennisbaan aan te brengen of te onderhouden",
+    "Scoreborden": "om de stand tijdens de wedstrijd duidelijk zichtbaar te houden",
+    "Stoelen & banken": "om spelers, scheidsrechters en toeschouwers langs de baan te laten zitten",
+    "Gripvergroters": "om het handvat van je racket dikker te maken zonder een nieuwe grip te kopen",
+    "Markeerstiften": "om je snaren of racket duidelijk te markeren",
+    "Sjablonen": "om een logo of tekst netjes op de snaren aan te brengen",
+    "Loodband & balancer": "om gewicht en balans van je racket nauwkeurig aan te passen",
+    "Beschermtape": "om de rand van je racketkop te beschermen tegen krassen en slagen",
+    "Verzorging & onderhoud": "om je materiaal langer in goede staat te houden",
+    "Merchandise": "als leuk aandenken of cadeau voor tennisspelers",
+    "Trillingsdempers": "om trillingen van de snaren te dempen en het gevoel te verbeteren",
+    "Tubings, grommets & bumpers": "om de snaarenrand van je racket te beschermen en te herstellen",
+    "Accessoires & onderdelen": "om je bespanmachine of bespangereedschap aan te vullen of te herstellen",
+    "Jumbo- & souvenirballen": "als opvallende ballen voor decoratie, handtekeningen of pretspelletjes",
+    "Dozen (18 tot 36 kokers)": "voor clubs, trainers en spelers die veel ballen nodig hebben",
+    "Kokers & bipacks": "voor wedstrijden en training, per koker of verpakking",
+}
+TAK_DOEL = {"Bespanmachines": "om rackets zelf of in de club te bespannen", "Ballenmachines": "om ballen automatisch te laten uitspelen tijdens de training"}
+
+
+def eigen_omschrijving(it):
+    """Eigen, begrijpelijke omschrijving uit de gegevens van het artikel (nooit de tekst van de leverancier)."""
+    naam = re.sub(r"\s+", " ", re.sub(r"\s*\([^)]*\)\s*", " ", it.get("titel") or "")).strip()
+    doel = SUB_DOEL.get(it.get("sub") or "") or TAK_DOEL.get(it.get("categorie") or "")
+    if not naam or not doel:
+        return ""
+    sp = {str(a).lower(): str(b) for a, b in (it.get("specs") or [])}
+    zin = [f"{naam} is bedoeld {doel}."]
+    feiten = []
+    if sp.get("materiaal"): feiten.append("is gemaakt van " + sp["materiaal"].lower())
+    afm = sp.get("afmetingen") or sp.get("afmeting")
+    if afm: feiten.append("meet " + afm)
+    if sp.get("gewicht"): feiten.append("weegt " + sp["gewicht"])
+    if sp.get("capaciteit"): feiten.append("biedt plaats aan " + sp["capaciteit"])
+    if feiten:
+        zin.append("Het artikel " + ", ".join(feiten[:-1]) + (" en " if len(feiten) > 1 else "") + feiten[-1] + ".")
+    inh = sp.get("inhoud") or sp.get("aantal in verpakking") or sp.get("verpakking")
+    if inh: zin.append(f"Per verpakking krijg je: {inh}.")
+    kl = it.get("kleuren") or []
+    if len(kl) > 1: zin.append(f"Verkrijgbaar in {len(kl)} kleuren: {', '.join(k.lower() for k in kl[:8])}.")
+    elif len(kl) == 1: zin.append(f"Kleur: {kl[0].lower()}.")
+    return " ".join(zin)
+
+
+def herschrijf_omschrijvingen(lijst, eigen):
+    """Vervangt de tekst van de leverancier door een eigen omschrijving, behalve waar jij zelf een tekst schreef."""
+    n = 0
+    for it in lijst:
+        if id(it) in eigen or it.get("racket") or it.get("grip") or it.get("_eigen_besch"):
+            continue
+        if it.get("categorie") == "Snaren" or it.get("uitleg"):
+            continue
+        it["beschrijving"] = eigen_omschrijving(it); n += 1
+    for it in lijst:
+        it.pop("_eigen_besch", None)
+    print(f"Eigen omschrijvingen gemaakt: {n}")
+    return lijst
+
+
 def pas_eigen_teksten_toe(lijst):
     n = 0
     for it in lijst:
@@ -1700,6 +1792,7 @@ def pas_eigen_teksten_toe(lijst):
         for patroon, data in EIGEN_TEKSTEN:
             if patroon.search(hs):
                 it.update({k: v for k, v in data.items()})
+                if data.get("beschrijving"): it["_eigen_besch"] = True
                 n += 1
     print(f"Eigen teksten toegepast: {n}")
     return lijst
@@ -1946,7 +2039,20 @@ def bundel_kleuren(lijst):
         sl = ((p.get("titel") or "").strip().lower(), (p.get("merk") or "").strip().lower(), p.get("categorie"), p.get("sub"))
         groepen.setdefault(sl, []).append(p)
     weg = set(); gebundeld = 0
+    # enkel bundelen wat echt dezelfde uitvoering in een andere kleur is: de prijs moet (bijna) gelijk zijn.
+    # Zelfde titel maar andere prijs = ander model (bv. bank met of zonder rugleuning): die blijven apart.
+    clusters = []
     for leden in groepen.values():
+        leden = sorted(leden, key=lambda m: (m["varianten"][0].get("prijs_incl") or 0))
+        huidig = []
+        for m in leden:
+            pr = m["varianten"][0].get("prijs_incl") or 0
+            if huidig and pr > (huidig[0]["varianten"][0].get("prijs_incl") or 0) * 1.1 + 0.005:
+                clusters.append(huidig); huidig = []
+            huidig.append(m)
+        if huidig:
+            clusters.append(huidig)
+    for leden in clusters:
         if len(leden) < 2:
             continue
         basis = leden[0]
@@ -2116,6 +2222,7 @@ def main():
     lijst = pas_ballen_toe(lijst)
     lijst = pas_grips_toe(lijst)
     lijst = pas_eigen_teksten_toe(lijst)
+    lijst = herschrijf_omschrijvingen(lijst, set())
     lijst = bundel_kleuren(lijst)
     try:
         with open("niet-ingedeeld.txt", "a", encoding="utf-8") as f:

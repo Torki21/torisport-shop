@@ -340,3 +340,6 @@ Overgrips, Basisgrips, Gripvergroters, Trillingsdempers, Tubings grommets & bump
 ## Kleuren gebundeld (nieuw)
 Tennispro zet elke kleur als apart product online. `fetch_products.py` bundelt die nu tot 1 artikel (zelfde titel, merk, categorie en subcategorie) met een kleurkeuze. Elke variant onthoudt zijn eigen tennispro-link (`url`) en foto, zodat de live voorraadcontrole en de winkelmand blijven werken. Kleur onbekend: de variant heet "Andere kleur". Op de echte gegevens gaat het om ongeveer 340 dubbele artikelen minder.
 Bestanden: `fetch_products.py` (functie `bundel_kleuren`), `index.html`, `functions/_helpers.js`, `functions/_live.js`.
+
+## Eigen omschrijvingen (nieuw)
+De omschrijving van tennispro wordt niet meer getoond. `fetch_products.py` bouwt per artikel een eigen tekst (functie `eigen_omschrijving`) uit het doel van de categorie (`SUB_DOEL`) en de gegevens van het artikel (materiaal, afmetingen, gewicht, capaciteit, kleuren). Rackets, snaren en grips hadden al een eigen tekst. Wil je voor één artikel een eigen tekst? Zet die in `aanpassingen.csv` (kolom `beschrijving`): die wint altijd.

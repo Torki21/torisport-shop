@@ -373,6 +373,7 @@
 .rk-blok details{font-size:13.5px;color:#33423c}.rk-blok summary{cursor:pointer;font-weight:700;color:#8a4b0b}.rk-blok ul{margin:6px 0 0;padding-left:18px}
 .rk-kaart{font-size:12.5px;color:#4b5a54;margin:0 0 6px}.pil-rk{display:inline-block;background:#fde8e8;color:#8a1c1c;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800;margin-left:6px}
 .tip-blok{background:#fffbea;border:1px solid #f0e2a0;border-radius:16px;padding:14px 16px;margin:16px 0}.tip-blok h4{margin:0 0 6px}.tip-blok ul{margin:0;padding-left:18px;font-size:14px;color:#33423c;line-height:1.5}.tip-blok li+li{margin-top:6px}
+.vfoto{width:44px;height:44px;object-fit:contain;vertical-align:middle;margin-right:10px;border-radius:8px;background:#fff}.dm-var tr.klik{cursor:pointer}.dm-var tr.klik:hover td{background:#eef4f0}
 .gel-rij{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:10px}.gel-kaart{display:flex;flex-direction:column;gap:6px;text-align:left;background:#fff;border:1px solid var(--lijn);border-radius:14px;padding:10px;cursor:pointer;font:inherit;color:inherit}.gel-kaart:hover{border-color:var(--p)}.gel-kaart img{width:100%;height:100px;object-fit:contain}.gel-t{font-size:13px;font-weight:700;line-height:1.25}.gel-kaart b{font-size:13px;color:var(--p);margin-top:auto}
 .sn-blok{background:#f3f7f4;border:1px solid #cfe1d6;border-radius:16px;padding:14px 16px;margin-bottom:16px}
 .sn-blok h4{margin:0 0 8px}.sn-uitleg{margin:0 0 8px;font-size:14px;color:#33423c}
@@ -745,7 +746,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
   var euro = new Intl.NumberFormat("nl-BE", { style: "currency", currency: "EUR" });
   var BTW_FACTOR = 1.21, metBtw = false;
   try { metBtw = localStorage.getItem("ts-btw") === "incl"; } catch (e) {}
-  var OMSCHR = "auto";   // omschrijving in het artikeldetail: nooit | auto (enkel als er geen technische gegevens zijn) | altijd
+  var OMSCHR = "altijd";   // omschrijving in het artikeldetail: nooit | auto (enkel als er geen technische gegevens zijn) | altijd
   function r2(x) { return Math.round(x * 100) / 100; }
   function pV(o, veld) { var x = metBtw ? o[veld + "_incl"] : o[veld]; return euro.format(x != null ? x : 0); }
   // prijsregels.json: marge en kortingen toepassen op de adviesprijs (zelfde regels als op de server, zie functions/_prijs.js)
@@ -1653,7 +1654,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     var kanBestellen = BESTELBAAR_NIET.indexOf(p.categorie) < 0;
     var vm = maakMelding(p, function () { return p.varianten[sel ? parseInt(sel.value, 10) : 0]; }); rechts.appendChild(vm);
     var q = el("button", "klein-link", "Offerte op maat of grotere hoeveelheid"); q.type = "button"; rechts.appendChild(q);
-    var heeftGegevens = (p.specs && p.specs.length) || (p.punten && p.punten.length) || p.uitleg;
+    var heeftGegevens = p.racket || p.grip || (p.specs && p.specs.length >= 4) || (p.punten && p.punten.length) || p.uitleg;
     if (p.beschrijving && (p._eigenBesch || OMSCHR === "altijd" || (OMSCHR === "auto" && !heeftGegevens))) rechts.appendChild(el("p", "besch", p.beschrijving));
     function vul() {
       var v = p.varianten[sel ? parseInt(sel.value, 10) : 0], mx = maxVan(v);
@@ -1719,18 +1720,19 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
       p.punten.forEach(function (x) { ul.appendChild(el("li", "", x)); }); onder.appendChild(ul);
     }
     var rijen = [];
-    if (p.merk) rijen.push(["Merk", p.merk]);
-    rijen.push(["Categorie", p.categorie + (p.sub && p.sub !== "Overig" ? " › " + p.sub : "")]);
     (p.specs || []).forEach(function (x) { rijen.push(x); });
-    onder.appendChild(el("h4", "", "Technische gegevens")); var tb = el("table", "dm-tabel");
-    rijen.forEach(function (x) { var tr = el("tr"); tr.appendChild(el("th", "", x[0])); tr.appendChild(el("td", "", x[1])); tb.appendChild(tr); }); onder.appendChild(tb);
+    if (!rijen.length && p.merk) rijen.push(["Merk", p.merk]);
+    if (rijen.length) {
+      onder.appendChild(el("h4", "", "Technische gegevens")); var tb = el("table", "dm-tabel");
+      rijen.forEach(function (x) { var tr = el("tr"); tr.appendChild(el("th", "", x[0])); tr.appendChild(el("td", "", x[1])); tb.appendChild(tr); }); onder.appendChild(tb);
+    }
     if (p.varianten.length > 1) {
       onder.appendChild(el("h4", "", "Beschikbare varianten")); var wrap = el("div", "dm-scroll"), vt = el("table", "dm-tabel dm-var");
       var hd = el("tr"); ["Variant", "Referentie", "Prijs " + btwLabel(), "Voorraad"].forEach(function (x) { hd.appendChild(el("th", "", x)); }); vt.appendChild(hd);
       p.varianten.forEach(function (v, n) {
-        var tr = el("tr"); tr.appendChild(el("td", "", v.naam)); tr.appendChild(el("td", "", v.sku || "-")); tr.appendChild(el("td", "", pV(v, "prijs")));
+        var tr = el("tr"), tdn = el("td", ""); if (v.foto) { var vi = el("img", "vfoto"); vi.src = v.foto; vi.alt = ""; vi.loading = "lazy"; tdn.appendChild(vi); } tdn.appendChild(document.createTextNode(v.naam)); tr.appendChild(tdn); tr.appendChild(el("td", "", v.sku || "-")); tr.appendChild(el("td", "", pV(v, "prijs")));
         tr.appendChild(el("td", v.op_voorraad ? "ja" : "nee", v.op_voorraad ? (typeof v.voorraad === "number" && v.voorraad <= 10 ? "Nog " + v.voorraad : "Op voorraad") : "Op aanvraag"));
-        tr.className = "klik"; tr.onclick = function () { if (sel) { sel.value = String(n); vul(); } }; vt.appendChild(tr);
+        tr.className = "klik"; tr.setAttribute("tabindex", "0"); tr.onclick = function () { if (sel) { sel.value = String(n); vul(); try { links.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e4) {} } }; vt.appendChild(tr);
       }); wrap.appendChild(vt); onder.appendChild(wrap);
     }
     // tips van Torisport (richtlijnen, geen harde regels)
@@ -1756,11 +1758,20 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     // vergelijkbare artikelen
     try {
       var p0 = (p.varianten[0] || {}).prijs_incl || 0;
-      var gel = data.filter(function (q) { return q !== p && q.url !== p.url && q.categorie === p.categorie && q.sub === p.sub && q.varianten.some(function (v) { return v.op_voorraad; }); });
-      gel.sort(function (a, b) {
-        var ma = (a.merk === p.merk ? 0 : 1) - (b.merk === p.merk ? 0 : 1); if (ma) return ma;
-        return Math.abs(((a.varianten[0] || {}).prijs_incl || 0) - p0) - Math.abs(((b.varianten[0] || {}).prijs_incl || 0) - p0);
+      var STOP = { voor: 1, met: 1, van: 1, een: 1, set: 1, stuks: 1, tennis: 1, tennisbal: 1, tennisballen: 1 };
+      function toks(q) { var m = String(q.merk || "").toLowerCase().split(/\s+/), o = {}; String(q.titel || "").toLowerCase().split(/[^a-zà-ÿ]+/).forEach(function (w) { if (w.length >= 4 && !STOP[w] && m.indexOf(w) < 0) o[w] = 1; }); return o; }
+      var tp = toks(p);
+      var gel = [];
+      data.forEach(function (q) {
+        if (q === p || q.url === p.url || q.categorie !== p.categorie || q.sub !== p.sub || !q.varianten.some(function (v) { return v.op_voorraad; })) return;
+        var pq = (q.varianten[0] || {}).prijs_incl || 0, ratio = p0 && pq ? pq / p0 : 1;
+        if (ratio < 0.5 || ratio > 2) return;
+        var tq = toks(q), n = 0; Object.keys(tq).forEach(function (w) { if (tp[w]) n++; });
+        var zelfde = q.merk === p.merk;
+        if (!(n >= 2 || (n >= 1 && zelfde))) return;
+        q._sc = n * 10 + (zelfde ? 5 : 0) - Math.abs(Math.log(ratio)) * 3; gel.push(q);
       });
+      gel.sort(function (a, b) { return b._sc - a._sc; });
       var gezien = {}, kies = [];
       gel.forEach(function (q) { var sl = (q.titel || "").toLowerCase(); if (kies.length < 4 && !gezien[sl]) { gezien[sl] = 1; kies.push(q); } });
       if (kies.length) {
