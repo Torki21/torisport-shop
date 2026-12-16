@@ -371,7 +371,7 @@
 .rk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin-bottom:10px}.rk-t{background:#fff;border:1px solid #ecd9bb;border-radius:12px;padding:9px 11px}
 .rk-t span{display:block;font-size:12px;color:#5b5648}.rk-t b{font-size:17px;line-height:1.25}.rk-pils{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.rk-pils i{font-style:normal;background:#f3e3c6;color:#6b4410;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
 .gm-blok{background:#f3f7f4;border:1px solid #cfe0d6;border-radius:16px;padding:12px 16px;margin:-4px 0 16px}.gm-blok>summary{cursor:pointer;font-weight:800;color:#0C352A}
-.gm-in{margin-top:12px}.gm-rij{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.gm-fig{margin:0;background:#fff;border:1px solid #e1e5e1;border-radius:14px;padding:10px}.gm-fig svg{width:100%;max-width:260px;height:auto;display:block;margin:0 auto}.gm-fig figcaption{font-size:13px;color:#33423c;margin-top:6px}
+.gm-in{margin-top:12px}.gm-rij{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.gm-fig{margin:0;background:#fff;border:1px solid #e1e5e1;border-radius:14px;padding:10px}.gm-fig svg,.gm-fig img{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}.gm-fig figcaption{font-size:13px;color:#33423c;margin-top:6px}
 .gm-calc{margin:14px 0 8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.gm-calc input{font:inherit;border:1.5px solid #d9ded9;border-radius:10px;padding:7px 10px;width:110px}.gm-uit{font-weight:800;color:#0C352A;flex-basis:100%}
 .gm-fig svg text{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}.gm-tab td:last-child{white-space:nowrap;color:#1f7a4d;font-weight:700}.gm-tab{margin:8px 0}.gm-tab td,.gm-tab th{padding:6px 8px;font-size:13.5px}.gm-tab tr.gm-nu td{background:#E2F707;font-weight:800}.gm-tips{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:#33423c}.klein-uitleg{font-size:13px;color:#4b5a54;margin:0 0 8px}
 .rk-blok details{font-size:13.5px;color:#33423c}.rk-blok summary{cursor:pointer;font-weight:700;color:#8a4b0b}.rk-blok ul{margin:6px 0 0;padding-left:18px}
@@ -467,6 +467,7 @@
         <select id="f-kop" aria-label="Kopgrootte" hidden><option value="">Alle kopgroottes</option></select>
         <select id="f-maat" aria-label="Juniormaat" hidden><option value="">Alle juniormaten</option></select>
         <select id="f-leeftijd" aria-label="Leeftijd" hidden><option value="">Alle leeftijden</option></select>
+        <select id="f-gripmaat" aria-label="Gripmaat" hidden><option value="">Alle gripmaten</option></select>
         <select id="f-goppervlak" aria-label="Oppervlak" hidden><option value="">Alle oppervlakken</option></select>
         <select id="f-gdikte" aria-label="Dikte grip" hidden><option value="">Alle diktes</option></select>
         <select id="f-ggevoel" aria-label="Gevoel" hidden><option value="">Elk gevoel</option></select>
@@ -802,12 +803,14 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
   var RF = [["genre", "f-genre", "Alle spelers", ["Volwassenen", "Junior"]], ["serie", "f-serie", "Alle reeksen (bv. Blade)", []], ["niveau", "f-niveau", "Alle niveaus", ["Beginner / Vrije tijd", "Gemiddeld", "Gevorderd", "Senior"]], ["rtype", "f-rtype", "Alle types", ["Power", "Spin", "Veelzijdigheid", "Controle"]],
     ["gewicht", "f-gewicht", "Alle gewichten", ["Licht (tot 280 g)", "Medium (281 tot 300 g)", "Zwaar (meer dan 300 g)"]], ["kop", "f-kop", "Alle kopgroottes", ["Klein (tot 630 cm²)", "Medium (630 tot 660 cm²)", "Groot (meer dan 660 cm²)"]],
     ["maat", "f-maat", "Alle juniormaten", ["19 inch", "21 inch", "23 inch", "25 inch", "26 inch"]], ["leeftijd", "f-leeftijd", "Alle leeftijden", ["3 tot 4 jaar", "5 tot 6 jaar", "7 tot 8 jaar", "9 tot 10 jaar", "10 tot 12 jaar"]],
+    ["gripmaat", "f-gripmaat", "Alle gripmaten", ["L0 (4 inch)", "L1 (4 1/8 inch)", "L2 (4 1/4 inch)", "L3 (4 3/8 inch)", "L4 (4 1/2 inch)", "L5 (4 5/8 inch)"]],
     ["goppervlak", "f-goppervlak", "Alle oppervlakken (geperforeerd, glad)", ["Geperforeerd", "Semi-geperforeerd", "Glad"]], ["gdikte", "f-gdikte", "Alle diktes", ["Dun", "Standaard", "Dik"]], ["ggevoel", "f-ggevoel", "Elk gevoel", ["Tacky (kleverig)", "Droog (zuigt zweet op)", "Zacht en comfortabel", "Leder"]],
-    ["bstage", "f-bstage", "Alle stages", ["Stage 3 (rood)", "Stage 2 (oranje)", "Stage 1 (groen)", "Volledige bal (geel)"]], ["bsoort", "f-bsoort", "Alle soorten", ["Schuim", "Drukloos", "Met druk", "Gravel (terre battue)"]]];
-  function rfWaarden(p, k) { if (k === "goppervlak") return p.grip && p.grip.oppervlak ? [p.grip.oppervlak] : []; if (k === "gdikte") return p.grip && p.grip.dikte ? [p.grip.dikte] : []; if (k === "ggevoel") return p.grip && p.grip.gevoel ? [p.grip.gevoel] : []; if (k === "bstage") return p.bal && p.bal.stage ? [p.bal.stage] : []; if (k === "bsoort") return p.bal && p.bal.soort ? [p.bal.soort] : []; var r = p.racket; if (!r) return []; return k === "genre" ? [r.genre] : k === "serie" ? [r.serie || ""] : k === "niveau" ? (r.niveau || []) : k === "rtype" ? (r.type || []) : k === "gewicht" ? [r.gewicht_klasse] : k === "maat" ? [r.maat_inch ? r.maat_inch + " inch" : ""] : k === "leeftijd" ? [r.leeftijd || ""] : [r.kop_klasse]; }
+    ["bstage", "f-bstage", "Alle stages (rood, oranje, groen)", ["Stage 3 (rood)", "Stage 2 (oranje)", "Stage 1 (groen)", "Volledige bal (geel)"]], ["bsoort", "f-bsoort", "Alle soorten", ["Met druk", "Drukloos", "Schuim", "Gravel (terre battue)", "Extra duty (hardcourt)", "Padel"]]];
+  function rfWaarden(p, k) { if (k === "gripmaat") { if (!p.racket || p.racket.genre === "Junior") return []; var GM = {L0: "L0 (4 inch)", L1: "L1 (4 1/8 inch)", L2: "L2 (4 1/4 inch)", L3: "L3 (4 3/8 inch)", L4: "L4 (4 1/2 inch)", L5: "L5 (4 5/8 inch)"}, uit = []; (p.varianten || []).forEach(function (v) { var n = String(v.naam || "").toUpperCase().trim(); if (GM[n] && v.op_voorraad !== false && uit.indexOf(GM[n]) < 0) uit.push(GM[n]); }); return uit; } if (k === "goppervlak") return p.grip && p.grip.oppervlak ? [p.grip.oppervlak] : []; if (k === "gdikte") return p.grip && p.grip.dikte ? [p.grip.dikte] : []; if (k === "ggevoel") return p.grip && p.grip.gevoel ? [p.grip.gevoel] : []; if (k === "bstage") return p.bal && p.bal.stage ? [p.bal.stage] : []; if (k === "bsoort") return p.bal ? (p.bal.soorten || (p.bal.soort ? [p.bal.soort] : [])) : []; var r = p.racket; if (!r) return []; return k === "genre" ? [r.genre] : k === "serie" ? [r.serie || ""] : k === "niveau" ? (r.niveau || []) : k === "rtype" ? (r.type || []) : k === "gewicht" ? [r.gewicht_klasse] : k === "maat" ? [r.maat_inch ? r.maat_inch + " inch" : ""] : k === "leeftijd" ? [r.leeftijd || ""] : [r.kop_klasse]; }
+  function kleurenVan(p) { return p.bal && p.bal.kleur && p.bal.kleur.length ? p.bal.kleur : (p.kleuren || []); }
   function wisOpt() { st.dikte = ""; st.kleur = ""; st.verp = ""; RF.forEach(function (f) { st[f[0]] = ""; }); }
   var rackInst = { test: false, tweedehands: false };
-  var st = { cat: "", sub: "", merk: "", dikte: "", kleur: "", verp: "", genre: "", serie: "", niveau: "", rtype: "", gewicht: "", kop: "", maat: "", leeftijd: "", bstage: "", bsoort: "", goppervlak: "", gdikte: "", ggevoel: "", q: "", voorraad: false, sort: "naam", max: PER };
+  var st = { cat: "", sub: "", merk: "", dikte: "", kleur: "", verp: "", genre: "", serie: "", niveau: "", rtype: "", gewicht: "", kop: "", maat: "", leeftijd: "", gripmaat: "", bstage: "", bsoort: "", goppervlak: "", gdikte: "", ggevoel: "", q: "", voorraad: false, sort: "naam", max: PER };
   var laatsteFocus = null;
 
   function el(tag, cls, tekst) { var e = document.createElement(tag); if (cls) e.className = cls; if (tekst !== undefined) e.textContent = tekst; return e; }
@@ -1163,6 +1166,24 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     return sws;
   }
   // uitleg met tekening: de juiste gripmaat van een volwassen racket kiezen
+function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duidelijk in de titel, omschrijving of kenmerken staat
+    var t = " " + [p.titel, p.beschrijving, (p.punten || []).join(" "), (p.specs || []).map(function (x) { return x.join(" "); }).join(" ")].join(" ").toLowerCase() + " ", L = [];
+    function heeft(rx) { return rx.test(t); }
+    if (soort === "Polyester") {
+      if (heeft(/zeshoek|hexagon|(?<![a-z])hex(?![a-z])/)) L.push(["Zeshoekig", "Zes hoeken die in de bal bijten: veel spin"]);
+      else if (heeft(/acht.?hoek|octagon/)) L.push(["Achthoekig", "Acht hoeken die in de bal bijten: spin en controle"]);
+      else if (heeft(/vijf.?hoek|pentagon/)) L.push(["Vijfhoekig", "Vijf hoeken die in de bal bijten: spin"]);
+      else if (heeft(/driehoek|triangular/)) L.push(["Driehoekig", "Driehoekige vorm voor extra grip op de bal"]);
+      else if (heeft(/(?<![a-z])(rough|ruw|ruwe|geribbeld|textured|textuur|twisted|gedraaid|spiraal|spiral|helix|sidewinder)(?![a-z])/)) L.push(["Ruw / gedraaid", "Ruw oppervlak dat in de bal grijpt: veel spin"]);
+      else if (heeft(/(?<![a-z])(rond|ronde|round|smooth|glad|gladde)(?![a-z])/)) L.push(["Rond en glad", "Voorspelbare balvlucht en veel controle"]);
+      if (heeft(/co.?poly|copoly|soft poly/)) L.push(["Co-polyester", "Met elastische additieven: zachter voor de arm dan klassiek polyester"]);
+    } else if (soort === "Multifilament") {
+      if (heeft(/coating|gecoat|coated|beschermlaag|protective layer/)) L.push(["Met slijtvaste coating", "Beschermlaag rond de vezels: gaat langer mee"]);
+      if (heeft(/(?<![a-z])(stevige|extra|centrale|dikke) (kern|core)|(?<![a-z])core(?![a-z])/)) L.push(["Met stevige kern", "Stevigere middenkern: meer controle en levensduur"]);
+      if (heeft(/(?<![a-z])(textured|textuur|geprofileerd|ruw|ruwe|rough|geribbeld)(?![a-z])/)) L.push(["Geprofileerd", "Ruwe buitenkant voor meer spin met multifilamentcomfort"]);
+    }
+    return L;
+  }
   function gripGids(p) {
     var NS = "http://www.w3.org/2000/svg";
     function sv(t, a, ouder) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (ouder) ouder.appendChild(e); return e; }
@@ -1171,32 +1192,9 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     var b = el("div", "gm-in");
     var gl = el("a", "knop donker", "Open de interactieve gripmaat-wijzer"); gl.href = "gripmaat.html"; gl.style.margin = "4px 0 12px"; gl.style.display = "inline-block"; b.appendChild(gl);
     var kol = el("div", "gm-rij");
-    // tekening 1: de hand en de meetlat
-    var f1 = el("figure", "gm-fig"), s1 = sv("svg", { viewBox: "0 0 240 250", role: "img", "aria-label": "Hand met meetlat van de onderste handlijn tot de top van de ringvinger" }); f1.appendChild(s1);
-    sv("rect", { x: 46, y: 118, width: 124, height: 112, rx: 30, fill: "#F3CBA3", stroke: "#DDAE84", "stroke-width": 2 }, s1);
-    [[58, 56, 26, 78], [88, 34, 28, 100], [118, 40, 28, 94], [146, 62, 24, 72]].forEach(function (v) { sv("rect", { x: v[0], y: v[1], width: v[2], height: v[3], rx: v[2] / 2, fill: "#F3CBA3", stroke: "#DDAE84", "stroke-width": 2 }, s1); });
-    sv("path", { d: "M44 196 Q16 176 28 140 Q40 120 58 150 L66 176 Z", fill: "#F3CBA3", stroke: "#DDAE84", "stroke-width": 2 }, s1);
-    sv("path", { d: "M62 190 Q108 176 166 196", fill: "none", stroke: "#B98660", "stroke-width": 2.4, "stroke-linecap": "round" }, s1);
-    sv("path", { d: "M70 168 Q108 158 160 174", fill: "none", stroke: "#CDA079", "stroke-width": 1.6, "stroke-linecap": "round" }, s1);
-    sv("line", { x1: 204, y1: 40, x2: 204, y2: 192, stroke: "#C2410C", "stroke-width": 3 }, s1);
-    sv("line", { x1: 196, y1: 40, x2: 212, y2: 40, stroke: "#C2410C", "stroke-width": 3 }, s1); sv("line", { x1: 196, y1: 192, x2: 212, y2: 192, stroke: "#C2410C", "stroke-width": 3 }, s1);
-    sv("line", { x1: 132, y1: 40, x2: 204, y2: 40, stroke: "#C2410C", "stroke-width": 1, "stroke-dasharray": "3 3" }, s1); sv("line", { x1: 120, y1: 192, x2: 204, y2: 192, stroke: "#C2410C", "stroke-width": 1, "stroke-dasharray": "3 3" }, s1);
-    var t1 = sv("text", { x: 120, y: 18, "font-size": 12, "font-weight": 700, fill: "#C2410C", "text-anchor": "middle" }, s1); t1.textContent = "top van de ringvinger";
-    var t2 = sv("text", { x: 120, y: 244, "font-size": 12, "font-weight": 700, fill: "#C2410C", "text-anchor": "middle" }, s1); t2.textContent = "onderste handlijn";
-    var t3 = sv("text", { x: 196, y: 120, "font-size": 12, "font-weight": 800, fill: "#C2410C", "text-anchor": "end" }, s1); t3.textContent = "meet dit";
-    f1.appendChild(el("figcaption", "", "1. Meet met een meetlat van de onderste handlijn tot de top van je ringvinger."));
-    kol.appendChild(f1);
-    // tekening 2: vingertest
-    var f2 = el("figure", "gm-fig"), s2 = sv("svg", { viewBox: "0 0 240 250", role: "img", "aria-label": "Greep om het handvat; de wijsvinger van de andere hand past tussen vingertoppen en handpalm" }); f2.appendChild(s2);
-    sv("rect", { x: 100, y: 10, width: 40, height: 214, rx: 8, fill: "#17201D" }, s2);
-    sv("rect", { x: 98, y: 8, width: 44, height: 14, rx: 5, fill: "#0C352A" }, s2);
-    sv("rect", { x: 58, y: 70, width: 124, height: 86, rx: 30, fill: "#F3CBA3", stroke: "#DDAE84", "stroke-width": 2 }, s2);
-    [0, 1, 2, 3].forEach(function (i) { sv("rect", { x: 112 + i * 17, y: 82 + i * 2, width: 20, height: 50 - i * 3, rx: 10, fill: "#F3CBA3", stroke: "#DDAE84", "stroke-width": 2 }, s2); });
-    sv("rect", { x: 148, y: 112, width: 60, height: 15, rx: 7.5, fill: "#EBB98F", stroke: "#CF9A70", "stroke-width": 1.5, transform: "rotate(-24 148 119)" }, s2);
-    var t4 = sv("text", { x: 120, y: 242, "font-size": 12, "font-weight": 700, fill: "#C2410C", "text-anchor": "middle" }, s2); t4.textContent = "ruimte voor 1 wijsvinger";
-    sv("path", { d: "M70 182 Q92 202 120 186", fill: "none", stroke: "#C2410C", "stroke-width": 2, "stroke-dasharray": "3 3" }, s2);
-    f2.appendChild(el("figcaption", "", "2. Controle: pak het racket vast. Tussen je vingertoppen en je handpalm past net één wijsvinger van je andere hand."));
-    kol.appendChild(f2);
+    function gmFig(src, alt, tekst) { var f = el("figure", "gm-fig"), im = el("img"); im.src = src; im.alt = alt; im.loading = "lazy"; f.appendChild(im); f.appendChild(el("figcaption", "", tekst)); kol.appendChild(f); }
+    gmFig("gripmaat-hand.webp", "Hand met meetlat van de onderste handlijn tot de top van de ringvinger", "1. Meet met een meetlat van de onderste handlijn tot de top van je ringvinger.");
+    gmFig("gripmaat-test.webp", "Greep om het handvat; de wijsvinger van de andere hand past tussen vingertoppen en handpalm", "2. Controle: pak het racket vast. Tussen je vingertoppen en je handpalm past net één wijsvinger van je andere hand.");
     b.appendChild(kol);
 
     // rekenhulp
@@ -1627,7 +1625,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     return data.filter(function (p) {
       return (!st.cat || p.categorie === st.cat) && (zonderSub || !st.sub || p.sub === st.sub) &&
              (zonderMerk || !st.merk || p.merk === st.merk) && (!st.voorraad || p.op_voorraad) &&
-             (zonderOpt || !st.dikte || (p.diktes || []).indexOf(st.dikte) > -1) && (zonderOpt || !st.kleur || (p.kleuren || []).indexOf(st.kleur) > -1) && (zonderOpt || !st.verp || (p.verpakkingen || []).indexOf(st.verp) > -1) && RF.every(function (f) { return zonderOpt || !st[f[0]] || rfWaarden(p, f[0]).indexOf(st[f[0]]) > -1; }) &&
+             (zonderOpt || !st.dikte || (p.diktes || []).indexOf(st.dikte) > -1) && (zonderOpt || !st.kleur || kleurenVan(p).indexOf(st.kleur) > -1) && (zonderOpt || !st.verp || (p.verpakkingen || []).indexOf(st.verp) > -1) && RF.every(function (f) { return zonderOpt || !st[f[0]] || rfWaarden(p, f[0]).indexOf(st[f[0]]) > -1; }) &&
              w.every(function (x) { return p._h.indexOf(x) > -1; });
     });
   }
@@ -1774,7 +1772,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
       var sx = sx0, sb = el("div", "sn-blok");
       sb.appendChild(el("h4", "", "Deze snaar in het kort"));
       if (sx.u) sb.appendChild(el("p", "sn-uitleg", sx.u));
-      var sk = el("div", "sn-kop"); sk.appendChild(el("span", "sn-pil", sx.soort)); if (sx.dikte) sk.appendChild(el("span", "sn-pil", sx.dikte.toFixed(2).replace(".", ",") + " mm")); sb.appendChild(sk);
+      var sk = el("div", "sn-kop"); sk.appendChild(el("span", "sn-pil", sx.soort)); if (sx.dikte) sk.appendChild(el("span", "sn-pil", sx.dikte.toFixed(2).replace(".", ",") + " mm")); structuurLabels(p, sx.soort).forEach(function (l) { var pl = el("span", "sn-pil", l[0]); pl.title = l[1]; sk.appendChild(pl); }); sb.appendChild(sk);
       SnarenProfiel.DIM.forEach(function (d) { var r = el("div", "sn-balk"); r.appendChild(el("span", "", d[1])); var i = el("i"), bb = el("b"); bb.style.width = (sx.pr[d[0]] * 20) + "%"; i.appendChild(bb); r.appendChild(i); sb.appendChild(r); });
       if (sx.v.length || sx.n.length) {
         var vn = el("div", "sn-vn"), vv = el("div", "sn-v"), nn = el("div", "sn-n");
@@ -1782,7 +1780,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
         nn.appendChild(el("b", "", "Nadelen")); var u2 = el("ul"); sx.n.forEach(function (t) { u2.appendChild(el("li", "", t)); }); nn.appendChild(u2);
         vn.appendChild(vv); vn.appendChild(nn); sb.appendChild(vn);
       }
-      var sl = el("a", "knop donker", "Twijfel je? Hulp bij je keuze"); sl.href = "snarenhulp.html"; sb.appendChild(sl);
+      var sl = el("a", "knop donker", "Weet je niet welke snaar, dikte of spanning past? Start de snarenhulp"); sl.href = "snarenhulp.html"; sb.appendChild(sl); var sl2 = el("a", "", "Verschil tussen de snaarsoorten? Bekijk de uitleg"); sl2.href = "snarenhulp.html#soorten"; sl2.style.cssText = "display:block;margin-top:10px;font-weight:700;color:#134E3E"; sb.appendChild(sl2);
       onder.appendChild(sb);
     }
     if (p.racket) {
@@ -1812,7 +1810,19 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     if (!rijen.length && p.merk) rijen.push(["Merk", p.merk]);
     if (rijen.length) {
       onder.appendChild(el("h4", "", "Technische gegevens")); var tb = el("table", "dm-tabel");
-      rijen.forEach(function (x) { var tr = el("tr"); tr.appendChild(el("th", "", x[0])); tr.appendChild(el("td", "", x[1])); tb.appendChild(tr); }); onder.appendChild(tb);
+      var SOORT_UITLEG = [[/multifilament/i, "bundel van heel veel fijne vezels: comfortabel en armvriendelijk"], [/polyester|co-?poly/i, "stevige, slijtvaste snaar voor veel spin en controle; voelt stugger aan"], [/natuurdarm|natural gut/i, "traditionele darm: topgevoel en comfort, maar duur en gevoelig voor vocht"], [/synthetisch|synthetic/i, "voordelige allroundsnaar met een goede prijs-kwaliteit"], [/hybride|hybrid/i, "twee verschillende snaren gecombineerd: hoofd- en dwarssnaar"], [/kevlar|aramid/i, "zeer slijtvast en stug; meestal in een hybride"]];
+      rijen.forEach(function (x) { var tr = el("tr"), w = x[1]; if (p.categorie === "Snaren" && /^soort snaar/i.test(x[0])) { SOORT_UITLEG.some(function (s) { if (s[0].test(w)) { w = w + " (" + s[1] + ")"; return true; } return false; }); } tr.appendChild(el("th", "", x[0])); tr.appendChild(el("td", "", w)); tb.appendChild(tr); }); onder.appendChild(tb);
+    }
+    if (p.categorie === "Snaren" && (p.diktes || []).length > 1) {
+      var dl = (p.diktes || []).map(function (x) { return { t: x, v: parseFloat(String(x).replace(",", ".")) }; }).filter(function (o) { return !isNaN(o.v); }).sort(function (a, b) { return a.v - b.v; });
+      if (dl.length > 1) {
+        var db = el("div", "tip-blok"); db.appendChild(el("h4", "", "Welke dikte kies je?")); var du = el("ul");
+        dl.forEach(function (o, i) {
+          var last = dl.length - 1, naam = i === 0 ? "dunner" : i === last ? "dikker" : "tussenin", w = i === 0 ? "meer gevoel, spin en power, maar slijt sneller" : i === last ? "slijtvaster en iets meer controle, maar iets minder gevoel; handig als je vaak snaren breekt" : "de gulden middenweg tussen gevoel en duurzaamheid";
+          var li = el("li"); li.appendChild(el("b", "", String(o.t).replace(/\s*mm$/i, "").replace(".", ",") + " mm (" + naam + "): ")); li.appendChild(document.createTextNode(w)); du.appendChild(li);
+        });
+        db.appendChild(du); onder.appendChild(db);
+      }
     }
     if (p.varianten.length > 1) {
       onder.appendChild(el("h4", "", "Beschikbare varianten")); var wrap = el("div", "dm-scroll"), vt = el("table", "dm-tabel dm-var");
@@ -1846,6 +1856,8 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
         "Synthetische darm": "Spant meestal prima in het midden van het bereik dat op je racket staat. Een goede keuze voor eerste bespanningen.",
         "Hybride": "Zet de hardere snaar in de lengte (de verticale snaren) en de zachtere in de breedte. Vraag ons gerust welke combinatie bij jouw spel past.",
         "Kevlar": "Spant 2 tot 4 kg lager dan een gewone snaar en wordt meestal gecombineerd met een zachte snaar in een hybride." };
+      var KG = { "Multifilament": "22 en 25 kg", "Polyester": "20 en 24 kg", "Natuurdarm": "22 en 25 kg", "Synthetische darm": "22 en 25 kg" };
+      if (KG[sx0.soort]) tips.push("Kies je spanning: meestal tussen " + KG[sx0.soort] + ". Lager geeft meer power en comfort, hoger geeft meer controle. Volg ook het bereik dat op je racket staat.");
       if (TS[sx0.soort]) tips.push(TS[sx0.soort]);
       tips.push("Vuistregel voor herbespannen: zo vaak per jaar als je per week speelt. Speel je 2 keer per week, dan laat je je racket 2 keer per jaar bespannen.");
       if (p.sub === "Snaren op rol") tips.push("Een rol van 200 m is voldoende voor ongeveer 16 tot 20 rackets, afhankelijk van het snarenpatroon. Een rol van 100 m voor ongeveer 8 tot 10.");
@@ -1885,6 +1897,13 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
           q._sc = sc - Math.abs(Math.log(r2)) * 3; gel.push(q); return;
         }
         if (q === p || q.url === p.url || q.categorie !== p.categorie || q.sub !== p.sub || !q.varianten.some(function (v) { return v.op_voorraad; })) return;
+        if (sx0 && sx0.soort !== "Onbekend" && window.SnarenProfiel) {      // snaren: zelfde soort (comfort blijft comfort) en een vergelijkbaar profiel
+          var sq = SnarenProfiel.verrijk(q); if (!sq || sq.soort !== sx0.soort) return;
+          var pq3 = (q.varianten[0] || {}).prijs_incl || 0, r3 = p0 && pq3 ? pq3 / p0 : 1; if (r3 < 0.5 || r3 > 2.2) return;
+          var df = 0; SnarenProfiel.DIM.forEach(function (d) { df += Math.abs((sq.pr[d[0]] || 0) - (sx0.pr[d[0]] || 0)); });
+          if (df > 5) return;
+          q._sc = 30 - df * 3 + (q.merk === p.merk ? 4 : 0) - Math.abs(Math.log(r3)) * 3; gel.push(q); return;
+        }
         var pq = (q.varianten[0] || {}).prijs_incl || 0, ratio = p0 && pq ? pq / p0 : 1;
         if (ratio < 0.5 || ratio > 2) return;
         var tq = toks(q), n = 0; Object.keys(tq).forEach(function (w) { if (tp[w]) n++; });
@@ -1966,7 +1985,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     sm.value = st.merk;
     // dikte en kleur (enkel als de getoonde artikelen die kenmerken hebben)
     var basis = gefilterd(false, false, true), dk = {}, kl = {}, vp = {};
-    basis.forEach(function (p) { (p.diktes || []).forEach(function (x) { dk[x] = 1; }); (p.kleuren || []).forEach(function (x) { kl[x] = 1; }); (p.verpakkingen || []).forEach(function (x) { vp[x] = 1; }); });
+    basis.forEach(function (p) { (p.diktes || []).forEach(function (x) { dk[x] = 1; }); kleurenVan(p).forEach(function (x) { kl[x] = 1; }); (p.verpakkingen || []).forEach(function (x) { vp[x] = 1; }); });
     function vulOpt(id, map, leeg, sleutel) {
       var sel = $(id), lijst = Object.keys(map);
       if (st[sleutel] && !map[st[sleutel]]) st[sleutel] = "";
@@ -1976,10 +1995,13 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
       sel.value = st[sleutel]; sel.hidden = lijst.length < 2 && !st[sleutel];
     }
     RF.forEach(function (f) {
-      var m = {}; basis.forEach(function (p) { rfWaarden(p, f[0]).forEach(function (x) { if (x) m[x] = 1; }); });
+      var m = {}, tel = {}; basis.forEach(function (p) { rfWaarden(p, f[0]).forEach(function (x) { if (x) { m[x] = 1; tel[x] = (tel[x] || 0) + 1; } }); });
+      if ((f[0] === "maat" || f[0] === "leeftijd") && !(st.sub === "Juniorrackets" || st.genre === "Junior")) { m = {}; st[f[0]] = ""; }     // juniorfilters enkel bij junior
+      if (f[0] === "bstage" && st.sub && st.sub !== "Stage 1, 2 en 3") { m = {}; st.bstage = ""; }     // stages horen enkel bij de stage-ballen
+      if (f[0] === "bsoort" && st.cat === "Ballen") { f[3].forEach(function (w) { m[w] = 1; }); }       // alle soorten tonen; lege krijgen (0)
       var sel = $(f[1]), lijst = Object.keys(m).sort(function (a, b) { var x = f[3].indexOf(a), y = f[3].indexOf(b); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y) || a.localeCompare(b); });
       if (st[f[0]] && !m[st[f[0]]]) st[f[0]] = "";
-      sel.innerHTML = ""; var o = el("option", "", f[2]); o.value = ""; sel.appendChild(o); lijst.forEach(function (w) { var op = el("option", "", w); op.value = w; sel.appendChild(op); });
+      sel.innerHTML = ""; var o = el("option", "", f[2]); o.value = ""; sel.appendChild(o); lijst.forEach(function (w) { var op = el("option", "", f[0] === "bsoort" ? w + " (" + (tel[w] || 0) + ")" : w); op.value = w; if (f[0] === "bsoort" && !tel[w] && st[f[0]] !== w) op.disabled = true; sel.appendChild(op); });
       sel.value = st[f[0]]; sel.hidden = lijst.length < 2 && !st[f[0]];
     });
     vulOpt("f-dikte", dk, "Alle diktes", "dikte"); vulOpt("f-kleur", kl, "Alle kleuren", "kleur"); vulOpt("f-verp", vp, "Alle verpakkingen", "verp");

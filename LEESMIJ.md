@@ -360,3 +360,13 @@ Bij volwassen rackets staat in het detailvenster een uitklapbare uitleg met teke
 
 ## Gripmaat-wijzer (gripmaat.html)
 Interactieve pagina: de klant geeft de afstand van de onderste handlijn tot de top van de ringvinger in (schuifbalk, cm-veld of maatknoppen L0–L5) en ziet maat, tabel, doorsnede van de grip en de vingertest. De twee tekeningen zitten in het bestand zelf. Bereikbaar via Service > "Gripmaat kiezen", het hamburgermenu en de uitleg bij volwassen rackets. Grenzen staan bovenaan het script (`GRENS`, `MATEN`). Werkt na de Cloudflare-build; geen run nodig.
+
+## Ballen: opgeruimd
+De kleurfilter is verborgen bij Ballen (de stagefilter doet dat werk). De piepkleine subcategorie "Drukloos" is samengevoegd met "Overig" (drukloze trainingsballen, drukhouders, ball savers). Werkt volledig na de volgende run.
+
+## Ballen: Drukloos, soorten, kleuren en stages
+- De groep **Drukloos** bevat alle drukloze ballen (titel, tags of begin van de omschrijving met drukloos, pressureless, zonder druk, trainer, training, X Trainer; Tecnifibre XLD, Dunlop ATP drukloos, Babolat Gold Academy, Head Trainer). Stage-ballen (foam, Micro X) blijven bij Stage 1, 2 en 3; padelballen komen er niet in.
+- Het filter **Alle soorten** toont altijd alle soorten met het aantal tussen haakjes (Met druk, Drukloos, Schuim, Gravel, Extra duty (hardcourt), Padel); lege soorten zijn grijs. Een bal kan meerdere soorten hebben (bv. Met druk én Extra duty).
+- Het filter **Alle stages** staat enkel bij Alle ballen en Stage 1, 2 en 3; bij dozen en kokers is het weg (alle ballen zijn daar volledige ballen).
+- **Kleuren** bij ballen komen uit de titel, de tags en de varianten; een stage-bal krijgt de kleur van zijn stage (rood, oranje, groen) en een gewone bal zonder kleurwoord is Geel.
+- Namen: in `vertalingen.csv` staan "drukhouder voor ballen" en "Restore Tennis Ball Saver Tourna" (nu "Ballendrukhouder ...").

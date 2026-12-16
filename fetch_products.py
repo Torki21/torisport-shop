@@ -1710,26 +1710,59 @@ def pas_grips_toe(lijst, pad="gripprofielen.csv"):
     return lijst
 
 
+BAL_KLEUREN = [("Rood", r"rood|rode|(?<![a-zà-ÿ])red(?![a-zà-ÿ])|rouge"), ("Oranje", r"oranje|orange"), ("Groen", r"groen|groene|green(?! ?dot)|(?<![a-zà-ÿ])vert(?![a-zà-ÿ])"),
+               ("Geel", r"geel|gele|yellow|jaune|fluo"), ("Roze", r"roze|pink|(?<![a-zà-ÿ])rose(?![a-zà-ÿ])"), ("Blauw", r"blauw|blauwe|(?<![a-zà-ÿ])blue(?![a-zà-ÿ])|bleu"),
+               ("Wit", r"(?<![a-zà-ÿ])wit(?![a-zà-ÿ])|witte|(?<![a-zà-ÿ])white(?![a-zà-ÿ])|blanc"), ("Zwart", r"zwart|zwarte|(?<![a-zà-ÿ])black(?![a-zà-ÿ])|noir"),
+               ("Paars", r"paars|paarse|purple|violet")]
+DRUKLOOS_RX = re.compile(r"drukloos|drukloze|pressureless|pressure-less|sans pression|non.?pressuri[sz]|zonder druk|x.?trainer|(?<![a-zà-ÿ])trainer(?![a-zà-ÿ])|(?<![a-zà-ÿ])training(?![a-zà-ÿ])|trainingsbal")
+
+
 def pas_ballen_toe(lijst):
-    n = 0
+    """Per bal: stage, soort(en) en kleur(en) voor de filters. Drukloze ballen krijgen de eigen groep 'Drukloos'."""
+    n = 0; drukloos = 0
     for it in lijst:
         if it.get("categorie") != "Ballen" or it.get("sub") in ("Jumbo- & souvenirballen",):
             continue
+        titel = it["titel"].lower()
         t = " ".join([it["titel"], it.get("sub") or "", " ".join(it.get("tags") or []), " ".join(it.get("kleuren") or [])]).lower()
         stage = ""
         if re.search(r"stage ?3|(?<![a-zà-ÿ])rood|(?<![a-zà-ÿ])red(?![a-zà-ÿ])|rouge", t): stage = "Stage 3 (rood)"
         elif re.search(r"stage ?2|oranje|orange", t): stage = "Stage 2 (oranje)"
         elif re.search(r"stage ?1|groen|green(?! ?dot)|(?<![a-zà-ÿ])vert(?![a-zà-ÿ])", t) and re.search(r"stage|mini|foam|schuim|kids|jeugd", t): stage = "Stage 1 (groen)"
-        elif it.get("sub") in ("Kokers & bipacks", "Dozen (18 tot 36 kokers)", "Drukloos", "Gravelballen"): stage = "Volledige bal (geel)"
-        soort = ""
-        if re.search(r"foam|schuim|mousse", t): soort = "Schuim"
-        elif re.search(r"drukloos|pressureless|sans pression|non.?pressuri", t) or it.get("sub") == "Drukloos": soort = "Drukloos"
-        elif re.search(r"gravel|clay|terre battue", t) or it.get("sub") == "Gravelballen": soort = "Gravel (terre battue)"
-        elif it.get("sub") in ("Kokers & bipacks", "Dozen (18 tot 36 kokers)"): soort = "Met druk"
-        bal = {k: v for k, v in (("stage", stage), ("soort", soort)) if v}
+        elif it.get("sub") in ("Kokers & bipacks", "Dozen (18 tot 36 kokers)", "Drukloos", "Gravelballen", "Overig") or re.search(r"x.?trainer", t): stage = "Volledige bal (geel)"
+        stage_sub = it.get("sub") == "Stage 1, 2 en 3"
+        # soorten (een bal kan meerdere eigenschappen hebben)
+        kort = (it.get("beschrijving") or "")[:250].lower()
+        zoek = t + " " + kort
+        soorten = []
+        if re.search(r"foam|schuim|mousse", t): soorten.append("Schuim")
+        if DRUKLOOS_RX.search(t) or re.search(r"drukloos|drukloze|pressureless|sans pression", kort) or it.get("sub") == "Drukloos":
+            if not stage_sub or re.search(r"x.?trainer", t):
+                soorten.append("Drukloos")
+        if re.search(r"gravel|clay|terre battue", zoek) or it.get("sub") == "Gravelballen": soorten.append("Gravel (terre battue)")
+        if re.search(r"extra.?duty|hard.?court|(?<![a-zà-ÿ])dur(?![a-zà-ÿ])|surface dure|all.?court", zoek): soorten.append("Extra duty (hardcourt)")
+        if re.search(r"padel", t): soorten.append("Padel")
+        if it.get("sub") in ("Kokers & bipacks", "Dozen (18 tot 36 kokers)", "Overig", "Gravelballen") and not any(x in soorten for x in ("Drukloos", "Schuim", "Padel")):
+            soorten.insert(0, "Met druk")
+        # eigen groep voor drukloze ballen (stage-ballen blijven bij de stages)
+        if "Drukloos" in soorten and "Padel" not in soorten and it.get("sub") in ("Kokers & bipacks", "Dozen (18 tot 36 kokers)", "Overig", "Gravelballen", "Stage 1, 2 en 3") and "Schuim" not in soorten:
+            if it.get("sub") != "Stage 1, 2 en 3" or re.search(r"x.?trainer", t):
+                it["sub"] = "Drukloos"; drukloos += 1
+        # kleuren uit titel, tags en varianten; zonder kleurwoord krijgt een gewone bal 'Geel', een stage-bal de kleur van de stage
+        kl = []
+        zoek_kl = " ".join([it["titel"], " ".join(it.get("tags") or []), " ".join(it.get("kleuren") or [])]).lower()
+        for naam, rx in BAL_KLEUREN:
+            if re.search(rx, zoek_kl): kl.append(naam)
+        sk = {"Stage 3 (rood)": "Rood", "Stage 2 (oranje)": "Oranje", "Stage 1 (groen)": "Groen"}.get(stage)
+        if sk and sk not in kl: kl.append(sk)
+        if not kl and stage == "Volledige bal (geel)": kl.append("Geel")
+        bal = {}
+        if stage: bal["stage"] = stage
+        if soorten: bal["soort"] = soorten[0]; bal["soorten"] = soorten
+        if kl: bal["kleur"] = kl
         if bal:
             it["bal"] = bal; n += 1
-    print(f"Ballen met stage/soort: {n}")
+    print(f"Ballen met stage/soort/kleur: {n}; in de groep Drukloos: {drukloos}")
     return lijst
 
 
@@ -1776,6 +1809,7 @@ SUB_DOEL = {
     "Jumbo- & souvenirballen": "als opvallende ballen voor decoratie, handtekeningen of pretspelletjes",
     "Dozen (18 tot 36 kokers)": "voor clubs, trainers en spelers die veel ballen nodig hebben",
     "Kokers & bipacks": "voor wedstrijden en training, per koker of verpakking",
+    "Drukloos": "voor training en ballenmachines: drukloze ballen verliezen geen druk en gaan langer mee",
 }
 TAK_DOEL = {"Bespanmachines": "om rackets zelf of in de club te bespannen", "Ballenmachines": "om ballen automatisch te laten uitspelen tijdens de training"}
 
