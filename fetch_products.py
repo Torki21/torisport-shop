@@ -468,7 +468,7 @@ def titel_plek(p):
             return "Ballen", "Dozen (18 tot 36 kokers)"
         return "Ballen", "Kokers & bipacks"
     # onderdelen en opties van een bespanmachine (klem, trommel, voeding, voet): bij de bespanmachines
-    if re.search(r"delrin|dubbele klem|centrale klem|trommel|voeding voor|optie .*voet|optie voet|reserve |vervangende ", titel) and not re.search(r"snaar |snaren |overgrip", titel):
+    if re.search(r"delrin|dubbele klem|centrale klem|trommel|voeding voor|optie .*voet|optie voet|reserve |vervangende ", titel) and not re.search(r"snaar |snaren |overgrip|grip|tubing|grommet|bumper|jonc|brug|uiteinden|demper|racket", titel):
         return "Bespanmachines", "Accessoires & onderdelen"
     # gereedschap voor het bespannen: bespanaccessoires (geen snaren en geen machine)
     if "machine" not in titel and re.search(r"(?<![a-zà-ÿ])(?:schaar|snijtang|knijptang|kniptang|beitel|startklem|starttang|tang|klem|klemmen|spanningstester|spanning ?tester|tester|stringmeter|spanningsmeter|snaargids|priem|bespanhandleiding|bespanpen|bespanalen|alen|spanner|bespanhulp|starter ?klem|kalibratie|trekker)(?![a-zà-ÿ])", titel):
