@@ -446,6 +446,12 @@ def titel_plek(p):
     # bekers en trofeeën voor toernooien (bv. "Beker Cp5232 C 22Cm") zijn geen drinkbekers
     if re.search(r"(?<![a-zà-ÿ])beker\s+[a-z]{1,3}\s?\d|trofee|trofeeën|trophy|(?<![a-zà-ÿ])coupe(?![a-zà-ÿ])|(?<![a-zà-ÿ])beker\b.*\d\s?cm|\bhars(?:en)?\b.*(?:trofee|beeld)", titel) and not re.search(r"bidon|drink|koffie|thermo|reis", titel):
         return "Trainersmateriaal", "Medailles & prijzen"
+    # afzetsets met bekertjes zijn afbakeningsmateriaal, geen trofeeën
+    if re.search(r"afzetset|afzet\s?set|bekertjes|(?<![a-zà-ÿ])bekers?\b.*(?:houder|extra zacht)", titel):
+        return "Trainersmateriaal", "Kegels, pionnen & hoepels"
+    # speelse pedagogische ballen
+    if re.search(r"galaxie|bal\s+(?:stro|herisson|egel|met\s+nop)|stroballen?|egelbal|noppenbal|basis met nopjes", titel):
+        return "Trainersmateriaal", "Opwarming & pedagogisch"
     # pedagogisch materiaal: soloboard met bal aan touw en reactieballen
     if re.search(r"tennis\s?trainer|solo\s?trainer|bal\s+(?:met|aan)\s+(?:touw|koord|elastiek)|rebound\s?(?:bal|trainer)", titel) and not re.search(r"racket|snaar|bespan|grip", titel):
         return "Trainersmateriaal", "Opwarming & pedagogisch"
