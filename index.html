@@ -347,6 +347,8 @@
 .rk-t span{display:block;font-size:12px;color:#5b5648}.rk-t b{font-size:17px;line-height:1.25}.rk-pils{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.rk-pils i{font-style:normal;background:#f3e3c6;color:#6b4410;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
 .rk-blok details{font-size:13.5px;color:#33423c}.rk-blok summary{cursor:pointer;font-weight:700;color:#8a4b0b}.rk-blok ul{margin:6px 0 0;padding-left:18px}
 .rk-kaart{font-size:12.5px;color:#4b5a54;margin:0 0 6px}.pil-rk{display:inline-block;background:#fde8e8;color:#8a1c1c;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800;margin-left:6px}
+.tip-blok{background:#fffbea;border:1px solid #f0e2a0;border-radius:16px;padding:14px 16px;margin:16px 0}.tip-blok h4{margin:0 0 6px}.tip-blok ul{margin:0;padding-left:18px;font-size:14px;color:#33423c;line-height:1.5}.tip-blok li+li{margin-top:6px}
+.gel-rij{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:10px}.gel-kaart{display:flex;flex-direction:column;gap:6px;text-align:left;background:#fff;border:1px solid var(--lijn);border-radius:14px;padding:10px;cursor:pointer;font:inherit;color:inherit}.gel-kaart:hover{border-color:var(--p)}.gel-kaart img{width:100%;height:100px;object-fit:contain}.gel-t{font-size:13px;font-weight:700;line-height:1.25}.gel-kaart b{font-size:13px;color:var(--p);margin-top:auto}
 .sn-blok{background:#f3f7f4;border:1px solid #cfe1d6;border-radius:16px;padding:14px 16px;margin-bottom:16px}
 .sn-blok h4{margin:0 0 8px}.sn-uitleg{margin:0 0 8px;font-size:14px;color:#33423c}
 .sn-kop{margin-bottom:8px}.sn-pil{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:800;background:#e1ece5;color:#134E3E;margin-right:4px}
@@ -1651,8 +1653,9 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     body.appendChild(links); body.appendChild(rechts);
     // alle gegevens onder elkaar
     var onder = el("div", "dm-onder");
-    if (p.categorie === "Snaren" && khInst.snaren && window.SnarenProfiel) {
-      var sx = SnarenProfiel.verrijk(p), sb = el("div", "sn-blok");
+    var sx0 = (p.categorie === "Snaren" && window.SnarenProfiel) ? SnarenProfiel.verrijk(p) : null;
+    if (sx0 && khInst.snaren && (sx0.soort !== "Onbekend" || sx0.eigen)) {
+      var sx = sx0, sb = el("div", "sn-blok");
       sb.appendChild(el("h4", "", "Deze snaar in het kort"));
       if (sx.u) sb.appendChild(el("p", "sn-uitleg", sx.u));
       var sk = el("div", "sn-kop"); sk.appendChild(el("span", "sn-pil", sx.soort)); if (sx.dikte) sk.appendChild(el("span", "sn-pil", sx.dikte.toFixed(2).replace(".", ",") + " mm")); sb.appendChild(sk);
@@ -1702,6 +1705,49 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
         tr.className = "klik"; tr.onclick = function () { if (sel) { sel.value = String(n); vul(); } }; vt.appendChild(tr);
       }); wrap.appendChild(vt); onder.appendChild(wrap);
     }
+    // tips van Torisport (richtlijnen, geen harde regels)
+    var tips = [];
+    if (sx0) {
+      var TS = { "Polyester": "Spant meestal 1 tot 3 kg lager dan een multifilament, anders voelt hij hard aan voor je arm. Laat hem na ongeveer 20 speeluren herbespannen: polyester verliest snel spanning, ook als hij nog heel is.",
+        "Multifilament": "Een goed vertrekpunt is de spanning die op je racket staat. Spant hij te strak, dan verlies je het comfort. Laat hem herbespannen zodra hij rafelt of de bal minder aangenaam aanvoelt.",
+        "Natuurdarm": "Bewaar je racket droog en vermijd vochtige sporttassen. Spanning iets lager dan bij andere snaren geeft het beste gevoel.",
+        "Synthetische darm": "Spant meestal prima in het midden van het bereik dat op je racket staat. Een goede keuze voor eerste bespanningen.",
+        "Hybride": "Zet de hardere snaar in de lengte (de verticale snaren) en de zachtere in de breedte. Vraag ons gerust welke combinatie bij jouw spel past.",
+        "Kevlar": "Spant 2 tot 4 kg lager dan een gewone snaar en wordt meestal gecombineerd met een zachte snaar in een hybride." };
+      if (TS[sx0.soort]) tips.push(TS[sx0.soort]);
+      tips.push("Vuistregel voor herbespannen: zo vaak per jaar als je per week speelt. Speel je 2 keer per week, dan laat je je racket 2 keer per jaar bespannen.");
+      if (p.sub === "Snaren op rol") tips.push("Een rol van 200 m is voldoende voor ongeveer 16 tot 20 rackets, afhankelijk van het snarenpatroon. Een rol van 100 m voor ongeveer 8 tot 10.");
+    } else if (p.grip || /overgrip|basisgrip/i.test(p.sub || "")) {
+      tips.push("Vervang je overgrip zodra hij glad of vuil aanvoelt, meestal na 3 tot 5 keer spelen. Een verse grip beschermt je pols en elleboog tegen te veel knijpen.");
+      tips.push("Een dunnere overgrip voelt directer aan, een dikkere geeft meer demping en maakt je handvat iets dikker.");
+    }
+    if (tips.length) {
+      var tb2 = el("div", "tip-blok"); tb2.appendChild(el("h4", "", "Tips van Torisport"));
+      var tu = el("ul"); tips.forEach(function (t) { tu.appendChild(el("li", "", t)); }); tb2.appendChild(tu); onder.appendChild(tb2);
+    }
+    // vergelijkbare artikelen
+    try {
+      var p0 = (p.varianten[0] || {}).prijs_incl || 0;
+      var gel = data.filter(function (q) { return q !== p && q.url !== p.url && q.categorie === p.categorie && q.sub === p.sub && q.varianten.some(function (v) { return v.op_voorraad; }); });
+      gel.sort(function (a, b) {
+        var ma = (a.merk === p.merk ? 0 : 1) - (b.merk === p.merk ? 0 : 1); if (ma) return ma;
+        return Math.abs(((a.varianten[0] || {}).prijs_incl || 0) - p0) - Math.abs(((b.varianten[0] || {}).prijs_incl || 0) - p0);
+      });
+      var gezien = {}, kies = [];
+      gel.forEach(function (q) { var sl = (q.titel || "").toLowerCase(); if (kies.length < 4 && !gezien[sl]) { gezien[sl] = 1; kies.push(q); } });
+      if (kies.length) {
+        onder.appendChild(el("h4", "", "Vergelijkbare artikelen"));
+        var rij = el("div", "gel-rij");
+        kies.forEach(function (q) {
+          var k2 = el("button", "gel-kaart"); k2.type = "button";
+          if (q.foto) { var im = el("img"); im.src = q.foto; im.alt = ""; im.loading = "lazy"; k2.appendChild(im); }
+          k2.appendChild(el("span", "gel-t", q.titel)); k2.appendChild(el("b", "", "vanaf " + pV(q.varianten[0], "prijs")));
+          k2.onclick = function () { toonDetail(q); var d = $("dm-body"); if (d && d.parentNode) d.parentNode.scrollTop = 0; };
+          rij.appendChild(k2);
+        });
+        onder.appendChild(rij);
+      }
+    } catch (e) {}
     body.appendChild(onder); dm.hidden = false; $("dm-sluit").focus();
   }
   function reset(velden) {
