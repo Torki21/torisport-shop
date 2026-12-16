@@ -170,8 +170,10 @@
   .kaart .rij1 { display:flex; justify-content:space-between; align-items:center; gap:8px; }
   .merk { font-size:12px; color:#55625c; text-transform:uppercase; letter-spacing:.4px; }
   .subnaam { font-size:12px; color:#4b5a54; }
-  .titel { font-weight:700; font-size:15px; line-height:1.35; flex:1; }
+  .titel { font-weight:700; font-size:15px; line-height:1.35; }
+  .kaart .prijs { margin-top:auto; padding-top:4px; }
   .prijs { font-size:19px; font-weight:800; }
+  .vm.vmk .vm-t, .vm.vmk form { display:none; } .vm.vmk.open .vm-t, .vm.vmk.open form { display:block; } .vm.vmk { padding:0; border:0; background:none; margin-top:0; } .vm-open { background:none; border:0; padding:4px 0; color:var(--p); font-weight:700; font-size:13px; text-decoration:underline; cursor:pointer; } .vm.vmk.open .vm-open { display:none; } .vm.vmk.open { margin-top:4px; padding:10px 12px; background:#f3f7f4; border:1px solid var(--lijn); }
   .prijs small { font-weight:500; color:#4b5a54; font-size:12px; }
   .actie { color:#b45309; font-weight:800; font-size:12.5px; min-height:0; } .actie:empty { display:none; }
   .oud { text-decoration:line-through; color:#55625c; font-weight:400; font-size:14px; margin-left:6px; }
@@ -422,12 +424,15 @@
         <select id="f-kleur" aria-label="Kleur" hidden><option value="">Alle kleuren</option></select>
         <select id="f-verp" aria-label="Verpakking" hidden><option value="">Alle verpakkingen</option></select>
         <select id="f-genre" aria-label="Speler" hidden><option value="">Alle spelers</option></select>
+        <select id="f-serie" aria-label="Reeks of collectie" hidden><option value="">Alle reeksen</option></select>
         <select id="f-niveau" aria-label="Niveau" hidden><option value="">Alle niveaus</option></select>
         <select id="f-rtype" aria-label="Type racket" hidden><option value="">Alle types</option></select>
         <select id="f-gewicht" aria-label="Gewicht" hidden><option value="">Alle gewichten</option></select>
         <select id="f-kop" aria-label="Kopgrootte" hidden><option value="">Alle kopgroottes</option></select>
         <select id="f-maat" aria-label="Juniormaat" hidden><option value="">Alle juniormaten</option></select>
         <select id="f-leeftijd" aria-label="Leeftijd" hidden><option value="">Alle leeftijden</option></select>
+        <select id="f-bstage" aria-label="Stage" hidden><option value="">Alle stages</option></select>
+        <select id="f-bsoort" aria-label="Soort bal" hidden><option value="">Alle soorten</option></select>
         <select id="sort" aria-label="Sorteren">
           <option value="naam">Naam A-Z</option>
           <option value="laag">Prijs laag → hoog</option>
@@ -755,13 +760,14 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
   function btwLabel() { return metBtw ? "incl. BTW" : "excl. BTW"; }
   var $ = function (id) { return document.getElementById(id); };
   var data = [], IDX = {};
-  var RF = [["genre", "f-genre", "Alle spelers", ["Volwassenen", "Junior"]], ["niveau", "f-niveau", "Alle niveaus", ["Beginner / Vrije tijd", "Gemiddeld", "Gevorderd", "Senior"]], ["rtype", "f-rtype", "Alle types", ["Power", "Spin", "Veelzijdigheid", "Controle"]],
+  var RF = [["genre", "f-genre", "Alle spelers", ["Volwassenen", "Junior"]], ["serie", "f-serie", "Alle reeksen (bv. Blade)", []], ["niveau", "f-niveau", "Alle niveaus", ["Beginner / Vrije tijd", "Gemiddeld", "Gevorderd", "Senior"]], ["rtype", "f-rtype", "Alle types", ["Power", "Spin", "Veelzijdigheid", "Controle"]],
     ["gewicht", "f-gewicht", "Alle gewichten", ["Licht (tot 280 g)", "Medium (281 tot 300 g)", "Zwaar (meer dan 300 g)"]], ["kop", "f-kop", "Alle kopgroottes", ["Klein (tot 630 cm²)", "Medium (630 tot 660 cm²)", "Groot (meer dan 660 cm²)"]],
-    ["maat", "f-maat", "Alle juniormaten", ["19 inch", "21 inch", "23 inch", "25 inch", "26 inch"]], ["leeftijd", "f-leeftijd", "Alle leeftijden", ["3 tot 4 jaar", "5 tot 6 jaar", "7 tot 8 jaar", "9 tot 10 jaar", "10 tot 12 jaar"]]];
-  function rfWaarden(p, k) { var r = p.racket; if (!r) return []; return k === "genre" ? [r.genre] : k === "niveau" ? (r.niveau || []) : k === "rtype" ? (r.type || []) : k === "gewicht" ? [r.gewicht_klasse] : k === "maat" ? [r.maat_inch ? r.maat_inch + " inch" : ""] : k === "leeftijd" ? [r.leeftijd || ""] : [r.kop_klasse]; }
+    ["maat", "f-maat", "Alle juniormaten", ["19 inch", "21 inch", "23 inch", "25 inch", "26 inch"]], ["leeftijd", "f-leeftijd", "Alle leeftijden", ["3 tot 4 jaar", "5 tot 6 jaar", "7 tot 8 jaar", "9 tot 10 jaar", "10 tot 12 jaar"]],
+    ["bstage", "f-bstage", "Alle stages", ["Stage 3 (rood)", "Stage 2 (oranje)", "Stage 1 (groen)", "Volledige bal (geel)"]], ["bsoort", "f-bsoort", "Alle soorten", ["Schuim", "Drukloos", "Met druk", "Gravel (terre battue)"]]];
+  function rfWaarden(p, k) { if (k === "bstage") return p.bal && p.bal.stage ? [p.bal.stage] : []; if (k === "bsoort") return p.bal && p.bal.soort ? [p.bal.soort] : []; var r = p.racket; if (!r) return []; return k === "genre" ? [r.genre] : k === "serie" ? [r.serie || ""] : k === "niveau" ? (r.niveau || []) : k === "rtype" ? (r.type || []) : k === "gewicht" ? [r.gewicht_klasse] : k === "maat" ? [r.maat_inch ? r.maat_inch + " inch" : ""] : k === "leeftijd" ? [r.leeftijd || ""] : [r.kop_klasse]; }
   function wisOpt() { st.dikte = ""; st.kleur = ""; st.verp = ""; RF.forEach(function (f) { st[f[0]] = ""; }); }
   var rackInst = { test: false, tweedehands: false };
-  var st = { cat: "", sub: "", merk: "", dikte: "", kleur: "", verp: "", genre: "", niveau: "", rtype: "", gewicht: "", kop: "", q: "", voorraad: false, sort: "naam", max: PER };
+  var st = { cat: "", sub: "", merk: "", dikte: "", kleur: "", verp: "", genre: "", serie: "", niveau: "", rtype: "", gewicht: "", kop: "", maat: "", leeftijd: "", bstage: "", bsoort: "", q: "", voorraad: false, sort: "naam", max: PER };
   var laatsteFocus = null;
 
   function el(tag, cls, tekst) { var e = document.createElement(tag); if (cls) e.className = cls; if (tekst !== undefined) e.textContent = tekst; return e; }
@@ -1094,8 +1100,9 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
   }
   function maxVan(v) { if (v && v.bon) return 10; return (v && typeof v.voorraad === "number" && v.voorraad >= 0) ? Math.min(v.voorraad, 99) : CFG.MAX_ONBEKEND; }
   // "Verwittig mij" voor een variant die niet op voorraad is. gv() geeft de gekozen variant.
-  function maakMelding(p, gv) {
-    var d = el("div", "vm"); d.hidden = true;
+  function maakMelding(p, gv, kort) {
+    var d = el("div", "vm" + (kort ? " vmk" : "")); d.hidden = true;
+    if (kort) { var ob = el("button", "vm-open", "Verwittig mij als het terug op voorraad is"); ob.type = "button"; ob.onclick = function () { d.classList.add("open"); var inp = d.querySelector("input"); if (inp) inp.focus(); }; d.appendChild(ob); }
     d.appendChild(el("div", "vm-t", "Niet op voorraad? Laat je e-mailadres achter, dan mailen we je eenmalig zodra het terug beschikbaar is (zie de privacyverklaring)."));
     var f = el("form"); var i = el("input"); i.type = "email"; i.required = true; i.placeholder = "Je e-mailadres"; i.autocomplete = "email"; i.setAttribute("aria-label", "E-mailadres voor de melding");
     var ok = el("button", "knop klein donker", "Verwittig mij"); ok.type = "submit"; f.appendChild(i); f.appendChild(ok); d.appendChild(f);
@@ -1494,7 +1501,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     var r1 = el("div", "rij1"); r1.appendChild(el("span", "pil " + klasVan(p.categorie), p.categorie));
     r1.appendChild(el("span", "st " + (p.op_voorraad ? "ja" : "nee"), p.op_voorraad ? "● Op voorraad" : "● Levertermijn op aanvraag"));
     k.appendChild(r1);
-    if (p.sub && p.sub !== "Overig") k.appendChild(el("div", "subnaam", p.sub));
+    if (p.sub && p.sub !== "Overig" && String(p.sub).toLowerCase() !== String(p.merk || "").toLowerCase()) k.appendChild(el("div", "subnaam", p.sub));
     if (p.merk) k.appendChild(el("div", "merk", p.merk));
     var tt = el("div", "titel", p.titel);
     if (p.rtype) { var rp = el("span", "pil-rk", p.rtype === "test" ? "Testracket" : "Tweedehands"); tt.appendChild(rp); } tt.tabIndex = 0; tt.setAttribute("role", "button"); k.appendChild(tt);
@@ -1539,7 +1546,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     bijwerken();
     k.appendChild(beperkt);
     k.appendChild(b);
-    var vm = maakMelding(p, huidigeVariant); k.appendChild(vm);
+    var vm = maakMelding(p, huidigeVariant, true); k.appendChild(vm);
     function vmToon() { var v = huidigeVariant(); vm.toon(kanBestellen && !v.op_voorraad); }
     if (sel) { var oud2 = sel.onchange; sel.onchange = function () { oud2(); vmToon(); }; }
     vmToon();

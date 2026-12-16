@@ -292,3 +292,23 @@ De site staat vast op het lichte Torisport-thema (een telefoon in donkere modus 
 
 ## Tijdbudget van de update
 De update stopt elke stap op tijd (extra artikelen 35 min, collecties 75 min, voorraadaantallen 105 min), zodat GitHub de run nooit afbreekt (max. 150 min) en products.json altijd wordt opgeslagen. Wat niet meer lukte, volgt in de volgende run. Een run staat nu om de 3 uur gepland.
+
+## Aanpassingen na de eerste echte run
+- Afgeknipte teksten: lange waarden worden nu op een zinseinde of woordgrens afgekort.
+- Rackets: eigen omschrijving uit de technische gegevens (geen kopie van Tennispro); lange leverancierteksten worden niet meer overgenomen; "Taille" heet nu "Grip"; juniorrackets staan in de subcategorie Juniorrackets (merk filterbaar); artikelen zonder racketgegevens (gewicht, kopgrootte, snarenpatroon) blijven geen racket.
+- Snaren: schaar, tester, snaargids e.d. staan bij Accessoires > Bespanaccessoires; "Spoel ... (200 Meter)" is een snaar op spoel.
+- Ballen: filters Stage (rood, oranje, groen) en Soort (schuim, drukloos, met druk, gravel); jumbo- en mini-tennisballen en dozen komen niet meer onder Overig.
+- Basisgrips (Syntec, Cushion-Aire, leder, ...) apart van overgrips.
+- Het artikel "Bespanhandleiding" heet nu "Snaargids (bespanpriem)" met uitleg.
+
+## GitHub-minuten sparen
+De gratis limiet is 2.000 minuten per maand. De automatische run staat daarom uit; start "Update producten" handmatig. Een run duurt ongeveer 75 minuten.
+
+## Snelle update van prijs en voorraad
+Workflow "Update prijs en voorraad (snel)": haalt alleen prijs en beschikbaarheid op (ongeveer 3 minuten) en past products.json aan. Handmatig te starten; automatisch (elke 3 uur) vanaf 1 januari na het weghalen van de #-tekens. De volledige update blijft nodig voor nieuwe artikelen, indeling en voorraadaantallen (1 keer per week).
+
+## Bespanmachines (tennisbespanmachines-collectie)
+Badminton/squash-labels sluiten bespanmachines en bespanonderdelen niet meer uit (enkel de titel telt). De collectie wordt gesplitst: machines (Manuele / Elektronische), machineonderdelen en opties (voet, trommel, voeding, klem) onder Bespanmachines > Accessoires & onderdelen, losse gereedschappen (schaar, tang, stringmeter, priem, beitel, boor, snaargids) onder Accessoires > Bespanaccessoires.
+
+## Filter op reeks (Blade, Pro Staff, Pure Drive, ...)
+Bij Rackets staat een extra filter "Alle reeksen". Kies je eerst een merk (bv. Wilson), dan toont de filter enkel de reeksen van dat merk (Blade, Pro Staff, Clash, ...). De reeks wordt herkend uit de titel; staat een reeks er niet bij, voeg ze toe aan RACKET_SERIES in fetch_products.py.
