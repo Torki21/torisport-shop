@@ -47,9 +47,11 @@
   header.top { position:sticky; top:0; z-index:30; background:rgba(12,53,42,.98); backdrop-filter:blur(8px); color:var(--ivory); border-bottom:1px solid rgba(255,255,255,.1); }
   header.top .wrap.rij { display:flex; align-items:center; gap:16px; min-height:68px; }
   header.top.compact .logo img { width:195px; }
-  .hoofdnav { display:flex; gap:2px; flex:1; align-items:center; }
+  .hoofdnav { display:flex; gap:2px; flex:1; min-width:0; align-items:center; }
   .nav-item { background:none; border:0; color:inherit; font-weight:700; font-size:13.5px; padding:9px 11px; border-radius:10px; cursor:pointer; text-decoration:none; white-space:nowrap; opacity:.92; }
   .nav-item:hover, .nav-item[aria-expanded="true"] { background:rgba(255,255,255,.1); color:var(--volt); opacity:1; }
+  .nav-dd { position:relative; } .nav-dd-lijst { position:absolute; top:100%; left:0; min-width:190px; background:#fff; color:var(--ink); border-radius:14px; box-shadow:0 16px 40px rgba(12,53,42,.3); border-bottom:4px solid var(--volt); padding:6px; z-index:46; } .nav-dd-lijst[hidden] { display:none; } .nav-dd-lijst a { display:block; padding:10px 14px; border-radius:10px; color:var(--ink); font-weight:700; font-size:14px; text-decoration:none; white-space:nowrap; } .nav-dd-lijst a:hover, .nav-dd-lijst a:focus { background:var(--ivory); color:var(--p); outline:none; } .nav-dd-lijst a[hidden] { display:none; }
+  header.top .wrap.rij { max-width:1600px; } @media (min-width:1440px){ header.top .logo img, header.top.compact .logo img { width:190px; } .hzoekwrap input { transition:width .2s; } .hzoekwrap { width:130px !important; } .hzoekwrap:focus-within { width:260px !important; } }
   .zoekwrap { position:relative; width:210px; flex:none; }
   .zoekwrap input { width:100%; padding:9px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.08); color:#fff; font-size:13.5px; }
   .zoekwrap input::placeholder { color:rgba(255,255,255,.7); }
@@ -152,7 +154,7 @@
   .kiesbalk .chips { margin-top:10px; }
   .kiesbalk .chips[hidden] { display:none; }
   #assortiment, #grid, #kiesbalk { scroll-margin-top:calc(var(--hh,70px) + 8px); }
-  .filterknop { position:fixed; right:max(16px,env(safe-area-inset-right,0px)); bottom:max(16px,env(safe-area-inset-bottom,0px)); z-index:28; background:var(--pd); color:var(--volt,#E2F707); border:0; border-radius:999px; padding:12px 18px; font:700 14px inherit; font-family:inherit; box-shadow:0 8px 24px rgba(0,0,0,.28); cursor:pointer; }
+  .filterknop { position:fixed; left:0; right:0; top:var(--hh,70px); z-index:27; display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; background:rgba(255,255,255,.97); backdrop-filter:blur(6px); color:var(--pd); border:0; border-bottom:1px solid var(--lijn); padding:8px 16px; font:600 14px inherit; font-family:inherit; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.08); text-align:center; } .filterknop b { font-weight:800; } .filterknop span { background:var(--pd); color:var(--volt,#E2F707); border-radius:999px; padding:5px 12px; font-weight:700; font-size:13px; white-space:nowrap; }
   .filterknop[hidden] { display:none; }
   @media (max-width:640px){ .kiesbalk .tabs button, .kiesbalk .chips button { padding:8px 13px; font-size:13.5px; } }
   .mega-lijst li.kop:not(:first-child) { break-before:column; }
@@ -174,7 +176,7 @@
   .titel { font-weight:700; font-size:15px; line-height:1.35; }
   .kaart .prijs { margin-top:auto; padding-top:4px; }
   .prijs { font-size:19px; font-weight:800; }
-  .vm.vmk .vm-t, .vm.vmk form { display:none; } .vm.vmk.open .vm-t, .vm.vmk.open form { display:block; } .vm.vmk { padding:0; border:0; background:none; margin-top:0; } .vm-open { display:block; width:100%; background:#fff; border:2px solid var(--p); border-radius:999px; padding:10px 14px; color:var(--p); font:inherit; font-weight:800; font-size:14px; cursor:pointer; text-align:center; } .vm-open:hover { background:#f3f7f4; } .vm.vmk.open .vm-open { display:none; } .vm.vmk.open { margin-top:4px; padding:10px 12px; background:#f3f7f4; border:1px solid var(--lijn); }
+  .vm.vmk .vm-t, .vm.vmk form { display:none; } .vm.vmk.open .vm-t, .vm.vmk.open form { display:block; } .vm.vmk { padding:0; border:0; background:none; margin-top:0; } .vm-open { display:block; width:100%; background:#fff; border:2px solid var(--p); border-radius:999px; padding:9px 14px; color:var(--p); font:inherit; font-weight:800; font-size:14px; white-space:nowrap; cursor:pointer; text-align:center; } .vm-open:hover { background:#f3f7f4; } .vm.vmk.open .vm-open { display:none; } .vm.vmk.open { margin-top:4px; padding:10px 12px; background:#f3f7f4; border:1px solid var(--lijn); }
   .prijs small { font-weight:500; color:#4b5a54; font-size:12px; }
   .actie { color:#b45309; font-weight:800; font-size:12.5px; min-height:0; } .actie:empty { display:none; }
   .oud { text-decoration:line-through; color:#55625c; font-weight:400; font-size:14px; margin-left:6px; }
@@ -250,14 +252,14 @@
   footer a { color:#fff; }
   .ts { display:inline-flex; align-items:center; gap:12px; }
 
-  @media (max-width:1359px) {
+  @media (max-width:1439px) {
     .hoofdnav, .hzoekwrap { display:none; }
     .menuknop { display:inline-flex; }
     header.top .wrap.rij { justify-content:space-between; }
     header.top .rechts { display:flex; gap:10px; align-items:center; }
     .mega { display:none !important; }
   }
-  @media (min-width:1360px) { .rechts { display:flex; gap:16px; align-items:center; } .mob { display:none !important; } }
+  @media (min-width:1440px) { .rechts { display:flex; gap:16px; align-items:center; } .mob { display:none !important; } }
   @media (max-width:640px) {
     header.top .logo img, header.top.compact .logo img { width:150px; }
     header.top .knop.klein { padding:8px 14px; font-size:12px; }
@@ -334,11 +336,11 @@
   .mailadres{padding:10px 12px;border:1px solid var(--lijn);border-radius:12px;background:#f3f2ee;font-size:15px}
   .vm { margin-top:10px; padding:10px 12px; background:#f3f7f4; border:1px solid var(--lijn); border-radius:12px; font-size:13px; } .vm-t { color:#33423c; font-weight:600; line-height:1.4; } .vm form { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; } .vm input { flex:1 1 150px; min-width:0; padding:8px 10px; border:1px solid var(--lijn); border-radius:10px; font:inherit; } .vm .ok { color:#14532d; font-weight:700; } .vm .fout { color:#9a3412; font-weight:700; }
   .beperkt{font-size:12px;color:#9a3412;font-weight:700}
-  @media (min-width:1360px){
+  @media (min-width:1440px){
     header.top .rechts > .knop[data-advies]{display:none}
     .zoekwrap{width:160px} .nav-item{padding:9px 8px;font-size:13px}
   }
-  @media (min-width:1360px) and (max-width:1519px){ .zoekwrap{width:120px} .nav-item{padding:9px 5px;font-size:12.5px} header.top .wrap.rij{gap:8px} }
+  @media (min-width:1440px) and (max-width:1599px){ .zoekwrap{width:120px} .nav-item{padding:9px 5px;font-size:12.5px} header.top .wrap.rij{gap:8px} }
   @media (max-width:760px){ #accountknop{display:none} header.top .rechts{gap:6px} }
 .rk-blok{background:#fbf6ee;border:1px solid #ecd9bb;border-radius:16px;padding:14px 16px;margin-bottom:16px}.rk-blok h4{margin:0 0 10px}
 .rk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin-bottom:10px}.rk-t{background:#fff;border:1px solid #ecd9bb;border-radius:12px;padding:9px 11px}
@@ -910,9 +912,19 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
       b.addEventListener("mouseenter", function () { if (window.matchMedia("(hover: hover)").matches) openMega(m, b); });
       nav.appendChild(b);
     });
-    var a = el("a", "nav-item", "Bespanservice"); a.href = "#bespanning"; nav.appendChild(a);
-    if (khInst.snaren) { var sh = el("a", "nav-item", "Snarenhulp"); sh.href = "snarenhulp.html"; nav.appendChild(sh); } if (khAan()) { var kh = el("a", "nav-item", "Keuzehulp"); kh.href = "keuzehulp.html"; nav.appendChild(kh); }
-    var cb = el("a", "nav-item", "Cadeaubon"); cb.href = "#cadeaubon"; cb.id = "nav-bon"; cb.hidden = !bonInst.actief; nav.appendChild(cb);
+    var dd = el("div", "nav-dd"), sb = el("button", "nav-item", "Service ▾"); sb.type = "button"; sb.setAttribute("aria-haspopup", "true"); sb.setAttribute("aria-expanded", "false");
+    var pn = el("div", "nav-dd-lijst"); pn.hidden = true;
+    function dl(t, h, id) { var x = el("a", "", t); x.href = h; if (id) x.id = id; x.onclick = function () { pn.hidden = true; sb.setAttribute("aria-expanded", "false"); }; pn.appendChild(x); return x; }
+    dl("Bespanservice", "#bespanning");
+    if (khInst.snaren) dl("Snarenhulp", "snarenhulp.html");
+    if (khAan()) dl("Keuzehulp", "keuzehulp.html");
+    var cb = dl("Cadeaubon", "#cadeaubon", "nav-bon"); cb.hidden = !bonInst.actief;
+    function zetDD(o) { pn.hidden = !o; sb.setAttribute("aria-expanded", String(o)); if (o) sluitMega(); }
+    sb.onclick = function (e) { e.stopPropagation(); zetDD(pn.hidden); };
+    dd.addEventListener("mouseenter", function () { if (window.matchMedia("(hover: hover)").matches) zetDD(true); });
+    dd.addEventListener("mouseleave", function () { zetDD(false); });
+    document.addEventListener("click", function (e) { if (!dd.contains(e.target)) zetDD(false); });
+    dd.appendChild(sb); dd.appendChild(pn); nav.appendChild(dd);
   }
   kop.addEventListener("mouseleave", function () { sluitTimer = setTimeout(sluitMega, 250); });
   kop.addEventListener("mouseenter", function () { clearTimeout(sluitTimer); });
@@ -1114,7 +1126,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
   // "Verwittig mij" voor een variant die niet op voorraad is. gv() geeft de gekozen variant.
   function maakMelding(p, gv, kort) {
     var d = el("div", "vm" + (kort ? " vmk" : "")); d.hidden = true;
-    if (kort) { var ob = el("button", "vm-open", "Mail mij als het terug op voorraad is"); ob.type = "button"; ob.onclick = function () { d.classList.add("open"); var inp = d.querySelector("input"); if (inp) inp.focus(); }; d.appendChild(ob); }
+    if (kort) { var ob = el("button", "vm-open", "Mail mij bij voorraad"); ob.type = "button"; ob.onclick = function () { d.classList.add("open"); var inp = d.querySelector("input"); if (inp) inp.focus(); }; d.appendChild(ob); }
     d.appendChild(el("div", "vm-t", "Niet op voorraad? Laat je e-mailadres achter, dan mailen we je eenmalig zodra het terug beschikbaar is (zie de privacyverklaring)."));
     var f = el("form"); var i = el("input"); i.type = "email"; i.required = true; i.placeholder = "Je e-mailadres"; i.autocomplete = "email"; i.setAttribute("aria-label", "E-mailadres voor de melding");
     var ok = el("button", "knop klein donker", "Verwittig mij"); ok.type = "submit"; f.appendChild(i); f.appendChild(ok); d.appendChild(f);
@@ -1511,7 +1523,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     var k = el("div", "kaart");
     if (p.foto) { var i = el("img"); i.src = p.foto; i.alt = p.titel; i.loading = "lazy"; k.appendChild(i); }
     var r1 = el("div", "rij1"); r1.appendChild(el("span", "pil " + klasVan(p.categorie), p.categorie));
-    r1.appendChild(el("span", "st " + (p.op_voorraad ? "ja" : "nee"), p.op_voorraad ? "● Op voorraad" : "● Levertermijn op aanvraag"));
+    r1.appendChild(el("span", "st " + (p.op_voorraad ? "ja" : "nee"), p.op_voorraad ? "● Op voorraad" : "● Op aanvraag"));
     k.appendChild(r1);
     if (p.sub && p.sub !== "Overig" && String(p.sub).toLowerCase() !== String(p.merk || "").toLowerCase()) k.appendChild(el("div", "subnaam", p.sub));
     if (p.merk) k.appendChild(el("div", "merk", p.merk));
@@ -1851,7 +1863,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     .catch(function () { $("grid").textContent = "Producten konden niet geladen worden. Vraag gerust een offerte aan via de knop bovenaan."; });
 })();
 </script>
-<button type="button" class="filterknop" id="filterknop" hidden>Categorie en filters</button>
+<button type="button" class="filterknop" id="filterknop" hidden><b id="fk-pad">Assortiment</b><span>Categorie en filters ↑</span></button>
 <script>
 (function () {
   var kop = document.querySelector("header.top"), fk = document.getElementById("filterknop"), fb = document.getElementById("kiesbalk"), sec = document.getElementById("assortiment");
@@ -1859,7 +1871,15 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
   hoogte(); window.addEventListener("resize", hoogte); window.addEventListener("load", hoogte);
   if (!fk || !fb || !sec || !("IntersectionObserver" in window)) return;
   var filtersZichtbaar = true, secZichtbaar = false;
-  function zet() { fk.hidden = !(secZichtbaar && !filtersZichtbaar); }
+  function pad() {
+    try {
+      var t = document.querySelector('#tabs [aria-selected="true"]'), c = document.querySelector("#subs .chip.actief"), d = [];
+      function tx(n) { var x = n.cloneNode(true), sm = x.querySelector("small"); if (sm) sm.remove(); return x.textContent.trim(); }
+      if (t) d.push(tx(t)); if (c && tx(c) !== "Alle") d.push(tx(c));
+      document.getElementById("fk-pad").textContent = d.length ? d.join(" › ") : "Assortiment";
+    } catch (e) {}
+  }
+  function zet() { fk.hidden = !(secZichtbaar && !filtersZichtbaar && fb.getBoundingClientRect().bottom < 80); if (!fk.hidden) pad(); }
   new IntersectionObserver(function (e) { filtersZichtbaar = e[0].isIntersecting; zet(); }, { rootMargin: "-60px 0px 0px 0px" }).observe(fb);
   new IntersectionObserver(function (e) { secZichtbaar = e[0].isIntersecting; zet(); }, { threshold: 0.05 }).observe(sec);
   fk.onclick = function () { var r = fb.getBoundingClientRect(); window.scrollTo({ top: window.pageYOffset + r.top - (kop ? kop.offsetHeight : 70) - 12, behavior: "smooth" }); };
