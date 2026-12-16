@@ -17,7 +17,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 100
+    timeout-minutes: 200
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,9 +26,9 @@ jobs:
       - run: pip install requests
       - run: python fetch_products.py
         env:
-          TORI_BUDGET_EXTRA: "1200"        # 20 min
-          TORI_BUDGET_COLLECTIES: "2700"   # 45 min
-          TORI_BUDGET_AANTALLEN: "4200"    # 70 min: de hele run blijft zo rond 75 minuten
+          TORI_BUDGET_EXTRA: "1800"        # 30 min
+          TORI_BUDGET_COLLECTIES: "6300"   # 105 min (ruim, zodat alle collecties aan bod komen)
+          TORI_BUDGET_AANTALLEN: "9000"    # 150 min: de hele run blijft binnen ongeveer 2,5 uur (gratis zolang de repo publiek is)
       - name: Opslaan als er iets veranderd is
         run: |
           git config user.name "github-actions"
