@@ -53,7 +53,7 @@ REGELS = [
     ("Trainersmateriaal", "Radars", ["radar"]),
     ("Trainersmateriaal", "Opwarming & pedagogisch", ["opwarming", "pedagogisch", "échauffement", "pédagogique", "trainingsset", "teaching", "coach"]),
     # Ballen: subcategorieën (enkel voor artikelen die als tennisbal herkend worden, zie BAL_WOORDEN)
-    ("Ballen", "Jumboballen", ["jumbo", "maxi bal", "maxi-bal", "reuzenbal", "giant ball", "mega bal", "re:(?<![a-zà-ÿ])xxl"]),
+    ("Ballen", "Jumbo- & souvenirballen", ["jumbo", "maxi bal", "maxi-bal", "reuzenbal", "giant ball", "mega bal", "re:(?<![a-zà-ÿ])xxl"]),
     ("Ballen", "Gravelballen", ["gravel", "terre battue", "clay"]),
     ("Ballen", "Drukloos", ["drukloos", "drukloze", "pressureless", "sans pression"]),
     ("Ballen", "Stage 1, 2 en 3", ["stage", "foam", "mousse", "jumbo", "red felt", "red-felt", "tip orange", "tip-orange", "tip green", "tip-green",
@@ -443,6 +443,9 @@ def titel_plek(p):
         return None
     if TITEL_SNAAR.search(titel) and not any(x in titel + " " for x in TITEL_GEEN_SNAAR) and not any(x in titel for x in UITSLUITEN):
         return "Snaren", ("Snaren op rol" if re.search(r"spoel|bobine|\b(?:100|200)\s?m(?:eter)?\b|(?<![a-zà-ÿ])rol\b", titel) else "Snaren per set")
+    # vloermarkering met lijnen en hoeken (bv. Wilson) is trainingsmateriaal om een speelveld af te bakenen
+    if re.search(r"lijnen\s*(?:en|&|\+|met)\s*hoeken|hoeken\s*(?:en|&|\+)\s*lijnen|vloermarkering|vloerlijn|hoekmarkering|marker(?:ing)?s?\s?(?:lijnen|hoeken)", titel) and not re.search(r"tape|lijnband|lijnenband|\bnet\b", titel):
+        return "Trainersmateriaal", "Kegels, pionnen & hoepels"
     # markeerstokken en afbakening horen bij trainersmateriaal (kegels, pionnen & hoepels), niet bij netten & palen
     if (re.match(r"markering\b", titel) and "lijn" not in titel) or re.search(r"markeer(?:stok|stokken|staaf|paal|palen)|markeringsstok|markeringspaal", titel):
         return "Trainersmateriaal", "Kegels, pionnen & hoepels"
@@ -454,10 +457,18 @@ def titel_plek(p):
         return "Trainersmateriaal", "Ballenmanden & trolleys"
     if re.search(r"ballenmand|(?<![a-zà-ÿ])mand(?![a-zà-ÿ])|trolley|ballenkar|ball cart|ballenwagen|ballen-?trolley|ballenbak", titel):
         return "Trainersmateriaal", "Ballenmanden & trolleys"
+    # middelgrote en reusachtige (souvenir)ballen
+    if re.search(r"middelgrote?\s+(?:\w+\s+)?bal|(?<![a-zà-ÿ])mid\s?\d?\s+bal|midi.?bal|reusacht\w*\s*\w*bal|reusachtige", titel) and not re.search(r"ballen|doos|tas|mand", titel):
+        return "Ballen", "Jumbo- & souvenirballen"
+    # navullingen en zakken met veel ballen
+    if re.search(r"(?:navulling|refill|zak|zakje|emmer|bucket|baril)\D{0,12}\d{2,3}\s*(?:ballen|balles?|bal)\b|(?:navulling|refill|zakje|zak|emmer)\s+van\s+\d{2,3}|(?:zakje|zak|emmer|bucket|baril)\s+van\s+\d{2,3}", titel) and not re.search(r"racket|snaar|grip", titel):
+        if re.search(r"green|groen|orange|oranje|red|rood|stage|my new ball|mynewball|foam|schuim|soft", titel):
+            return "Ballen", "Stage 1, 2 en 3"
+        return "Ballen", "Dozen (18 tot 36 kokers)"
     if re.match(r"ballon\b", titel) or re.search(r"gymbal|pilatesbal|oefenbal", titel):
         return "Trainersmateriaal", "Opwarming & pedagogisch"
     if re.search(r"jumbo|reuzenbal|maxi.?bal|giant ball|mega.?bal", titel) and re.search(r"bal", titel) and not any(x in titel for x in BAL_MAND_WOORDEN) and not re.search(r"tas |bag|hoes|trolley|mand", titel):
-        return "Ballen", "Jumboballen"
+        return "Ballen", "Jumbo- & souvenirballen"
     # ballen in een zakje, tas, emmer of doos zijn ballen en geen ballenmand of minitennismateriaal
     if (re.search(r"(?<![a-zà-ÿ])(?:ballen|balles|schuimballen|foamballen)(?![a-zà-ÿ])", titel) and "tennisbal" not in titel
             and not any(x in titel for x in BAL_MAND_WOORDEN)
@@ -493,7 +504,7 @@ def titel_plek(p):
         return "Snaren", "Snaren op rol"
     # ballen die onder 'Overig' belanden
     if re.search(r"giant|jumbo|reuzen|maxi.?bal|medium .*bal\b|promo.?bal|logo.?bal", titel) and re.search(r"bal", titel) and not any(x in titel for x in BAL_MAND_WOORDEN) and "tas " not in titel:
-        return "Ballen", "Jumboballen"
+        return "Ballen", "Jumbo- & souvenirballen"
     if re.search(r"mini ?tennis|stage|foam|schuim|mousse|oranje|orange|(?<![a-zà-ÿ])rood|(?<![a-zà-ÿ])red(?![a-zà-ÿ])|groene? bal|green ball", titel) and re.search(r"bal", titel) and not any(x in titel for x in BAL_MAND_WOORDEN):
         return "Ballen", "Stage 1, 2 en 3"
     if re.search(r"(?<![a-zà-ÿ])(?:doos|box|karton)\b.*(?:tubes?|kokers?|buizen)", titel) and re.search(r"bal", titel):
@@ -904,7 +915,7 @@ def _lees_csv(pad):
 # Eigen-label artikelen van tennispro tonen we onder onze eigen naam (Torisport).
 # Snaren, ballen, accessoires (grips, overgrips, dempers, ...) blijven 'Tennispro'.
 # Artikelen waarop de naam Tennispro op de foto staat (handdoek, ...) ook.
-MERK_OMZETTING = {"tennispro": "Torisport"}
+MERK_OMZETTING = {"tennispro": "Torisport", "larde sports": "Torisport", "larde sport": "Torisport", "lardesports": "Torisport", "lardesport": "Torisport", "larde": "Torisport"}
 MERK_OMZETTEN_IN = {"Terreinmateriaal", "Trainersmateriaal"}
 MERK_BLIJFT_WOORDEN = ["handdoek", "towel", "zweetband", "polsband", "muts", "pet ", "cap ", "shirt", "t-shirt", "polo", "sweater", "hoodie", "jas ", "tas ", "rugzak", "short", "rok "]
 
@@ -1617,7 +1628,7 @@ def pas_grips_toe(lijst, pad="gripprofielen.csv"):
 def pas_ballen_toe(lijst):
     n = 0
     for it in lijst:
-        if it.get("categorie") != "Ballen" or it.get("sub") in ("Jumboballen",):
+        if it.get("categorie") != "Ballen" or it.get("sub") in ("Jumbo- & souvenirballen",):
             continue
         t = " ".join([it["titel"], it.get("sub") or "", " ".join(it.get("tags") or []), " ".join(it.get("kleuren") or [])]).lower()
         stage = ""
