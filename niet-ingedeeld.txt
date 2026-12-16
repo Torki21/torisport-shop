@@ -1,6 +1,7 @@
 (sitemap) 4on | Grip 4On Swiftgrip | 27RSLBADACCESS, 4ON-SWIFTGRIP, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
 (sitemap) 4on | Pate Collante 4On Totalgrip | 27RSLBADACCESS, 4ON-TGPASTE, Accessoires, Accessoires de padel, Accessoires de pickleball, Accessoires de squash
 (sitemap) Asics | Asics Match Jas | 2026ASICST02, 2041A417-020-L, 2041A417-400, Article retournable, Badminton, Padel
+(sitemap) Asics | Jas Asics Match Night Energy | 2025ASICSTTEN02, 2041A364-001, Article retournable, Badminton, Padel, Pickleball
 (sitemap) Babolat | Grip Babolat Uptake X30 | 2026BABOLATACCESS, 671003-134, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
 (sitemap) Babolat | Grip Babolat Uptake | 2026BABOLATACCESS, 670069/670061-105, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
 (sitemap) Babolat | Grip Babolat Xcel Gel | 2026BABOLATACCESS, 670058-101, 670058-105, Accessoires, Accessoires de badminton, Accessoires de padel
@@ -8,6 +9,10 @@
 (sitemap) Dunlop | Grip Dunlop Atp Viper-Dry | 10365371, 10365372, 2026DUNLOPACCESS, Accessoires, Accessoires de badminton, Accessoires de padel
 (sitemap) Dunlop | Grip Dunlop Atp Viper-Dry | 10365371, 2026DUNLOPACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
 (sitemap) Dunlop | Grip Dunlop Gecko-Tac | 10369277, 10369278, 2026DUNLOPACCESS, Accessoires, Accessoires de badminton, Accessoires de padel
+(sitemap) EA7 | Veste EA7 Train Core | 2026EA7T02, 8NPB24-0208-L, 8NPB24-U2118, Article retournable, Badminton, Padel
+(sitemap) EA7 | Veste EA7 Train | 2026EA7T02, 7M002491-UB102, 7M002491-UB102-L, Article retournable, Badminton, Padel
+(sitemap) EA7 | Veste EA7 Train | 2026EA7T02, 7M002491-UB102-L, 7M002491-UC001, Article retournable, Badminton, Padel
+(sitemap) Erima | TrainingsJas Erima Celebrate 125 | 1032592, 2026ERIMABAD, Badminton, Padel, Pickleball, Promo spécifique badminton
 (sitemap) Gamma | Grip Gamma Hi-Tech Gel | 2026GAMMA, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) Gamma | Grip Leer Gamma | 2026GAMMA, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) Gripfixer | Grip Fixer Tennis Linkshandig | 27GRIPFIXERBADACCESS, Article retournable, Badminton, Club, Club/Entraînement, GRIPFIXER-T-LEFT-M
@@ -24,8 +29,33 @@
 (sitemap) Head | Grip Head Hydrosorb (X1) | 2026HEADACCESS, 285014BKRD, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
 (sitemap) Head | Grip Head Hydrosorb Comfort (X1) | 2026HEADACCESS, 285313-BK, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
 (sitemap) Head | Grip Head Softac Traction | 2026HEADACCESS, 285029-BK, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
+(sitemap) Joma | Trainingspak Joma Montreal | 104203-002, 104203-002-S, 2025JOMAT02, Article retournable, Badminton, Padel
+(sitemap) Joma | Trainingspak Joma Montreal | 104203-213, 2025JOMAT02, Article retournable, Badminton, Padel, Pickleball
 (sitemap) Lacoste | Grip Lacoste | 2023LACOSTEACCESS, 51LACGRI21, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
+(sitemap) Lacoste | LACOSTE MEDVEDEV TRAININGSPAK | 2026LACOSTETTEN01, Badminton, Padel, Pickleball, Soldes, Squash
+(sitemap) Lacoste | Trainingspak Lacoste Djokovic Fan | 2026LACOSTETTENCO, Article retournable, Badminton, Padel, Pickleball, Squash
+(sitemap) Lacoste | Trainingspak Lacoste Djokovic Melbourne | 2025LACOSTETTEN01, Article retournable, Badminton, Padel, Pickleball, Squash
+(sitemap) Lacoste | Trainingspak Lacoste Djokovic New York | 2024LACOSTETFDS, Article retournable, Badminton, Padel, Pickleball, Squash
+(sitemap) Lacoste | Trainingspak Lacoste Medvedev US Series | 2025LACOSTETTEN02, Article retournable, Badminton, Padel, Pickleball, Squash
+(sitemap) Lacoste | Veste Lacoste French Team Training | 2026LACOSTETTENCO, Article retournable, Badminton, Blackweek, Padel, Pickleball
+(sitemap) Lacoste | Veste Lacoste French Team Training | 2026LACOSTETTENCO, Article retournable, Badminton, Padel, Pickleball, SH0517-001
+(sitemap) Le Coq Sportif | Jas Le Coq Sportif France Olympique Training | 2024LECOQJO, 2410140, Article retournable, Badminton, Padel, Pickleball
+(sitemap) Mouratoglou Apparel | Short Mouratoglou Apparel Junior Match Club | 2026MOURATOGLOUTCLUB, Article retournable, B2BMCKSH1-BL, B2BMCKSH1-BL-L, Badminton, Padel
+(sitemap) Mouratoglou Apparel | Short Mouratoglou Apparel Junior Match Paris | 2026MOURATOGLOUTTEN, Article retournable, B2BMOUBSH1-GR, B2BMOUBSH1-GR-L, Badminton, Padel
+(sitemap) Mouratoglou Apparel | Short Mouratoglou Apparel Match Club | 2026MOURATOGLOUTCLUB, Article retournable, B2BMCMSH1-BK-L, B2BMCMSH1-BL, Badminton, Padel
+(sitemap) Mouratoglou Apparel | Short Mouratoglou Apparel Match Club | 2026MOURATOGLOUTCLUB, Article retournable, B2BMCMSH1-BK-L, B2BMCMSH1-WH, Badminton, Padel
+(sitemap) Mouratoglou Apparel | Short Mouratoglou Apparel Match Melbourne | 2026MOURATOGLOUTTEN, Article retournable, B2BMOURSH1-BL, Badminton, Padel, Pickleball
+(sitemap) Mouratoglou Apparel | Short Mouratoglou Apparel Match Paris | 2026MOURATOGLOUTTEN, Article retournable, B2BMOURSH1-GR, B2BMOURSH1-GR-L, Badminton, Padel
+(sitemap) Mouratoglou Apparel | Short Mouratoglou Apparel Match Paris | 2026MOURATOGLOUTTEN, Article retournable, B2BMOURSH1-GR-L, B2BMOURSH1-PK, Badminton, Padel
+(sitemap) Mouratoglou Apparel | Trainingsjas Mouratoglou Apparel Club | 2026MOURATOGLOUTCLUB, Article retournable, B2BMCMSW1-BK, B2BMCMSW1-BK-M, Badminton, Padel
+(sitemap) Mouratoglou Apparel | Trainingsjas Mouratoglou Apparel Club | 2026MOURATOGLOUTCLUB, Article retournable, B2BMCMSW1-BK-M, B2BMCMSW1-BL, Badminton, Padel
+(sitemap) Mouratoglou Apparel | Trainingsjas Mouratoglou Apparel Club | 2026MOURATOGLOUTCLUB, Article retournable, B2BMCMSW1-BK-M, B2BMCMSW1-WH, Badminton, Padel
+(sitemap) Mouratoglou Apparel | Trainingsjas Mouratoglou Apparel Melbourne | 2026MOURATOGLOUTTEN, Article retournable, B2BMOURSW1-BL, B2BMOURSW1-BL-L, Badminton, Padel
+(sitemap) Mouratoglou Apparel | Trainingsjas Mouratoglou Apparel New York | 2026MOURATOGLOUTTEN, Article retournable, B2BMOURSW1-BK, B2BMOURSW1-BK-L, Badminton, Padel
+(sitemap) Mouratoglou Apparel | Trainingsjas Mouratoglou Apparel Paris | 2026MOURATOGLOUTTEN, Article retournable, B2BMOURSW1-GR, B2BMOURSW1-GR-L, Badminton, Padel
+(sitemap) Mouratoglou Apparel | Veste Mouratoglou Apparel Training | 2025MOURATOGLOUT01, Article retournable, Badminton, LDEMOURSW6-NV, LDEMOURSW6-NV-M, Padel
 (sitemap) Msv | Grip Msv Basic Grip Soft-Stich Perfo & Stitched | 27MSVTENACCESS, 4592-BK, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
+(sitemap) New Balance | New Balance Trainingsshort | 2026NEWBALANCET01, Article retournable, Badminton, MS51902-AA2-L, MS51902-NNY, Padel
 (sitemap) Nox | Grip Nox Custom | 2019NOXPADEL, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) Polyfibre | Grip Polyfibre Hightec | 2026POLYFIBREACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) Polyfibre | Grip Polyfibre Hightec | 2026POLYFIBREACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
@@ -53,8 +83,13 @@
 (sitemap) Solinco | Grip Solinco Syn-Leather | 1920374, 2026SOLINCOACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
 (sitemap) Tecnifibre | Grip Tecnifibre X-Tra Feel Atp | 2026TECNIFIBREACCESS, 51ATPXFEBK, 51ATPXFERD, Accessoires, Accessoires de badminton, Accessoires de padel
 (sitemap) Tennispro | Basis voor Paal | 2026TENNISPROMAT, Article retournable, Badminton, Club, Club/Entraînement, Materiel educatif
+(sitemap) Tennispro | Gymmat | 2026MATERIELCLUB, Article retournable, Badminton, Club, Club/Entraînement, Exclusion permanente
 (sitemap) Tennispro | Pro Grip Tennispro | 2026TENNISPROACCESS, 410-BK-1, 410-WH-1, Accessoires, Accessoires de badminton, Accessoires de padel
 (sitemap) Tennispro | Pro Grip Tennispro | 2026TENNISPROACCESS, 410-BK-1, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
+(sitemap) Tennispro | Trainingsmuur | 2026MATERIELCLUB, 42040, Article retournable, Badminton, Club, Club/Entraînement
+(sitemap) Tennispro | Uitschuifbare Paal voor Scheidingsnet | 140480, 2026MATERIELCLUB, Article retournable, Badminton, Club, Club/Entraînement
+(sitemap) Tennispro | Vloermat | 2026MATERIELCLUB, Article retournable, Badminton, Club, Club/Entraînement, Exclusion permanente
+(sitemap) Terra By | KETTING EN MEDAILLON TERRA ACCESS MAT STAAL ZONDER STEEN KLEIN MODEL | 2026TERRABY, ACCESS-AC-M-SP-S, Accessoires de tennis, Exclusion temporaire, Tennis
 (sitemap) Tourna | Gel Grip Anti-Transpirant Tourna | 2026TOURNAACCESS, Accessoires, Accessoires de padel, Accessoires de pickleball, Accessoires de squash, Accessoires de tennis
 (sitemap) Tourna | Grip Cuir Tourna Grip | 2026TOURNAACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) Tourna | Grip Tourna Pro Thin | 2026TOURNAACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
@@ -79,9 +114,8 @@
 (sitemap) Wilson | Grip Wilson Pro Performance | 2026WILSONACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) Wilson | Grip Wilson Pro Performance | 2026WILSONACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
 (sitemap) Wilson | Grip Wilson Shift Pro Performance | 2026WILSONACCESS, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis
-(sitemap) Wilson | Wilson Ballentas Capaciteit 150 Ballen | 2026WILSONACCESS, Article retournable, Club/Entraînement, Matériel d&#039;entraînement, Matériel de club, Padel
-(sitemap) Wilson | Wilson Ballentas Capaciteit 150 Ballen | 2026WILSONACCESS, Article retournable, Club/Entraînement, Matériel d&#039;entraînement, Matériel de club, Padel
-(sitemap) Wilson | Zakje van 12 Wilson Starter Padelballen | 2026WILSONBALLES, Article retournable, Balles de tennis, Exclusion permanente, Tennis, WRT137100
+(sitemap) Wilson | Magnet Wilson Roland Garros Tennisbal | 2026WILSONACCESS, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis, Article retournable
+(sitemap) Wilson | Sleutelhanger Wilson Us Open Tennisbal | 2026WILSONACCESS, Accessoires de badminton, Accessoires de padel, Accessoires de squash, Accessoires de tennis, Article retournable
 (sitemap) Yonex | GRIP YONEX TWIN WAVE GRAP AC139 | 127-AC139EX-007, 2026YONEXBADACCES, Accessoires, Accessoires de badminton, Accessoires de padel, Accessoires de squash
 Amphora | Iconic Nadal Boek | type=(leeg) | 2026AMPHORA, Accessoires de tennis, Article retournable, Exclusion permanente, ICONIC, Livre
 Amphora | Iconische Federer Boek | type=(leeg) | 2026AMPHORA, Accessoires de tennis, Article retournable, Exclusion permanente, ICONIC-FEDERER, Livre
@@ -4899,7 +4933,7 @@ zweetvest-babolat-exercise-met-capuchon-1
   + Ballenmachine Wilson (wilson-ballenkanon): 2 artikelen -> Ballenmachines / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
   + Elektronische bespanmachines (elektronische-naaimachines): 5 artikelen -> Bespanmachines / per artikel; nieuw 0, verplaatst 1, niet op te halen 0
   + Handmatige bespanmachines (handmatige-naaimachines): 4 artikelen -> Bespanmachines / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
-  + Tennisbespanmachines (tennisbespanmachines): 26 artikelen -> Bespanmachines / per artikel; nieuw 10, verplaatst 0, niet op te halen 0
+  + Tennisbespanmachines (tennisbespanmachines): 26 artikelen -> Bespanmachines / per artikel; nieuw 6, verplaatst 0, niet op te halen 0
   + Bespanmachines (bespanmachines): 0 artikelen -> Bespanmachines / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
   + Bespanmachines tennis (bespanmachines-tennis): 0 artikelen -> Bespanmachines / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
   + Tennis bespanmachines (tennis-bespanmachines): 0 artikelen -> Bespanmachines / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
@@ -4932,7 +4966,7 @@ zweetvest-babolat-exercise-met-capuchon-1
   + Oranje Tennisballen (oranje-tennisballen): 26 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
   + Reusachtige Tennisballen (reuzentennisballen): 15 artikelen -> Ballen / per artikel; nieuw 8, verplaatst 0, niet op te halen 0
   + Rode Tennisballen (rode-tennisballen): 19 artikelen -> Ballen / per artikel; nieuw 1, verplaatst 0, niet op te halen 0
-  + Tennisaccessoires (tennisaccessoires): 600 artikelen -> Accessoires / per artikel; nieuw 37, verplaatst 1, niet op te halen 0
+  + Tennisaccessoires (tennisaccessoires): 600 artikelen -> Accessoires / per artikel; nieuw 23, verplaatst 2, niet op te halen 0
   + Tennisballen (tennisballen): 294 artikelen -> Ballen / per artikel; nieuw 2, verplaatst 1, niet op te halen 0
   + Tennisballen Balls Unlimited (onbeperkte-tennisballen): 12 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
   + Tennisballen Dunlop (dunlop-tennisballen): 55 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
@@ -4998,167 +5032,167 @@ zweetvest-babolat-exercise-met-capuchon-1
   + Tennisballen zonder druk Babolat (drukloze-tennisballen-babolat): 5 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
   + Tennisballen zonder druk Balls Unlimited (tennisballen-zonder-druk-ballen-onbeperkt): 2 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
   + Tennisballen zonder druk Dunlop (drukloze-tennisballen-dunlop): 4 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
-  ! Tijdbudget bereikt: collectie Tennisballen zonder druk Head en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Tennisballen zonder druk Tecnifibre en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Tennisballen zonder druk Tretorn en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Wilson Tennisballen en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Dunlop-tennissnaren en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Krachtige tennissnaren en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Snaren de tennis polyfibre en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Snaren voor hybride tennisregelingen en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Snaren voor tennis - multifilamenten en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Snaren voor tennis Luxilon en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Snaren voor tennis MSV en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Snaren voor tennis Player's en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Snaren voor tennis Polystar en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Snaren voor tennis Signum Pro en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Snaren voor tennis Tennispro en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Snaren voor tennis van Gosen en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Snaren voor tennis van Kirschbaum en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Snaren voor tennis van natuurlijk darmsnaar en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Snaren voor tennis van Prince en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Snaren voor tennis van Pro Kennex en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Snaren voor tennis van Solinco en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Snaren voor tennis van Tecnifibre en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Snaren voor tennis van Toalson en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Snaren voor tennis van Yonex en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Snaren voor tennisrackets van Robin Söderling en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Tennissnaren en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Drukhouders voor tennisballen en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Padelclubmateriaal en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Tennistrainingsmateriaal en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Emmers met Tecnifibre-tennisballen en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Emmers met tennisballen en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Emmers met tennisballen Dunlop en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Emmers met tennisballen Tennispro en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Navullingen voor Dunlop-emmers met tennisballen en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Navullingen voor emmers met tennisballen en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Navullingen voor tennisbalemmers Wilson en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Navullingen voor tennisballenemmers Babolat en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Navullingen voor tennisballenemmers Balls Unlimited en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Navullingen voor tennisballenemmers Prince en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Navullingen voor tennisballenemmers Tretorn en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Tennisballenemmers Tretorn en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Tennisballenemmers Wilson en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Blikken met 4 tennisballen van Babolat en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Buisjes met 3 tennisballen Babolat en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Buisjes met 3 tennisballen Dunlop en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Buizen met 4 tennisballen Yonex en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Bussen met 4 Tecnifibre-tennisballen en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Kokers met 3 tennisballen van Head en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Kokers met 3 tennisballen van Slazenger en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Kokers met 3 tennisballen van Tecnifibre en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Kokers met 3 tennisballen van Tretorn en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Kokers met 3 tennisballen van Wilson en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Kokers met 4 tennisballen en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Kokers met 4 tennisballen Balls Unlimited en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Kokers met 4 tennisballen Dunlop en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Kokers met 4 tennisballen Head en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Kokers met 4 tennisballen Prince en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Kokers met 4 tennisballen Robin Soderling en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Kokers met 4 tennisballen Slazenger en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Kokers met 4 tennisballen Tennispro en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Kokers met 4 tennisballen Tretorn en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Kokers met 4 tennisballen van Wilson en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Tubes met 4 tennisballen Solinco en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Beschermtape voor tennisrackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Black Friday-tennisrackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Black Friday-tennisrackets -55 % en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Black Friday-tennisrackets van Wilson minimaal -40% en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Black Friday-tennisrackets voor volwassenen en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Black Friday-tennisrackets Wilson Ultra en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Junior-tennisrackets voor Black Friday en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Loodtape voor tennisrackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Grommets voor tennisrackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Snaren voor tenniscontrole en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Snaren voor tennisrackets - monofilamenten en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Snaren voor tennisrackets van Head en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Snaren voor tennisrackets West Gut en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Snaren voor Wilson-tennisrackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Tennisbespanningen en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Tennisrackethoezen - Head en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Tennisrackethoezen - Lacoste en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Tennisrackethoezen - Wilson en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Tennisrackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Vervangende einddoppen voor tennisracket en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Aanbieding: LeBron-racket + gratis rugzak en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie ADIDAS METALBONE ZZ-RACKETS en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Babolat Boost-rackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Babolat Evo-rackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Babolat Pure Aero Rafa-rackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Babolat Pure Aero-tennisrackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Babolat Pure Drive-tennisrackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Babolat Wimbledon-rackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Babolat-rackets in beperkte oplage en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Babolat-rackets voor recreatief tennis en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Babolat-rackets voor volwassenen en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Babolat-tennisrackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Babolat-tennisrackets - Controle en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Babolat-tennisrackets - Kracht en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Babolat-tennisrackets - Spin en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Babolat-tennisrackets - Veelzijdigheid en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Babolat-tennisrackets bevestigd en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Babolat-tennisrackets voor beginners en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Bestverkochte tennisrackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Bevestigde Head-tennisrackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Dunlop Cx-tennisrackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Dunlop Fx-tennisrackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Dunlop Lx-tennisrackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Dunlop Sx-rackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Dunlop-rackets in beperkte oplage en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Dunlop-rackets voor recreatief tennis en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Dunlop-tennisrackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Dunlop-tennisrackets - Controle en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Dunlop-tennisrackets - Kracht en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Dunlop-tennisrackets - Spin en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Dunlop-tennisrackets - Veelzijdigheid en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Dunlop-tennisrackets voor beginners en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Dunlop-tennisrackets voor halfgevorderden en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Dunlop-tennisrackets voor senioren en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Head Boom-tennisrackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Head Extreme-tennisrackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Head Gravity-tennisrackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Head Instinct-tennisrackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Head Power-tennisrackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Head Prestige-tennisrackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Head Radical-tennisrackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Head Speed-tennisrackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Head vrijetijdstennisrackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Head-tennisrackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Head-tennisrackets - Controle en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Head-tennisrackets voor beginners en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Head-tennisrackets voor gevorderden en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Junior tennisrackets van Pro Kennex en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Junior tennissers Rackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Junior-tennisrackets van 17 inch en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Junior-tennisrackets van 19 inch en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Junior-tennisrackets van 21 inch en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Junior-tennisrackets van Babolat en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Junior-tennisrackets van Dunlop en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Junior-tennisrackets van Head en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Junior-tennisrackets van Prince en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Lacoste L23-tennisrackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Lacoste vrijetijdstennisrackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Lacoste-tennisrackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Lacoste-tennisrackets - Controle en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Lacoste-tennisrackets in gelimiteerde oplage en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Lichte tennisRackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Mini-tennisrackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Nieuwste tennisrackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Prince Beast-rackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Prince-tennisrackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Prince-tennisrackets - Kracht en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Prince-tennisrackets - Spin en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Prince-tennisrackets in gelimiteerde oplage en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Pro Kennex-tennisrackets voor volwassenen en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Promoties voor tennisrackets en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Promoties voor tennissnaren en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Rackets voor tweedehands tennis en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Rackets voor volwassen tennis van Prince en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Rackets voor volwassenen van Dunlop en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Rackets voor volwassenen van Lacoste en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Rackets voor volwassenen van Yonex en de volgende zijn overgeslagen (volgende run).
-  ! Tijdbudget bereikt: collectie Solinco-tennisrackets voor volwassenen en de volgende zijn overgeslagen (volgende run).
+  + Tennisballen zonder druk Head (drukloze-tennisballen-head): 2 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Tennisballen zonder druk Tecnifibre (drukloze-tennisballen-tecnifibre): 5 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Tennisballen zonder druk Tretorn (drukloze-tennisballen-tretorn): 4 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Wilson Tennisballen (wilson-tennisballen): 52 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Dunlop-tennissnaren (dunlop-tennissnaar): 35 artikelen -> Snaren / per artikel; nieuw 10, verplaatst 1, niet op te halen 0
+  + Krachtige tennissnaren (krachtige-tennisbesnaringen): 188 artikelen -> Snaren / per artikel; nieuw 31, verplaatst 0, niet op te halen 0
+  + Snaren de tennis polyfibre (polyfibre-tennis-snaren): 39 artikelen -> Snaren / per artikel; nieuw 3, verplaatst 0, niet op te halen 0
+  + Snaren voor hybride tennisregelingen (hybride-tennisbespanning): 11 artikelen -> Snaren / per artikel; nieuw 1, verplaatst 0, niet op te halen 0
+  + Snaren voor tennis - multifilamenten (multifilament-tennissnaren): 177 artikelen -> Snaren / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Snaren voor tennis Luxilon (luxilon-tennissnaren): 55 artikelen -> Snaren / per artikel; nieuw 15, verplaatst 0, niet op te halen 0
+  + Snaren voor tennis MSV (tennis-snaar-msv): 56 artikelen -> Snaren / per artikel; nieuw 2, verplaatst 0, niet op te halen 0
+  + Snaren voor tennis Player's (tennisbespanningen-spelers): 9 artikelen -> Snaren / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Snaren voor tennis Polystar (polystar-tennissnaren): 25 artikelen -> Snaren / per artikel; nieuw 1, verplaatst 0, niet op te halen 0
+  + Snaren voor tennis Signum Pro (tennissnaren-signum-pro): 33 artikelen -> Snaren / per artikel; nieuw 6, verplaatst 0, niet op te halen 0
+  + Snaren voor tennis Tennispro (tennis-besnaringen-tennispro): 27 artikelen -> Snaren / per artikel; nieuw 2, verplaatst 0, niet op te halen 0
+  + Snaren voor tennis van Gosen (tennis-snaren-gosen): 48 artikelen -> Snaren / per artikel; nieuw 6, verplaatst 0, niet op te halen 0
+  + Snaren voor tennis van Kirschbaum (kirschbaum-tennissnaren): 29 artikelen -> Snaren / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Snaren voor tennis van natuurlijk darmsnaar (natuurlijke-darmsnarens-voor-tennis): 6 artikelen -> Snaren / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Snaren voor tennis van Prince (prince-tennissnaren): 27 artikelen -> Snaren / per artikel; nieuw 1, verplaatst 0, niet op te halen 0
+  + Snaren voor tennis van Pro Kennex (pro-kennex-tennisbespanningen): 18 artikelen -> Snaren / per artikel; nieuw 7, verplaatst 0, niet op te halen 0
+  + Snaren voor tennis van Solinco (solinco-tennis-snaren): 32 artikelen -> Snaren / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Snaren voor tennis van Tecnifibre (tennisbesnaringen-tecnifibre): 56 artikelen -> Snaren / per artikel; nieuw 10, verplaatst 0, niet op te halen 0
+  + Snaren voor tennis van Toalson (tennisbesnaringen-toalson): 4 artikelen -> Snaren / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Snaren voor tennis van Yonex (yonex-tennissnaren): 30 artikelen -> Snaren / per artikel; nieuw 17, verplaatst 0, niet op te halen 0
+  + Snaren voor tennisrackets van Robin Söderling (tennis-snaartjes-robin-soderling): 4 artikelen -> Snaren / per artikel; nieuw 1, verplaatst 0, niet op te halen 0
+  + Tennissnaren (tennissnaren): 600 artikelen -> Snaren / per artikel; nieuw 11, verplaatst 0, niet op te halen 0
+  + Drukhouders voor tennisballen (tennisbal-drukregelaar): 8 artikelen -> Ballen / per artikel; nieuw 1, verplaatst 2, niet op te halen 0
+  + Padelclubmateriaal (padelclubmateriaal): 1 artikelen -> Terreinmateriaal / per artikel; nieuw 0, verplaatst 1, niet op te halen 0
+  + Tennistrainingsmateriaal (tennis-trainingsmateriaal): 163 artikelen -> Trainersmateriaal / per artikel; nieuw 0, verplaatst 1, niet op te halen 0
+  + Emmers met Tecnifibre-tennisballen (tennisbalsets-van-tecnifibre): 3 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 1, niet op te halen 0
+  + Emmers met tennisballen (emmers-tennisballen): 19 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Emmers met tennisballen Dunlop (dunlop-tennisbalsets): 3 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Emmers met tennisballen Tennispro (tennisbalsets-tennispro): 2 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Navullingen voor Dunlop-emmers met tennisballen (navullingen-voor-dunlop-tennisballenemmer): 6 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Navullingen voor emmers met tennisballen (navullingen-voor-emmers-met-tennisballen): 33 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Navullingen voor tennisbalemmers Wilson (navullingen-voor-wilson-tennisballenemmer): 6 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Navullingen voor tennisballenemmers Babolat (navullingen-voor-babolat-tennisbalemmers): 5 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Navullingen voor tennisballenemmers Balls Unlimited (navullingen-voor-tennisballenemmer-balls-unlimited): 6 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Navullingen voor tennisballenemmers Prince (navullingen-voor-prince-tennisbalemmers): 33 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Navullingen voor tennisballenemmers Tretorn (navullingen-voor-tretorn-tennisbalemmers): 7 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Tennisballenemmers Tretorn (tennisballenemmers-tretorn): 4 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Tennisballenemmers Wilson (tennisballenemmers-wilson): 2 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Blikken met 4 tennisballen van Babolat (kokers-met-4-babolat-tennisballen): 7 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Buisjes met 3 tennisballen Babolat (kokers-met-3-tennisballen-van-babolat): 13 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Buisjes met 3 tennisballen Dunlop (kokers-met-3-tennisballen-van-dunlop): 13 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Buizen met 4 tennisballen Yonex (kokers-met-4-yonex-tennisballen): 3 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Bussen met 4 Tecnifibre-tennisballen (kokers-met-4-tecnifibre-tennisballen): 8 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Kokers met 3 tennisballen van Head (kokers-met-3-head-tennisballen): 8 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Kokers met 3 tennisballen van Slazenger (kokers-met-3-slazenger-tennisballen): 3 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Kokers met 3 tennisballen van Tecnifibre (kokers-met-3-tecnifibre-tennisballen): 7 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Kokers met 3 tennisballen van Tretorn (kokers-met-3-tretorn-tennisballen): 5 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Kokers met 3 tennisballen van Wilson (kokers-met-3-wilson-tennisballen): 12 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Kokers met 4 tennisballen (kokers-met-4-tennisballen): 59 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Kokers met 4 tennisballen Balls Unlimited (kokers-van-4-tennisballen-balls-unlimited): 4 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Kokers met 4 tennisballen Dunlop (kokers-van-4-tennisballen-dunlop): 11 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Kokers met 4 tennisballen Head (kokers-van-4-tennisballen-head): 9 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Kokers met 4 tennisballen Prince (kokers-van-4-tennisballen-prince): 3 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Kokers met 4 tennisballen Robin Soderling (kokers-van-4-tennisballen-robin-soderling): 3 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Kokers met 4 tennisballen Slazenger (kokers-van-4-tennisballen-slazenger): 3 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Kokers met 4 tennisballen Tennispro (kokers-met-4-tennisballen-tennispro): 2 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Kokers met 4 tennisballen Tretorn (kokers-met-4-tennisballen-tretorn): 6 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Kokers met 4 tennisballen van Wilson (kokers-met-4-wilson-tennisballen): 10 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Tubes met 4 tennisballen Solinco (tubes-de-4-tennisballen-solinco): 2 artikelen -> Ballen / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Beschermtape voor tennisrackets (beschermtape-voor-tennisrackets): 32 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Black Friday-tennisrackets (black-friday-tennisrackets): 10 artikelen -> Rackets / per artikel; nieuw 8, verplaatst 0, niet op te halen 0
+  + Black Friday-tennisrackets -55 % (black-friday-tennisrackets-55): 12 artikelen -> Rackets / per artikel; nieuw 8, verplaatst 0, niet op te halen 0
+  + Black Friday-tennisrackets van Wilson minimaal -40% (black-friday-tennisrackets-wilson-40-minimum): 11 artikelen -> Rackets / per artikel; nieuw 6, verplaatst 0, niet op te halen 0
+  + Black Friday-tennisrackets voor volwassenen (black-friday-tennisrackets-voor-volwassenen): 8 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Black Friday-tennisrackets Wilson Ultra (black-friday-wilson-ultra-tennisrackets): 3 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Junior-tennisrackets voor Black Friday (black-friday-junior-tennisrackets): 3 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Loodtape voor tennisrackets (loden-banden-voor-tennisrackets): 12 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Grommets voor tennisrackets (snaren-voor-tennisrackets): 150 artikelen -> Rackets / per artikel; nieuw 19, verplaatst 0, niet op te halen 0
+  + Snaren voor tenniscontrole (tennisracket-bespanningen-controle): 501 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Snaren voor tennisrackets - monofilamenten (monofilament-tennissnaren): 498 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Snaren voor tennisrackets van Head (head-tennissnaren): 85 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Snaren voor tennisrackets West Gut (west-gut-tennisbesnaringen): 7 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Snaren voor Wilson-tennisrackets (wilson-tennissnaren): 32 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Tennisbespanningen (tennisracketsnaren): 337 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Tennisrackethoezen - Head (head-tennisrackethoezen): 4 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Tennisrackethoezen - Lacoste (lacoste-tennisrackethoezen): 1 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Tennisrackethoezen - Wilson (wilson-tennisrackethoezen): 8 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Tennisrackets (tennisgrips): 132 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Vervangende einddoppen voor tennisracket (vervangende-tennisracketdoppen): 12 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Aanbieding: LeBron-racket + gratis rugzak (aanbieding-lebron-racket-gratis-rugzak): 4 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + ADIDAS METALBONE ZZ-RACKETS (adidas-metalbone-zz-rackets): 3 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Babolat Boost-rackets (babolat-boost-tennisrackets): 10 artikelen -> Rackets / per artikel; nieuw 5, verplaatst 0, niet op te halen 0
+  + Babolat Evo-rackets (babolat-evo-tennisrackets): 27 artikelen -> Rackets / per artikel; nieuw 22, verplaatst 0, niet op te halen 0
+  + Babolat Pure Aero Rafa-rackets (babolat-pure-aero-rafa-tennisrackets): 3 artikelen -> Rackets / per artikel; nieuw 2, verplaatst 0, niet op te halen 0
+  + Babolat Pure Aero-tennisrackets (babolat-pure-aero-tennisrackets): 19 artikelen -> Rackets / per artikel; nieuw 10, verplaatst 0, niet op te halen 0
+  + Babolat Pure Drive-tennisrackets (babolat-pure-drive-tennisrackets): 15 artikelen -> Rackets / per artikel; nieuw 9, verplaatst 0, niet op te halen 0
+  + Babolat Wimbledon-rackets (babolat-tennisrackets-wimbledon): 2 artikelen -> Rackets / per artikel; nieuw 1, verplaatst 0, niet op te halen 0
+  + Babolat-rackets in beperkte oplage (babolat-gelimiteerde-editie-tennisrackets): 3 artikelen -> Rackets / per artikel; nieuw 1, verplaatst 0, niet op te halen 0
+  + Babolat-rackets voor recreatief tennis (babolat-tennisrackets-recreatief): 8 artikelen -> Rackets / per artikel; nieuw 7, verplaatst 0, niet op te halen 0
+  + Babolat-rackets voor volwassenen (babolat-tennisrackets-voor-volwassenen): 103 artikelen -> Rackets / per artikel; nieuw 19, verplaatst 0, niet op te halen 0
+  + Babolat-tennisrackets (babolat-tennisrackets): 149 artikelen -> Rackets / per artikel; nieuw 21, verplaatst 0, niet op te halen 0
+  + Babolat-tennisrackets - Controle (babolat-tennisrackets-controle): 26 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Babolat-tennisrackets - Kracht (babolat-tennisrackets-kracht): 76 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Babolat-tennisrackets - Spin (babolat-tennisrackets-grip-effect): 44 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Babolat-tennisrackets - Veelzijdigheid (veelzijdige-babolat-tennisrackets): 6 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Babolat-tennisrackets bevestigd (bevestigde-babolat-tennisrackets): 34 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Babolat-tennisrackets voor beginners (babolat-tennisrackets-beginners): 32 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Bestverkochte tennisrackets (bestverkochte-tennisrackets): 31 artikelen -> Rackets / per artikel; nieuw 4, verplaatst 0, niet op te halen 0
+  + Bevestigde Head-tennisrackets (bevestigde-head-tennisrackets): 51 artikelen -> Rackets / per artikel; nieuw 29, verplaatst 0, niet op te halen 0
+  + Dunlop Cx-tennisrackets (dunlop-cx-tennisrackets): 17 artikelen -> Rackets / per artikel; nieuw 14, verplaatst 0, niet op te halen 0
+  + Dunlop Fx-tennisrackets (dunlop-fx-tennisrackets): 10 artikelen -> Rackets / per artikel; nieuw 8, verplaatst 0, niet op te halen 0
+  + Dunlop Lx-tennisrackets (dunlop-lx-tennisrackets): 3 artikelen -> Rackets / per artikel; nieuw 2, verplaatst 0, niet op te halen 0
+  + Dunlop Sx-rackets (dunlop-sx-tennisrackets): 10 artikelen -> Rackets / per artikel; nieuw 9, verplaatst 0, niet op te halen 0
+  + Dunlop-rackets in beperkte oplage (dunlop-gelimiteerde-editie-tennisrackets): 3 artikelen -> Rackets / per artikel; nieuw 2, verplaatst 0, niet op te halen 0
+  + Dunlop-rackets voor recreatief tennis (dunlop-tennisrackets-voor-recreatief-gebruik): 9 artikelen -> Rackets / per artikel; nieuw 7, verplaatst 0, niet op te halen 0
+  + Dunlop-tennisrackets (dunlop-tennisrackets): 64 artikelen -> Rackets / per artikel; nieuw 16, verplaatst 0, niet op te halen 0
+  + Dunlop-tennisrackets - Controle (dunlop-tennisrackets-controle): 18 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Dunlop-tennisrackets - Kracht (dunlop-tennisrackets-kracht): 37 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Dunlop-tennisrackets - Spin (dunlop-tennisrackets-spin): 11 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Dunlop-tennisrackets - Veelzijdigheid (veelzijdige-dunlop-tennisrackets): 1 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Dunlop-tennisrackets voor beginners (dunlop-tennisrackets-voor-beginners): 11 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Dunlop-tennisrackets voor halfgevorderden (dunlop-tennisrackets-voor-halfgevorderden): 14 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Dunlop-tennisrackets voor senioren (dunlop-tennisrackets-voor-senioren): 2 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Head Boom-tennisrackets (head-boom-tennisrackets): 32 artikelen -> Rackets / per artikel; nieuw 13, verplaatst 0, niet op te halen 0
+  + Head Extreme-tennisrackets (head-extreme-tennisrackets): 22 artikelen -> Rackets / per artikel; nieuw 6, verplaatst 0, niet op te halen 0
+  + Head Gravity-tennisrackets (head-gravity-tennisrackets): 13 artikelen -> Rackets / per artikel; nieuw 2, verplaatst 0, niet op te halen 0
+  + Head Instinct-tennisrackets (head-instinct-tennisrackets): 4 artikelen -> Rackets / per artikel; nieuw 2, verplaatst 0, niet op te halen 0
+  + Head Power-tennisrackets (head-power-tennisrackets): 1 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Head Prestige-tennisrackets (head-prestige-tennisrackets): 8 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Head Radical-tennisrackets (head-radical-tennisrackets): 14 artikelen -> Rackets / per artikel; nieuw 2, verplaatst 0, niet op te halen 0
+  + Head Speed-tennisrackets (head-speed-tennisrackets): 26 artikelen -> Rackets / per artikel; nieuw 5, verplaatst 0, niet op te halen 0
+  + Head vrijetijdstennisrackets (head-tennisrackets-voor-recreatief-gebruik): 18 artikelen -> Rackets / per artikel; nieuw 12, verplaatst 0, niet op te halen 0
+  + Head-tennisrackets (head-tennisrackets): 199 artikelen -> Rackets / per artikel; nieuw 31, verplaatst 0, niet op te halen 0
+  + Head-tennisrackets - Controle (head-controle-tennisrackets): 16 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Head-tennisrackets voor beginners (head-tennisrackets-voor-beginners): 39 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Head-tennisrackets voor gevorderden (head-tennisrackets-voor-gevorderden): 26 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Junior tennisrackets van Pro Kennex (junior-tennisrackets-pro-kennex): 7 artikelen -> Rackets / per artikel; nieuw 6, verplaatst 0, niet op te halen 0
+  + Junior tennissers Rackets (junior-tennisrackets): 234 artikelen -> Rackets / per artikel; nieuw 63, verplaatst 0, niet op te halen 0
+  + Junior-tennisrackets van 17 inch (junior-tennisrackets-17-inch): 11 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Junior-tennisrackets van 19 inch (junior-tennisrackets-19-inch): 33 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Junior-tennisrackets van 21 inch (junior-tennisrackets-21-inch): 38 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Junior-tennisrackets van Babolat (junior-tennisrackets-babolat): 46 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Junior-tennisrackets van Dunlop (junior-tennisrackets-van-dunlop): 18 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Junior-tennisrackets van Head (junior-tennisrackets-van-head): 69 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Junior-tennisrackets van Prince (junior-tennisrackets-van-prince): 13 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Lacoste L23-tennisrackets (lacoste-l23-tennisrackets): 2 artikelen -> Rackets / per artikel; nieuw 1, verplaatst 0, niet op te halen 0
+  + Lacoste vrijetijdstennisrackets (lacoste-tennisrackets-voor-recreatief-gebruik): 1 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Lacoste-tennisrackets (lacoste-tennisrackets): 2 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Lacoste-tennisrackets - Controle (lacoste-tennisrackets-controle): 1 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Lacoste-tennisrackets in gelimiteerde oplage (lacoste-tennisrackets-gelimiteerde-editie): 1 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Lichte tennisRackets (lichte-tennisrackets): 516 artikelen -> Rackets / per artikel; nieuw 106, verplaatst 0, niet op te halen 0
+  + Mini-tennisrackets (mini-tennisrackets): 9 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Nieuwste tennisrackets (nieuwe-tennisrackets): 15 artikelen -> Rackets / per artikel; nieuw 2, verplaatst 0, niet op te halen 0
+  + Prince Beast-rackets (prince-beast-tennisrackets): 15 artikelen -> Rackets / per artikel; nieuw 5, verplaatst 0, niet op te halen 0
+  + Prince-tennisrackets (prince-tennisrackets): 80 artikelen -> Rackets / per artikel; nieuw 22, verplaatst 0, niet op te halen 0
+  + Prince-tennisrackets - Kracht (prince-tennisrackets-kracht): 58 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Prince-tennisrackets - Spin (prince-tennisrackets-effectspin): 1 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Prince-tennisrackets in gelimiteerde oplage (prince-tennisrackets-gelimiteerde-editie): 1 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Pro Kennex-tennisrackets voor volwassenen (professionele-tennisrackets-voor-volwassenen-pro-kennex): 36 artikelen -> Rackets / per artikel; nieuw 20, verplaatst 0, niet op te halen 0
+  + Promoties voor tennisrackets (promoties-tennisrackets): 460 artikelen -> Rackets / per artikel; nieuw 52, verplaatst 0, niet op te halen 0
+  + Promoties voor tennissnaren (tennisracket-aanbiedingen): 482 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Rackets voor tweedehands tennis (tweedehands-tennisrackets): 115 artikelen -> Rackets / per artikel; nieuw 38, verplaatst 0, niet op te halen 0
+  + Rackets voor volwassen tennis van Prince (tennisrackets-voor-volwassenen-prince): 68 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Rackets voor volwassenen van Dunlop (dunlop-tennisrackets-voor-volwassenen): 46 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Rackets voor volwassenen van Lacoste (lacoste-tennisrackets-voor-volwassenen): 2 artikelen -> Rackets / per artikel; nieuw 0, verplaatst 0, niet op te halen 0
+  + Rackets voor volwassenen van Yonex (yonex-tennisrackets-voor-volwassenen): 37 artikelen -> Rackets / per artikel; nieuw 12, verplaatst 0, niet op te halen 0
+  + Solinco-tennisrackets voor volwassenen (tennisrackets-voor-volwassenen-solinco): 9 artikelen -> Rackets / per artikel; nieuw 3, verplaatst 0, niet op te halen 0
   ! Tijdbudget bereikt: collectie Tecnifibre junior tennisrackets en de volgende zijn overgeslagen (volgende run).
   ! Tijdbudget bereikt: collectie Tecnifibre-tennisrackets voor volwassenen en de volgende zijn overgeslagen (volgende run).
   ! Tijdbudget bereikt: collectie Tennisbesnaringen en -grips en de volgende zijn overgeslagen (volgende run).
@@ -5341,10 +5375,18 @@ zweetvest-babolat-exercise-met-capuchon-1
   verwijderd (tas, kleding of schoen): Coach'S Duffle Wilson Super Tour Red (Trainersmateriaal / Opwarming & pedagogisch)
   verwijderd (tas, kleding of schoen): Boek De Handleiding van Padel (Accessoires / Overig)
   verwijderd (tas, kleding of schoen): Spray Legging 4On Total Grip Travel 100Ml (Accessoires / Verzorging & onderhoud)
+  verwijderd (tas, kleding of schoen): Head Scheidsrechter Balleentas Head (Trainersmateriaal / Ballenmanden & trolleys)
   verplaatst op titel: Slinger Tennis Tournament Pack + 1 Doos met 72 Slinger Ballen - Dunlop Fort Tr Plus: Ballenmachines / Ballenmachines -> Ballen / Dozen (18 tot 36 kokers)
   verwijderd (tas, kleding of schoen): Spray Legging 4On Total Grip (Accessoires / Verzorging & onderhoud)
-Indeling op titel gecontroleerd: 8 artikelen verplaatst
-Snaren zonder dikte (0): controleer of dit echt snaren zijn
+Indeling op titel gecontroleerd: 9 artikelen verplaatst
+Snaren zonder dikte (7): controleer of dit echt snaren zijn
+  ? Snaar Babolat Rpm Team (12 Meter)
+  ? Snaar Gosen Umishima Ak Pro Multi (12 Meter)
+  ? Snaar Gosen Umishima Ak Pro Multi Cx (12 Meter)
+  ? Snaar Tecnifibre Razor Soft (12 Meter)
+  ? Snaar Tecnifibre Razor Soft (12 Meter)
+  ? Snaar Tecnifibre Tgv (12 Meter)
+  ? Snaar Wilson Champion'S Choice Duo
 Bespanmachines in de winkel: 31
 
 === INDELING ACCESSOIRES (subcategorie | titel | labels) ===
@@ -5372,6 +5414,7 @@ Basisgrips | Grip Wilson Cushion-Aire Classic Contour | 2026WILSONACCESS, Access
 Basisgrips | Grip Wilson Cushion-Aire Classic Geperforeerd | 2026WILSONACCESS, Accessoires, Accessoires de badminton
 Basisgrips | Grip Wilson Cushion-Aire Classic Sponge | 2026WILSONACCESS, Accessoires, Accessoires de badminton
 Beschermtape | Babolat Suptape Tennis Beschermband | 2026BABOLATACCESS, 710227-105, Accessoires de tennis
+Beschermtape | Beschermband Black Crown Adamatium Rood | 10031803, 2026BLACKCROWN, Accessoires
 Beschermtape | Beschermband Oxdog 3 Transparant (372X35Mm) | 2026OXDOGPADEL, 82415992, Accessoires de tennis
 Beschermtape | Beschermband Oxdog No4 Zwart/Logo (372X42Mm) | 2026OXDOGPADEL, 82415993, Accessoires
 Beschermtape | Beschermband Pro Kennex Tennis 5 Meter | 2026PROKENNEXACCESS, Accessoires, Accessoires de tennis
@@ -5409,12 +5452,39 @@ Merchandise | Handdoek Babolat Aero | 2026BABOLATTTEN, 5UB1391-7019, Article ret
 Merchandise | Handdoek Babolat Medium | 2025BABOLATTCLUB, 5UB1391-2001, 5UB1391-4128
 Merchandise | Handdoek Babolat Medium | 2025BABOLATTFDS, 5UB1391-2001, 5UB1391-4118
 Merchandise | Handdoek Babolat Medium | 2026BABOLATTCLUB, 5UB1391-2001, Article retournable
+Merchandise | Handdoek Dunlop D Tac (35X90Cm) | 2024DUNLOPACCESS, 307386, Article retournable
 Merchandise | Handdoek Head Towel L Zwart | 2026HEADACCESS, 287770, Article retournable
+Merchandise | Handdoek Invite Wimbledon 2026 40*70 Cm | 2025WIMBLEDON, Article retournable, Badminton
+Merchandise | Handdoek Invite Wimbledon 2026 40*70 Cm | 2025WIMBLEDON, Article retournable, Badminton
+Merchandise | Handdoek Invite Wimbledon 2026 40*70 Cm | 2026WIMBLEDON, Article retournable, Badminton
+Merchandise | Handdoek Invite Wimbledon 2026 40*70 Cm | 2026WIMBLEDON, Article retournable, Badminton
+Merchandise | Handdoek Invite Wimbledon 2026 40*70 Cm | 2026WIMBLEDON, Article retournable, Badminton
+Merchandise | Handdoek Invite Wimbledon 2026 40*70 Cm | 2026WIMBLEDON, Article retournable, Badminton
+Merchandise | Handdoek Lacoste Sport 40*60 | 2021LACOSTETCO, Article retournable, Badminton
 Merchandise | Handdoek Nike Fundamental (Medium) | 27NIKETENTEXTENCO, Article retournable, Badminton
+Merchandise | Handdoek Prince/Smiley 50X100 Cm | 2026PRINCEACCESS, 7T50H050, 7T50H060
+Merchandise | Handdoek Prince/Smiley 50X100 Cm | 2026PRINCEACCESS, 7T50H050, Article retournable
+Merchandise | Handdoek Roland-Garros 2025 Officieel Speler / Speelster | 2025CARREBLANC, 3604901420218, Article retournable
+Merchandise | Handdoek Roland-Garros 2025 Officieel Speler / Speelster | 2025CARREBLANC, 3604901428573, Article retournable
+Merchandise | Handdoek Roland-Garros 2026 Officieel Speler / Speelster | 2026CARREBLANC, Article retournable, Badminton
 Merchandise | Handdoek Roland-Garros 2026 Officieel Speler / Speelster | 2026CARREBLANC, Article retournable, Badminton
 Merchandise | Handdoek Roland-Garros 2027 Officieel Speler / Speelster | 27CARREBLANC, Article retournable, Badminton
 Merchandise | Handdoek Roland-Garros 2027 Officieel Speler / Speelster | 27CARREBLANC, Article retournable, Badminton
+Merchandise | Handdoek Solinco Groen | 2026SOLINCOACCESS, Article retournable, B-67157503GR
+Merchandise | Handdoek Solinco Rood | 2026SOLINCOACCESS, Article retournable, B-67157503RD
+Merchandise | Handdoek Speler Wimbledon 2024 70*133 Cm | 2024WIMBLEDON, Article retournable, Badminton
+Merchandise | Handdoek Speler Wimbledon 2024 70*133 Cm | 2024WIMBLEDON, Article retournable, Badminton
 Merchandise | Handdoek Speler Wimbledon 2025 70*133 Cm | 171701837810403480, 2025WIMBLEDON, Article retournable
+Merchandise | Handdoek Speler Wimbledon 2025 70*133 Cm | 2025WIMBLEDON, Article retournable, Badminton
+Merchandise | Handdoek Speler Wimbledon 2026 70*133 Cm | 2026WIMBLEDON, Article retournable, Badminton
+Merchandise | Handdoek Speler Wimbledon 2026 70*133 Cm | 2026WIMBLEDON, Article retournable, Badminton
+Merchandise | Handdoek Tecnifibre Players Marine | 2026TECNIFIBREACCESS, 54TOWPLAY5, Article retournable
+Merchandise | Handdoek Tennis Head | 2026HEADACCESS, 946083, Article retournable
+Merchandise | Handdoek Tennispro Gold | 2026TENNISPROTEXT, Article retournable, Badminton
+Merchandise | Handdoek Tennispro | 2026TENNISPROTEXT, Article retournable, Badminton
+Merchandise | Handdoek Watts Wipe 80X160 | 1WIPE-1312, 2026WATTST01, Article retournable
+Merchandise | Handdoek Watts Wipe 80X160 | 2026WATTST01, Article retournable, Badminton
+Merchandise | Handdoek Wilson Court | 2025WILSONTCO, Badminton, Padel
 Merchandise | Magnet Handdoek Speler Roland Garros | 2026ROLANDGARROS, 26FRGS602JOE, Accessoires
 Merchandise | Mok Roland Garros | 2026ROLANDGARROS, 203RGS501COB, 203RGS501LOG
 Merchandise | Mok Roland Garros | 2026ROLANDGARROS, 203RGS501COB, 206RGS501ITS
@@ -5423,6 +5493,7 @@ Merchandise | Pen Roland Garros | 2026ROLANDGARROS, 25FRGS301BUB, 25GRGS301BUB
 Merchandise | Pen Roland Garros | 2026ROLANDGARROS, 25FRGS301BUB, Accessoires
 Merchandise | Sleutelhanger Logo Roland Garros Rubber | 2026ROLANDGARROS, 25FRGS601LOG, Accessoires de badminton
 Merchandise | Sleutelhanger Metaal Eiffeltoren Roland Garros | 2024ROLANDGARROS, 213MGU601RGS-T, Accessoires de badminton
+Merchandise | Sleutelhanger Roland Garros Handdoek Speler | 2026ROLANDGARROS, 26FRGS601JOE, Accessoires de badminton
 Merchandise | Sleutelhanger Roland Garros Textile | 2026ROLANDGARROS, 26JRGS601TEX, 26TRGS601TEX
 Merchandise | Sleutelhanger Roland Garros Textile | 2026ROLANDGARROS, 26JRGS601TEX, 26VRGS601TEX
 Merchandise | Sleutelhanger Roland Garros Textile | 2026ROLANDGARROS, 26JRGS601TEX, Accessoires de badminton
@@ -5785,11 +5856,12 @@ Overgrips | WILSON ADVANTAGE OVERGRIP X3 | 2025WILSONACCESS, Accessoires, Access
 Overgrips | WILSON ADVANTAGE OVERGRIP X3 | 2025WILSONACCESS, Accessoires, Accessoires de badminton
 Overig | Aanbrengen van de Overgrip | Accessoires, Article non retournable, Cordeurs
 Overig | Aanbrengen van de Overgrip | Accessoires, Article non retournable, Cordeurs
-Overig | Restore Tennis Ball Saver Tourna | 2026TOURNAACCESS, Accessoires de tennis, Article retournable
 Overig | Unique Tourna Cross | 2026TOURNAACCESS, Accessoires, Accessoires de tennis
 Sjablonen | Sjabloon Dunlop | 2022DUNLOPACCESS, 621141, Accessoires de tennis
 Sjablonen | Sjabloon Head | 2026HEADACCESS, 286008, Accessoires de tennis
 Sjablonen | Sjabloon Polystar | 2026POLYSTARCORD, Accessoires de tennis, Article retournable
+Sjablonen | Sjabloon Prince Hydrogen | 2026PRINCEACCESS, 7H818000, Accessoires de tennis
+Sjablonen | Sjabloon Prince | 2026PRINCEACCESS, 7H817000, Accessoires de tennis
 Sjablonen | Sjabloon Prince/Smiley | 2026PRINCEACCESS, 7H818001, Accessoires de tennis
 Sjablonen | Sjabloon Tecnifibre (New Logo) | 2026TECNIFIBREACCESS, 54POCHTF20, Accessoires de tennis
 Sjablonen | Sjabloon Wilson Tennis | 2026WILSONACCESS, Accessoires de tennis, Article retournable
@@ -5903,7 +5975,12 @@ Tubings, grommets & bumpers | Jonc Yonex Vcore 08 100/100L Donkerrood | 128-08VC
 Tubings, grommets & bumpers | Joncs Yonex Ezone 2025 Blast Blue 100Sl / Alpha / 25 & 26 | 128-08EZJ-786-C, 2026YONEXJONCS, Accessoires de tennis
 Tubings, grommets & bumpers | Set voor Universele Tubings | 2026TENNISPROACCESS, Accessoires de tennis, Article retournable
 Tubings, grommets & bumpers | Tubings Babolat Aero Gamer 2017 | 2026BABOLATJONC, 900182, Accessoires de tennis
+Tubings, grommets & bumpers | Tubings Babolat Boost Aero/Boost Strike/Boost Rg + Wim | 2026BABOLATJONC, 900171, Accessoires de tennis
+Tubings, grommets & bumpers | Tubings Babolat Boost Drive/Boost Genie 2017 + Wim | 2026BABOLATJONC, 900172, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Babolat Drive 115 2015 | 27BABOLATTENJONC, 900142, Accessoires de tennis
+Tubings, grommets & bumpers | Tubings Babolat Evo Aero 2026 | 2026BABOLATJONC, 900267, Accessoires de tennis
+Tubings, grommets & bumpers | Tubings Babolat Evo Drive 115 | 2026BABOLATJONC, 900223-105, Accessoires de tennis
+Tubings, grommets & bumpers | Tubings Babolat Evo Drive Tour | 2026BABOLATJONC, 900222, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Babolat Pure Aero / Pure Aero+ Gen9 2026 | 2026BABOLATJONC, 900268, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Babolat Pure Aero 98 2023 | 2026BABOLATJONC, 900232-105, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Babolat Pure Aero 98 Gen9 2026 | 2026BABOLATJONC, 900269, Accessoires de tennis
@@ -5912,44 +5989,89 @@ Tubings, grommets & bumpers | Tubings Babolat Pure Aero Rafa Origin 2023 | 2026B
 Tubings, grommets & bumpers | Tubings Babolat Pure Aero T/L/Si/Jr26 Gen9 2026 | 2026BABOLATJONC, 900270, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Babolat Pure Aero Team/Lite/Junior 26 2023 | 2026BABOLATJONC, 900231-105, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Babolat Pure Aero/Aero+ 2023 | 2026BABOLATJONC, 900230-105, Accessoires de tennis
+Tubings, grommets & bumpers | Tubings Babolat Pure Drive 107 2018 | 2026BABOLATJONC, 900196, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Babolat Pure Drive 107 2025 | 2026BABOLATJONC, 900251-656, Accessoires de tennis
+Tubings, grommets & bumpers | Tubings Babolat Pure Drive 25 Junior 2025 | 2026BABOLATJONC, 900254-656, Accessoires de tennis
+Tubings, grommets & bumpers | Tubings Babolat Pure Drive 98 2025 | 2026BABOLATJONC, 900249-322, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Babolat Pure Drive Team/Lite/Super Lite/Junior 26 2025 | 2026BABOLATJONC, 900250-656, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Babolat Pure Drive en Pure Drive+ 2025 | 2026BABOLATJONC, 900248-216, Accessoires de tennis
+Tubings, grommets & bumpers | Tubings Babolat Pure Strike 100 16/20 | 2024BABOLATJONC, 900242, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Babolat Pure Strike 100 2020 / Pure Strike Team 2020/ Pure Strike Lite & Ps Jr 25&26 Rood | 2026BABOLATJONC, 900210-5012, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Babolat Pure Strike 100 2020 / Pure Strike Team 2020/ Pure Strike Lite & Ps Jr 25&26 Zwart | 2026BABOLATJONC, 900210-105, Accessoires de tennis
+Tubings, grommets & bumpers | Tubings Babolat Pure Strike 100/Pure Strike Team / Pure Strike Jr 26 / Pure Strike Lite / 2018 | 2026BABOLATJONC, 900179-105, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Babolat Pure Strike 16X19 2020 & Pure Strike Tour 2020 Rood | 2026BABOLATJONC, 900213-5012, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Babolat Pure Strike 16X19 2020 & Pure Strike Tour 2020 Zwarte Kleur | 2026BABOLATJONC, 900213-105, Accessoires de tennis
+Tubings, grommets & bumpers | Tubings Babolat Pure Strike 18X20 2020 | 2026BABOLATJONC, 900211-5012, Accessoires de tennis
+Tubings, grommets & bumpers | Tubings Babolat Pure Strike 97 | 2024BABOLATJONC, 900244, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Babolat Pure Strike Vs 2022 | 2026BABOLATJONC, 900225, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Babolat Strike Evo 2020 | 2024BABOLATJONC, 900215-105, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Babolat Strike Gamer 2017 | 2024BABOLATJONC, 900183, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Head Boom MP Alternate en MP L Alternate 2024 | 2026HEADJONCS, 285444, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Head Boom MP/MP L 2024 | 2026HEADJONCS, 285434, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Head Boom Pro 2024 | 2026HEADJONCS, 285464, Accessoires de tennis
+Tubings, grommets & bumpers | Tubings Head Extreme MP 2022 | 2026HEADJONCS, 285132, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Head Extreme MP L 2024 | 2026HEADJONCS, 285574, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Head Extreme MP L/Team 2022 | 2026HEADJONCS, 285142, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Head Graphene 360+ Extreme MP / MP Lite / Team | 2026HEADJONCS, 286140, Accessoires de tennis
+Tubings, grommets & bumpers | Tubings Head Graphene 360+ Extreme Pro | 2026HEADJONCS, 286150, Accessoires de tennis
+Tubings, grommets & bumpers | Tubings Head Graphene 360+ Extreme Tour | 2026HEADJONCS, 286120, Accessoires de tennis
+Tubings, grommets & bumpers | Tubings Head Graphene 360+ Prestige S | 2026HEADJONCS, 285249, Accessoires de tennis
+Tubings, grommets & bumpers | Tubings Head Graphene 360/360+ Speed Pro + Speed Pro 2022 | 2026HEADJONCS, 285558, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Head Graphene 360/360+/Touch: Speed S / Speed Lite | 2026HEADJONCS, 285107, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Head Graphene Touch / Xt Prestige MP | 2026HEADJONCS, 285115, Accessoires de tennis
+Tubings, grommets & bumpers | Tubings Head Graphene Touch/Xt Prestige Pro/Prestige S | 2026HEADJONCS, 285135, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Head Graphene Touch/Xt/Graph 360 : Radical S/ Radical Lite | 2026HEADJONCS, 285414-2016, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Head Gravity Tour 2023 | 2026HEADJONCS, 288193, Accessoires de tennis
+Tubings, grommets & bumpers | Tubings Head Instinct Microgel | 2026HEADJONCS, 285758, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Head Intinct Pwr 110 2022 | 2026HEADJONCS, 285272, Accessoires de tennis
+Tubings, grommets & bumpers | Tubings Head Intinct Pwr 115 2022 | 2026HEADJONCS, 285262, Accessoires de tennis
+Tubings, grommets & bumpers | Tubings Head Intinct Team L 2022 | 2026HEADJONCS, 285252, Accessoires de tennis
+Tubings, grommets & bumpers | Tubings Head Mxg 5 | 2026HEADJONCS, 285177, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Head Radical MP 2025 | 2026HEADJONCS, 285364, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Head Radical Pro / MP 2023 (16*19) | 2026HEADJONCS, 288143, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Head Touch Instinct MP/Instinct S/Instinct Team 2017 | 2026HEADJONCS, 285117, Accessoires de tennis
+Tubings, grommets & bumpers | Tubings Head Touch Prestige Tour 2018 | 2026HEADJONCS, 285187, Accessoires de tennis
+Tubings, grommets & bumpers | Tubings Head Youtek Ig Extreme S 2.0 2013 | 2026HEADJONCS, 285113, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Tecnifibre T-Fight 255/270/285 (2025) | 2026TECNIFIBREJONC, 54BUFI285S, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Tecnifibre T-Fight 255/280/295 Mp Atp | 2026TECNIFIBREJONC, 54BUFI25AT, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Tecnifibre T-Fight 300 2025 | 2026TECNIFIBREJONC, 54BUFI300X, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Tecnifibre T-Fight 305 Isoflex & 305S 2025 | 2026TECNIFIBREJONC, 54BUFISO35, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Tecnifibre T-Fight Id 300 | 2026TECNIFIBREJONC, 54BUFID300, Accessoires de tennis
+Tubings, grommets & bumpers | Tubings Tecnifibre T-Fight Isoflex 255/270/280/295 | 2026TECNIFIBREJONC, 54BUFISO29, Accessoires de tennis
+Tubings, grommets & bumpers | Tubings Tecnifibre T-Fight Team 285 | 2026TECNIFIBREJONC, 54BUTFITEA, Accessoires de tennis
+Tubings, grommets & bumpers | Tubings Tecnifibre T-Fight Xtc/Rs 265/280/295 | 2026TECNIFIBREJONC, 54BUFI2XTC, Accessoires de tennis
+Tubings, grommets & bumpers | Tubings Tecnifibre T-Rebound Tempo3 255/270 | 2026TECNIFIBREJONC, 54BURE1418, Accessoires de tennis
+Tubings, grommets & bumpers | Tubings Wilson Burn 100Ls/100Uls V4.0 | 2026WILSONJONCS, Accessoires de tennis, Article retournable
+Tubings, grommets & bumpers | Tubings Wilson Clash Team V3.0 | 2026WILSONJONCS, Accessoires de tennis, Article retournable
 Tubings, grommets & bumpers | Tubings Wilson Defyer 100/100L/100Ul V1 | 2026WILSONJONCS, Accessoires de tennis, Article retournable
+Tubings, grommets & bumpers | Tubings Wilson Pro Staff 97 Ls V.14 Zwart | 2024WILSONJONCS, Accessoires de tennis, Article retournable
+Tubings, grommets & bumpers | Tubings Wilson Pro Staff 97 V14.0 B&G 2023 | 2026WILSONJONCS, Accessoires de tennis, Article retournable
 Tubings, grommets & bumpers | Tubings Wilson Pro Staff X V14.0 B&G 2023 | 2026WILSONJONCS, Accessoires de tennis, Article retournable
+Tubings, grommets & bumpers | Tubings Wilson Project P98 V1 B&G | 2026WILSONJONCS, Accessoires de tennis, Article retournable
+Tubings, grommets & bumpers | Tubings Wilson Rf 01/Rf 01 Pro/Rf 01 Future | 2026WILSONJONCS, Accessoires de tennis, Article retournable
+Tubings, grommets & bumpers | Tubings Wilson Ultra 103 S 2016 | 2024WILSONJONCS, Accessoires de tennis, Article retournable
 Tubings, grommets & bumpers | Tubings Wilson Ultra 108 2016 | 2024WILSONJONCS, Accessoires de tennis, Article retournable
+Tubings, grommets & bumpers | Tubings Wilson Ultra 108 V3.0 B&G | 2024WILSONJONCS, Accessoires de tennis, Article retournable
+Tubings, grommets & bumpers | Tubings Wilson Ultra 110 | 2024WILSONJONCS, Accessoires de tennis, Article retournable
+Tubings, grommets & bumpers | Tubings Wilson Ultra 99 Pro V5 | 2026WILSONJONCS, Accessoires de tennis, Article retournable
+Tubings, grommets & bumpers | Tubings Wilson Ultra Pro 16X19 | 2026WILSONJONCS, Accessoires de tennis, Article retournable
+Tubings, grommets & bumpers | Tubings Wilson Ultra Tour 95 Cv B & G | 2024WILSONJONCS, Accessoires de tennis, Article retournable
 Tubings, grommets & bumpers | Tubings Yonex Ezone 2025 Blast Blue 100/100L | 128-08EZJ-786-B, 2026YONEXJONCS, Accessoires de tennis
 Tubings, grommets & bumpers | Tubings Yonex Vcore 07 100/100L Sand Beige | 128-07VCJ-194-100, 2026YONEXJONCS, Accessoires de tennis
+Tubings, grommets & bumpers | Tubings Yonex Vcore 07 95 Sand Beige | 128-07VCJ-194-95, 2026YONEXJONCS, Accessoires de tennis
+Tubings, grommets & bumpers | Tubings ter vervanging Pro Kennex Ki Q+15 (260/285/305) 2019-2021 | 2026PROKENNEXJONCS, Accessoires de tennis, Article retournable
+Tubings, grommets & bumpers | Tubings ter vervanging Pro Kennex Q+Tour (300/315) 2019-2021 | 2026PROKENNEXJONCS, Accessoires de tennis, Article retournable
+Tubings, grommets & bumpers | Tubings vervanging Pro Kennex Ki Q+30 (260) 2019-2021 | 2026PROKENNEXJONCS, Accessoires de tennis, Article retournable
+Tubings, grommets & bumpers | Universele Tubings | 2026TENNISPROACCESS, Accessoires de tennis, Article retournable
+Tubings, grommets & bumpers | Vervangende Tubings Pro Kennex Destiny | 2026PROKENNEXJONCS, Accessoires de tennis, Article retournable
+Tubings, grommets & bumpers | Vervangende Tubings Pro Kennex Ki 15 (260/280/300) 2018-2020 | 2026PROKENNEXJONCS, Accessoires de tennis, Article retournable
+Tubings, grommets & bumpers | Vervangende Tubings Pro Kennex Ki Black Ace (285/300/315) 2019-2021 | 2026PROKENNEXJONCS, Accessoires de tennis, Article retournable
+Tubings, grommets & bumpers | Vervangende Tubings Pro Kennex Ki Q+5 (280/300/305/315) | 2026PROKENNEXJONCS, Accessoires de tennis, Article retournable
 Tubings, grommets & bumpers | Wilson Zwart Eindstuk (Alleen Pro Staff) | 2026WILSONACCESS, Accessoires de tennis, Article retournable
 Tubings, grommets & bumpers | Wilson uiteinde (Type Blade V8/ Clash V2/ Ultra V4/ Pro Staff V14) | 2026WILSONACCESS, Accessoires de tennis, Article retournable
 Tubings, grommets & bumpers | Yonex Ezone 2025 Espresso Brown Tubings 100/100L | 128-08EZJ-839-B, 2026YONEXJONCS, Accessoires de tennis
 Tubings, grommets & bumpers | Yonex Percept 97 Midnight Navy H/G Tubings | 128-GST-029EX-075, 2026YONEXJONCS, Accessoires de tennis
+Tubings, grommets & bumpers | Yonex Vcore 07 98/98L 2023 Tubings | 128-07VCJ-053-98, 2026YONEXJONCS, Accessoires de tennis
 Tubings, grommets & bumpers | Yonex Vcore 08 98/98L Dark Red Tubings | 128-08VCJ-239-98, 2026YONEXJONCS, Accessoires de tennis
 Verzorging & onderhoud | Spray Adherent Tiva Ultimate Sticky Grip | 2026TIVA, Accessoires, Accessoires de padel
 Verzorging & onderhoud | Spray Anti Transpirant 4On Total Dry | 27RSLBADACCESS, 4ON-TDRY, Accessoires
@@ -5957,45 +6079,45 @@ Verzorging & onderhoud | Spray de Froid 400Ml Menthol | 2026MATERIELCLUB, Access
 Verzorging & onderhoud | String Glide Wilson | 2026WILSONACCESS, Accessoires, Accessoires de tennis
 
 === RACKETS ===
-381 rackets, waarvan 125 testrackets en 76 tweedehands (verborgen tot je ze aanzet in Beheer).
-Met gewicht: 363, kopgrootte: 282, balans: 249, snarenpatroon: 274, stijfheid RA: 32, swingweight: 0.
+1015 rackets, waarvan 125 testrackets en 114 tweedehands (verborgen tot je ze aanzet in Beheer).
+Met gewicht: 961, kopgrootte: 784, balans: 660, snarenpatroon: 779, stijfheid RA: 93, swingweight: 0.
+  zonder gewicht of kopgrootte: Babolat Boost Drive Racket (260 Gr) (Gesnaard)
+  zonder gewicht of kopgrootte: Babolat Boost Drive White Racket (260 Gr) (Gesnared)
+  zonder gewicht of kopgrootte: Babolat Boost Wimbledon 2026 Racket (260 Gr)
+  zonder gewicht of kopgrootte: Babolat Boost Wimbledon Racket (260 Gr)
   zonder gewicht of kopgrootte: Babolat Drive Junior 25 Racket
+  zonder gewicht of kopgrootte: Babolat Evoke Team Racket (270 Gr)
+  zonder gewicht of kopgrootte: Babolat Evoke Team Wimbledon 2026 Racket (270 Gr)
+  zonder gewicht of kopgrootte: Babolat Junior B'Fly 17 Racket
   zonder gewicht of kopgrootte: Babolat Junior B'Fly 19 racket
   zonder gewicht of kopgrootte: Babolat Junior B'Fly 21 Racket
   zonder gewicht of kopgrootte: Babolat Junior B'Fly 25 racket
   zonder gewicht of kopgrootte: Babolat Junior Carlitos 19 racket
+  zonder gewicht of kopgrootte: Babolat Junior Carlitos 21 racket
+  zonder gewicht of kopgrootte: Babolat Junior Carlitos 23 racket
+  zonder gewicht of kopgrootte: Babolat Junior Carlitos 25 racket
   zonder gewicht of kopgrootte: Babolat Junior Carlitos 26 racket
+  zonder gewicht of kopgrootte: Babolat Nadal Junior 19 Rafa racket
+  zonder gewicht of kopgrootte: Babolat Nadal Junior 21 Rafa racket
   zonder gewicht of kopgrootte: Babolat Nadal Junior 25 Racket Rafa
+  zonder gewicht of kopgrootte: Babolat Pulsion Team Racket (260 Gr)
+  zonder gewicht of kopgrootte: Babolat Pulsion Tour Racket (285 Gr)
+  zonder gewicht of kopgrootte: Babolat Pure Aero Junior 25 Racket (235 Gr)
+  zonder gewicht of kopgrootte: Babolat Pure Strike Junior 26 racket
+  zonder gewicht of kopgrootte: Gebruikte Tennissracket Babolat Evo Aero Lite (260 Gr)
+  zonder gewicht of kopgrootte: Gebruikte Tennissracket Babolat Pure Strike 98 16/19 (305 Gr)
+  zonder gewicht of kopgrootte: Racket Babolat Evoke Team Wimbledon (270 Gr)
+  zonder gewicht of kopgrootte: Racket Babolat Evoke Tour (275 Gr) (Gesnared)
+  zonder gewicht of kopgrootte: Racket Babolat Junior B'Fly 23
   zonder gewicht of kopgrootte: Racket Babolat Nadal Junior 23 Rafa
-  zonder gewicht of kopgrootte: Tweedehands Tennissracket Babolat Pure Aero Gen9 (300 Gr)
-  zonder gewicht of kopgrootte: Tweedehands Tennissracket Babolat Pure Aero Team 285GR
-  zonder gewicht of kopgrootte: Optie Maten Spec 5 Tennissrackets
-  zonder gewicht of kopgrootte: Wedstrijd van 4 Rackets
-  zonder gewicht of kopgrootte: Occasionele Tennissracket Head Extreme MP (300 GR) (2024)
-  zonder gewicht of kopgrootte: Occasionele Tennissracket Head Extreme MP (300 GR) (2024)
-  zonder gewicht of kopgrootte: Occasionele Tennissracket Head Extreme MP (300 GR) (2024)
-  zonder gewicht of kopgrootte: Racket Head Extreme Junior
-  zonder gewicht of kopgrootte: Racket Head Extreme Junior 26
-  zonder gewicht of kopgrootte: Racket Head Junior Boom 25
-  zonder gewicht of kopgrootte: Racket Head Junior Radical 19
-  zonder gewicht of kopgrootte: Racket Head Junior Radical 21
-  zonder gewicht of kopgrootte: Racket Head Junior Radical 23
-  zonder gewicht of kopgrootte: Racket Head Junior Radical 26
-  zonder gewicht of kopgrootte: Racket Head Speed Junior 2026
-  zonder gewicht of kopgrootte: Racket Head Speed Junior 25 2026
-  zonder gewicht of kopgrootte: Tennisracket Tweedehands Head Extreme Elite (260 Gr) (2024)
-  zonder gewicht of kopgrootte: Tennisracket Tweedehands Head Extreme Elite (260 Gr) (2024)
-  zonder gewicht of kopgrootte: Tennissracket Tweedehands Head Extreme MP Lite (280 GR) (2024)
-  zonder gewicht of kopgrootte: Tweedehands Tennissracket Head Extreme Team (265 Gr) (2024)
-  zonder gewicht of kopgrootte: Tweedehands Tennissracket Head Prestige MP 2023 (310 GR)
-  zonder gewicht of kopgrootte: Tweedehands Tennissracket Head Prestige Pro 2023 (320 GR)
-  zonder gewicht of kopgrootte: Tweedehands Tennissracket Head Speed MP (300 GR)
-  zonder gewicht of kopgrootte: Tweedehands Tennissracket Head Speed MP (300 GR)
-  zonder gewicht of kopgrootte: Tweedehands Tennissracket Head Speed MP (300 GR)
-  zonder gewicht of kopgrootte: Tweedehands Tennissracket Head Speed MP (300 GR)
-  zonder gewicht of kopgrootte: Tweedehands Tennissracket Head Speed MP Legend 2026 (300 GR)
-  zonder gewicht of kopgrootte: Tweedehands Tennissracket Head Speed MP Legend 2026 (300 GR)
-  zonder gewicht of kopgrootte: Tweedehands Tennissracket Head Speed MP Legend 2026 (300 GR)
-  zonder gewicht of kopgrootte: Tweedehands Tennissracket Head Speed Pro Legend 2026 (310 Gr)
-  zonder gewicht of kopgrootte: Racket Prince Junior Ace/Face 21 Blue
-  zonder gewicht of kopgrootte: Racket Tecnifibre Junior Level Up 25
+  zonder gewicht of kopgrootte: Tennissracket Tweedehands Babolat Pure Aero Lite (270 Gr)
+  zonder gewicht of kopgrootte: Tennissracket Tweedehands Babolat Pure Aero Team Gen9 (285 Gr)
+  zonder gewicht of kopgrootte: Tennissracket Tweedehands Babolat Pure Drive (300 Gr)
+  zonder gewicht of kopgrootte: Tennissracket Tweedehands Babolat Pure Drive Wimbledon (300 Gr)
+  zonder gewicht of kopgrootte: Tennissracket Tweedehands Babolat Pure Strike 98 18/20 (305 Gr)
+  zonder gewicht of kopgrootte: Tennissracket Tweedehands Babolat Pure Strike Lite (265 Gr)
+  zonder gewicht of kopgrootte: Tubings Babolat Drive Team 2015
+  zonder gewicht of kopgrootte: Tubings Babolat Evo Drive/Evo Drive Lite
+  zonder gewicht of kopgrootte: Tubings Babolat Pure Aero Rafa 2023 / Pure Aero Rafa Jr 26
+  zonder gewicht of kopgrootte: Tubings Babolat Pure Strike 103
+  zonder gewicht of kopgrootte: Tubings Babolat Pure Strike 18X20 2020
