@@ -178,11 +178,12 @@ main{max-width:1320px}
     </section>
 
     <section id="p-win" hidden>
-      <p class="sub">Alle instellingen van de webshop op één plaats: verzendkosten, gratis verzending, toeslagen voor zware artikelen, afhalen en levertermijn. Bedragen vul je in <b>excl. BTW</b> in, tenzij erbij staat dat het incl. BTW is. Wijzigingen werken meteen na "Bewaren". Kortingen, artikelen, klantgroepen, spaarpunten en retouren staan in de andere tabbladen.</p>
+      <p class="sub">Alle instellingen van de webshop op één plaats: verzendkosten, gratis verzending, toeslagen voor zware artikelen, afhalen en levertermijn. Bedragen vul je in zoals erbij staat (excl. of incl. BTW); bij verzendkost en toeslagen kies je dat zelf. Wijzigingen werken meteen na "Bewaren". Kortingen, artikelen, klantgroepen, spaarpunten en retouren staan in de andere tabbladen.</p>
       <h3>Verzending</h3>
       <div class="kaart">
+        <div class="rij" style="margin-bottom:6px"><div><label for="w-vbtw">Verzendkost en toeslagen invullen</label><select id="w-vbtw"><option value="incl">incl. 21% BTW (zoals de klant het ziet)</option><option value="excl">excl. BTW</option></select></div></div>
         <div class="rij">
-          <div><label for="w-basis">Standaard verzendkost (euro, excl. BTW)</label><input id="w-basis" type="number" min="0" step="0.01"><p class="zacht" id="w-basis-i"></p></div>
+          <div><label for="w-basis">Standaard verzendkost (euro)</label><input id="w-basis" type="number" min="0" step="0.01"><p class="zacht" id="w-basis-i"></p></div>
           <div><label for="w-gratis">Gratis verzending vanaf (euro, 0 = nooit gratis)</label><input id="w-gratis" type="number" min="0" step="0.01"></div>
           <div><label for="w-gbasis">Dat bedrag is</label><select id="w-gbasis"><option value="excl">excl. BTW</option><option value="incl">incl. BTW</option></select></div>
         </div>
@@ -633,16 +634,19 @@ $("c-bewaar").onclick = function () {
 };
 
 // ---------- website-instellingen ----------
+var vbtw = "incl", toonC = function (c) { return vbtw === "incl" ? Math.round(c * 1.21) : c; }, naarExcl = function (v) { var c = centUit(v); return vbtw === "incl" ? Math.round(c / 1.21) : c; };
 var eurIn = function (c) { return (c / 100).toFixed(2); }, centUit = function (v) { return Math.round((parseFloat(String(v).replace(",", ".")) || 0) * 100); };
 function incl21(c) { return " (= " + eurC(Math.round(c * 1.21)) + " incl. BTW)"; }
 function winHints() {
-  $("w-basis-i").textContent = "Klant betaalt" + incl21(centUit($("w-basis").value)) + ".";
+  var lb = document.querySelector('label[for="w-basis"]'); if (lb) lb.textContent = "Standaard verzendkost (euro, " + (vbtw === "incl" ? "incl. BTW" : "excl. BTW") + ")";
+  var bx = naarExcl($("w-basis").value);
+  $("w-basis-i").textContent = "Klant betaalt " + eurC(Math.round(bx * 1.21)) + " incl. BTW (= " + eurC(bx) + " excl. BTW).";
   var g = centUit($("w-gratis").value);
   $("w-gratis-i").textContent = g ? ($("w-gbasis").value === "excl" ? "Gratis vanaf " + eurC(g) + " excl. BTW" + incl21(g) + "." : "Gratis vanaf " + eurC(g) + " incl. BTW (= " + eurC(Math.round(g / 1.21)) + " excl. BTW).") : "Verzending is nooit gratis.";
 }
 function tekenWinkel() {
   var w = inst.winkel; if (!w) return;
-  $("w-basis").value = eurIn(w.verzending.basis_cent); $("w-gratis").value = eurIn(w.verzending.gratis_vanaf_cent); $("w-gbasis").value = w.verzending.gratis_basis;
+  $("w-vbtw").value = vbtw; $("w-basis").value = eurIn(toonC(w.verzending.basis_cent)); $("w-gratis").value = eurIn(w.verzending.gratis_vanaf_cent); $("w-gbasis").value = w.verzending.gratis_basis;
   $("w-afh").checked = w.afhalen.actief; $("w-uren").value = w.afhalen.uren; $("w-afhinfo").value = w.afhalen.info; $("w-lever").value = w.leverKort; $("w-btw").value = w.standaardBtw;
   var bn = w.bonnen || { actief: true, bedragen: [], geldigMaanden: 24 };
   $("w-bon").checked = bn.actief; $("w-bedragen").value = bn.bedragen.map(function (c) { return c / 100; }).join(", "); $("w-bongeldig").value = bn.geldigMaanden;
@@ -658,9 +662,9 @@ function tekenToeslagen() {
     var naam = el("input"); naam.value = t.naam || ""; naam.placeholder = "bv. Ballenmachines"; naam.oninput = function () { t.naam = naam.value; };
     var type = el("select"); [["categorie", "Categorie"], ["sub", "Subcategorie"], ["artikel", "Artikel (referentie of deel van titel)"]].forEach(function (x) { var o = el("option", "", x[1]); o.value = x[0]; type.appendChild(o); }); type.value = t.type;
     var waardeBox = el("div");
-    var prijs = el("input"); prijs.type = "number"; prijs.min = 0; prijs.step = "0.01"; prijs.value = eurIn(t.per_stuk_cent);
-    var hint = el("p", "zacht"); function upd() { hint.textContent = "Per stuk" + incl21(centUit(prijs.value)); }
-    prijs.oninput = function () { t.per_stuk_cent = centUit(prijs.value); upd(); }; upd();
+    var prijs = el("input"); prijs.type = "number"; prijs.min = 0; prijs.step = "0.01"; prijs.value = eurIn(toonC(t.per_stuk_cent));
+    var hint = el("p", "zacht"); function upd() { var x = naarExcl(prijs.value); hint.textContent = "Per stuk: klant betaalt " + eurC(Math.round(x * 1.21)) + " incl. BTW (= " + eurC(x) + " excl. BTW)"; }
+    prijs.oninput = function () { t.per_stuk_cent = naarExcl(prijs.value); upd(); }; upd();
     function vulWaarde() {
       waardeBox.innerHTML = "";
       if (t.type === "artikel") { var i = el("input"); i.value = t.waarde || ""; i.placeholder = "bv. 34010010 of Tutor Prolite"; i.oninput = function () { t.waarde = i.value; }; waardeBox.appendChild(veld("Welk artikel", i)); }
@@ -673,17 +677,18 @@ function tekenToeslagen() {
       }
     }
     type.onchange = function () { t.type = type.value; t.waarde = ""; vulWaarde(); }; vulWaarde();
-    var pr = el("div"); pr.appendChild(el("label", "", "Toeslag per stuk (euro, excl. BTW)")); pr.appendChild(prijs); pr.appendChild(hint);
+    var pr = el("div"); pr.appendChild(el("label", "", "Toeslag per stuk (euro, " + (vbtw === "incl" ? "incl. BTW" : "excl. BTW") + ")")); pr.appendChild(prijs); pr.appendChild(hint);
     rij.appendChild(veld("Soort", type)); rij.appendChild(waardeBox); rij.appendChild(pr); k.appendChild(rij);
     var del = el("button", "knop rood", "Verwijderen"); del.type = "button"; del.onclick = function () { w.verzending.toeslagen.splice(n, 1); tekenToeslagen(); }; k.appendChild(del);
     c.appendChild(k);
   });
 }
 $("w-toes-nieuw").onclick = function () { inst.winkel.verzending.toeslagen.push({ naam: "", type: "categorie", waarde: "", per_stuk_cent: 0 }); tekenToeslagen(); };
+$("w-vbtw").onchange = function () { var w = inst.winkel; w.verzending.basis_cent = naarExcl($("w-basis").value); vbtw = $("w-vbtw").value; tekenWinkel(); };
 ["w-basis", "w-gratis", "w-gbasis"].forEach(function (i) { $(i).addEventListener("input", winHints); $(i).addEventListener("change", winHints); });
 $("w-bewaar").onclick = function () {
   var w = inst.winkel, m = $("w-melding"); m.textContent = "Bezig…"; m.className = "melding";
-  w.verzending.basis_cent = centUit($("w-basis").value); w.verzending.gratis_vanaf_cent = centUit($("w-gratis").value); w.verzending.gratis_basis = $("w-gbasis").value;
+  w.verzending.basis_cent = naarExcl($("w-basis").value); w.verzending.gratis_vanaf_cent = centUit($("w-gratis").value); w.verzending.gratis_basis = $("w-gbasis").value;
   w.afhalen = { actief: $("w-afh").checked, uren: $("w-uren").value, info: $("w-afhinfo").value }; w.leverKort = $("w-lever").value; w.bonnen = { actief: $("w-bon").checked, bedragen: $("w-bedragen").value.split(/[;,\s]+/).map(centUit).filter(function (c) { return c >= 100; }), geldigMaanden: parseInt($("w-bongeldig").value, 10) || 24 }; w.standaardBtw = $("w-btw").value; w.rackets = { test: $("rk-test").checked, tweedehands: $("rk-tweede").checked }; w.keuzehulp = {}; ["snaren", "grips", "ballen", "machines", "bespan"].forEach(function (k) { w.keuzehulp[k] = $("kh-" + k).checked; });
   fetch("/api/beheer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ winkel: w }) }).then(function (r) { return r.json(); }).then(function (j) {
     if (j.fout) { m.textContent = j.fout; m.className = "melding fout"; return; }
