@@ -832,6 +832,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     AFHALEN: true, LEVER_KORT: "5 tot 10 werkdagen", AFHAAL_UREN: "", AFHAAL_INFO: "Breng je bestelnummer en een identiteitskaart mee.",
     AFHAAL_ADRES: "Heirweg 21, 9270 Kalken"
   };
+  var MACHINES = ["Bespanmachines", "Ballenmachines"];
   var TAKKEN = [
     { naam: "Bespanservice",     cls: "b-bes",  tekst: "Rackets laten bespannen voor clubs en trainers.", link: "#bespanning", knop: "Aanvragen →" },
     { naam: "Terreinmateriaal",  cls: "b-ter",  tekst: "Netten, palen, lijnen, scoreborden en banken.",  product: true },
@@ -2007,7 +2008,7 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
     var q = el("button", "klein-link", "Offerte op maat of grotere hoeveelheid"); q.type = "button"; rechts.appendChild(q);
     var bodyBesch = null;
     var heeftGegevens = p.racket || p.grip || p.tabel || (p.specs && p.specs.length >= 4) || (p.punten && p.punten.length) || p.uitleg;
-    if (p.beschrijving && (p._eigenBesch || OMSCHR === "altijd" || (OMSCHR === "auto" && !heeftGegevens))) bodyBesch = el("p", "dm-besch", p.beschrijving);
+    if (p.beschrijving && (p._eigenBesch || MACHINES.indexOf(p.categorie) > -1 || OMSCHR === "altijd" || (OMSCHR === "auto" && !heeftGegevens))) bodyBesch = el("p", "dm-besch", p.beschrijving);
     function vul() {
       var v = p.varianten[sel ? parseInt(sel.value, 10) : 0], mx = maxVan(v);
       if (v.foto && typeof groot !== "undefined" && groot) { groot.src = v.foto; try { var nn = fotos.indexOf(v.foto); links.querySelectorAll(".dm-thumbs button").forEach(function (x, n2) { x.setAttribute("aria-pressed", String(n2 === nn)); }); } catch (e3) {} }
@@ -2274,7 +2275,7 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
         if (h.tagName !== "H4" || !/^(Wat betekent dit voor jou|Kenmerken|Spelersprofiel)/.test(h.textContent)) return;
         var dt = el("details", "dm-vdet"), sm = el("summary", "", h.textContent), nx = h.nextElementSibling, rest = [];
         while (nx && /^(TABLE|P|UL|OL)$/.test(nx.tagName)) { rest.push(nx); nx = nx.nextElementSibling; }
-        dt.appendChild(sm); rest.forEach(function (x) { dt.appendChild(x); });
+        dt.appendChild(sm); rest.forEach(function (x) { dt.appendChild(x); }); if (MACHINES.indexOf(p.categorie) > -1) dt.open = true;
         onder.insertBefore(dt, h); onder.removeChild(h);
       });
     } catch (e12) {}
@@ -2322,6 +2323,23 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
         li.textContent = ""; li.appendChild(el("b", "", m[1] + ":")); li.appendChild(document.createTextNode(" " + m[2]));
       });
     } catch (e14) {}
+    // machines: belangrijke termen, waarden met eenheid en aanhalingstekens vetgedrukt, zodat de klant snel kan inschatten
+    try {
+      if (MACHINES.indexOf(p.categorie) > -1) {
+        var VET = /(\u201c[^\u201d]{2,40}\u201d|"[^"]{2,40}"|\b\d+(?:[.,]\d+)?\s?(?:[\u2013-]\s?\d+(?:[.,]\d+)?\s?)?(?:kg|gram|lbs?|%|mm|cm|kHz|Hz|V|W|\u00b0|jaar|maanden|punten|punts)(?![a-z])|\b\d+[\u2013-]punts?|LED-display|LCD-display|constant[ -]?pull|pre-?stretch|motor|spanningskop|klemmen|klem|draaibaar|garantie|automatisch\w*|knoopfunctie|knoop|trommel|montagesysteem|rechtlijn\w*|oplaadbaar\w*|batterij|nauwkeurig\w*|spanningsbereik)/gi;
+        var doelen = onder.querySelectorAll(".dm-vdet li, .dm-punten li, .dm-besch, .dm-vdet p"), dm0 = bodyBesch;
+        var lijst = Array.prototype.slice.call(doelen); if (dm0 && lijst.indexOf(dm0) < 0) lijst.push(dm0);
+        lijst.forEach(function (n) {
+          var w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT, null), tn = [], x; while ((x = w.nextNode())) { if (!x.parentNode || x.parentNode.tagName === "B" || x.parentNode.tagName === "STRONG") continue; tn.push(x); }
+          tn.forEach(function (t) {
+            var tx = t.nodeValue; VET.lastIndex = 0; if (!VET.test(tx)) return; VET.lastIndex = 0;
+            var fr = document.createDocumentFragment(), last = 0, m;
+            while ((m = VET.exec(tx))) { if (m.index > last) fr.appendChild(document.createTextNode(tx.slice(last, m.index))); fr.appendChild(el("b", "", m[0])); last = m.index + m[0].length; if (m[0].length === 0) VET.lastIndex++; }
+            if (last < tx.length) fr.appendChild(document.createTextNode(tx.slice(last))); t.parentNode.replaceChild(fr, t);
+          });
+        });
+      }
+    } catch (e18) {}
     body.appendChild(onder);
     if (!document.body.classList.contains("artikel")) lijstScroll = window.pageYOffset;
     dm.hidden = false; document.body.classList.add("artikel"); document.title = p.titel + " – Torisport";
