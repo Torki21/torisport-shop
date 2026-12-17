@@ -467,6 +467,9 @@ def titel_plek(p):
     # tennisnetten die niet "tennisnet" heten, en vervangnetten
     if re.search(r"^(?:vervangend(?:e)?\s+|reserve\s+)?net(?:ten)?\s+(?:model|toernooi|club|competition|voor een|\d|van)|^vervangend(?:e)?\s+net(?![a-zà-ÿ])|^(?:vervang|reserve)net(?:ten)?(?![a-zà-ÿ])|^net\s+model", titel) and not re.search(r"ballenmachine|bespan|racket|snaar|adapter|bal(?:len)?\s", titel):
         return "Terreinmateriaal", "Netten & palen"
+    # 'Tube Ballenmachine Babolat': een lange buis om ballen mee op te rapen, geen onderdeel van een ballenmachine
+    if re.match(r"tube\s+ballenmachine\b", titel):
+        return "Trainersmateriaal", "Ballenrappers & ballenvangers"
     # waterschuivers (chasse-eau) en onderdelen: onderhoud van de baan
     if re.search(r"chasse.?eau|waterschuiver|waterafvoer|vervangingsmessen|vervangrubbers?", titel):
         return "Terreinmateriaal", "Borstels & sleepnetten"
@@ -2142,7 +2145,7 @@ RACKET_VERSLAG = []
 OVERGRIP_IDS = set()
 
 MAX_PER_COLLECTIE = 600
-VASTE_COLLECTIES = [("tennisbespanmachines", "Tennisbespanmachines"), ("bespanmachines", "Bespanmachines"), ("tennisrackets", "Tennisrackets"), ("rackets", "Rackets"), ("bespanmachines-tennis", "Bespanmachines tennis"), ("tennis-bespanmachines", "Tennis bespanmachines"), ("machines-a-corder", "Machines à corder")]
+VASTE_COLLECTIES = [("stoelen-banken-tennisbaan", "Stoelen / Banken"), ("tennisbespanmachines", "Tennisbespanmachines"), ("bespanmachines", "Bespanmachines"), ("tennisrackets", "Tennisrackets"), ("rackets", "Rackets"), ("bespanmachines-tennis", "Bespanmachines tennis"), ("tennis-bespanmachines", "Tennis bespanmachines"), ("machines-a-corder", "Machines à corder")]
 
 
 def collecties():
@@ -2213,7 +2216,7 @@ def collectie_indeling(p, tak, sub):
     tp = titel_plek(p)
     if tak == "Bespanmachines" and BESPAN_GEREEDSCHAP.search((p.get("title") or "").lower()) and not re.search(r"machine\s+(cb|met)", (p.get("title") or "").lower()):
         return "Bespanmachines", "Accessoires & onderdelen"
-    if tp and tak not in ("Rackets", "Ballenmachines", "Bespanmachines"):
+    if tp and (tak not in ("Rackets", "Ballenmachines", "Bespanmachines") or re.match(r"tube\s+ballenmachine\b", (p.get("title") or "").lower())):
         return tp
     if sub:
         return tak, sub
