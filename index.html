@@ -2208,6 +2208,14 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
   ])
     .then(function (res) {
       var inst = res[1] || {}; winkelToepassen(inst.winkel); var j = artikelenToepassen(res[0], inst.artikelen || {}).filter(function (p) { return !(/cadeau|geschenk|gift ?card/i.test(p.titel || "") && /tennispro/i.test(p.merk || "")); });   // de cadeaubon van tennispro is niet bruikbaar bij Torisport; we hebben een eigen prijzenToepassen(j, inst.prijsregels); OMSCHR = (inst.prijsregels && inst.prijsregels.omschrijving) || "auto";
+      j.forEach(function (p) {      // dikte/kleur ontbreken soms als aparte optie: haal ze uit de variantnaam ("Beige / 1.25mm")
+        if (p.categorie !== "Snaren" || !p.varianten) return;
+        p.varianten.forEach(function (v) {
+          if (v.dikte) return;
+          var m = String(v.naam || "").match(/(?:^|[\s\/])(\d)[.,](\d{1,2})\s*mm\b/i);
+          if (m) { v.dikte = m[1] + "," + (m[2] + "0").slice(0, 2) + " mm"; if (!v.kleur) { var k = String(v.naam).split("/")[0].trim(); if (k && !/\d\s*mm/i.test(k)) v.kleur = k; } }
+        });
+      });
       data = j.filter(function (p) { return !((p.rtype === "test" && !rackInst.test) || (p.rtype === "tweedehands" && !rackInst.tweedehands)); });
       data.forEach(function (p) {
         if (p.sub === "Snaren op spoel") p.sub = "Snaren op rol";
