@@ -2106,9 +2106,7 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
       else { typ = "Drukbal"; stuit = "135 tot 147 cm bij een valproef van 254 cm (ITF-norm): levendig, veel gevoel"; leven = "Wedstrijd: 1 tot 2 wedstrijden. Recreatief: enkele weken. Ongeopend blijft de druk lang behouden"; doel = "Volwassenen en jeugd vanaf ongeveer 10 jaar"; }
       var ond = so.indexOf("Gravel (terre battue)") > -1 || /clay|gravel/.test(tx0) ? "Gravel (terre battue): vilt dat langer geel blijft" : /all.?court|hard/.test(tx0) || so.indexOf("Extra duty (hardcourt)") > -1 ? "Alle ondergronden, ook hardcourt (stevig vilt)" : "Alle ondergronden";
       r4 = [["Type", typ], ["Stuit", stuit], ["Ondergrond", ond], ["Levensduur (richtlijn)", leven], ["Geschikt voor", doel]];
-      onder.appendChild(el("h4", "", "Deze bal in het kort"));
-      var tb4 = el("table", "dm-tabel"); r4.forEach(function (r) { var tr = el("tr"); tr.appendChild(el("td", "", r[0])); tr.appendChild(el("td", "", r[1])); tb4.appendChild(tr); });
-      onder.appendChild(tb4);
+      onder._ondergrond = ond;
       var bg = el("a", "knop donker", "Welke bal past bij mij?"); bg.href = "ballenkeuze.html"; bg.target = "_blank"; bg.rel = "noopener"; bg.style.margin = "12px 0 4px"; bg.style.display = "inline-block"; onder.appendChild(bg);
     }
     // ballen: een ballenmand voorstellen
@@ -2273,6 +2271,14 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
         uit.forEach(function (x) { gr.appendChild(x); });
       }
     } catch (e16) {}
+    // ballen: rij Ondergrond in de technische gegevens
+    try {
+      if (onder._ondergrond) {
+        var th4 = Array.prototype.slice.call(onder.children).filter(function (h) { return h.tagName === "H4" && /^Technische gegevens/.test(h.textContent); })[0];
+        var tt4 = th4 && th4.nextElementSibling; if (tt4 && tt4.tagName !== "TABLE") tt4 = tt4.querySelector && tt4.querySelector("table");
+        if (tt4 && !/Ondergrond/i.test(tt4.textContent)) { var tr4 = el("tr"); tr4.appendChild(el("td", "", "Ondergrond")); tr4.appendChild(el("td", "", onder._ondergrond)); (tt4.tBodies[0] || tt4).appendChild(tr4); }
+      }
+    } catch (e17) {}
     // eerste woorden (voor de dubbele punt) vetgedrukt in uitleglijsten
     try {
       onder.querySelectorAll(".rk-blok li, .tip-blok li, .dm-punten li, .gm-blok li, .dm-vdet li").forEach(function (li) {
