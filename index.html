@@ -814,7 +814,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
   }
   function btwLabel() { return metBtw ? "incl. BTW" : "excl. BTW"; }
   var $ = function (id) { return document.getElementById(id); };
-  function ballenTitel(t) { return String(t).replace(/\bzakjes\b/gi, function (m) { return m[0] === "Z" ? "Polybags" : "polybags"; }).replace(/\b(zakje|zak)\b/gi, function (m) { return m[0] === "Z" ? "Polybag" : "polybag"; }).replace(/\b(vat|vaten|emmer)\b(?=\s*(?:van|met)?\s*\d)/gi, function (m) { return m[0] === "V" || m[0] === "E" ? "Ton" : "ton"; }).replace(/^Ton\s+(\d)/, "Ton van $1").replace(/^navulling\s+(\d+)\s+balle[n]?\b/i, "Polybag van $1 ballen"); }
+  function ballenTitel(t) { return String(t).replace(/\bbaril\s*(\d+)/gi, "Ton met $1").replace(/\bbaril\b/gi, "Ton").replace(/\bzakjes\b/gi, function (m) { return m[0] === "Z" ? "Polybags" : "polybags"; }).replace(/\b(zakje|zak)\b/gi, function (m) { return m[0] === "Z" ? "Polybag" : "polybag"; }).replace(/\b(vat|vaten|emmer)\b(?=\s*(?:van|met)?\s*\d)/gi, function (m) { return m[0] === "V" || m[0] === "E" ? "Ton" : "ton"; }).replace(/^Ton\s+(\d)/, "Ton van $1").replace(/^navulling\s+(\d+)\s+balle[n]?\b/i, "Polybag van $1 ballen"); }
   var data = [], IDX = {};
   var RF = [["genre", "f-genre", "Alle spelers", ["Volwassenen", "Junior"]], ["serie", "f-serie", "Alle reeksen (bv. Blade)", []], ["niveau", "f-niveau", "Alle niveaus", ["Beginner / Vrije tijd", "Gemiddeld", "Gevorderd", "Senior"]], ["rtype", "f-rtype", "Alle types", ["Power", "Spin", "Veelzijdigheid", "Controle"]],
     ["gewicht", "f-gewicht", "Alle gewichten", ["Licht (tot 280 g)", "Medium (281 tot 300 g)", "Zwaar (meer dan 300 g)"]], ["kop", "f-kop", "Alle bladformaten", ["Klein (tot 630 cm²)", "Medium (630 tot 660 cm²)", "Groot (meer dan 660 cm²)"]],
@@ -956,6 +956,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     if (m.cats.length === 1) { var alles = linkNaar({ cat: m.cats[0] }, "Alles in " + m.naam + " →", "knop klein donker"); ac.appendChild(alles); }
     var adv = el("button", "knop klein rand licht", "Niet gevonden? Vraag advies"); adv.type = "button";
     adv.onclick = function () { sluitMega(); open({ titel: "Advies of offerte aanvragen", onderwerp: m.cats[0] }); };
+    if (m.cats.indexOf("Ballen") > -1 && m.cats.length === 1) { var bk = el("a", "knop klein rand licht", "Welke bal past bij mij?"); bk.href = "ballenkeuze.html"; ac.appendChild(bk); }
     ac.appendChild(adv); inn.appendChild(ac);
     megaEl.appendChild(inn); megaEl.hidden = false; openMenu = m.naam;
     document.querySelectorAll(".nav-item[aria-haspopup]").forEach(function (b) { b.setAttribute("aria-expanded", b === knop ? "true" : "false"); });
@@ -1185,7 +1186,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     });
     function markeer() { knoppen.forEach(function (b, i) { var a = String(i) === String(sel.value); b.classList.toggle("act", a); b.setAttribute("aria-pressed", a ? "true" : "false"); }); }
     sel.addEventListener("change", markeer); markeer();
-    w.appendChild(el("span", "maten-uitleg", "Doorgestreept = niet op voorraad (we mailen je zodra beschikbaar)"));
+    w.appendChild(el("span", "maten-uitleg", "Doorgestreept = niet op voorraad"));
     return w;
   }
   // snaardikte als knoppen (en samen met de kleur-foto's kiezen de twee de juiste variant)
@@ -1218,7 +1219,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
       });
     }
     sel.addEventListener("change", markeer); markeer();
-    w.appendChild(el("span", "maten-uitleg", "Doorgestreept = niet op voorraad (we mailen je zodra beschikbaar)"));
+    w.appendChild(el("span", "maten-uitleg", "Doorgestreept = niet op voorraad"));
     sel.hidden = true; sel.style.display = "none";
     if (kleuren.length >= 2 && !heeftSwatches) {      // geen foto's per kleur: een kleine keuzelijst voor de kleur
       var kw = el("div", "maten"); kw.appendChild(el("span", "maten-kop", "Kleur"));
@@ -1791,6 +1792,7 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
     var q = el("button", "klein-link", "Offerte op maat of grotere hoeveelheid"); q.type = "button";
     q.onclick = offerte; k.appendChild(q);
     var mi = el("button", "meerinfo", "Meer info"); mi.type = "button"; k.appendChild(mi);
+    if (p.categorie === "Ballen" && p.sub !== "Jumbo- & souvenirballen") { var bh = el("a", "klein-link", "Hulp bij je keuze"); bh.href = "ballenkeuze.html"; bh.style.display = "block"; k.appendChild(bh); }
     if (p.categorie === "Snaren" && khInst.snaren) { var sh = el("a", "klein-link", "Hulp bij je keuze"); sh.href = "snarenhulp.html"; sh.style.display = "block"; k.appendChild(sh); }
     function naarDetail() { toonDetail(p, sel ? parseInt(sel.value, 10) : 0); }
     mi.onclick = naarDetail; tt.onclick = naarDetail; tt.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); naarDetail(); } };
@@ -1994,7 +1996,7 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
       var bg = el("a", "knop donker", "Welke bal past bij mij?"); bg.href = "ballenkeuze.html"; bg.target = "_blank"; bg.rel = "noopener"; bg.style.margin = "12px 0 4px"; bg.style.display = "inline-block"; onder.appendChild(bg);
     }
     // ballen: een ballenmand voorstellen
-    if (p.categorie === "Ballen" && p.mand && p.mand.length) {
+    if (p.categorie === "Ballen" && p.sub !== "Jumbo- & souvenirballen" && p.mand && p.mand.length) {
       var ml = p.mand.map(function (m) { return productVan({ url: m.url }); }).filter(function (q) { return q; });
       if (ml.length) {
         onder.appendChild(el("h4", "", "Handig erbij: een ballenmand")); onder.appendChild(el("p", "klein-uitleg", "Veel ballen? Met een ballenmand verzamel en verplaats je ze zonder te bukken."));
@@ -2230,6 +2232,11 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
     });
     $("aantal").textContent = l.length + " producten";
     var oudB = $("sn-banner"); if (oudB) oudB.remove();
+    var oudBB = $("bal-banner"); if (oudBB) oudBB.remove();
+    if (st.cat === "Ballen" && st.sub !== "Jumbo- & souvenirballen") {
+      var bb = el("div", "sn-banner"); bb.id = "bal-banner"; bb.appendChild(el("span", "", "Twijfel je welke bal bij je past? Drukbal of drukloos, stage 1, 2 of 3, gravel of hardcourt: bekijk stuit en levensduur."));
+      var bba = el("a", "knop donker", "Open de balkeuzehulp"); bba.href = "ballenkeuze.html"; bb.appendChild(bba); $("grid").parentNode.insertBefore(bb, $("grid"));
+    }
     if (st.cat === "Snaren" && khInst.snaren) {
       var bn = el("div", "sn-banner"); bn.id = "sn-banner"; bn.appendChild(el("span", "", "Twijfel je welke snaar bij je past? Beantwoord enkele vragen of vergelijk snaren met voor- en nadelen."));
       var ba = el("a", "knop donker", "Open de Snarenhulp"); ba.href = "snarenhulp.html"; bn.appendChild(ba); $("grid").parentNode.insertBefore(bn, $("grid"));
@@ -2291,7 +2298,7 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
       var inst = res[1] || {}; winkelToepassen(inst.winkel); var j = artikelenToepassen(res[0], inst.artikelen || {}).filter(function (p) { return !(/cadeau|geschenk|gift ?card/i.test(p.titel || "") && /tennispro/i.test(p.merk || "")); });   // de cadeaubon van tennispro is niet bruikbaar bij Torisport; we hebben een eigen prijzenToepassen(j, inst.prijsregels); OMSCHR = (inst.prijsregels && inst.prijsregels.omschrijving) || "auto";
       j.forEach(function (p) {      // dikte/kleur ontbreken soms als aparte optie: haal ze uit de variantnaam ("Beige / 1.25mm")
         if (p.categorie === "Ballen" && p.titel) p.titel = ballenTitel(p.titel);
-        if (p.categorie === "Snaren" && /^spoel\b/i.test(p.titel || "")) p.titel = String(p.titel).replace(/^spoel\b/i, "Rol");
+        if (p.categorie === "Snaren" && /^spoel\b/i.test(p.titel || "")) { p._oud = p.titel; p.titel = String(p.titel).replace(/^spoel\b/i, "Rol"); }
         if (p.categorie !== "Snaren" || !p.varianten) return;
         p.varianten.forEach(function (v) {
           if (v.dikte) return;
@@ -2304,7 +2311,7 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
         if (p.sub === "Snaren op spoel") p.sub = "Snaren op rol";
         if (p.categorie === "Accessoires" && p.sub === "Bespanaccessoires") { p.categorie = "Bespanmachines"; p.sub = "Accessoires & onderdelen"; }
         if (p.sub === "Tubings, joncs & bruggen" || p.sub === "Tubings & uiteinden") p.sub = "Tubings, grommets & bumpers";
-        p._h = [p.titel, p.merk, p.categorie, p.sub, p.type].concat((p.varianten || []).map(function (v) { return v.sku; }), p.punten || [], (p.specs || []).map(function (x) { return x[0] + " " + x[1]; })).join(" ").toLowerCase();
+        p._h = [p.titel, p._oud || "", p.merk, p.categorie, p.sub, p.type].concat((p.varianten || []).map(function (v) { return v.sku; }), p.punten || [], (p.specs || []).map(function (x) { return x[0] + " " + x[1]; })).join(" ").toLowerCase();
       });
       bouwIdx(); bouwNav(); bouwMob(); tekenTegels(); $("mm-code").value = codeIngevoerd; if (location.hash === "#cadeaubon") openBon();
       laadGebruiker().then(function () {
