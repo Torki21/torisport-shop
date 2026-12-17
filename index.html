@@ -1186,7 +1186,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     });
     function markeer() { knoppen.forEach(function (b, i) { var a = String(i) === String(sel.value); b.classList.toggle("act", a); b.setAttribute("aria-pressed", a ? "true" : "false"); }); }
     sel.addEventListener("change", markeer); markeer();
-    w.appendChild(el("span", "maten-uitleg", "Doorgestreept = niet op voorraad"));
+    w.appendChild(el("span", "maten-uitleg", "Doorgestreept = niet op voorraad (we mailen je zodra beschikbaar)"));
     return w;
   }
   // snaardikte als knoppen (en samen met de kleur-foto's kiezen de twee de juiste variant)
@@ -1219,7 +1219,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
       });
     }
     sel.addEventListener("change", markeer); markeer();
-    w.appendChild(el("span", "maten-uitleg", "Doorgestreept = niet op voorraad"));
+    w.appendChild(el("span", "maten-uitleg", "Doorgestreept = niet op voorraad (we mailen je zodra beschikbaar)"));
     sel.hidden = true; sel.style.display = "none";
     if (kleuren.length >= 2 && !heeftSwatches) {      // geen foto's per kleur: een kleine keuzelijst voor de kleur
       var kw = el("div", "maten"); kw.appendChild(el("span", "maten-kop", "Kleur"));

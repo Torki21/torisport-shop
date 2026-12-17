@@ -138,7 +138,7 @@ footer a{color:var(--pg)}
       <select id="b-soort" aria-label="Soort snaar"><option value="">Alle soorten</option></select>
       <select id="b-merk" aria-label="Merk"><option value="">Alle merken</option></select>
       <select id="b-dikte" aria-label="Dikte"><option value="">Alle diktes</option></select>
-      <select id="b-vorm" aria-label="Verpakking"><option value="">Set en spoel</option><option value="set">Per set</option><option value="spoel">Op spoel</option></select>
+      <select id="b-vorm" aria-label="Verpakking"><option value="">Set en rol</option><option value="set">Per set</option><option value="spoel">Op rol</option></select>
     </div>
     <div id="vergelijk" hidden><h2>Vergelijking</h2><div class="tabelwrap"><table class="vgl" id="vgl"></table></div></div>
     <p class="sub" id="b-aantal"></p>
@@ -160,7 +160,8 @@ footer a{color:var(--pg)}
         <li><b>Rond en glad:</b> voorspelbare balvlucht, veel controle en een zuiver gevoel.</li>
         <li><b>Zeshoekig, achthoekig of driehoekig (gevormd):</b> de scherpe randen grijpen in het vilt van de bal voor extra spin.</li>
         <li><b>Ruw of gedraaid (textuur):</b> een ruw oppervlak of een spiraal geeft extra grip op de bal.</li>
-        <li><b>Co-polyester (zacht):</b> met elastische additieven; nog steeds controle en duurzaamheid, maar vriendelijker voor de arm.</li></ul></div>
+        <li><b>Co-polyester (zacht):</b> met elastische additieven; nog steeds controle en duurzaamheid, maar vriendelijker voor de arm.</li>
+        <li><b>Multi-mono (bv. Luxilon Element):</b> meerdere dunne monofilamenten samengesmolten tot één snaar. Je krijgt de controle en spin van poly met meer gevoel en comfort, maar de snaar is minder duurzaam. Het is dus geen multifilament zoals darm.</li></ul></div>
       <div class="paneel" style="margin:0"><b>Multifilament (bundel vezels)</b><ul>
         <li><b>Puur multifilament:</b> duizenden fijne vezels voor maximaal comfort en gratis power; rafelt sneller.</li>
         <li><b>Met slijtvaste coating:</b> een beschermlaag rond de vezels, met een langere levensduur.</li>
@@ -171,7 +172,7 @@ footer a{color:var(--pg)}
   </section>
 
   <div class="cta">
-    <p><b>Zelf bespannen of doorverkopen?</b> Bespanners, clubs en trainers krijgen met een partneraccount partnerprijzen op het volledige assortiment, ook op snaren en spoelen. Je kunt ook je klant doorverwijzen naar onze bespanservice.</p>
+    <p><b>Zelf bespannen of doorverkopen?</b> Bespanners, clubs en trainers krijgen met een partneraccount partnerprijzen op het volledige assortiment, ook op snaren en rollen. Je kunt ook je klant doorverwijzen naar onze bespanservice.</p>
     <a class="knop" href="partner.html#bespanner">Partner worden</a>
     <a class="knop rand" href="https://bespan.torisport.be">Bespanservice</a>
   </div>
@@ -195,7 +196,7 @@ footer a{color:var(--pg)}
     opt = opt || {};
     var k = el("article", "snaar" + (opt.top ? " top" : ""));
     if (opt.match != null) { var b0 = el("div"); b0.appendChild(el("span", "pil match", Math.round(opt.match) + "% match")); b0.appendChild(el("span", "pil", x.soort)); if (x.dikte) b0.appendChild(el("span", "pil", x.dikte.toFixed(2).replace(".", ",") + " mm")); k.appendChild(b0); }
-    else { var b1 = el("div"); b1.appendChild(el("span", "pil", x.soort)); if (x.dikte) b1.appendChild(el("span", "pil", x.dikte.toFixed(2).replace(".", ",") + " mm")); if (x.spoel) b1.appendChild(el("span", "pil", "Spoel")); k.appendChild(b1); }
+    else { var b1 = el("div"); b1.appendChild(el("span", "pil", x.soort)); if (x.dikte) b1.appendChild(el("span", "pil", x.dikte.toFixed(2).replace(".", ",") + " mm")); if (x.spoel) b1.appendChild(el("span", "pil", "Rol")); k.appendChild(b1); }
     if (x.p.foto) { var f = el("div", "foto"), im = el("img"); im.src = x.p.foto; im.alt = ""; im.loading = "lazy"; f.appendChild(im); k.appendChild(f); }
     k.appendChild(el("div", "merk", x.p.merk || ""));
     k.appendChild(el("h3", "", x.p.titel));
@@ -206,7 +207,7 @@ footer a{color:var(--pg)}
     v.appendChild(el("b", "", "Voordelen")); var ul1 = el("ul"); x.v.forEach(function (t) { ul1.appendChild(el("li", "", t)); }); v.appendChild(ul1);
     n.appendChild(el("b", "", "Nadelen")); var ul2 = el("ul"); x.n.forEach(function (t) { ul2.appendChild(el("li", "", t)); }); n.appendChild(ul2);
     if (x.v.length || x.n.length) { vn.appendChild(v); vn.appendChild(n); k.appendChild(vn); }
-    var pr = el("div", "prijs", prijsTekst(x)); pr.appendChild(el("small", "", " incl. BTW" + (x.spoel ? " per spoel" : " per set"))); k.appendChild(pr);
+    var pr = el("div", "prijs", prijsTekst(x)); pr.appendChild(el("small", "", " incl. BTW" + (x.spoel ? " per rol" : " per set"))); k.appendChild(pr);
     var ac = el("div", "acties"), a = el("a", "knop donker", x.p.op_voorraad ? "Bekijk in de shop" : "Bekijk (levertermijn op aanvraag)"); a.href = shopLink(x); ac.appendChild(a);
     if (opt.vergelijk) { var l = el("label", "pil"), c = el("input"); c.type = "checkbox"; c.checked = !!opt.vergelijk.has(x.p.url); c.onchange = function () { opt.vergelijk.toggle(x.p.url, c); }; l.appendChild(c); l.appendChild(document.createTextNode(" Vergelijk")); ac.appendChild(l); }
     k.appendChild(ac); return k;
@@ -264,7 +265,7 @@ footer a{color:var(--pg)}
     DIM.forEach(function (d) { rij(d[1], function (x) { return "\u25CF".repeat(x.pr[d[0]]) + "\u25CB".repeat(5 - x.pr[d[0]]); }); });
     rij("Voordelen", function (x) { return x.v.join("; ") || "-"; });
     rij("Nadelen", function (x) { return x.n.join("; ") || "-"; });
-    rij("Prijs", function (x) { return prijsTekst(x) + (x.spoel ? " per spoel" : " per set"); });
+    rij("Prijs", function (x) { return prijsTekst(x) + (x.spoel ? " per rol" : " per set"); });
   }
   function lijstB() {
     var q = $("b-zoek").value.trim().toLowerCase(), so = $("b-soort").value, me = $("b-merk").value, di = $("b-dikte").value, vo = $("b-vorm").value;
@@ -293,7 +294,7 @@ footer a{color:var(--pg)}
 
   fetch("/api/instellingen", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (x) { return !!(x && x.winkel && x.winkel.keuzehulp && x.winkel.keuzehulp.snaren === false); }).catch(function () { return false; })
   .then(function (uit) { if (uit) { throw "uit"; } return fetch("products.json", { cache: "no-cache" }); }).then(function (r) { return r.json(); }).then(function (lijst) {
-    PROD = lijst.filter(function (p) { return p.categorie === "Snaren"; }).map(verrijk);
+    PROD = lijst.filter(function (p) { return p.categorie === "Snaren"; }).map(function (p) { if (/^spoel\b/i.test(p.titel || "")) { p._oud = p.titel; p.titel = p.titel.replace(/^spoel\b/i, "Rol"); } return p; }).map(verrijk);
     vulFilters(); lijstB(); weergave(location.hash !== "#bespanner");
     if (!PROD.length) { $("vragen").hidden = true; $("uitslag").hidden = false; $("uitslag").appendChild(el("p", "sub", "De snaren zijn tijdelijk niet beschikbaar. Probeer het later opnieuw.")); }
   }).catch(function (e) { if (e === "uit") { document.querySelector(".tabs").hidden = true; $("speler").hidden = true; $("bespanner").hidden = true; $("vragen").hidden = true; $("uitslag").hidden = false; $("uitslag").appendChild(el("p", "sub", "De snarenhulp is momenteel niet beschikbaar.")); return; } $("vragen").hidden = true; $("uitslag").hidden = false; $("uitslag").appendChild(el("p", "sub", "De snaren konden niet geladen worden.")); });

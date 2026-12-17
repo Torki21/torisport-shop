@@ -50,7 +50,7 @@
     if (d && d < 1.2) { pr.kracht += 1; pr.comfort += 1; pr.duur -= 1; } else if (d >= 1.3) { pr.duur += 1; pr.kracht -= 1; pr.comfort -= 1; }
     ["controle", "kracht", "comfort", "spin"].forEach(function (k) { if (o[k]) pr[k] = +o[k]; }); if (o.duurzaamheid) pr.duur = +o.duurzaamheid;
     DIM.forEach(function (x) { pr[x[0]] = klem(pr[x[0]]); });
-    return { u: b.u, p: p, soort: soort, dikte: d, pr: pr, v: (o.voordelen && o.voordelen.length) ? o.voordelen : b.v, n: (o.nadelen && o.nadelen.length) ? o.nadelen : b.n,
+    return { u: o.uitleg || b.u, p: p, soort: soort, dikte: d, pr: pr, v: (o.voordelen && o.voordelen.length) ? o.voordelen : b.v, n: (o.nadelen && o.nadelen.length) ? o.nadelen : b.n,
              spoel: p.sub === "Snaren op rol", eigen: !!(o.controle || o.voordelen) };
   }
   window.SnarenProfiel = { DIM: DIM, BASIS: BASIS, verrijk: verrijk, soortVan: soortVan };
