@@ -809,9 +809,11 @@ def kenmerken(p, tak=None):
         g = gr.pop()
         voeg("Gewicht (verzending)", f"{g / 1000:.2f} kg".replace(".", ",") if g >= 1000 else f"{g} g")
     omschr = " ".join(tekstregels)
-    if len(omschr) > 600:
-        omschr = omschr[:600].rsplit(". ", 1)[0] + "." if ". " in omschr[:600] else omschr[:600].rsplit(" ", 1)[0] + "…"
-    return {"omschrijving": omschr, "punten": punten[:10], "specs": specs[:16], "tabel": tabel}
+    machine = tak in ("Bespanmachines", "Ballenmachines")      # machines: zo veel mogelijk info, niets afkappen
+    mx = 3000 if machine else 600
+    if len(omschr) > mx:
+        omschr = omschr[:mx].rsplit(". ", 1)[0] + "." if ". " in omschr[:mx] else omschr[:mx].rsplit(" ", 1)[0] + "…"
+    return {"omschrijving": omschr, "punten": punten[:60 if machine else 10], "specs": specs[:60 if machine else 16], "tabel": tabel}
 
 
 
