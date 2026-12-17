@@ -34,4 +34,4 @@ jobs:
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add products.json niet-ingedeeld.txt producten-overzicht.csv
-          git diff --cached --quiet || (git commit -m "Update producten" && git push)
+          git diff --cached --quiet || (git commit -m "Update producten" && git pull --rebase --autostash origin main && git push)
