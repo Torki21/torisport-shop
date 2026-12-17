@@ -1901,6 +1901,7 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
       var sws0 = maakSwatches(p, sel); if (sws0) k.insertBefore(sws0, sel);
       var mt0 = maakMaten(p, sel); if (mt0) { k.insertBefore(mt0, sel); sel.hidden = true; sel.style.display = "none"; }
       var dk0 = maakDiktes(p, sel, !!sws0); if (dk0) k.insertBefore(dk0, sel);
+      if (!sws0 && !mt0 && !dk0) { var kk0 = maakKeuzeKnoppen(p, sel); if (kk0) { k.insertBefore(kk0, sel); sel.hidden = true; sel.style.display = "none"; } }
     }
     toonPrijs(v0);
     function huidigeVariant() { return sel ? p.varianten[sel.value] : p.varianten[0]; }
