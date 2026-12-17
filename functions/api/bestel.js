@@ -147,7 +147,7 @@ export async function onRequestPost({ request, env }) {
       gb.entries.push({ id: ref + "-i", type: "inwissel", status: "gereserveerd", punten: pb.gebruikt.punten, ref, t: Date.now() });
       await bewaarGrootboek(env, s.email, gb);
     }
-    await env.ORDERS.put(ref, JSON.stringify(bestelling), { expirationTtl: 60 * 60 * 24 * 90 });
+    await env.ORDERS.put(ref, JSON.stringify(bestelling), { expirationTtl: 60 * 60 * 24 * 730 });
     // gegevens onthouden voor de volgende bestelling
     const k = (await klantOphalen(env, s.email)) || { email: s.email, aangemaakt: new Date().toISOString(), bestellingen: [] };
     Object.assign(k, { naam: bestelling.klant.naam, bedrijf: bestelling.klant.bedrijf, btwnr: bestelling.klant.btwnr, telefoon: bestelling.klant.telefoon,

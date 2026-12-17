@@ -316,6 +316,17 @@
   .kies-hint { grid-column:1/-1; background:#fff; border:1px solid var(--lijn); border-radius:18px; padding:22px 24px; }
   .kies-hint h3 { margin:0 0 6px; color:#134E3E; font-size:22px; }
   .kies-hint p { margin:0 0 14px; color:#4b5a54; }
+  body.start #filterbalk, body.start #kiesbalk, body.start .kruimel { display:none !important; }
+  .cat-tegels { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .cat-tegel { text-align:left; font:inherit; cursor:pointer; display:flex; flex-direction:column; gap:6px; padding:20px 20px 18px; border-radius:16px; border:1px solid var(--lijn); background:#134E3E; color:#fff; transition:transform .15s, box-shadow .15s; min-width:0; }
+  .cat-tegel:hover { transform:translateY(-3px); box-shadow:0 10px 24px rgba(12,53,42,.22); }
+  .cat-tegel strong { font-size:19px; color:#E2F707; }
+  .cat-tegel .ct-tekst { font-size:14px; line-height:1.45; color:#dfe9e4; flex:1; }
+  .cat-tegel .ct-meer { font-size:13px; font-weight:700; color:#E2F707; margin-top:4px; }
+  .kies-hint.kort { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:16px 22px; background:transparent; border-style:dashed; }
+  .kies-hint.kort p { margin:0; }
+  @media (max-width:900px){ .cat-tegels { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:520px){ .cat-tegels { grid-template-columns:1fr; } .cat-tegel { padding:16px; } }
   .kies-knoppen { display:flex; flex-wrap:wrap; gap:8px; }
   body.artikel main > *:not(#artikelpagina) { display:none !important; }
   #artikelpagina { padding:18px 0 50px; }
@@ -570,6 +581,7 @@
           <option value="hoog">Prijs hoog → laag</option>
         </select>
         <label><input type="checkbox" id="voorraad"> Alleen op voorraad</label>
+        <label id="uit-lbl" hidden><input type="checkbox" id="toonuit"> Ook niet-leverbare rackets tonen</label>
         <span class="aantal" id="aantal"></span>
       </div>
       <div class="grid" id="grid">Producten laden…</div>
@@ -1829,7 +1841,7 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
     var w = st.q.toLowerCase().split(/\s+/).filter(Boolean);
     return data.filter(function (p) {
       return (!st.cat || p.categorie === st.cat) && (zonderSub || !st.sub || p.sub === st.sub) &&
-             (zonderMerk || !st.merk || p.merk === st.merk) && (!st.voorraad || p.op_voorraad) &&
+             (zonderMerk || !st.merk || p.merk === st.merk) && (!st.voorraad || p.op_voorraad) && (p.categorie !== "Rackets" || st.toonUit || st.q || p.op_voorraad) &&
              (zonderOpt || !st.dikte || (p.diktes || []).indexOf(st.dikte) > -1) && (zonderOpt || !st.kleur || kleurenVan(p).indexOf(st.kleur) > -1) && (zonderOpt || !st.verp || (p.verpakkingen || []).indexOf(st.verp) > -1) && RF.every(function (f) { return zonderOpt || !st[f[0]] || rfWaarden(p, f[0]).indexOf(st[f[0]]) > -1; }) &&
              w.every(function (x) { return p._h.indexOf(x) > -1; });
     });
@@ -2314,6 +2326,7 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
     stap(); setTimeout(stap, 120); setTimeout(stap, 500);
   }
   function teken() {
+    $("uit-lbl").hidden = st.cat !== "Rackets";
     // tabs
     var aanwezig = {}; data.forEach(function (p) { aanwezig[p.categorie] = 1; });
     var namen = TAKKEN.filter(function (t) { return aanwezig[t.naam]; }).map(function (t) { return t.naam; });
@@ -2427,13 +2440,15 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
       var ra = el("a", "knop donker", "Racketmaat kiezen"); ra.href = "racketmaat.html"; rb.appendChild(ra); $("grid").parentNode.insertBefore(rb, $("grid"));
     }
     var g = $("grid"); g.innerHTML = "";
+    document.body.classList.remove("start");
     if (!actief && !st.voorraad) {       // zonder keuze tonen we niet het hele assortiment: eerst een categorie kiezen of zoeken
       $("aantal").textContent = "";
-      var hb = el("div", "kies-hint"); hb.appendChild(el("h3", "", "Wat zoek je?"));
-      hb.appendChild(el("p", "", "Kies een categorie of typ hierboven een product, merk of referentie. Zo vind je sneller wat je nodig hebt."));
-      var hk = el("div", "kies-knoppen");
-      namen.forEach(function (c) { var b3 = el("button", "knop donker", c); b3.type = "button"; b3.onclick = function () { st.cat = c; st.sub = ""; st.merk = ""; wisOpt(); st.max = PER; teken(); zetHash(false); naarLijst(); }; hk.appendChild(b3); });
-      hb.appendChild(hk); g.appendChild(hb); $("meer").hidden = true; return;
+      document.body.classList.add("start");
+      var hb = el("div", "kies-hint kort");
+      hb.appendChild(el("p", "", "Kies hierboven een categorie, of zoek op product, merk of referentie. Daarna verschijnen de filters die bij jouw keuze passen."));
+      var hu = el("button", "knop donker", "Alle categorieën bekijken ↑"); hu.type = "button";
+      hu.onclick = function () { window.scrollTo({ top: 0, behavior: "smooth" }); };
+      hb.appendChild(hu); g.appendChild(hb); $("meer").hidden = true; return;
     }
     if (!l.length) g.textContent = "Geen producten gevonden. Vraag gerust advies of een offerte op maat.";
     l.slice(0, st.max).forEach(function (p) { g.appendChild(kaart(p)); });
@@ -2466,6 +2481,7 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
   $("f-kleur").onchange = function () { st.kleur = this.value; st.max = PER; teken(); naarLijst(); };
   $("f-verp").onchange = function () { st.verp = this.value; st.max = PER; teken(); naarLijst(); };
   $("sort").onchange = function () { st.sort = this.value; sortGekozen = true; teken(); naarLijst(); };
+  $("toonuit").onchange = function () { st.toonUit = this.checked; st.max = PER; teken(); naarLijst(); };
   $("voorraad").onchange = function () { st.voorraad = this.checked; st.max = PER; teken(); naarLijst(); };
   $("meer").onclick = function () { st.max += PER; teken(); };
 

@@ -46,6 +46,36 @@ th{background:#f1f4ef;font-size:12.5px} tr.klik{cursor:pointer} tr.klik:hover{ba
 .inlog{max-width:420px;margin:60px auto}
 [hidden]{display:none!important}
 @media (max-width:640px){th:nth-child(n+4),td:nth-child(n+4){display:none}}
+
+/* ---- JouwWeb-achtige indeling: zijmenu + inhoud ---- */
+main{max-width:1320px}
+.tabs{display:none!important}
+#app h1:not(.pg-titel), #app .inhoud > .sub{display:none}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start}
+.zij{position:sticky;top:76px;display:flex;flex-direction:column;gap:2px;padding-top:6px}
+.zij h4{margin:18px 0 4px;padding:0 12px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--zacht)}
+.zij h4:first-child{margin-top:0}
+.zij button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:transparent;border-radius:10px;padding:9px 12px;font:inherit;font-size:14.5px;color:#33423c;cursor:pointer}
+.zij button:hover{background:#eef2ea}
+.zij button[aria-current="true"]{background:var(--pg);color:var(--volt);font-weight:700}
+.zij .ic{width:20px;text-align:center}
+.zij .nb{margin-left:auto;background:#c2410c;color:#fff;border-radius:999px;font-size:11px;font-weight:800;padding:1px 7px}
+.inhoud{min-width:0}
+.pg-titel{margin:4px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--lijn);font-size:24px;color:var(--ink)}
+.tegels{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:6px 0 24px}
+.tegelknop{position:relative;display:flex;gap:14px;align-items:flex-start;text-align:left;background:#fff;border:1px solid var(--lijn);border-radius:12px;padding:16px;font:inherit;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:box-shadow .15s,transform .15s}
+.tegelknop:hover{box-shadow:0 8px 20px rgba(12,53,42,.14);transform:translateY(-2px)}
+.tegelknop .cir{flex:0 0 46px;height:46px;border-radius:50%;background:var(--pg);color:var(--volt);display:flex;align-items:center;justify-content:center;font-size:21px}
+.tegelknop b{display:block;font-size:16px;margin-bottom:2px}.tegelknop span.t{font-size:13px;color:var(--zacht);line-height:1.4}
+.tegelknop .nb{position:absolute;top:12px;right:12px;background:#c2410c;color:#fff;border-radius:999px;font-size:12px;font-weight:800;padding:1px 8px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;background:#eee;color:#444;white-space:nowrap}
+.pill.nieuw{background:#fff1e0;color:#b45309}.pill.verwerkt{background:#e0efff;color:#1d4ed8}.pill.klaar,.pill.verzonden,.pill.afgehaald{background:#e8f5e9;color:#15803d}.pill.wacht{background:#f3f4f6;color:#6b7280}.pill.geannuleerd{background:#fde8e8;color:#b91c1c}
+.werkbalk{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 12px}.werkbalk input{max-width:340px}
+.rechts{text-align:right;white-space:nowrap}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;font-size:14px;margin:6px 0}.kv dt{color:var(--zacht)}.kv dd{margin:0}
+.acties{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+@media (max-width:900px){.layout{grid-template-columns:1fr;gap:10px}.zij{position:static;flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:6px}.zij h4{display:none}.zij button{width:auto;white-space:nowrap;border:1px solid var(--lijn);background:#fff}.zij .nb{margin-left:4px}}
+@media (max-width:640px){.kv{grid-template-columns:1fr}th:nth-child(n+4),td:nth-child(n+4){display:table-cell}.rsp th:nth-child(n+4),.rsp td:nth-child(n+4){display:none}}
 </style></head><body>
 <header><b>TORISPORT</b><span>Beheer</span><a href="index.html">← Naar de webshop</a><span class="wie" id="wie"></span></header>
 <main>
@@ -63,7 +93,23 @@ th{background:#f1f4ef;font-size:12.5px} tr.klik{cursor:pointer} tr.klik:hover{ba
     <p class="sub">Wijzigingen staan meteen live op de site nadat je op Bewaren klikt. Prijzen en voorraad blijven die van tennispro.</p>
     <div class="tabs" role="tablist"><button role="tab" id="t-kort" aria-selected="true">Kortingen en marge</button><button role="tab" id="t-art" aria-selected="false">Artikelen</button><button role="tab" id="t-grp" aria-selected="false">Klantgroepen</button><button role="tab" id="t-ret" aria-selected="false">Retouren <span id="ret-n"></span></button><button role="tab" id="t-pnt" aria-selected="false">Spaarpunten</button><button role="tab" id="t-win" aria-selected="false">Website-instellingen</button><button role="tab" id="t-bon" aria-selected="false">Cadeaubonnen en codes</button><button role="tab" id="t-stat" aria-selected="false">Statistieken</button><button role="tab" id="t-teg" aria-selected="false">Tegoeden</button><button role="tab" id="t-aanv" aria-selected="false">Partneraanvragen <span id="aanv-n"></span></button></div>
 
-    <section id="p-kort">
+    <section id="p-home">
+      <div class="tegels" id="home-tegels"></div>
+      <h2>Laatste bestellingen</h2>
+      <div class="kaart" style="padding:0;overflow:auto"><table class="rsp"><thead><tr><th>Bestelling</th><th>Datum</th><th>Klant</th><th class="rechts">Totaal</th><th>Status</th></tr></thead><tbody id="home-best"></tbody></table></div>
+    </section>
+    <section id="p-best" hidden>
+      <div class="werkbalk"><input type="text" id="b-zoek" placeholder="Zoek op referentie (TS-…) of e-mailadres" aria-label="Zoeken"><button class="knop donker" id="b-zoekknop" type="button">Zoeken</button><span class="zacht" id="b-tel"></span></div>
+      <div class="kaart" style="padding:0;overflow:auto"><table class="rsp"><thead><tr><th>Bestelling</th><th>Datum</th><th>Klant</th><th class="rechts">Totaal</th><th>Status</th></tr></thead><tbody id="b-rijen"></tbody></table></div>
+      <p><button class="knop rand" id="b-meer" type="button" hidden>Meer laden</button></p>
+    </section>
+    <section id="p-klant" hidden>
+      <div class="werkbalk"><input type="text" id="k-zoek" placeholder="Zoek op e-mail, naam of bedrijf" aria-label="Zoeken"><button class="knop donker" id="k-zoekknop" type="button">Zoeken</button><span class="zacht" id="k-tel"></span></div>
+      <div class="kaart" style="padding:0;overflow:auto"><table class="rsp"><thead><tr><th>Klant</th><th>E-mail</th><th>Plaats</th><th class="rechts">Bestellingen</th><th>Sinds</th></tr></thead><tbody id="k-rijen"></tbody></table></div>
+      <p><button class="knop rand" id="k-meer" type="button" hidden>Meer laden</button></p>
+    </section>
+
+    <section id="p-kort" hidden>
       <div class="kaart">
         <label for="omschr">Omschrijving tonen in het artikeldetail</label>
         <select id="omschr" style="max-width:420px"><option value="auto">Enkel als er geen technische gegevens zijn (aanbevolen)</option><option value="nooit">Nooit: enkel technische gegevens</option><option value="altijd">Altijd</option></select>
@@ -294,12 +340,153 @@ function laad() {
     data.forEach(function (p) { if (takken.indexOf(p.categorie) < 0) takken.push(p.categorie); (subs[p.categorie] = subs[p.categorie] || []); if (p.sub && subs[p.categorie].indexOf(p.sub) < 0) subs[p.categorie].push(p.sub); });
     takken.sort();
     takken.forEach(function (t) { var o = el("option", "", t); o.value = t; $("cat").appendChild(o); });
-    toonApp(); tekenKortingen(); tekenLijst(); retTeller(); if (location.hash === "#retouren" || location.hash === "#scan") { kiesTab("ret"); tekenRetouren(); if (location.hash === "#scan") $("ret-scan").focus(); } aanvTeller(); if (location.hash === "#aanvragen") { kiesTab("aanv"); tekenAanvragen(); }
+    toonApp(); bouwLayout(); kiesTab("home"); tekenKortingen(); tekenLijst(); retTeller(); aanvTeller(); tekenHome(); if (location.hash === "#retouren" || location.hash === "#scan") { kiesTab("ret"); tekenRetouren(); if (location.hash === "#scan") $("ret-scan").focus(); } aanvTeller(); if (location.hash === "#aanvragen") { kiesTab("aanv"); tekenAanvragen(); }
   }).catch(function () { toonInlog("Het beheer kon niet geladen worden. Probeer opnieuw."); });
 }
 
+
+// ---------- indeling: zijmenu ----------
+var PAGINAS = { home: "Mijn webshop", best: "Bestellingen", klant: "Klanten", art: "Artikelen", ret: "Retouren", aanv: "Partneraanvragen", kort: "Kortingen en marge", bon: "Cadeaubonnen en codes", pnt: "Spaarpunten", teg: "Tegoeden", grp: "Klantgroepen", stat: "Statistieken", win: "Website-instellingen" };
+var MENUS = [["", [["home", "🏠", "Overzicht"]]], ["Webshop", [["best", "🧾", "Bestellingen"], ["klant", "👤", "Klanten"], ["art", "📦", "Artikelen"], ["ret", "↩️", "Retouren"], ["aanv", "🤝", "Partneraanvragen"]]],
+  ["Marketing", [["kort", "🏷️", "Kortingen en marge"], ["bon", "🎁", "Cadeaubonnen en codes"], ["pnt", "⭐", "Spaarpunten"], ["teg", "💶", "Tegoeden"], ["grp", "👥", "Klantgroepen"]]],
+  ["Inzicht en instellingen", [["stat", "📊", "Statistieken"], ["win", "⚙️", "Website-instellingen"]]]];
+var layoutKlaar = false;
+function bouwLayout() {
+  if (layoutKlaar) return; layoutKlaar = true;
+  var app = $("app"), inh = el("div", "inhoud"), lay = el("div", "layout"), zij = el("nav", "zij"); zij.setAttribute("aria-label", "Beheer");
+  while (app.firstChild) inh.appendChild(app.firstChild);
+  var h = el("h1", "pg-titel", ""); h.id = "pg-titel"; inh.insertBefore(h, inh.firstChild);
+  MENUS.forEach(function (g) {
+    if (g[0]) zij.appendChild(el("h4", "", g[0]));
+    g[1].forEach(function (m) {
+      var b = el("button"); b.type = "button"; b.id = "n-" + m[0]; b.appendChild(el("span", "ic", m[1])); b.appendChild(el("span", "", m[2])); var nb = el("span", "nb"); nb.id = "nb-" + m[0]; nb.hidden = true; b.appendChild(nb);
+      b.onclick = function () { gaNaar(m[0]); }; zij.appendChild(b);
+    });
+  });
+  lay.appendChild(zij); lay.appendChild(inh); app.appendChild(lay);
+}
+function gaNaar(t) {
+  if (t === "home") { kiesTab("home"); tekenHome(); }
+  else if (t === "best") { kiesTab("best"); tekenBest(true); }
+  else if (t === "klant") { kiesTab("klant"); tekenKlanten(true); }
+  else if (t === "art") kiesTab("art"); else if (t === "kort") kiesTab("kort");
+  else $("t-" + t).click();
+  window.scrollTo(0, 0);
+}
+function navBadges() {
+  var r = parseInt(($("ret-n").textContent || "").replace(/\D/g, ""), 10) || 0, a = parseInt(($("aanv-n").textContent || "").replace(/\D/g, ""), 10) || 0, n = nieuweBest || 0;
+  [["ret", r], ["aanv", a], ["best", n]].forEach(function (x) { var e = $("nb-" + x[0]); if (e) { e.textContent = x[1]; e.hidden = !x[1]; } });
+  return { ret: r, aanv: a, best: n };
+}
+var nieuweBest = 0;
+function api(body) { return fetch("/api/beheer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (r) { return r.json(); }); }
+function euro(c) { return "€ " + ((c || 0) / 100).toFixed(2).replace(".", ","); }
+function datum(t) { try { var d = new Date(t); return d.toLocaleDateString("nl-BE", { day: "2-digit", month: "2-digit", year: "numeric" }) + " " + d.toLocaleTimeString("nl-BE", { hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } }
+function pill(st) { var k = { "Nieuw": "nieuw", "Verwerkt": "verwerkt", "Klaar voor afhaling": "klaar", "Verzonden": "verzonden", "Afgehaald": "afgehaald", "Wacht op betaling": "wacht", "Geannuleerd": "geannuleerd" }[st] || ""; return el("span", "pill " + k, st); }
+function bestRij(o) {
+  var tr = el("tr", "klik"); tr.appendChild(el("td", "", o.ref)); tr.appendChild(el("td", "", datum(o.t))); tr.appendChild(el("td", "", (o.naam || o.email) + (o.afhalen ? " (afhalen)" : "")));
+  tr.appendChild(el("td", "rechts", euro(o.totaal_cent))); var td = el("td"); td.appendChild(pill(o.status)); tr.appendChild(td); tr.onclick = function () { toonBestelling(o.ref); }; return tr;
+}
+function tekenHome() {
+  var t = $("home-tegels"); t.innerHTML = ""; var nb = navBadges();
+  [["best", "🧾", "Bestellingen", "Bekijk betalingen, verwerk en verzend bestellingen.", nb.best], ["klant", "👤", "Klanten", "Wie koopt er bij je en wat bestelden ze?", 0], ["art", "📦", "Artikelen", "Verberg artikelen, pas teksten en prijzen aan.", 0],
+   ["ret", "↩️", "Retouren", "Aanvragen opvolgen en terugbetalen.", nb.ret], ["aanv", "🤝", "Partneraanvragen", "Clubs en trainers die een zakelijk account vragen.", nb.aanv], ["kort", "🏷️", "Kortingen en marge", "Marge en kortingen per merk of categorie.", 0],
+   ["bon", "🎁", "Cadeaubonnen en codes", "Bonnen aanmaken en kortingscodes beheren.", 0], ["pnt", "⭐", "Spaarpunten", "Percentage, wachttijd en saldo van klanten.", 0], ["stat", "📊", "Statistieken", "Omzet en bestellingen per periode.", 0],
+   ["grp", "👥", "Klantgroepen", "Clubs en trainers met eigen prijzen.", 0], ["win", "⚙️", "Website-instellingen", "Verzending, afhalen, rackets, keuzehulp en weergave.", 0], ["teg", "💶", "Tegoeden", "Tegoed van klanten bekijken.", 0]].forEach(function (x) {
+    var b = el("button", "tegelknop"); b.type = "button"; var c = el("span", "cir", x[1]); b.appendChild(c); var d = el("div"); d.appendChild(el("b", "", x[2])); d.appendChild(el("span", "t", x[3])); b.appendChild(d);
+    if (x[4]) b.appendChild(el("span", "nb", x[4])); b.onclick = function () { gaNaar(x[0]); }; t.appendChild(b);
+  });
+  var tb = $("home-best"); tb.innerHTML = ""; tb.appendChild(Object.assign(el("tr"), { innerHTML: "<td colspan=5 class='zacht'>Laden…</td>" }));
+  api({ bestellingen: { actie: "recent" } }).then(function (j) {
+    tb.innerHTML = ""; if (!j.ok || !j.bestellingen.length) { tb.appendChild(Object.assign(el("tr"), { innerHTML: "<td colspan=5 class='zacht'>Nog geen bestellingen.</td>" })); return; }
+    j.bestellingen.forEach(function (o) { tb.appendChild(bestRij(o)); }); nieuweBest = j.nieuw; navBadges();
+  }).catch(function () { tb.innerHTML = ""; });
+}
+// ---------- bestellingen ----------
+var bVan = 0;
+function tekenBest(nieuw) {
+  if (nieuw) { bVan = 0; $("b-rijen").innerHTML = ""; }
+  $("b-meer").hidden = true; $("b-tel").textContent = "Laden…";
+  api({ bestellingen: { actie: "lijst", q: $("b-zoek").value, van: bVan } }).then(function (j) {
+    if (!j.ok) { $("b-tel").textContent = j.fout || "Mislukt."; return; }
+    j.bestellingen.forEach(function (o) { $("b-rijen").appendChild(bestRij(o)); });
+    $("b-tel").textContent = j.totaal + (j.totaal === 1 ? " bestelling" : " bestellingen"); bVan = j.volgende; $("b-meer").hidden = !j.volgende;
+    if (!j.totaal) $("b-rijen").appendChild(Object.assign(el("tr"), { innerHTML: "<td colspan=5 class='zacht'>Geen bestellingen gevonden.</td>" }));
+  }).catch(function () { $("b-tel").textContent = "Laden mislukt."; });
+}
+$("b-zoekknop").onclick = function () { tekenBest(true); }; $("b-zoek").onkeydown = function (e) { if (e.key === "Enter") tekenBest(true); }; $("b-meer").onclick = function () { tekenBest(false); };
+function sluitPaneel() { var o = $("bpaneel"); if (o) o.remove(); }
+function toonBestelling(ref) {
+  sluitPaneel(); var ov = el("div", "paneel"); ov.id = "bpaneel"; ov.onclick = function (e) { if (e.target === ov) sluitPaneel(); };
+  var b = el("div", "paneel-in"); ov.appendChild(b); document.body.appendChild(ov); b.appendChild(el("p", "zacht", "Laden…"));
+  api({ bestellingen: { actie: "detail", ref: ref } }).then(function (j) {
+    b.innerHTML = ""; if (!j.ok) { b.appendChild(el("p", "fout", j.fout || "Niet gevonden.")); return; }
+    var o = j.bestelling, k = o.klant || {};
+    var kop = el("div", "werkbalk"); kop.appendChild(el("h3", "", "Bestelling " + o.ref)); kop.appendChild(pill(o.status_tekst)); var x = el("button", "knop rand", "Sluiten"); x.type = "button"; x.style.marginLeft = "auto"; x.onclick = sluitPaneel; kop.appendChild(x); b.appendChild(kop);
+    b.appendChild(el("p", "zacht", "Geplaatst op " + datum(o.aangemaakt) + (o.betaald ? " · betaald via " + (o.betaalmethode || "online") : " · nog niet betaald")));
+    var dl = el("dl", "kv"); function kv(n, v) { if (!v) return; dl.appendChild(el("dt", "", n)); dl.appendChild(el("dd", "", v)); }
+    kv("Klant", (k.bedrijf ? k.bedrijf + " – " : "") + (k.naam || "")); kv("E-mail", k.email); kv("Telefoon", k.telefoon); kv("BTW-nummer", k.btwnr || (o.btw && o.btw.btwnr));
+    kv("Levering", o.afhalen ? "Afhalen in de winkel" : [k.straat, (k.postcode || "") + " " + (k.gemeente || ""), k.land].filter(Boolean).join(", ")); kv("Opmerking klant", k.opmerking);
+    if (o.btw && o.btw.verlegd) kv("BTW", "Verlegd (intracommunautair)"); if (o.track) kv("Track & trace", o.track);
+    if (o.verwerkt_op) kv("Verwerkt", datum(o.verwerkt_op)); if (o.verzonden_op) kv("Verzonden", datum(o.verzonden_op)); if (o.klaar_verstuurd_op) kv("Klaar-mail", datum(o.klaar_verstuurd_op)); if (o.afgehaald_op) kv("Afgehaald", datum(o.afgehaald_op));
+    b.appendChild(dl);
+    var tw = el("div"); tw.style.overflow = "auto"; var tb = el("table"); tb.innerHTML = "<thead><tr><th>Artikel</th><th>Ref.</th><th class='rechts'>Aantal</th><th class='rechts'>Totaal</th></tr></thead>"; var bd = el("tbody");
+    (o.regels || []).forEach(function (r) { var tr = el("tr"); tr.appendChild(el("td", "", (r.merk ? r.merk + " " : "") + r.titel + (r.variant ? " (" + r.variant + ")" : ""))); tr.appendChild(el("td", "", r.sku || "")); tr.appendChild(el("td", "rechts", String(r.aantal))); tr.appendChild(el("td", "rechts", euro(r.totaal_cent))); bd.appendChild(tr); });
+    function som(n, c) { if (!c) return; var tr = el("tr"); tr.appendChild(el("td", "", n)); tr.appendChild(el("td")); tr.appendChild(el("td")); tr.appendChild(el("td", "rechts", euro(c))); bd.appendChild(tr); }
+    som("Verzending", o.verzending_cent); som("Korting", o.codekorting_cent ? -o.codekorting_cent : 0); som("Spaarpunten", o.puntenkorting_cent ? -o.puntenkorting_cent : 0); som("BTW", o.btw_cent);
+    var tt = el("tr"); tt.style.fontWeight = "800"; tt.appendChild(el("td", "", "Totaal")); tt.appendChild(el("td")); tt.appendChild(el("td")); tt.appendChild(el("td", "rechts", euro(o.totaal_cent))); bd.appendChild(tt);
+    tb.appendChild(bd); tw.appendChild(tb); b.appendChild(tw);
+    b.appendChild(el("label", "", "Interne notitie")); var nt = el("textarea"); nt.value = o.notitie_beheer || ""; nt.style.minHeight = "60px"; b.appendChild(nt);
+    var melding2 = el("p", "melding"); function doe(q, ok) { melding2.className = "melding"; melding2.textContent = "Bezig…"; q.ref = ref; api({ bestellingen: q }).then(function (r) { if (r.fout) { melding2.className = "melding fout"; melding2.textContent = r.fout; return; } melding2.className = "melding ok"; melding2.textContent = ok || "Bewaard."; setTimeout(function () { sluitPaneel(); if (!$("p-best").hidden) tekenBest(true); if (!$("p-home").hidden) tekenHome(); }, 600); }); }
+    var ac = el("div", "acties");
+    function kn(t, c, f) { var z = el("button", "knop " + c, t); z.type = "button"; z.onclick = f; ac.appendChild(z); }
+    kn("Notitie bewaren", "rand", function () { doe({ actie: "notitie", notitie: nt.value }); });
+    if (o.betaald && !o.geannuleerd_op) {
+      if (!o.verwerkt_op) kn("Markeer als verwerkt", "donker", function () { doe({ actie: "verwerkt" }); });
+      if (o.afhalen) { if (!o.afgehaald_op) kn("Markeer als afgehaald", "donker", function () { doe({ actie: "afgehaald" }); }); }
+    }
+    b.appendChild(ac);
+    if (o.betaald && !o.geannuleerd_op && !o.afhalen && !o.verzonden_op) {
+      var vz = el("div", "kaart"); vz.appendChild(el("label", "", "Verzenden: track & trace-link of nummer (optioneel)")); var tr2 = el("input"); tr2.type = "text"; tr2.placeholder = "https://… of nummer"; vz.appendChild(tr2);
+      var vk = el("label", "vink"); var cb = el("input"); cb.type = "checkbox"; cb.checked = true; vk.appendChild(cb); vk.appendChild(document.createTextNode("Stuur de klant een mail dat de bestelling onderweg is")); vz.appendChild(vk);
+      var vb = el("button", "knop donker", "Markeer als verzonden"); vb.type = "button"; vb.onclick = function () { doe({ actie: "verzonden", track: tr2.value, mail: cb.checked }, "Verzonden en gemaild."); }; vz.appendChild(vb); b.appendChild(vz);
+    }
+    var ac2 = el("div", "acties");
+    if (o.geannuleerd_op) { var h = el("button", "knop rand", "Annulering ongedaan maken"); h.type = "button"; h.onclick = function () { doe({ actie: "herstel" }); }; ac2.appendChild(h); }
+    else if (o.verzonden_op || o.afgehaald_op) { var h2 = el("button", "knop rand", "Status terugzetten"); h2.type = "button"; h2.onclick = function () { doe({ actie: "herstel" }); }; ac2.appendChild(h2); }
+    if (!o.geannuleerd_op) { var an = el("button", "knop rood", "Markeer als geannuleerd"); an.type = "button"; an.onclick = function () { if (an.dataset.s) doe({ actie: "annuleer" }); else { an.dataset.s = 1; an.textContent = "Zeker? Klik nogmaals"; } }; ac2.appendChild(an); }
+    b.appendChild(ac2); b.appendChild(el("p", "zacht", "Een terugbetaling doe je via Retouren. Annuleren past enkel de status aan, er wordt niets terugbetaald."));
+    b.appendChild(melding2);
+  }).catch(function () { b.innerHTML = ""; b.appendChild(el("p", "fout", "Laden mislukt.")); });
+}
+// ---------- klanten ----------
+var kCursor = "";
+function tekenKlanten(nieuw) {
+  if (nieuw) { kCursor = ""; $("k-rijen").innerHTML = ""; }
+  $("k-meer").hidden = true; $("k-tel").textContent = "Laden…";
+  api({ klanten: { q: $("k-zoek").value, cursor: kCursor } }).then(function (j) {
+    if (!j.ok) { $("k-tel").textContent = j.fout || "Mislukt."; return; }
+    j.klanten.forEach(function (k) { var tr = el("tr", "klik"); tr.appendChild(el("td", "", k.bedrijf || k.naam || "–")); tr.appendChild(el("td", "", k.email)); tr.appendChild(el("td", "", k.gemeente)); tr.appendChild(el("td", "rechts", String(k.aantal))); tr.appendChild(el("td", "", (k.aangemaakt || "").slice(0, 10))); tr.onclick = function () { toonKlant(k.email); }; $("k-rijen").appendChild(tr); });
+    kCursor = j.volgende; $("k-meer").hidden = !j.volgende; $("k-tel").textContent = $("k-rijen").children.length + " getoond" + (j.volgende ? " (er zijn er meer)" : "");
+  }).catch(function () { $("k-tel").textContent = "Laden mislukt."; });
+}
+$("k-zoekknop").onclick = function () { tekenKlanten(true); }; $("k-zoek").onkeydown = function (e) { if (e.key === "Enter") tekenKlanten(true); }; $("k-meer").onclick = function () { tekenKlanten(false); };
+function toonKlant(email) {
+  sluitPaneel(); var ov = el("div", "paneel"); ov.id = "bpaneel"; ov.onclick = function (e) { if (e.target === ov) sluitPaneel(); };
+  var b = el("div", "paneel-in"); ov.appendChild(b); document.body.appendChild(ov); b.appendChild(el("p", "zacht", "Laden…"));
+  api({ klanten: { actie: "detail", email: email } }).then(function (j) {
+    b.innerHTML = ""; if (!j.ok) { b.appendChild(el("p", "fout", j.fout || "Niet gevonden.")); return; }
+    var k = j.klant, kop = el("div", "werkbalk"); kop.appendChild(el("h3", "", k.bedrijf || k.naam || k.email)); var x = el("button", "knop rand", "Sluiten"); x.type = "button"; x.style.marginLeft = "auto"; x.onclick = sluitPaneel; kop.appendChild(x); b.appendChild(kop);
+    var dl = el("dl", "kv"); function kv(n, v) { if (!v) return; dl.appendChild(el("dt", "", n)); dl.appendChild(el("dd", "", v)); }
+    kv("Naam", k.naam); kv("Bedrijf", k.bedrijf); kv("E-mail", k.email); kv("Telefoon", k.telefoon); kv("BTW-nummer", k.btwnr); kv("Adres", [k.straat, (k.postcode || "") + " " + (k.gemeente || ""), k.land].filter(function (z) { return z && z.trim(); }).join(", ")); kv("Klant sinds", (k.aangemaakt || "").slice(0, 10)); kv("Nieuwsbrief", k.nieuwsbrief ? "Ja" : "Nee");
+    b.appendChild(dl); b.appendChild(el("h3", "", "Bestellingen (" + j.bestellingen.length + ")"));
+    var tb = el("tbody"); j.bestellingen.forEach(function (o) { tb.appendChild(bestRij(o)); }); var t = el("table", "rsp"); t.innerHTML = "<thead><tr><th>Bestelling</th><th>Datum</th><th>Klant</th><th class='rechts'>Totaal</th><th>Status</th></tr></thead>"; t.appendChild(tb); var w = el("div"); w.style.overflow = "auto"; w.appendChild(t); b.appendChild(w);
+    var p = el("p", "zacht", "Punten en tegoed van deze klant beheer je onder Spaarpunten en Tegoeden."); b.appendChild(p);
+  }).catch(function () { b.innerHTML = ""; b.appendChild(el("p", "fout", "Laden mislukt.")); });
+}
+
 // ---------- tabs ----------
-function kiesTab(t) { tab = t; ["kort", "art", "grp", "pnt", "ret", "win", "bon", "teg", "stat", "aanv"].forEach(function (x) { $("t-" + x).setAttribute("aria-selected", String(t === x)); $("p-" + x).hidden = t !== x; }); $("balk").hidden = t !== "kort"; melding("", true); if (t === "kort") tekenKortingen(); }
+function kiesTab(t) { tab = t; Object.keys(PAGINAS).forEach(function (x) { var b = $("t-" + x); if (b) b.setAttribute("aria-selected", String(t === x)); var pn = $("p-" + x); if (pn) pn.hidden = t !== x; var n = $("n-" + x); if (n) n.setAttribute("aria-current", String(t === x)); }); if ($("pg-titel")) $("pg-titel").textContent = PAGINAS[t] || ""; $("balk").hidden = t !== "kort"; melding("", true); if (t === "kort") tekenKortingen(); navBadges(); }
 $("t-kort").onclick = function () { kiesTab("kort"); }; $("t-art").onclick = function () { kiesTab("art"); }; $("t-grp").onclick = function () { kiesTab("grp"); tekenGroepen(); };
 $("t-ret").onclick = function () { kiesTab("ret"); tekenRetouren(); };
 $("ret-zoek").oninput = function () { tekenRetouren(); };

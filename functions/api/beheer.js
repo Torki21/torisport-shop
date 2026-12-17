@@ -1,3 +1,4 @@
+import { bestellingenBeheer, klantenBeheer } from "../_bestellingen.js";
 import { json, stuurMailDetail } from "../_helpers.js";
 import { SLEUTEL_CODES, laadCodes, schoonCodes, laadGebruik } from "../_codes.js";
 import { tegoedOverzicht } from "../_tegoed.js";
@@ -86,6 +87,8 @@ export async function onRequestPost({ request, env }) {
       const r = await stuurMailDetail(env, naar, "Testmail van de Torisport-webshop", "Dit is een testmail. Als je dit leest, werkt het versturen van mails.", null);
       return json({ ok: r.ok, status: r.status || 0, fout: r.fout || "", van: env.SENDER_VAN || "" });
     }
+    if (body.bestellingen) { const r = await bestellingenBeheer(env, request, body.bestellingen); return json(r, r.fout ? 400 : 200); }
+    if (body.klanten) { const r = await klantenBeheer(env, body.klanten); return json(r, r.fout ? 400 : 200); }
     if (body.winkel) { const w = schoonWinkel(body.winkel); await env.ORDERS.put(SLEUTEL_WINKEL, JSON.stringify(w)); return json({ ok: true, winkel: w }); }
     if (body.codes) { const c = schoonCodes(body.codes); await env.ORDERS.put(SLEUTEL_CODES, JSON.stringify(c)); return json({ ok: true, codes: await codesMetGebruik(env) }); }
     if (body.statistiek) { const q = body.statistiek; return json(q.actie === "herbouw" ? await herbouwStap(env, q.cursor) : { ok: true, ...(await statistiekData(env)) }); }

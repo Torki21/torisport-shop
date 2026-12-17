@@ -1795,7 +1795,10 @@ def pas_ballen_toe(lijst):
         titel = it["titel"].lower()
         t = " ".join([it["titel"], it.get("sub") or "", " ".join(it.get("tags") or []), " ".join(it.get("kleuren") or [])]).lower()
         stage = ""
-        if re.search(r"stage ?3|(?<![a-zà-ÿ])rood|(?<![a-zà-ÿ])red(?![a-zà-ÿ])|rouge", t): stage = "Stage 3 (rood)"
+        _ms = re.search(r"stage ?([123])(?![0-9])", titel)
+        if _ms and not re.search(r"stage ?[123]\s*(,|&|/|\+|en|and)\s*(stage ?)?[123](?![0-9])", titel):
+            stage = {"3": "Stage 3 (rood)", "2": "Stage 2 (oranje)", "1": "Stage 1 (groen)"}[_ms.group(1)]
+        elif re.search(r"stage ?3|(?<![a-zà-ÿ])rood|(?<![a-zà-ÿ])red(?![a-zà-ÿ])|rouge", t): stage = "Stage 3 (rood)"
         elif re.search(r"stage ?2|oranje|orange", t): stage = "Stage 2 (oranje)"
         elif re.search(r"stage ?1|groen|green(?! ?dot)|(?<![a-zà-ÿ])vert(?![a-zà-ÿ])", t) and re.search(r"stage|mini|foam|schuim|kids|jeugd", t): stage = "Stage 1 (groen)"
         elif it.get("sub") in ("Kokers & bipacks", "Dozen (18 tot 36 kokers)", "Drukloos", "Gravelballen", "Overig") or re.search(r"x.?trainer", t): stage = "Volledige bal (geel)"
@@ -1823,7 +1826,8 @@ def pas_ballen_toe(lijst):
         for naam, rx in BAL_KLEUREN:
             if re.search(rx, zoek_kl): kl.append(naam)
         sk = {"Stage 3 (rood)": "Rood", "Stage 2 (oranje)": "Oranje", "Stage 1 (groen)": "Groen"}.get(stage)
-        if sk and sk not in kl: kl.append(sk)
+        if sk and not re.search(r"stage ?[123]\s*(,|&|/|\+|en|and)\s*(stage ?)?[123](?![0-9])", titel): kl = [sk]   # een stage-bal heeft precies de kleur van zijn stage
+        elif sk and sk not in kl: kl.append(sk)
         if not kl and stage == "Volledige bal (geel)": kl.append("Geel")
         bal = {}
         if stage: bal["stage"] = stage

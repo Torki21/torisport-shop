@@ -1,0 +1,85 @@
+// Beheer: bestellingen en klanten bekijken en opvolgen (alles zit in KV: sleutels "TS-…" en "klant:…").
+import { klantOphalen } from "./_auth.js";
+import { stuurMail } from "./_helpers.js";
+
+const REF = /^TS-\d{8}-[A-Z0-9]{5}$/;
+export function bestelStatus(o) {
+  if (!o.betaald) return o.geannuleerd_op ? "Geannuleerd" : "Wacht op betaling";
+  if (o.geannuleerd_op) return "Geannuleerd";
+  if (o.afgehaald_op) return "Afgehaald";
+  if (o.verzonden_op) return "Verzonden";
+  if (o.klaar_verstuurd_op) return "Klaar voor afhaling";
+  if (o.verwerkt_op) return "Verwerkt";
+  return "Nieuw";
+}
+const samenvatting = (o) => ({
+  ref: o.ref, t: o.aangemaakt, status: bestelStatus(o), betaald: !!o.betaald, afhalen: !!o.afhalen, totaal_cent: o.totaal_cent || 0,
+  naam: (o.klant && (o.klant.bedrijf || o.klant.naam)) || "", email: (o.klant && o.klant.email) || "", aantal: (o.regels || []).reduce((a, r) => a + (r.aantal || 0), 0)
+});
+async function laad(env, ref) { try { return JSON.parse((await env.ORDERS.get(ref)) || "null"); } catch (e) { return null; } }
+async function alleRefs(env) {
+  const uit = []; let cursor;
+  for (let i = 0; i < 20; i++) { const r = await env.ORDERS.list({ prefix: "TS-", cursor }); r.keys.forEach((k) => REF.test(k.name) && uit.push(k.name)); if (r.list_complete || !r.cursor) break; cursor = r.cursor; }
+  return uit.sort().reverse();
+}
+
+export async function bestellingenBeheer(env, request, q) {
+  if (q.actie === "lijst") {
+    let refs = [];
+    const zoek = String(q.q || "").trim();
+    if (zoek.includes("@")) { const k = await klantOphalen(env, zoek.toLowerCase()); refs = ((k && k.bestellingen) || []).filter((r) => REF.test(r)); }
+    else { refs = await alleRefs(env); if (zoek) refs = refs.filter((r) => r.toLowerCase().includes(zoek.toLowerCase())); }
+    const van = Math.max(0, parseInt(q.van, 10) || 0), pagina = refs.slice(van, van + 30);
+    const orders = (await Promise.all(pagina.map((r) => laad(env, r)))).filter(Boolean).map(samenvatting);
+    return { ok: true, bestellingen: orders, totaal: refs.length, volgende: van + 30 < refs.length ? van + 30 : 0 };
+  }
+  if (q.actie === "recent") {
+    const refs = (await alleRefs(env)).slice(0, 8);
+    const orders = (await Promise.all(refs.map((r) => laad(env, r)))).filter(Boolean).map(samenvatting);
+    return { ok: true, bestellingen: orders, nieuw: orders.filter((o) => o.status === "Nieuw").length };
+  }
+  const ref = String(q.ref || "");
+  if (!REF.test(ref)) return { fout: "Onbekende bestelling." };
+  const o = await laad(env, ref);
+  if (!o) return { fout: "Deze bestelling is niet gevonden." };
+  if (q.actie === "detail") {
+    const { bevestig_token, ...rest } = o;
+    return { ok: true, bestelling: { ...rest, status_tekst: bestelStatus(o) } };
+  }
+  const nu = new Date().toISOString();
+  if (q.actie === "verwerkt") o.verwerkt_op = o.verwerkt_op || nu;
+  else if (q.actie === "verzonden") {
+    o.verwerkt_op = o.verwerkt_op || nu; o.verzonden_op = nu;
+    const track = String(q.track || "").trim().slice(0, 300); o.track = track;
+    if (q.mail && o.klant && o.klant.email) {
+      const tekst = `Goed nieuws: je bestelling ${o.ref} is onderweg.\n\n` + (track ? `Volg je pakket: ${track}\n\n` : "") + "Vragen? Antwoord gerust op deze mail.\n\nTorisport";
+      const ok = await stuurMail(env, o.klant.email, `Je bestelling ${o.ref} is verzonden`, tekst, null);
+      if (!ok) return { fout: "De mail kon niet verstuurd worden. De bestelling is niet aangepast." };
+      o.verzonden_mail_op = nu;
+    }
+  }
+  else if (q.actie === "afgehaald") { o.verwerkt_op = o.verwerkt_op || nu; o.afgehaald_op = nu; }
+  else if (q.actie === "annuleer") o.geannuleerd_op = nu;
+  else if (q.actie === "herstel") { delete o.geannuleerd_op; delete o.verzonden_op; delete o.afgehaald_op; }
+  else if (q.actie === "notitie") o.notitie_beheer = String(q.notitie || "").slice(0, 1000);
+  else return { fout: "Onbekende actie." };
+  await env.ORDERS.put(ref, JSON.stringify(o), { expirationTtl: 60 * 60 * 24 * 730 });
+  return { ok: true, bestelling: samenvatting(o) };
+}
+
+export async function klantenBeheer(env, q) {
+  if (q.actie === "detail") {
+    const email = String(q.email || "").trim().toLowerCase(), k = await klantOphalen(env, email);
+    if (!k) return { fout: "Klant niet gevonden." };
+    const refs = (k.bestellingen || []).filter((r) => REF.test(r)).slice(0, 30);
+    const orders = (await Promise.all(refs.map((r) => laad(env, r)))).filter(Boolean).map(samenvatting);
+    return { ok: true, klant: k, bestellingen: orders };
+  }
+  const zoek = String(q.q || "").trim().toLowerCase();
+  if (zoek.includes("@")) { const k = await klantOphalen(env, zoek); return { ok: true, klanten: k ? [kort(k)] : [], volgende: "" }; }
+  const r = await env.ORDERS.list({ prefix: "klant:", cursor: q.cursor || undefined, limit: 40 });
+  const lijst = [];
+  for (const k of r.keys) { try { const x = JSON.parse((await env.ORDERS.get(k.name)) || "null"); if (x) lijst.push(kort(x)); } catch (e) {} }
+  return { ok: true, klanten: zoek ? lijst.filter((x) => (x.email + " " + x.naam + " " + x.bedrijf).toLowerCase().includes(zoek)) : lijst, volgende: r.list_complete ? "" : r.cursor };
+}
+const kort = (k) => ({ email: k.email, naam: k.naam || "", bedrijf: k.bedrijf || "", gemeente: k.gemeente || "", aantal: (k.bestellingen || []).length, aangemaakt: k.aangemaakt || "", nieuwsbrief: !!k.nieuwsbrief });

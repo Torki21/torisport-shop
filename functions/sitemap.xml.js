@@ -1,6 +1,6 @@
 import { publiekeProducten, handleVan, esc } from "./_seo.js";
 
-const PAGINA = ["ballenkeuze.html", "materialen.html", "gripmaat.html", "racketmaat.html", "snarenhulp.html", "keuzehulp.html", "partner.html", "voorwaarden.html", "privacy.html", "herroeping.html", "cookies.html"];
+const PAGINA = ["ballenkeuze.html", "gripmaat.html", "racketmaat.html", "snarenhulp.html", "keuzehulp.html", "partner.html", "voorwaarden.html", "privacy.html", "herroeping.html", "cookies.html"];
 
 export async function onRequestGet({ request, env }) {
   const origin = new URL(request.url).origin;
