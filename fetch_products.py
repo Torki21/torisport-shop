@@ -29,6 +29,7 @@ ONDERDEEL_WOORDEN = ["onderdel", "gereedschap", "klem", "tang", "ankerpunt", "ad
 # Volgorde = voorrang: een artikel krijgt de eerste tak/subcategorie die past. Ballen krijgen apart hun tak
 # (zie BAL_WOORDEN), de subcategorieën van Ballen staan in REGELS.
 REGELS = [
+    ("Terreinmateriaal", "Borstels & sleepnetten", ["re:(?<![0-9])41081(?![0-9])", "line sweeper"]),     # onderdelen van de veegmachine, geen bespanmachine
     ("Bespanmachines", "Manuele bespanmachines", BESPAN_WOORDEN),     # splitst zelf in machines en onderdelen & gereedschap (zie deel_in)
     # Ballenmachines: eerst de onderdelen (enkel als er ook een machinenaam in staat), dan de machines zelf
     ("Ballenmachines", "Onderdelen & accessoires", ["batterij voor", "batterij-voor", "externe batterij", "externe-batterij", "klep", "uitwerpwiel", "beschermhoes", "afstandsbediening", "oplader",
@@ -520,6 +521,10 @@ def titel_plek(p):
         if re.search(r"baril|barrel|emmer|bucket|doos|dozen", titel):
             return "Ballen", "Dozen (18 tot 36 kokers)"
         return "Ballen", "Kokers & bipacks"
+    if re.search(r"(?<![a-zà-ÿ])(?:lier|liers|winch|treuil)(?![a-zà-ÿ])|reservelier", titel) and re.search(r"paal|palen|net|poteau", titel):
+        return "Terreinmateriaal", "Netten & palen"            # liers (netspanners) voor tennispalen
+    if re.search(r"(?<![0-9])41081(?![0-9])|line sweeper", titel):
+        return "Terreinmateriaal", "Borstels & sleepnetten"      # onderdelen van de Brossilign Line Sweeper (veegmachine)
     # onderdelen en opties van een bespanmachine (klem, trommel, voeding, voet): bij de bespanmachines
     if re.search(r"delrin|dubbele klem|centrale klem|trommel|voeding voor|optie .*voet|optie voet|reserve |vervangende ", titel) and not re.search(r"snaar |snaren |overgrip|grip|tubing|grommet|bumper|jonc|brug|uiteinden|demper|racket", titel):
         return "Bespanmachines", "Accessoires & onderdelen"
@@ -537,7 +542,7 @@ def titel_plek(p):
         return "Accessoires", "Loodband & balancer"
     if re.search(r"beschermband|beschermingsband|beschermingstape|beschermtape|beschermstrip|protection tape|protect tape|suptape|bande de protection", titel):
         return "Accessoires", "Beschermtape"
-    if re.search(r"string ?glide|kleefspray|grip ?spray|(?<![a-zà-ÿ])spray(?![a-zà-ÿ])", titel) and "bal" not in titel:
+    if re.search(r"string ?glide|string ?saver|tourna cross|snaarbeschermer|kleefspray|grip ?spray|(?<![a-zà-ÿ])spray(?![a-zà-ÿ])", titel) and "bal" not in titel:
         return "Accessoires", "Verzorging & onderhoud"
     if re.search(r"(?<![a-zà-ÿ])(?:mok|pen|handdoek|magneet|magnet|sleutelhanger|bidon|beker|poster|sticker)(?![a-zà-ÿ])", titel) and not re.search(r"bespan|snaar|grip|racket|bal", titel):
         return "Accessoires", "Merchandise"
@@ -690,6 +695,7 @@ def kenmerken(p, tak=None):
     """Geeft {'omschrijving', 'punten', 'specs'} uit de productbeschrijving, plus waarden uit titel en gewicht."""
     specs, punten, tekstregels, gezien = [], [], [], set()
     prefix = ""
+    multi = []          # tabelrijen met meerdere kolommen (bv. tubings die op meerdere rackets passen)
 
     def voeg(l, v):
         l = _label((prefix + " – " if prefix else "") + _label(l)); v = _eenheid(v).rstrip(".")
@@ -713,9 +719,11 @@ def kenmerken(p, tak=None):
             continue                                     # losse kopjes zoals 'Kenmerken'
         r = ("• " if bullet else "") + r2
         if " | " in r2:                                  # tabelrij: label | waarde
-            cellen = [c.strip() for c in r2.split(" | ") if c.strip()]
+            cellen = [c.strip() for c in r2.split(" | ") if c.strip() and c.strip() not in ("|", "-", "–")]
+            if len(cellen) >= 4:
+                multi.append(cellen); continue
             if len(cellen) >= 2:
-                voeg(cellen[0], " ".join(cellen[1:])); continue
+                voeg("Referentie van het racket" if re.match(r"(?i)ref", cellen[0]) and multi else cellen[0], " / ".join(cellen[1:]) if re.match(r"(?i)ref", cellen[0]) else " ".join(cellen[1:])); continue
         m = re.match(r"^([^:]{2,40}):\s*(.{1,200})$", r2)
         if m and not re.search(r"[.!?]\s", m.group(1)):
             voeg(m.group(1), m.group(2)); continue
@@ -724,6 +732,18 @@ def kenmerken(p, tak=None):
                 punten.append(r2)
             continue
         tekstregels.append(r2)
+    tabel = None
+    if multi:
+        n = len(multi[0])
+        rijen_t = [r for r in multi if len(r) == n]
+        for r in multi:
+            if len(r) != n:
+                voeg(r[0], " / ".join(r[1:]))
+        if len(rijen_t) >= 2:
+            tabel = {"kop": rijen_t[0], "rijen": rijen_t[1:]}
+        else:
+            for r in rijen_t:
+                voeg(r[0], " / ".join(r[1:]))
     # afgeleid uit de titel
     t = p.get("title") or ""
     def titel(patroon, label, fmt):
@@ -760,7 +780,7 @@ def kenmerken(p, tak=None):
             if m3:
                 voeg("Afmetingen", " x ".join(x for x in m3.groups()[:3] if x) + " " + m3.group(4))
         m4 = re.search(r"(?:gewicht|weegt|weight)[^0-9]{0,20}(\d+(?:[.,]\d+)?)\s*(kg|g|gram)\b", bron2)
-        if m4 and "gewicht" not in gezien:
+        if m4 and "gewicht" not in gezien and not multi:
             voeg("Gewicht", f"{m4.group(1)} {'g' if m4.group(2) in ('g', 'gram') else 'kg'}")
     # opties van het artikel (dikte, kleur, maat, ...): geven vaak de belangrijkste technische keuze
     for o in (p.get("options") or []):
@@ -788,7 +808,7 @@ def kenmerken(p, tak=None):
     omschr = " ".join(tekstregels)
     if len(omschr) > 600:
         omschr = omschr[:600].rsplit(". ", 1)[0] + "." if ". " in omschr[:600] else omschr[:600].rsplit(" ", 1)[0] + "…"
-    return {"omschrijving": omschr, "punten": punten[:10], "specs": specs[:16]}
+    return {"omschrijving": omschr, "punten": punten[:10], "specs": specs[:16], "tabel": tabel}
 
 
 
@@ -944,6 +964,7 @@ def bouw(p, tak, sub):
         "beschrijving": kk["omschrijving"],
         "punten": kk["punten"],
         "specs": kk["specs"],
+        **({"tabel": kk["tabel"]} if kk.get("tabel") else {}),
         "prijs": min(v["prijs"] for v in varianten),
         "prijs_incl": min(v["prijs_incl"] for v in varianten),
         "oude_prijs": None,
@@ -1016,6 +1037,8 @@ def pas_vertalingen_toe(lijst, pad="vertalingen.csv"):
         t = re.sub(r"(\d)\s*(Cm|CM)\b", r"\1 cm", t)
         t = re.sub(r"(\d)\s*(Mm|MM)\b", r"\1 mm", t)
         t = re.sub(r"(\d)\s*(Kg|KG)\b", r"\1 kg", t)
+        t = re.sub(r"(\d)\s*(Ml|ML|mL)\b", r"\1 ml", t)
+        t = re.sub(r"(\d)\s*(Cl|CL)\b", r"\1 cl", t)
         t = re.sub(r"(\d)\s*(Gr|GR|Gram)\b", r"\1 g", t)
         t = re.sub(r"(\d)\s*M\b(?!\w)", r"\1 m", t)
         t = re.sub(r"\bDiam\.?(?=\s)", "diameter", t)
@@ -1037,6 +1060,8 @@ def pas_vertalingen_toe(lijst, pad="vertalingen.csv"):
         voor = (p.get("titel"), p.get("beschrijving"))
         p["titel"] = fix(p.get("titel")); p["beschrijving"] = fix(p.get("beschrijving"))
         p["punten"] = [fix(x) for x in (p.get("punten") or [])]
+        if p.get("tabel"):
+            p["tabel"] = {"kop": [fix(x) for x in p["tabel"]["kop"]], "rijen": [[fix(x) for x in r] for r in p["tabel"]["rijen"]]}
         p["specs"] = [[fix(a), fix(b)] for a, b in (p.get("specs") or [])]
         n += voor != (p["titel"], p["beschrijving"])
     print(f"Vertalingen verbeterd bij {n} artikelen")
@@ -1198,6 +1223,8 @@ def geen_assortiment(p):
     if BOEK_RE.search(t_zt):
         return True          # boeken, schriften en dergelijke (vaak Franstalig) komen niet op de site
     titel_l = (p.get("title") or "").lower()
+    if re.match(r"\s*(?:aanbrengen|plaatsen|installatie) van (?:de |het |een )?\w+", titel_l):
+        return True          # dienst/uitleg van tennispro (bv. 'Aanbrengen van de Overgrip'): niet in de shop
     if KLEDING_RE.search(titel_l) and not re.search(r"grip|snaar|string|bespan", titel_l):
         return True          # kleding blijft kleding, ook als er 'ballenraper' of 'tennis' in de titel staat (bv. Lacoste jas Ballenraper)
     if is_racket(p):
@@ -1284,7 +1311,7 @@ def _nl(x, d=1):
 
 RACKET_SLEUTELS = [   # (sleutel, label, mogelijke labels in de tekst)
     ("gewicht", "Gewicht", ["gewicht", "weight", "poids", "gewicht (onbespannen)", "gewicht onbespannen", "gewicht zonder snaren"]),
-    ("kop", "Kopgrootte", ["kopgrootte", "head size", "headsize", "kop", "tamis", "slagvlak", "oppervlak", "hoofdgrootte", "grootte kop"]),
+    ("kop", "Bladformaat", ["bladformaat", "kopgrootte", "head size", "headsize", "kop", "tamis", "slagvlak", "oppervlak", "hoofdgrootte", "grootte kop"]),
     ("balans", "Balans", ["balans", "balance", "équilibre", "evenwicht", "balanspunt"]),
     ("lengte", "Lengte", ["lengte", "length", "longueur"]),
     ("patroon", "Snarenpatroon", ["snarenpatroon", "string pattern", "patroon", "motif de cordage", "bespanningspatroon"]),
@@ -1436,7 +1463,7 @@ def racket_tekst(it, r, genre, niv, typ):
     feiten = []
     if r.get("maat_inch"): feiten.append(f"een lengte van {r['maat_inch']} inch")
     if r.get("gewicht_g"): feiten.append(f"een gewicht van {r['gewicht_g']} gram")
-    if r.get("kop_cm2"): feiten.append(f"een kopgrootte van {r['kop_cm2']} cm²")
+    if r.get("kop_cm2"): feiten.append(f"een bladformaat van {r['kop_cm2']} cm²")
     if r.get("patroon"): feiten.append(f"een snarenpatroon van {r['patroon']}")
     if feiten:
         zin.append("Het racket heeft " + ", ".join(feiten[:-1]) + (" en " if len(feiten) > 1 else "") + feiten[-1] + ".")
@@ -1523,7 +1550,7 @@ def pas_rackets_toe(lijst):
         def zet(label, waarde):
             if waarde not in (None, "") and not any(x[0] == label for x in nieuw): nieuw.append([label, str(waarde)])
         if r.get("gewicht_g"): zet("Gewicht", f"{r['gewicht_g']} g")
-        if r.get("kop_cm2"): zet("Kopgrootte", f"{r['kop_cm2']} cm² ({round(r['kop_cm2'] / 6.4516)} sq in)")
+        if r.get("kop_cm2"): zet("Bladformaat", f"{r['kop_cm2']} cm² ({round(r['kop_cm2'] / 6.4516)} sq in)")
         if r.get("balans_cm"): zet("Balans", f"{_nl(r['balans_cm'])} cm")
         if r.get("maat_inch"): zet("Juniormaat", f"{r['maat_inch']} inch")
         if r.get("lengte_cm"): zet("Lengte", f"{_nl(r['lengte_cm'])} cm")
@@ -1538,7 +1565,7 @@ def pas_rackets_toe(lijst):
         zet("Speler", genre)
         if niv: zet("Niveau", ", ".join(niv))
         if typ: zet("Type racket", ", ".join(typ))
-        bekend = {"gewicht", "weight", "kopgrootte", "head size", "balans", "lengte", "snarenpatroon", "stijfheid", "swingweight", "profiel", "materiaal",
+        bekend = {"gewicht", "weight", "kopgrootte", "bladformaat", "head size", "balans", "lengte", "snarenpatroon", "stijfheid", "swingweight", "profiel", "materiaal",
                   "originele grip", "originele snaar", "juniormaat", "leeftijd", "lengte kind", "gewicht (verzending)", "niveau", "ref", "referentie", "speler", "type racket", "fabrieksbespanning", "hoes inbegrepen", "hoes", "grip", "kop"}
         for a, b in (it.get("specs") or []):
             if a.lower() in ("maat", "taille", "grip", "gripmaat"):
@@ -1629,7 +1656,7 @@ GRIP_UITLEG_OPPERVLAK = {
     "Glad": "Glad oppervlak: gelijkmatig aanvoelend, meestal met meer tack (kleefkracht).",
 }
 GRIP_UITLEG_GEVOEL = {
-    "Tacky (kleverig)": "Tacky: kleverig en veel grip. Ideaal voor spelers die weinig zweten en een stevige greep willen.",
+    "Tacky (kleverig)": "Tacky: kleverig en veel grip. Ideaal voor spelers die een stevige, stroeve greep willen.",
     "Droog (zuigt zweet op)": "Droog: zuigt zweet op en blijft stroef. Ideaal voor wie veel zweet of in warme omstandigheden speelt.",
     "Zacht en comfortabel": "Zacht: dempt schokken en voelt aangenaam aan. Ideaal voor wie comfort zoekt of gevoelige polsen of ellebogen heeft.",
     "Leder": "Leder: klassiek, stevig en natuurlijk gevoel.",
@@ -1639,7 +1666,7 @@ GRIP_UITLEG_GEVOEL = {
 def voor_wie_grip(g):
     d = []
     if g.get("gevoel") == "Tacky (kleverig)":
-        d.append("spelers die veel grip willen en weinig zweten")
+        d.append("spelers die veel grip willen")
     if g.get("gevoel") == "Droog (zuigt zweet op)" or g.get("oppervlak") == "Geperforeerd":
         d.append("spelers met een zweterige hand of die in warm weer spelen")
     if g.get("gevoel") == "Zacht en comfortabel" or g.get("dikte") == "Dik":
@@ -1687,7 +1714,7 @@ def pas_grips_toe(lijst, pad="gripprofielen.csv"):
         it["grip"] = g
         bestaand = {str(x[0]).lower() for x in (it.get("specs") or [])}
         rijen = []
-        for label, sleutel in (("Soort", "soort"), ("Dikte", "dikte_mm"), ("Diktegroep", "dikte"), ("Oppervlak", "oppervlak"), ("Gevoel", "gevoel"), ("Materiaal", "materiaal"), ("Absorptie", "absorptie"), ("Gewicht", "gewicht"), ("Lengte", "lengte"), ("Breedte", "breedte"), ("Gegevens nagekeken bij", "bron")):
+        for label, sleutel in (("Soort", "soort"), ("Dikte", "dikte_mm"), ("Diktegroep", "dikte"), ("Oppervlak", "oppervlak"), ("Gevoel", "gevoel"), ("Materiaal", "materiaal"), ("Absorptie", "absorptie"), ("Gewicht", "gewicht"), ("Lengte", "lengte"), ("Breedte", "breedte")):
             if g.get(sleutel) and label.lower() not in bestaand and not (label == "Dikte" and "dikte" in bestaand):
                 rijen.append([label, g[sleutel]])
         wie = voor_wie_grip(g)
@@ -1701,7 +1728,27 @@ def pas_grips_toe(lijst, pad="gripprofielen.csv"):
         if wie:
             uitleg.append("Past bij: " + "; ".join(wie) + ".")
         it["punten"] = uitleg[1:] if len(uitleg) > 1 else []
-        if uitleg and not (it.get("beschrijving") or "").strip():
+        # eigen korte omschrijving (de tekst van tennispro is een letterlijke vertaling); zonder bruikbare gegevens blijft de oude tekst staan
+        oud = (it.get("beschrijving") or "")
+        zacht = {"Tacky (kleverig)": "een kleverig (tacky) gevoel met veel grip", "Droog (zuigt zweet op)": "een droog gevoel dat zweet opzuigt",
+                 "Zacht en comfortabel": "een zacht en comfortabel gevoel", "Leder": "een natuurlijk lederen gevoel"}
+        delen = []
+        if g.get("gevoel") in zacht:
+            delen.append(zacht[g["gevoel"]])
+        if g.get("oppervlak") == "Geperforeerd":
+            delen.append("een geperforeerd oppervlak voor extra zweetafvoer")
+        if g.get("dikte_mm"):
+            delen.append("een dikte van " + re.sub(r"\s*mm$", "", str(g["dikte_mm"])) + " mm")
+        elif g.get("dikte") in ("Dun", "Dik"):
+            delen.append("een dunne opbouw" if g["dikte"] == "Dun" else "een dikke, extra gedempte opbouw")
+        if delen:
+            zin = f"Deze {g['soort'].lower()}" + (f" van {it['merk']}" if it.get("merk") else "") + " heeft " + (", ".join(delen[:-1]) + " en " + delen[-1] if len(delen) > 1 else delen[0]) + "."
+            m = re.search(r"(?:verpakking van|set van|per|pak van)\s*(\d+)|(\d+)\s*(?:stuks|overgrips|grips)\b", (it.get("titel") or "") + " " + oud, re.I)
+            if m:
+                zin += f" Verpakking van {m.group(1) or m.group(2) or m.group(3)}."
+            it["beschrijving"] = zin
+            it["uitleg"] = uitleg[0]
+        elif uitleg and not oud.strip():
             it["beschrijving"] = uitleg[0]
         elif uitleg:
             it["uitleg"] = uitleg[0]
@@ -2291,6 +2338,53 @@ def koppel_stokken(lijst):
     return lijst
 
 
+def _cb_modellen(tekst):
+    """CB-modellen uit een tekst: 'Cb14Pro - Cb10' -> {'cb14pro', 'cb10'}."""
+    return {m.group(1) + ("pro" if m.group(2) else "") for m in re.finditer(r"(?<![a-z])cb[\s-]?(\d{1,2})(?:[\s-]?(pro))?(?![a-z0-9])", (tekst or "").lower())}
+
+
+def koppel_bespanmachine_onderdelen(lijst):
+    """Onderdelen van CB-bespanmachines (trommel, voet, voeding, klem) koppelen aan de machines waarvoor ze dienen, in beide richtingen."""
+    machines = [p for p in lijst if p.get("categorie") == "Bespanmachines" and p.get("sub") != "Accessoires & onderdelen" and _cb_modellen(p.get("titel"))]
+    onderdelen = [p for p in lijst if p.get("categorie") == "Bespanmachines" and p.get("sub") == "Accessoires & onderdelen"]
+    n = 0
+    for o in onderdelen:
+        mod = _cb_modellen(o.get("titel")) or _cb_modellen(" ".join([o.get("beschrijving") or "", " ".join(o.get("punten") or [])])[:400])
+        if not mod:
+            continue
+        gek = [m for m in machines if _cb_modellen(m.get("titel")) & mod]
+        gek.sort(key=lambda m: bool(re.search(r"tweedehands|gereviseerd|refurbished", m.get("titel") or "", re.I)))
+        if not gek:
+            continue
+        o["past_op"] = [{"titel": m["titel"], "url": m["url"]} for m in gek[:4]]
+        for m in gek:
+            m.setdefault("onderdelen", [])
+            if len(m["onderdelen"]) < 14 and all(x["url"] != o["url"] for x in m["onderdelen"]):
+                m["onderdelen"].append({"titel": o["titel"], "url": o["url"]})
+        n += 1
+    print(f"Bespanmachine-onderdelen gekoppeld aan hun machine: {n}")
+    return lijst
+
+
+def koppel_sjablonen(lijst):
+    """Een sjabloon (logo op de snaren) gebruik je met een markeerstift: koppel ze in beide richtingen."""
+    sjablonen = [p for p in lijst if p.get("categorie") == "Accessoires" and (p.get("sub") == "Sjablonen" or re.match(r"\s*sjabloon", p.get("titel") or "", re.I))]
+    stiften = [p for p in lijst if p.get("categorie") == "Accessoires" and re.search(r"markeerstift|stift", p.get("titel") or "", re.I)]
+    if not sjablonen or not stiften:
+        return lijst
+    stiften.sort(key=lambda x: (not x.get("op_voorraad"), x.get("titel") or ""))
+    uniek, gezien = [], set()
+    for k in stiften:
+        if k["url"] not in gezien and (k.get("titel") or "").lower() not in gezien:
+            gezien.add(k["url"]); gezien.add((k.get("titel") or "").lower()); uniek.append(k)
+    for sj in sjablonen:
+        sj["onderdelen"] = [{"titel": k["titel"], "url": k["url"]} for k in uniek[:6]]
+    for k in uniek:
+        k["past_op"] = [{"titel": sj["titel"], "url": sj["url"]} for sj in sjablonen[:6]]
+    print(f"Sjablonen gekoppeld aan markeerstiften: {len(sjablonen)} sjablonen, {len(uniek)} markeerstiften")
+    return lijst
+
+
 def koppel_ballentassen(lijst):
     """Een losse ballentas/-mand (zonder frame) en de volledige trolley van hetzelfde merk en dezelfde capaciteit horen bij elkaar."""
     sub = [p for p in lijst if p.get("sub") == "Ballenmanden & trolleys"]
@@ -2605,6 +2699,8 @@ def main():
     lijst = bundel_kleuren(lijst)
     lijst = koppel_onderdelen(lijst)
     lijst = koppel_stokken(lijst)
+    lijst = koppel_sjablonen(lijst)
+    lijst = koppel_bespanmachine_onderdelen(lijst)
     lijst = koppel_ballentassen(lijst)
     lijst = koppel_tubings(lijst)
     lijst = verrijk_juniorrackets(lijst)
