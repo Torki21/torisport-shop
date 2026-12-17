@@ -2194,13 +2194,12 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
         onder.appendChild(rij);
       }
     } catch (e) {}
-    // racket: de kenmerkentegels tonen al de technische gegevens; dubbele rijen weglaten
+    // racket: de tabel met technische gegevens staat meteen onder de kenmerkentegels
     try {
       if (p.racket) Array.prototype.slice.call(onder.children).forEach(function (h) {
         if (h.tagName !== "H4" || !/^Technische gegevens/.test(h.textContent)) return;
-        var tb = h.nextElementSibling; if (!tb || tb.tagName !== "TABLE") return;
-        Array.prototype.slice.call(tb.querySelectorAll("tr")).forEach(function (tr) { var th = tr.querySelector("th,td"); if (th && /^(Gewicht|Materiaal|Bladformaat|Balans|Snarenpatroon|Profiel|Stijfheid|Swingweight|Lengte|Juniormaat|Leeftijd|Kleur|Kopgrootte|Speler|Niveau|Grip)/i.test(th.textContent.trim())) tr.parentNode.removeChild(tr); });
-        if (!tb.querySelector("tr")) { onder.removeChild(tb); onder.removeChild(h); }
+        var tb = h.nextElementSibling, rbk = onder.querySelector(".rk-blok"); if (!tb || !rbk) return;
+        var na = rbk.nextSibling; onder.insertBefore(h, na); onder.insertBefore(tb, na);
       });
     } catch (e13) {}
     // kort en overzichtelijk: uitleg, kenmerken en tabellen zitten achter een klik
