@@ -1709,30 +1709,6 @@ def _grip_profiel(titel, rijen):
     return beste
 
 
-def pas_racketmateriaal_toe(lijst, pad="racketmaterialen.csv"):
-    """Technologieën en materialen per racketserie uit racketmaterialen.csv (nagekeken bij de fabrikant): kolom 'zoek' = woorden in de titel (met +),
-    'merk' moet kloppen. Per rij één technologie (naam + uitleg); 'materiaal' is optioneel en vervangt het materiaal van het racket."""
-    rijen = _lees_csv(pad) or []
-    n = 0
-    for it in lijst:
-        r = it.get("racket")
-        if it.get("categorie") != "Rackets" or not r or r.get("genre") == "Junior":
-            continue
-        t = (it.get("titel") or "").lower(); m = (it.get("merk") or "").strip().lower()
-        tech = []
-        for x in rijen:
-            woorden = [w.strip().lower() for w in (x.get("zoek") or "").split("+") if w.strip()]
-            if woorden and (x.get("merk") or "").strip().lower() == m and all(w in t for w in woorden):
-                if x.get("naam"):
-                    tech.append({"naam": x["naam"], "soort": x.get("soort") or "Technologie", "uitleg": x.get("uitleg") or "", "effect": x.get("effect") or "", "bron": x.get("bron") or ""})
-                if x.get("materiaal"):
-                    r["materiaal"] = x["materiaal"]
-        if tech:
-            r["techno"] = tech; n += 1
-    print(f"Racketmaterialen: technologie bij {n} rackets")
-    return lijst
-
-
 def pas_grips_toe(lijst, pad="gripprofielen.csv"):
     """Technische gegevens en uitleg bij grips en overgrips (dikte, oppervlak, gevoel, voor wie).
     Gegevens uit gripprofielen.csv (nagekeken op de site van het merk) gaan voor op wat uit de tekst van tennispro gehaald wordt."""
@@ -2053,6 +2029,26 @@ SUB_DOEL = {
 TAK_DOEL = {"Bespanmachines": "om rackets zelf of in de club te bespannen", "Ballenmachines": "om ballen automatisch te laten uitspelen tijdens de training"}
 
 
+def ballenmand_specs(lijst):
+    """Bij ballenmanden is 'Inhoud: 72 ballen' de capaciteit: ballen zijn nooit inbegrepen."""
+    n = 0
+    for it in lijst:
+        if it.get("sub") != "Ballenmanden & trolleys":
+            continue
+        sp = it.get("specs") or []
+        namen = [str(a).lower() for a, _ in sp]
+        nieuw = []
+        for a, b in sp:
+            if str(a).lower() in ("inhoud", "aantal in verpakking", "verpakking") and "capaciteit" not in namen:
+                a = "Capaciteit"; n += 1
+            elif str(a).lower() in ("inhoud", "aantal in verpakking", "verpakking"):
+                continue
+            nieuw.append([a, b] if isinstance(sp[0], list) else (a, b))
+        it["specs"] = nieuw
+    print(f"Ballenmanden: capaciteit i.p.v. inhoud bij {n} artikelen")
+    return lijst
+
+
 def eigen_omschrijving(it):
     """Eigen, begrijpelijke omschrijving uit de gegevens van het artikel (nooit de tekst van de leverancier)."""
     naam = re.sub(r"\s+", " ", re.sub(r"\s*\([^)]*\)\s*", " ", it.get("titel") or "")).strip()
@@ -2099,7 +2095,9 @@ def eigen_omschrijving(it):
     if feiten:
         zin.append("Het artikel " + ", ".join(feiten[:-1]) + (" en " if len(feiten) > 1 else "") + feiten[-1] + ".")
     inh = sp.get("inhoud") or sp.get("aantal in verpakking") or sp.get("verpakking")
-    if inh: zin.append(f"Per verpakking krijg je: {inh}.")
+    if it.get("sub") == "Ballenmanden & trolleys":
+        zin.append("Ballen zijn niet inbegrepen.")
+    elif inh: zin.append(f"Per verpakking krijg je: {inh}.")
     if it.get("categorie") == "Ballen":
         sp2 = {str(a).lower(): str(b) for a, b in (it.get("specs") or [])}
         extra = []
@@ -2991,12 +2989,12 @@ def main():
     lijst, aangepast_n = pas_aanpassingen_toe(lijst)
     lijst = pas_snarenprofielen_toe(lijst)
     lijst = pas_rackets_toe(lijst)
-    lijst = pas_racketmateriaal_toe(lijst)
     lijst = pas_ballen_toe(lijst)
     lijst = verrijk_ballen(lijst)
     lijst = pas_grips_toe(lijst)
     lijst = pas_eigen_teksten_toe(lijst)
     lijst = sleepnet_specs(lijst)
+    lijst = ballenmand_specs(lijst)
     lijst = herschrijf_omschrijvingen(lijst, set())
     lijst = bundel_kleuren(lijst)
     lijst = koppel_onderdelen(lijst)
@@ -3007,18 +3005,6 @@ def main():
     lijst = koppel_ballenmanden(lijst)
     lijst = koppel_tubings(lijst)
     lijst = verrijk_juniorrackets(lijst)
-    try:
-        # tekst van tennispro per volwassen racket (om materiaal en technologie per model na te kijken, zie racketmaterialen.csv)
-        regels_t = []
-        for it in lijst:
-            if it.get("categorie") == "Rackets" and (it.get("racket") or {}).get("genre") == "Volwassenen" and not it.get("rtype"):
-                raw = RAW_P.get((it.get("url") or "").rsplit("/", 1)[-1]) or {}
-                tk = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", raw.get("body_html") or ""))).strip()
-                regels_t.append(f"{it['titel']} | tags: {', '.join((raw.get('tags') or [])[:12])} | {tk[:700]}")
-        with open("niet-ingedeeld.txt", "a", encoding="utf-8") as f:
-            f.write("\n\n=== RACKET: TEKST VAN TENNISPRO (voor materiaal en technologie) ===\n" + "\n".join(sorted(regels_t)))
-    except Exception:
-        pass
     try:
         with open("niet-ingedeeld.txt", "a", encoding="utf-8") as f:
             f.write("\n\n=== RACKETS ===\n" + "\n".join(RACKET_VERSLAG))
