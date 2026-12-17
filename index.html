@@ -21,6 +21,16 @@
   #artikelpagina .rk-blok li, #artikelpagina .tip-blok li, #artikelpagina .dm-punten li { margin:4px 0; }
   #artikelpagina .rk-blok li b, #artikelpagina .tip-blok li b, #artikelpagina .dm-punten li b, #artikelpagina .gm-blok li b { color:#0C352A; }
   #artikelpagina .dm-vdet { margin:0 0 18px; }
+  #artikelpagina .gel-rij { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:0 0 18px; }
+  @media (max-width:900px){ #artikelpagina .gel-rij { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  #artikelpagina .gel-kaart { width:100%; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; text-align:center; gap:8px; padding:12px; background:#fff; border:1px solid var(--lijn); border-radius:14px; font:inherit; cursor:pointer; }
+  #artikelpagina .gel-kaart:hover { border-color:#134E3E; }
+  #artikelpagina .gel-kaart img { width:100%; height:150px; object-fit:contain; }
+  #artikelpagina .gel-kaart .gel-t { font-size:14px; font-weight:600; line-height:1.35; color:#17201D; flex:1; }
+  #artikelpagina .gel-kaart b { font-size:14px; color:#134E3E; }
+  #artikelpagina .dm-vdet:not(.tip-blok) { box-sizing:border-box; background:#f3f7f4; border:1px solid #cfe0d6; border-radius:16px; padding:12px 18px; margin:0 0 18px; }
+  #artikelpagina .dm-vdet:not(.tip-blok)>summary { padding:2px 0; }
+  #artikelpagina .tip-blok.dm-vdet>summary { padding:2px 0; }
 </style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
