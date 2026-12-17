@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="nl-BE">
-<head><meta name="color-scheme" content="only light"><meta name="supported-color-schemes" content="light"><meta name="darkreader-lock"><style>:root{color-scheme:only light}html{background:#FAF9F5;color-scheme:only light}</style>
+<head><meta name="color-scheme" content="only light"><script>try{var nv=performance.getEntriesByType("navigation")[0];if(nv&&nv.type==="back_forward"){if(/^#(assortiment|retour|cadeaubon)/.test(location.hash))history.replaceState(null,"",location.pathname);history.scrollRestoration="manual";window.scrollTo(0,0);window.addEventListener("load",function(){[0,150,600].forEach(function(t){setTimeout(function(){window.scrollTo(0,0)},t)})})}}catch(e){}window.addEventListener("pageshow",function(ev){if(ev.persisted)location.replace(location.pathname)});</script><script>try{if(/[?&]aangemeld=1/.test(location.search)&&!location.hash&&JSON.parse(localStorage.getItem("ts-mand")||"[]").length===0)location.replace("account.html")}catch(e){}</script><meta name="supported-color-schemes" content="light"><meta name="darkreader-lock"><style>:root{color-scheme:only light}html{background:#FAF9F5;color-scheme:only light}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Torisport – Tennismateriaal en service voor clubs, trainers en bespanners</title>
@@ -206,6 +206,7 @@
   .kaart .rij1 { display:flex; justify-content:space-between; align-items:center; gap:8px; }
   .merk { font-size:12px; color:#55625c; text-transform:uppercase; letter-spacing:.4px; }
   .subnaam { font-size:12px; color:#4b5a54; }
+  a.titel { color:inherit; text-decoration:none; display:block; }
   .titel { font-weight:700; font-size:15px; line-height:1.35; }
   .kaart .prijs { margin-top:auto; padding-top:4px; }
   .prijs { font-size:19px; font-weight:800; }
@@ -221,6 +222,9 @@
   /* ---------- bespanservice ---------- */
   .partnercta { background:var(--pd); color:#fff; } .partnercta h2 { color:#fff; } .partnercta .sub { color:#dfe6e0; } .partnercta .knop { margin:0 8px 8px 0; }
   .fjur { margin-top:14px; padding-top:14px; border-top:1px solid rgba(255,255,255,.15); font-size:13px; line-height:1.6; } .fjur p { margin:0 0 6px; } .fjur a { color:inherit; text-decoration:underline; } .fjur .fl a { margin-right:4px; }
+  .opm-det { margin:10px 0 4px; } .opm-det summary { cursor:pointer; font-weight:700; font-size:13.5px; color:#134E3E; } .opm-det textarea { margin-top:6px; width:100%; }
+  .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  .hulp-herroep { font-size:12.5px; color:#4b5a54; margin:2px 0 8px; } #zakelijk-velden { margin:2px 0 6px; padding:2px 0; }
   .klanttype { border:1px solid var(--lijn); border-radius:12px; padding:10px 14px; margin:0 0 6px; } .klanttype legend { font-weight:700; font-size:13px; padding:0 6px; } .klanttype label { display:flex; gap:8px; align-items:flex-start; margin:6px 0; font-weight:500; } .klanttype input { width:auto; margin-top:4px; }
   .overzicht { margin:12px 0 6px; padding:12px 14px; background:#f3f7f4; border:1px solid var(--lijn); border-radius:12px; font-size:14px; } .overzicht h4 { margin:0 0 6px; font-size:13px; text-transform:uppercase; letter-spacing:.5px; color:var(--pd); } .overzicht .r { display:flex; justify-content:space-between; gap:12px; padding:3px 0; } .overzicht .r span:first-child { min-width:0; overflow-wrap:anywhere; }
   .retour-kaart { border:1px solid var(--lijn); border-radius:12px; padding:10px 14px; margin:10px 0; } .retour-rij { display:flex; gap:10px; align-items:center; padding:6px 0; border-bottom:1px solid var(--lijn); } .retour-rij label { margin:0; font-weight:500; flex:1; min-width:0; } .retour-rij input[type=checkbox] { width:auto; flex:none; margin:0; } .retour-rij input[type=number] { width:70px; flex:none; }
@@ -262,6 +266,23 @@
   .dm-info select, .dm-info input[type=number] { padding:9px; border:1px solid var(--lijn); border-radius:10px; background:var(--ivory); font:inherit; }
   .dm-info input[type=number] { width:90px; }
   .dm-rij { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .kies-hint { grid-column:1/-1; background:#fff; border:1px solid var(--lijn); border-radius:18px; padding:22px 24px; }
+  .kies-hint h3 { margin:0 0 6px; color:#134E3E; font-size:22px; }
+  .kies-hint p { margin:0 0 14px; color:#4b5a54; }
+  .kies-knoppen { display:flex; flex-wrap:wrap; gap:8px; }
+  body.artikel main > *:not(#artikelpagina) { display:none !important; }
+  #artikelpagina { padding:18px 0 50px; }
+  #dm-sluit { background:#fff; border:1.5px solid #134E3E; color:#134E3E; }
+  #dm-sluit:hover { background:#134E3E; color:#E2F707; }
+  #artikelpagina .knop { white-space:normal; max-width:100%; text-align:center; }
+  .ap-kop { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:6px; }
+  .ap-pad { color:#4b5a54; font-size:14px; }
+  .ap-wrap .dm-body { padding:10px 0 0; gap:34px; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); }
+  .ap-wrap .dm-foto img.groot { height:460px; }
+  @media (min-width:901px){ .ap-wrap .dm-foto { position:sticky; top:calc(var(--hh,70px) + 14px); align-self:start; } }
+  @media (max-width:900px){ .ap-wrap .dm-body { grid-template-columns:minmax(0,1fr); } .ap-wrap .dm-foto img.groot { height:300px; } }
+  .rk-mat { margin:8px 0 2px; font-size:13.5px; color:#4b5a54; }
+  .dm-besch { grid-column:1/-1; margin:0; color:#33423c; font-size:14.5px; line-height:1.6; }
   .dm-onder { grid-column:1/-1; border-top:1px solid var(--lijn); padding-top:6px; min-width:0; }
   .dm-onder h4 { margin:14px 0 6px; font-size:15px; color:#134E3E; }
   .dm-matrix th { background:#f1f4f1; font-weight:700; }
@@ -454,6 +475,13 @@
     <div class="takken" id="takken"></div>
   </div>
 
+  <section class="blok" id="artikelpagina" hidden aria-label="Artikel">
+    <div class="wrap ap-wrap">
+      <div class="ap-kop"><button type="button" id="dm-sluit" class="knop klein">← Terug naar de lijst</button><span id="dm-kop" class="ap-pad"></span></div>
+      <div class="dm-body" id="dm-body"></div>
+    </div>
+  </section>
+
   <section class="blok" id="assortiment">
     <div class="wrap">
       <span class="klein-kop">Assortiment</span>
@@ -610,12 +638,6 @@
   </div>
 </div>
 
-<div class="modal" id="detailmodal" hidden role="dialog" aria-modal="true" aria-labelledby="dm-titel">
-  <div class="modal-in breed">
-    <div class="modal-kop"><h3 id="dm-kop">Artikel</h3><button type="button" id="dm-sluit" aria-label="Sluiten">✕</button></div>
-    <div class="dm-body" id="dm-body"></div>
-  </div>
-</div>
 <div class="modal" id="retourmodal" hidden role="dialog" aria-modal="true" aria-labelledby="rm-titel">
   <div class="modal-in">
     <div class="modal-kop"><h3 id="rm-titel">Mijn bestellingen en retour</h3><button type="button" id="rm-sluit" aria-label="Sluiten">✕</button></div>
@@ -627,19 +649,25 @@
   <div class="modal-in">
     <div class="modal-kop"><h3 id="lm-titel">Aanmelden</h3><button type="button" id="lm-sluit" aria-label="Sluiten">✕</button></div>
     <form id="lm-form" style="padding:6px 20px 22px">
-      <div id="lm-uitleg" class="info">Om te bestellen meld je je aan met je e-mailadres. Je krijgt een link in je mailbox. Een wachtwoord is niet nodig.</div>
+      <div id="lm-uitleg" class="info">Om te bestellen meld je je aan met je e-mailadres. Je krijgt een link en een code in je mailbox. Een wachtwoord is niet nodig.</div>
       <label for="lm-email">E-mailadres</label><input id="lm-email" name="email" type="email" required autocomplete="email">
       <label class="rij-nieuws"><input type="checkbox" id="lm-nieuws"> <span>Hou me op de hoogte van nieuws en aanbiedingen van Torisport (optioneel, je kan je altijd uitschrijven).</span></label>
       <div class="fout" id="lm-fout" hidden></div>
       <div class="melding" id="lm-ok" hidden></div>
+      <div id="lm-codeblok" hidden style="margin:10px 0">
+        <label for="lm-code">Of typ hier de code van 6 cijfers uit de mail</label>
+        <input id="lm-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" placeholder="123456" style="letter-spacing:4px;font-size:20px;max-width:180px">
+        <button class="knop donker" id="lm-codeknop" type="button" style="margin-left:8px">Aanmelden met code</button>
+      </div>
       <p class="notitie">We gebruiken je e-mailadres om je aan te melden en je bestellingen te verwerken. Zie de <a href="privacy.html" target="_blank" rel="noopener">privacyverklaring</a>.</p>
-      <p><button class="knop donker" id="lm-knop" type="submit">Stuur me de link</button></p>
+      <p><button class="knop donker" id="lm-knop" type="submit">Stuur me de link en code</button></p>
     </form>
     <div id="lm-ingelogd" style="padding:6px 20px 22px" hidden>
       <p>Aangemeld als <b id="lm-wie"></b>.</p>
       <div id="lm-tegoed" class="pt-blok" hidden style="font-weight:700"></div>
       <div id="lm-punten" hidden></div>
-      <p><button class="knop" id="lm-best" type="button">Mijn bestellingen en retour</button></p>
+      <p><a class="knop" id="lm-acc" href="account.html" style="display:inline-block;text-decoration:none">Mijn account: bestellingen, retouren, bonnen en punten</a></p>
+      <p><button class="knop klein rand" id="lm-best" type="button">Snel een retour aanvragen</button></p>
       <p><button class="knop donker" id="lm-uit" type="button">Afmelden</button></p>
     </div>
   </div>
@@ -677,15 +705,16 @@
         <div class="mm-vertrouw"><span>🔒 Veilig betalen via Mollie (Bancontact, iDEAL, kaart)</span><span id="mm-afhaalhint">Afhalen in de winkel kan ook, gratis (kies dit bij het afrekenen)</span><a href="herroeping.html" target="_blank" rel="noopener">Retour en herroeping</a></div>
       </div>
       <form id="mm-stap2" hidden>
-        <fieldset class="klanttype"><legend>Ik bestel als *</legend>
-          <label><input type="radio" name="klanttype" value="particulier" id="o-kt-p" required> <span>Particulier (consument). Je hebt 14 dagen bedenktijd, zie <a href="herroeping.html" target="_blank" rel="noopener">Retour en herroeping</a>.</span></label>
-          <label><input type="radio" name="klanttype" value="professioneel" id="o-kt-b"> <span>Professioneel: bedrijf, zelfstandige, club of vereniging die koopt voor haar werking. Het herroepingsrecht geldt dan niet.</span></label>
-        </fieldset>
+        <div hidden><input type="radio" name="klanttype" value="particulier" id="o-kt-p" checked><input type="radio" name="klanttype" value="professioneel" id="o-kt-b"></div>
         <div class="twee"><div><label for="o-naam">Naam</label><input id="o-naam" name="naam" required autocomplete="name"></div>
-          <div><label for="o-bedrijf">Club of bedrijf (optioneel)</label><input id="o-bedrijf" name="bedrijf" autocomplete="organization"></div></div>
-        <div class="twee"><div><label for="o-email">E-mail</label><input id="o-email" name="email" type="email" required autocomplete="email"></div>
           <div><label for="o-tel">Telefoon</label><input id="o-tel" name="telefoon" type="tel" autocomplete="tel"></div></div>
-        <label for="o-btw">BTW-nummer (optioneel)</label><input id="o-btw" name="btwnr" placeholder="Bv. NL123456789B01"><small class="hulp">Bedrijf in Nederland met geldig BTW-nummer? Dan wordt de BTW verlegd (0%).</small>
+        <label for="o-email">E-mail</label><input id="o-email" name="email" type="email" required autocomplete="email">
+        <label class="vink"><input type="checkbox" id="o-zakelijk"> <span>Ik bestel voor een bedrijf, club of vereniging</span></label>
+        <div id="zakelijk-velden" hidden>
+          <label for="o-bedrijf">Naam van het bedrijf of de club</label><input id="o-bedrijf" name="bedrijf" autocomplete="organization">
+          <label for="o-btw">BTW-nummer (optioneel)</label><input id="o-btw" name="btwnr" placeholder="BE0123456789" autocomplete="off">
+          <small class="hulp" id="o-btw-hulp"></small>
+        </div>
         <fieldset class="levkeuze" id="lev-keuze"><legend>Levering</legend>
           <label><input type="radio" name="lev" id="o-lev-l" value="levering" checked> <span>Thuis of op een ander adres laten leveren</span></label>
           <label id="lev-a-rij"><input type="radio" name="lev" id="o-lev-a" value="afhalen"> <span><strong>Afhalen in de winkel</strong> (gratis): Heirweg 21, Kalken. We mailen je zodra je bestelling klaarligt.</span></label>
@@ -705,13 +734,14 @@
           <label for="o-fa-land">Land</label><select id="o-fa-land" name="fa_land"><option>België</option><option>Nederland</option></select>
         </div>
         </div>
-        <label for="o-opm">Opmerking (optioneel)</label><textarea id="o-opm" name="opmerking" rows="2"></textarea>
+        <details class="opm-det"><summary>Opmerking toevoegen (optioneel)</summary><label for="o-opm" class="sr-only">Opmerking</label><textarea id="o-opm" name="opmerking" rows="2"></textarea></details>
         <label class="vink"><input type="checkbox" id="o-akkoord" name="akkoord"> <span>Ik heb de <a href="voorwaarden.html" target="_blank" rel="noopener">algemene voorwaarden</a> en de <a href="privacy.html" target="_blank" rel="noopener">privacyverklaring</a> gelezen en ga akkoord.</span></label>
+        <p class="hulp-herroep" id="herroep-hint"></p>
         <div class="pt-blok" id="pt-blok" hidden><label class="vink" style="margin:0"><input type="checkbox" id="o-punten"> <span id="pt-tekst"></span></label></div>
         <div class="overzicht" id="mm-overzicht"></div>
         <div class="codemsg" id="mm-code-msg2" aria-live="polite"></div>
         <div class="totaal" id="mm-totaal2"></div>
-        <p class="verplicht">Met &laquo;Bestellen en betalen&raquo; ga je een betalingsverplichting aan.</p>
+        <p class="verplicht">Met &ldquo;Bestellen en betalen&rdquo; ga je een betalingsverplichting aan.</p>
         <div class="fout" id="mm-fout2" hidden></div>
         <div class="rij-acties"><button class="knop donker" id="mm-betaal" type="submit">Bestellen en betalen</button><button class="klein-link" id="mm-terug" type="button">Terug naar winkelmand</button></div>
       </form>
@@ -1015,7 +1045,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     if (bonInst.actief) { var lb = el("li"), ab = el("a", "", "Cadeaubon"); ab.href = "#cadeaubon"; lb.appendChild(ab); ul.appendChild(lb); }
     var li2 = el("li"), a2 = el("a", "", "Partner worden (club, trainer, bespanner)"); a2.href = "partner.html"; li2.appendChild(a2); ul.appendChild(li2); inn.appendChild(ul);
     var acc = el("button", "knop", gebruiker.ingelogd ? "Mijn account" : "Aanmelden om te bestellen"); acc.type = "button"; acc.id = "mob-acc"; acc.style.marginRight = "8px";
-    acc.onclick = function () { sluitMob(); openLogin(); };
+    acc.onclick = function () { sluitMob(); if (gebruiker.ingelogd) location.href = "account.html"; else openLogin(); };
     inn.appendChild(acc);
     var b = el("button", "knop donker", "Offerte of advies"); b.type = "button";
     b.onclick = function () { sluitMob(); open({ titel: "Advies of offerte aanvragen", onderwerp: "Algemene offerte of advies" }); };
@@ -1136,7 +1166,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
   $("modal").addEventListener("click", function (e) { if (e.target === this) sluit(); });
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
-    if (!$("detailmodal").hidden) sluitDetail(); else if (!$("retourmodal").hidden) sluitRetour(); else if (!$("loginmodal").hidden) sluitLogin(); else if (!$("mandmodal").hidden) sluitMand(); else if (!$("modal").hidden) sluit(); else { sluitMega(); sluitMob(); }
+    if (!$("retourmodal").hidden) sluitRetour(); else if (!$("loginmodal").hidden) sluitLogin(); else if (!$("mandmodal").hidden) sluitMand(); else if (!$("modal").hidden) sluit(); else { sluitMega(); sluitMob(); }
   });
   document.querySelectorAll("[data-advies]").forEach(function (b) {
     b.onclick = function () { sluitAlles(); open({ titel: "Advies of offerte aanvragen", onderwerp: b.getAttribute("data-advies") }); };
@@ -1186,7 +1216,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     });
     function markeer() { knoppen.forEach(function (b, i) { var a = String(i) === String(sel.value); b.classList.toggle("act", a); b.setAttribute("aria-pressed", a ? "true" : "false"); }); }
     sel.addEventListener("change", markeer); markeer();
-    w.appendChild(el("span", "maten-uitleg", "Doorgestreept = niet op voorraad (we mailen je zodra beschikbaar)"));
+    w.appendChild(el("span", "maten-uitleg", "Doorgestreept = niet op voorraad"));
     return w;
   }
   // snaardikte als knoppen (en samen met de kleur-foto's kiezen de twee de juiste variant)
@@ -1219,7 +1249,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
       });
     }
     sel.addEventListener("change", markeer); markeer();
-    w.appendChild(el("span", "maten-uitleg", "Doorgestreept = niet op voorraad (we mailen je zodra beschikbaar)"));
+    w.appendChild(el("span", "maten-uitleg", "Doorgestreept = niet op voorraad"));
     sel.hidden = true; sel.style.display = "none";
     if (kleuren.length >= 2 && !heeftSwatches) {      // geen foto's per kleur: een kleine keuzelijst voor de kleur
       var kw = el("div", "maten"); kw.appendChild(el("span", "maten-kop", "Kleur"));
@@ -1389,7 +1419,7 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
     tt.appendChild(el("span", "", aantal + " \u00d7 " + p.titel + " \u00b7 " + pV(v, "prijs") + " " + btwLabel())); k.appendChild(tt); t.appendChild(k);
     var ac = el("div", "ac"), w = el("button", "knop donker", "Winkelmand bekijken \u2192"); w.type = "button";
     var z = el("button", "klein-link", "Verder winkelen"); z.type = "button";
-    w.onclick = function () { t.remove(); if (!$("detailmodal").hidden) sluitDetail(); openMand(); };
+    w.onclick = function () { t.remove(); openMand(); };
     z.onclick = function () { t.remove(); };
     ac.appendChild(w); ac.appendChild(z); t.appendChild(ac); document.body.appendChild(t);
     toastTimer = setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 6000);
@@ -1513,7 +1543,7 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
   }
   function vulProfiel() {
     var k = gebruiker.klant || {};
-    $("o-naam").value = k.naam || ""; $("o-bedrijf").value = k.bedrijf || ""; $("o-btw").value = k.btwnr || ""; $("o-tel").value = k.telefoon || "";
+    $("o-naam").value = k.naam || ""; $("o-bedrijf").value = k.bedrijf || ""; $("o-btw").value = k.btwnr || ""; $("o-tel").value = k.telefoon || ""; try { zetZakelijk(!!(k.bedrijf || k.btwnr), false); } catch (e11) {}
     $("o-straat").value = k.straat || ""; $("o-post").value = k.postcode || ""; $("o-gem").value = k.gemeente || ""; $("o-land").value = k.land || "België";
     $("o-email").value = gebruiker.email || ""; $("o-email").readOnly = true;
     var fa = k.fa || {}; $("o-fa").checked = !!k.fa;
@@ -1561,6 +1591,21 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
   var herrek;
   function herreken() { clearTimeout(herrek); herrek = setTimeout(function () { berekenOpServer($("mm-totaal2"), $("mm-fout2")); }, 450); }
   $("o-land").onchange = herreken; $("o-btw").oninput = herreken;
+  var herroepTekst = { p: 'Als consument heb je 14 dagen bedenktijd, zie <a href="herroeping.html" target="_blank" rel="noopener">Retour en herroeping</a>.', b: "Voor aankopen door een bedrijf, club of vereniging geldt het herroepingsrecht niet." };
+  function btwHulp() {
+    var nl = $("o-land").value === "Nederland" && !$("lev-adres").hidden && !$("o-lev-a").checked;
+    $("o-btw-hulp").textContent = nl ? "Bedrijf in Nederland met een geldig BTW-nummer (bv. NL123456789B01)? Dan wordt de BTW verlegd (0%)." : "Voor een Belgisch bedrijf blijft de BTW 21%. Het nummer (bv. BE0123456789) komt op je factuur.";
+    $("o-btw").placeholder = nl ? "NL123456789B01" : "BE0123456789";
+  }
+  function zetZakelijk(aan, leeg) {
+    $("o-zakelijk").checked = aan; $("o-kt-b").checked = aan; $("o-kt-p").checked = !aan;
+    $("zakelijk-velden").hidden = !aan;
+    if (!aan && leeg !== false) { $("o-bedrijf").value = ""; $("o-btw").value = ""; }
+    $("herroep-hint").innerHTML = aan ? herroepTekst.b : herroepTekst.p; btwHulp(); herreken();
+  }
+  $("o-zakelijk").onchange = function () { zetZakelijk(this.checked); };
+  $("o-land").addEventListener("change", btwHulp); $("o-lev-l").addEventListener("change", btwHulp); $("o-lev-a").addEventListener("change", btwHulp);
+  zetZakelijk(false, false);
   $("mm-door").onclick = function () {
     if (!mand.length) return;
     if (!gebruiker.ingelogd) { sluitMand(); openLogin("Om te bestellen meld je je aan met je e-mailadres. Je winkelmand blijft bewaard."); return; }
@@ -1687,7 +1732,7 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
     b.appendChild(f);
   }
   function sluitLogin() { lm.hidden = true; if (laatsteFocus && laatsteFocus.focus) laatsteFocus.focus(); }
-  $("accountknop").onclick = function () { openLogin(); };
+  $("accountknop").onclick = function () { if (gebruiker.ingelogd) location.href = "account.html"; else openLogin(); };
   $("lm-sluit").onclick = sluitLogin;
   lm.addEventListener("click", function (e) { if (e.target === lm) sluitLogin(); });
   $("lm-form").onsubmit = function (e) {
@@ -1698,11 +1743,19 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
       .then(function (r) { return r.json(); })
       .then(function (j) {
         knop.disabled = false;
-        if (j.ok) { ok.hidden = false; ok.textContent = "We stuurden een link naar " + $("lm-email").value + ". Open die om je aan te melden. Je winkelmand blijft bewaard."; }
+        if (j.ok) { ok.hidden = false; ok.textContent = "We stuurden een link en een code naar " + $("lm-email").value + ". Klik op de link of typ de code hieronder. Je winkelmand blijft bewaard."; $("lm-codeblok").hidden = false; try { $("lm-code").focus(); } catch (e9) {} }
         else { fout.hidden = false; fout.textContent = j.fout || "Er ging iets mis."; }
       })
       .catch(function () { knop.disabled = false; fout.hidden = false; fout.textContent = "Er ging iets mis. Probeer opnieuw."; });
   };
+  $("lm-codeknop").onclick = function () {
+    var fout = $("lm-fout"), kn = $("lm-codeknop"); fout.hidden = true; kn.disabled = true;
+    fetch("/api/code", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: $("lm-email").value, code: $("lm-code").value }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j.ok) { location.href = j.naar || "/?aangemeld=1"; } else { kn.disabled = false; fout.hidden = false; fout.textContent = j.fout || "Er ging iets mis."; } })
+      .catch(function () { kn.disabled = false; fout.hidden = false; fout.textContent = "Er ging iets mis. Probeer opnieuw."; });
+  };
+  $("lm-code").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("lm-codeknop").click(); } });
   $("lm-uit").onclick = function () {
     fetch("/api/uitloggen", { method: "POST" }).then(function () { gebruiker = { ingelogd: false }; accountTekst(); herprijs(); sluitLogin(); });
   };
@@ -1738,8 +1791,8 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
     k.appendChild(r1);
     if (p.sub && p.sub !== "Overig" && String(p.sub).toLowerCase() !== String(p.merk || "").toLowerCase()) k.appendChild(el("div", "subnaam", p.sub));
     if (p.merk) k.appendChild(el("div", "merk", p.merk));
-    var tt = el("div", "titel", p.titel);
-    if (p.rtype) { var rp = el("span", "pil-rk", p.rtype === "test" ? "Testracket" : "Tweedehands"); tt.appendChild(rp); } tt.tabIndex = 0; tt.setAttribute("role", "button"); k.appendChild(tt);
+    var tt = el("a", "titel", p.titel); tt.href = "/artikel/" + artHandle(p);
+    if (p.rtype) { var rp = el("span", "pil-rk", p.rtype === "test" ? "Testracket" : "Tweedehands"); tt.appendChild(rp); } k.appendChild(tt);
     if (p.racket) { var rr = p.racket, dl = []; if (rr.maat_inch) dl.push(rr.maat_inch + " inch"); if (rr.leeftijd) dl.push(rr.leeftijd + (rr.leeftijd_richtlijn ? " (richtl.)" : "")); if (rr.gewicht_g) dl.push(rr.gewicht_g + " g"); if (rr.kop_cm2) dl.push(rr.kop_cm2 + " cm²"); if (rr.patroon) dl.push(rr.patroon); if (rr.balans_cm) dl.push(String(rr.balans_cm).replace(".", ",") + " cm balans"); if (dl.length) k.appendChild(el("div", "rk-kaart", dl.join(" · "))); }
     var pr = el("div", "prijs", pV(p, "prijs")); pr.appendChild(el("small", "", " " + btwLabel()));
     var oud = el("span", "oud"); pr.appendChild(oud); k.appendChild(pr);
@@ -1795,16 +1848,28 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
     if (p.categorie === "Ballen" && p.sub !== "Jumbo- & souvenirballen") { var bh = el("a", "klein-link", "Hulp bij je keuze"); bh.href = "ballenkeuze.html"; bh.style.display = "block"; k.appendChild(bh); }
     if (p.categorie === "Snaren" && khInst.snaren) { var sh = el("a", "klein-link", "Hulp bij je keuze"); sh.href = "snarenhulp.html"; sh.style.display = "block"; k.appendChild(sh); }
     function naarDetail() { toonDetail(p, sel ? parseInt(sel.value, 10) : 0); }
-    mi.onclick = naarDetail; tt.onclick = naarDetail; tt.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); naarDetail(); } };
+    mi.onclick = naarDetail; tt.onclick = function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return; e.preventDefault(); naarDetail(); };
     var fi = k.querySelector("img"); if (fi) fi.onclick = naarDetail;
     return k;
   }
   // ===== detailvenster van een artikel =====
-  var dm = $("detailmodal");
-  function sluitDetail() { dm.hidden = true; if (laatsteFocus && laatsteFocus.focus) laatsteFocus.focus(); }
+  var dm = $("artikelpagina"), lijstScroll = 0, lijstTitel = "Torisport – Tennismateriaal en service voor clubs, trainers en bespanners";
+  function artUitAdres() { var m = location.pathname.match(/^\/artikel\/([^\/?#]+)/) || location.hash.match(/^#artikel\/([^\/?#]+)/); if (!m) return null; try { return artZoek(decodeURIComponent(m[1])); } catch (e) { return null; } }
+  function artHandle(p) { var m = String(p.url || "").match(/\/products\/([^\/?#]+)/); return m ? m[1] : slug(p.titel || ""); }
+  function artZoek(h) { for (var i = 0; i < data.length; i++) if (artHandle(data[i]) === h) return data[i]; return null; }
+  function toonLijstTerug() {
+    dm.hidden = true; document.body.classList.remove("artikel"); document.title = lijstTitel;
+    setTimeout(function () { window.scrollTo(0, lijstScroll || 0); }, 0);
+  }
+  // "Terug" gaat helemaal terug naar de lijst, ook na meerdere artikelen na elkaar
+  function sluitDetail() {
+    var n = (history.state && history.state.art) || 0;
+    if (n > 0) { history.go(-n); return; }
+    try { history.replaceState(null, "", "/"); } catch (e) {}
+    toonLijstTerug();
+  }
   $("dm-sluit").onclick = sluitDetail;
-  dm.addEventListener("click", function (e) { if (e.target === dm) sluitDetail(); });
-  function toonDetail(p, start) {
+  function toonDetail(p, start, geenPush) {
     laatsteFocus = document.activeElement; sluitAlles();
     var body = $("dm-body"); body.innerHTML = ""; $("dm-kop").textContent = p.categorie + (p.sub && p.sub !== "Overig" ? " › " + p.sub : "");
     var fotos = (p.fotos && p.fotos.length ? p.fotos : (p.foto ? [p.foto] : []));
@@ -1854,8 +1919,9 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
     var kanBestellen = BESTELBAAR_NIET.indexOf(p.categorie) < 0;
     var vm = maakMelding(p, function () { return p.varianten[sel ? parseInt(sel.value, 10) : 0]; }); rechts.appendChild(vm);
     var q = el("button", "klein-link", "Offerte op maat of grotere hoeveelheid"); q.type = "button"; rechts.appendChild(q);
+    var bodyBesch = null;
     var heeftGegevens = p.racket || p.grip || p.tabel || (p.specs && p.specs.length >= 4) || (p.punten && p.punten.length) || p.uitleg;
-    if (p.beschrijving && (p._eigenBesch || OMSCHR === "altijd" || (OMSCHR === "auto" && !heeftGegevens))) rechts.appendChild(el("p", "besch", p.beschrijving));
+    if (p.beschrijving && (p._eigenBesch || OMSCHR === "altijd" || (OMSCHR === "auto" && !heeftGegevens))) bodyBesch = el("p", "dm-besch", p.beschrijving);
     function vul() {
       var v = p.varianten[sel ? parseInt(sel.value, 10) : 0], mx = maxVan(v);
       if (v.foto && typeof groot !== "undefined" && groot) { groot.src = v.foto; try { var nn = fotos.indexOf(v.foto); links.querySelectorAll(".dm-thumbs button").forEach(function (x, n2) { x.setAttribute("aria-pressed", String(n2 === nn)); }); } catch (e3) {} }
@@ -1872,14 +1938,14 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
     }
     if (sel) sel.onchange = vul; vul();
     aantal.onchange = function () { var v = p.varianten[sel ? parseInt(sel.value, 10) : 0]; aantal.value = Math.max(1, Math.min(maxVan(v), parseInt(aantal.value, 10) || 1)); };
-    function offerte() { var v = p.varianten[sel ? parseInt(sel.value, 10) : 0]; sluitDetail(); open({ titel: "Offerte aanvragen", item: { titel: p.titel, foto: p.foto, url: p.url, variant: v.naam, sku: v.sku, prijs: v.prijs, prijs_incl: v.prijs_incl, aantal: parseInt(aantal.value, 10) || 1 } }); }
+    function offerte() { var v = p.varianten[sel ? parseInt(sel.value, 10) : 0]; open({ titel: "Offerte aanvragen", item: { titel: p.titel, foto: p.foto, url: p.url, variant: v.naam, sku: v.sku, prijs: v.prijs, prijs_incl: v.prijs_incl, aantal: parseInt(aantal.value, 10) || 1 } }); }
     q.onclick = offerte;
     knop.onclick = function () {
       var v = p.varianten[sel ? parseInt(sel.value, 10) : 0]; if (!v.op_voorraad) return;
       if (!kanBestellen) { offerte(); return; }
       inMand(p, v, Math.max(1, parseInt(aantal.value, 10) || 1), knop); knop.textContent = "Toegevoegd \u2713"; setTimeout(function () { knop.textContent = "In winkelmand"; }, 1400);
     };
-    body.appendChild(links); body.appendChild(rechts);
+    body.appendChild(links); body.appendChild(rechts); if (bodyBesch) body.appendChild(bodyBesch);
     // alle gegevens onder elkaar
     var onder = el("div", "dm-onder");
     if (p.racket && p.racket.genre === "Junior") { var rl = el("a", "knop donker", "Welke maat past mijn kind? Test het digitaal"); rl.href = "racketmaat.html"; rl.target = "_blank"; rl.rel = "noopener"; rl.style.margin = "6px 0 14px"; rl.style.display = "inline-block"; onder.appendChild(rl); }
@@ -1903,15 +1969,16 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
       var rk = p.racket, rb = el("div", "rk-blok"); rb.appendChild(el("h4", "", "Technische kenmerken van dit racket"));
       var pl = el("div", "rk-pils"); [rk.genre, (rk.niveau || []).join(" / "), (rk.type || []).join(" / "), rk.bespannen === true ? "Bespannen geleverd" : rk.bespannen === false ? "Onbespannen" : ""].forEach(function (x) { if (x) pl.appendChild(el("i", "", x)); }); rb.appendChild(pl);
       var gr = el("div", "rk-grid");
-      [["Gewicht", rk.gewicht_g ? rk.gewicht_g + " g" : ""], ["Bladformaat", rk.kop_cm2 ? rk.kop_cm2 + " cm² (" + Math.round(rk.kop_cm2 / 6.4516) + " sq in)" : ""], ["Balans", rk.balans_cm ? String(rk.balans_cm).replace(".", ",") + " cm" : ""],
+      [["Gewicht", rk.gewicht_g ? rk.gewicht_g + " g" : ""], ["Materiaal", rk.materiaal || (rk.genre === "Volwassenen" ? "Grafiet (composiet)" : "")], ["Bladformaat", rk.kop_cm2 ? rk.kop_cm2 + " cm² (" + Math.round(rk.kop_cm2 / 6.4516) + " sq in)" : ""], ["Balans", rk.balans_cm ? String(rk.balans_cm).replace(".", ",") + " cm" : ""],
        ["Juniormaat", rk.maat_inch ? rk.maat_inch + " inch" : ""], ["Leeftijd", rk.leeftijd ? rk.leeftijd + (rk.leeftijd_richtlijn ? " (richtlijn)" : "") : ""], ["Lengte kind", rk.lichaamslengte ? rk.lichaamslengte + (rk.leeftijd_richtlijn ? " (richtlijn)" : "") : ""],
        ["Lengte", rk.lengte_cm ? String(rk.lengte_cm).replace(".", ",") + " cm" : ""], ["Snarenpatroon", rk.patroon || ""], ["Stijfheid", rk.ra ? rk.ra + " RA" : ""], ["Swingweight", rk.swingweight ? String(rk.swingweight) : ""], ["Profiel", rk.profiel || ""]].forEach(function (x) {
         if (!x[1]) return; var t = el("div", "rk-t"); t.appendChild(el("span", "", x[0])); t.appendChild(el("b", "", x[1])); gr.appendChild(t); });
       if (gr.children.length) rb.appendChild(gr);
+      if (rk.materiaal || rk.genre === "Volwassenen") rb.appendChild(el("p", "rk-mat", "Grafiet is licht en stijf: je krijgt veel kracht en controle bij een laag gewicht. Vezels in het frame (zoals glasvezel of basalt) dempen trillingen voor meer comfort."));
       var dt = el("details"); dt.appendChild(el("summary", "", "Wat betekenen deze cijfers?")); var ul2 = el("ul");
       ["Gewicht: een lichter racket is wendbaarder, een zwaarder racket stabieler en geeft meer kracht bij de impact.", "Bladformaat: een groter slagvlak geeft meer kracht en vergeeft fouten beter, een kleiner slagvlak geeft meer controle.",
        "Balans: hoe hoger het getal in cm, hoe meer het gewicht naar de kop zit. Dat geeft meer kracht; een lagere balans geeft meer wendbaarheid.", "Snarenpatroon (bv. 16 x 19): een open patroon geeft meer spin en kracht, een gesloten patroon (bv. 18 x 20) meer controle.",
-       "Stijfheid (RA): hoe hoger het getal, hoe stijver het frame. Stijver geeft meer kracht, minder stijf geeft meer comfort voor je arm.", "Swingweight: hoe zwaar het racket aanvoelt tijdens het zwaaien. Hoger is stabieler, lager is makkelijker te bewegen.", (rk.maat_inch ? "Juniormaat: de lengte van het racket in inch. Kies de maat op basis van de lengte van het kind, niet alleen de leeftijd. Leeftijd en lengte zijn richtlijnen: een kind dat tussen twee maten valt, kiest best de kleinere maat zodat het racket goed te controleren blijft." : ""), "Profiel: de dikte van het frame in mm. Een dikker profiel geeft meer kracht, een dunner profiel meer gevoel."].forEach(function (x) { if (x) ul2.appendChild(el("li", "", x)); });
+       "Materiaal: grafiet (koolstofvezel) is licht en stijf en geeft kracht en precisie. Aluminium, vooral in kinder- en instapracketten, is goedkoper en robuust, maar minder stijf en minder precies. Bijgemengde vezels zoals glasvezel, basalt of kevlar dempen trillingen en geven meer comfort.", "Stijfheid (RA): hoe hoger het getal, hoe stijver het frame. Stijver geeft meer kracht, minder stijf geeft meer comfort voor je arm.", "Swingweight: hoe zwaar het racket aanvoelt tijdens het zwaaien. Hoger is stabieler, lager is makkelijker te bewegen.", (rk.maat_inch ? "Juniormaat: de lengte van het racket in inch. Kies de maat op basis van de lengte van het kind, niet alleen de leeftijd. Leeftijd en lengte zijn richtlijnen: een kind dat tussen twee maten valt, kiest best de kleinere maat zodat het racket goed te controleren blijft." : ""), "Profiel: de dikte van het frame in mm. Een dikker profiel geeft meer kracht, een dunner profiel meer gevoel."].forEach(function (x) { if (x) ul2.appendChild(el("li", "", x)); });
       dt.appendChild(ul2); rb.appendChild(dt); onder.appendChild(rb);
       if (rk.genre !== "Junior") onder.appendChild(gripGids(p));
     }
@@ -1940,7 +2007,7 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
     if (p.categorie === "Snaren" && (p.diktes || []).length > 1) {
       var dl = (p.diktes || []).map(function (x) { return { t: x, v: parseFloat(String(x).replace(",", ".")) }; }).filter(function (o) { return !isNaN(o.v); }).sort(function (a, b) { return a.v - b.v; });
       if (dl.length > 1) {
-        var db = el("div", "tip-blok"); db.appendChild(el("h4", "", "Welke dikte kies je?")); var du = el("ul");
+        var db = el("details", "tip-blok dm-vdet"); db.appendChild(el("summary", "", "Welke dikte kies je?")); var du = el("ul");
         dl.forEach(function (o, i) {
           var last = dl.length - 1, naam = i === 0 ? "dunner" : i === last ? "dikker" : "tussenin", w = i === 0 ? "meer gevoel, spin en power, maar slijt sneller" : i === last ? "slijtvaster en iets meer controle, maar iets minder gevoel; handig als je vaak snaren breekt" : "de gulden middenweg tussen gevoel en duurzaamheid";
           var li = el("li"); li.appendChild(el("b", "", String(o.t).replace(/\s*mm$/i, "").replace(".", ",") + " mm (" + naam + "): ")); li.appendChild(document.createTextNode(w)); du.appendChild(li);
@@ -1950,7 +2017,7 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
     }
     if (p.varianten.length > 1) {
       var vkop = el("h4", "", "Beschikbare varianten"), vdet = null;
-      if (p.categorie === "Snaren" || p.categorie === "Rackets") { vdet = el("details", "dm-vdet"); var vsm = el("summary", "", "Alle varianten met referentie en voorraad"); vdet.appendChild(vsm); } else onder.appendChild(vkop);
+      { vdet = el("details", "dm-vdet"); var vsm = el("summary", "", "Alle varianten met referentie en voorraad"); vdet.appendChild(vsm); }
       var wrap = el("div", "dm-scroll"), vt = el("table", "dm-tabel dm-var");
       var hd = el("tr"); ["Variant", "Referentie", "Prijs " + btwLabel(), "Voorraad"].forEach(function (x) { hd.appendChild(el("th", "", x)); }); vt.appendChild(hd);
       p.varianten.forEach(function (v, n) {
@@ -2051,7 +2118,7 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
       tips.push("Een dunnere overgrip voelt directer aan, een dikkere geeft meer demping en maakt je handvat iets dikker.");
     }
     if (tips.length) {
-      var tb2 = el("div", "tip-blok"); tb2.appendChild(el("h4", "", "Tips van Torisport"));
+      var tb2 = el("details", "tip-blok dm-vdet"); tb2.appendChild(el("summary", "", "Tips van Torisport"));
       var tu = el("ul"); tips.forEach(function (t) { tu.appendChild(el("li", "", t)); }); tb2.appendChild(tu); onder.appendChild(tb2);
     }
     // vergelijkbare artikelen
@@ -2112,8 +2179,21 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
         onder.appendChild(rij);
       }
     } catch (e) {}
-    body.appendChild(onder); dm.hidden = false; $("dm-sluit").focus();
-    try { var mi = dm.querySelector(".modal-in"); mi.scrollTop = 0; $("dm-body").scrollTop = 0; requestAnimationFrame(function () { mi.scrollTop = 0; }); } catch (e7) {}
+    // alleen het belangrijkste staat open; hulp en uitleg zitten achter een klik
+    try {
+      Array.prototype.slice.call(onder.children).forEach(function (h) {
+        if (h.tagName !== "H4" || !/^Past op deze rackets/.test(h.textContent)) return;
+        var nx = h.nextElementSibling, dt = el("details", "dm-vdet"), sm = el("summary", "", h.textContent);
+        dt.appendChild(sm); if (nx && nx.className === "dm-scroll") dt.appendChild(nx);
+        onder.insertBefore(dt, h); onder.removeChild(h);
+      });
+    } catch (e8) {}
+    body.appendChild(onder);
+    if (!document.body.classList.contains("artikel")) lijstScroll = window.pageYOffset;
+    dm.hidden = false; document.body.classList.add("artikel"); document.title = p.titel + " – Torisport";
+    if (!geenPush) { var hh = "/artikel/" + artHandle(p); if (location.pathname !== hh) { try { history.pushState({ art: ((history.state && history.state.art) || 0) + 1 }, "", hh); } catch (e) {} } }
+    window.scrollTo(0, 0);
+    try { requestAnimationFrame(function () { window.scrollTo(0, 0); }); } catch (e7) {}
   }
   function reset(velden) {
     if (velden.indexOf("cat") > -1) st.cat = "";
@@ -2247,6 +2327,14 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
       var ra = el("a", "knop donker", "Racketmaat kiezen"); ra.href = "racketmaat.html"; rb.appendChild(ra); $("grid").parentNode.insertBefore(rb, $("grid"));
     }
     var g = $("grid"); g.innerHTML = "";
+    if (!actief && !st.voorraad) {       // zonder keuze tonen we niet het hele assortiment: eerst een categorie kiezen of zoeken
+      $("aantal").textContent = "";
+      var hb = el("div", "kies-hint"); hb.appendChild(el("h3", "", "Wat zoek je?"));
+      hb.appendChild(el("p", "", "Kies een categorie of typ hierboven een product, merk of referentie. Zo vind je sneller wat je nodig hebt."));
+      var hk = el("div", "kies-knoppen");
+      namen.forEach(function (c) { var b3 = el("button", "knop donker", c); b3.type = "button"; b3.onclick = function () { st.cat = c; st.sub = ""; st.merk = ""; wisOpt(); st.max = PER; teken(); zetHash(false); naarLijst(); }; hk.appendChild(b3); });
+      hb.appendChild(hk); g.appendChild(hb); $("meer").hidden = true; return;
+    }
     if (!l.length) g.textContent = "Geen producten gevonden. Vraag gerust advies of een offerte op maat.";
     l.slice(0, st.max).forEach(function (p) { g.appendChild(kaart(p)); });
     $("meer").hidden = l.length <= st.max;
@@ -2283,6 +2371,8 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
 
   function opHashWijziging() {
     if (!data.length) return;
+    var pa = artUitAdres(); if (pa) { toonDetail(pa, 0, true); return; }
+    if (!dm.hidden) { toonLijstTerug(); return; }
     if (leesHash()) { teken(); naarAssortiment(); }
   }
   window.addEventListener("popstate", opHashWijziging);
@@ -2316,15 +2406,20 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
       bouwIdx(); bouwNav(); bouwMob(); tekenTegels(); $("mm-code").value = codeIngevoerd; if (location.hash === "#cadeaubon") openBon();
       laadGebruiker().then(function () {
         var q = location.search;
-        if (q.indexOf("aangemeld=1") > -1) {
+        if (q.indexOf("inloggen=1") > -1) { try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {} if (!gebruiker.ingelogd) openLogin(); }
+        else if (location.hash === "#retour" && gebruiker.ingelogd) { try { history.replaceState(null, "", location.pathname); } catch (e) {} rm.hidden = false; laadBestellingen(); }
+        else if (location.hash === "#retour") { openLogin("Meld je aan om een retour aan te vragen."); }
+        else if (q.indexOf("aangemeld=1") > -1) {
           try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
-          if (gebruiker.ingelogd && mand.length) openMand(); else if (gebruiker.ingelogd) openLogin();
+          if (gebruiker.ingelogd && mand.length) openMand(); else if (gebruiker.ingelogd) location.href = "account.html";
         } else if (q.indexOf("aanmelden=") > -1) {
           try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
           openLogin("Die link is niet meer geldig. Vraag hieronder een nieuwe aan.");
         }
       });
-      if (leesHash()) { teken(); setTimeout(naarAssortiment, 60); } else teken();
+      var pa0 = artUitAdres();
+      if (pa0) { teken(); toonDetail(pa0, 0, true); }
+      else if (leesHash()) { teken(); setTimeout(naarAssortiment, 60); } else teken();
     })
     .catch(function () { $("grid").textContent = "Producten konden niet geladen worden. Vraag gerust een offerte aan via de knop bovenaan."; });
 })();
