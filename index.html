@@ -391,7 +391,7 @@
 .rk-kaart{font-size:12.5px;color:#4b5a54;margin:0 0 6px}.pil-rk{display:inline-block;background:#fde8e8;color:#8a1c1c;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800;margin-left:6px}
 .tip-blok{background:#fffbea;border:1px solid #f0e2a0;border-radius:16px;padding:14px 16px;margin:16px 0}.tip-blok h4{margin:0 0 6px}.tip-blok ul{margin:0;padding-left:18px;font-size:14px;color:#33423c;line-height:1.5}.tip-blok li+li{margin-top:6px}
 .koppel{list-style:none;margin:0 0 12px;padding:0}.koppel li{margin:6px 0}.koppel button{text-align:left;background:none;border:0;padding:0;cursor:pointer;font:inherit;font-weight:700;color:var(--p);text-decoration:underline}
-.dm-vdet{margin:14px 0}.dm-vdet>summary{cursor:pointer;font-weight:800;color:var(--p);font-size:15px;padding:6px 0}.dm-vdet[open]>summary{margin-bottom:8px}.maten{margin:8px 0 6px}.maten-kop{display:block;font-size:12px;font-weight:700;color:#4b5a54;margin-bottom:5px}.maten-rij{display:flex;gap:6px;flex-wrap:wrap}.maat{min-width:42px;height:38px;padding:0 10px;border:2px solid #0C352A;border-radius:10px;background:#fff;color:#0C352A;font:inherit;font-weight:800;font-size:14px;cursor:pointer}.maat:hover{background:#eef4f0}.maat.act{background:#0C352A;color:#E2F707}.maat.uit{border:2px dashed #b9c2bc;color:#8a968f;text-decoration:line-through;background:#f6f7f5}.maat.uit.act{background:#f6f7f5;color:#6b7a73;border:2px dashed #0C352A;box-shadow:0 0 0 2px #E2F707}.maten-uitleg{display:block;font-size:11.5px;color:#6b7a73;margin-top:4px}
+.dm-vdet{margin:14px 0}.dm-vdet>summary{cursor:pointer;font-weight:800;color:var(--p);font-size:15px;padding:6px 0}.dm-vdet[open]>summary{margin-bottom:8px}.maten{margin:8px 0 6px}.maten-kop{display:block;font-size:12px;font-weight:700;color:#4b5a54;margin-bottom:5px}.maten-rij{display:flex;gap:6px;flex-wrap:wrap}.maat{min-width:42px;height:38px;padding:0 10px;border:2px solid #0C352A;border-radius:10px;background:#fff;color:#0C352A;font:inherit;font-weight:800;font-size:14px;cursor:pointer}.maat:hover{background:#eef4f0}.maat.act{background:#0C352A;color:#E2F707}.maat.uit{border:2px dashed #b9c2bc;color:#8a968f;text-decoration:line-through;background:#f6f7f5}.maat.uit.act{background:#f6f7f5;color:#6b7a73;border:2px dashed #0C352A;box-shadow:0 0 0 2px #E2F707}.maten-uitleg{display:block;font-size:11.5px;color:#6b7a73;margin-top:4px}.kaart .maten{margin:6px 0 4px}.kaart .maten-kop{font-size:11px;font-weight:600;margin-bottom:3px}.kaart .maten-rij{gap:5px}.kaart .maat{min-width:0;height:28px;padding:0 9px;border-width:1.5px;border-radius:8px;font-size:12px;font-weight:700;border-color:#a9b9b0}.kaart .maat.act{border-color:#0C352A}.kaart .maat.uit{border-width:1.5px}.kaart .maten-uitleg{font-size:10.5px;margin-top:3px;color:#8a968f}
 .sw-naam{flex-basis:100%;font-size:12.5px;font-weight:700;color:#33423c}.swatches{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 6px}.swatch{width:38px;height:38px;padding:2px;border:2px solid #d9ded9;border-radius:10px;background:#fff;cursor:pointer}.swatch img{width:100%;height:100%;object-fit:contain;display:block}.swatches.groot .swatch{width:52px;height:52px}.swatch.act{border-color:#0C352A}.swatch.uit{opacity:.5}.vfoto{width:44px;height:44px;object-fit:contain;vertical-align:middle;margin-right:10px;border-radius:8px;background:#fff}.dm-var tr.klik{cursor:pointer}.dm-var tr.klik:hover td{background:#eef4f0}
 .gel-rij{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:10px}.gel-kaart{display:flex;flex-direction:column;gap:6px;text-align:left;background:#fff;border:1px solid var(--lijn);border-radius:14px;padding:10px;cursor:pointer;font:inherit;color:inherit}.gel-kaart:hover{border-color:var(--p)}.gel-kaart img{width:100%;height:100px;object-fit:contain}.gel-t{font-size:13px;font-weight:700;line-height:1.25}.gel-kaart b{font-size:13px;color:var(--p);margin-top:auto}
 .sn-blok{background:#f3f7f4;border:1px solid #cfe1d6;border-radius:16px;padding:14px 16px;margin-bottom:16px}
@@ -2120,6 +2120,18 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
     if (velden.indexOf("merk") > -1) { st.merk = ""; wisOpt(); }
     st.max = PER; teken(); zetHash(false);
   }
+  // na een filterwijziging: staat de lijst boven het scherm (je had naar beneden gescrold), dan terug naar het begin van de lijst
+  function naarLijst() {
+    function stap() {
+      try {
+        var fb = $("filterbalk"), g = $("grid"); if (!fb || !g) return;
+        var r = fb.getBoundingClientRect(), top0 = parseFloat(getComputedStyle(fb).top); if (isNaN(top0)) top0 = 0;
+        var off = Math.max(top0 + fb.offsetHeight, r.bottom > 0 && r.top >= 0 ? r.bottom : 0) + 14, gt = g.getBoundingClientRect().top;
+        if (gt < off || gt > window.innerHeight) window.scrollTo({ top: Math.max(0, window.pageYOffset + gt - off), behavior: "auto" });
+      } catch (e8) {}
+    }
+    stap(); setTimeout(stap, 120); setTimeout(stap, 500);
+  }
   function teken() {
     // tabs
     var aanwezig = {}; data.forEach(function (p) { aanwezig[p.categorie] = 1; });
@@ -2144,7 +2156,7 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
       subs.forEach(function (s) {
         var c = el("button", "chip" + (st.sub === s.naam ? " actief" : ""), s.naam); c.type = "button";
         c.appendChild(el("small", "", String(tel[s.naam] || 0)));
-        c.onclick = function () { st.sub = s.naam; st.max = PER; teken(); zetHash(false); }; chips.appendChild(c);
+        c.onclick = function () { st.sub = s.naam; st.max = PER; teken(); zetHash(false); naarLijst(); }; chips.appendChild(c);
       });
     }
     // kruimelpad
@@ -2253,13 +2265,13 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
   }
   $("btw-ex").onclick = function () { kiesBtw(false); }; $("btw-in").onclick = function () { kiesBtw(true); }; zetBtwKnoppen();
   $("zoek").oninput = function () { st.q = this.value; st.max = PER; teken(); zetHash(true); };
-  $("merk").onchange = function () { st.merk = this.value; st.max = PER; teken(); };
-  RF.forEach(function (f) { $(f[1]).onchange = function () { st[f[0]] = this.value; st.max = PER; teken(); }; });
-  $("f-dikte").onchange = function () { st.dikte = this.value; st.max = PER; teken(); };
-  $("f-kleur").onchange = function () { st.kleur = this.value; st.max = PER; teken(); };
-  $("f-verp").onchange = function () { st.verp = this.value; st.max = PER; teken(); };
-  $("sort").onchange = function () { st.sort = this.value; sortGekozen = true; teken(); };
-  $("voorraad").onchange = function () { st.voorraad = this.checked; st.max = PER; teken(); };
+  $("merk").onchange = function () { st.merk = this.value; st.max = PER; teken(); naarLijst(); };
+  RF.forEach(function (f) { $(f[1]).onchange = function () { st[f[0]] = this.value; st.max = PER; teken(); naarLijst(); }; });
+  $("f-dikte").onchange = function () { st.dikte = this.value; st.max = PER; teken(); naarLijst(); };
+  $("f-kleur").onchange = function () { st.kleur = this.value; st.max = PER; teken(); naarLijst(); };
+  $("f-verp").onchange = function () { st.verp = this.value; st.max = PER; teken(); naarLijst(); };
+  $("sort").onchange = function () { st.sort = this.value; sortGekozen = true; teken(); naarLijst(); };
+  $("voorraad").onchange = function () { st.voorraad = this.checked; st.max = PER; teken(); naarLijst(); };
   $("meer").onclick = function () { st.max += PER; teken(); };
 
   function opHashWijziging() {
