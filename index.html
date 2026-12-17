@@ -96,6 +96,7 @@
   .sug-alles:hover, .sug-alles:focus { background:var(--ivory); outline:none; }
   .sug-leeg { padding:14px 10px; font-size:14px; color:#556; }
 
+  #kiesbalk { scroll-margin-top:calc(var(--hh, 70px) + 12px); }
   .mega { position:absolute; left:0; right:0; top:100%; background:#fff; color:var(--ink); border-bottom:4px solid var(--volt); box-shadow:0 18px 40px rgba(12,53,42,.25); }
   .mega-in { display:grid; grid-template-columns:240px 1fr 250px; gap:32px; padding:26px 20px 28px; align-items:start; }
   .mega-kop h3 { margin:8px 0 6px; font-size:20px; color:var(--p); }
@@ -880,12 +881,13 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
   }
   function naarAssortiment() {
     var rustig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    $("assortiment").scrollIntoView({ behavior: rustig ? "auto" : "smooth", block: "start" });
+    ($("kiesbalk") || $("assortiment")).scrollIntoView({ behavior: rustig ? "auto" : "smooth", block: "start" });
   }
+  var megaBlok = 0;
   function ga(o) {
     o = o || {};
     st.cat = o.cat || ""; st.sub = o.sub || ""; st.q = o.q || ""; st.merk = ""; wisOpt(); st.max = PER; $("zoek").value = st.q;
-    sluitAlles(); teken(); zetHash(false); naarAssortiment();
+    megaBlok = Date.now() + 1500; sluitAlles(); teken(); zetHash(false); naarAssortiment();
   }
   function linkNaar(o, inhoud, cls) {
     var a = el("a", cls || ""); a.href = hashVoor(o);
@@ -963,7 +965,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
       var b = el("button", "nav-item", (m.kort || m.naam) + " ▾"); b.type = "button";
       b.setAttribute("aria-haspopup", "true"); b.setAttribute("aria-expanded", "false");
       b.onclick = function (e) { e.stopPropagation(); openMega(m, b); };
-      b.addEventListener("mouseenter", function () { if (window.matchMedia("(hover: hover)").matches) openMega(m, b); });
+      b.addEventListener("mouseenter", function () { if (Date.now() < megaBlok) return; if (window.matchMedia("(hover: hover)").matches) openMega(m, b); });
       nav.appendChild(b);
     });
     var dd = el("div", "nav-dd"), sb = el("button", "nav-item", "Service ▾"); sb.type = "button"; sb.setAttribute("aria-haspopup", "true"); sb.setAttribute("aria-expanded", "false");
