@@ -281,6 +281,7 @@
   .ap-wrap .dm-foto img.groot { height:460px; }
   @media (min-width:901px){ .ap-wrap .dm-foto { position:sticky; top:calc(var(--hh,70px) + 14px); align-self:start; } }
   @media (max-width:900px){ .ap-wrap .dm-body { grid-template-columns:minmax(0,1fr); } .ap-wrap .dm-foto img.groot { height:300px; } }
+  .kaart .sw-naam { display:none; }
   .rk-mat { margin:8px 0 2px; font-size:13.5px; color:#4b5a54; }
   .dm-besch { grid-column:1/-1; margin:0; color:#33423c; font-size:14.5px; line-height:1.6; }
   .dm-onder { grid-column:1/-1; border-top:1px solid var(--lijn); padding-top:6px; min-width:0; }
@@ -2179,6 +2180,16 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
         onder.appendChild(rij);
       }
     } catch (e) {}
+    // kort en overzichtelijk: uitleg, kenmerken en tabellen zitten achter een klik
+    try {
+      Array.prototype.slice.call(onder.children).forEach(function (h) {
+        if (h.tagName !== "H4" || !/^(Technische gegevens|Wat betekent dit voor jou|Kenmerken|Spelersprofiel)/.test(h.textContent)) return;
+        var dt = el("details", "dm-vdet"), sm = el("summary", "", h.textContent), nx = h.nextElementSibling, rest = [];
+        while (nx && /^(TABLE|P|UL|OL)$/.test(nx.tagName)) { rest.push(nx); nx = nx.nextElementSibling; }
+        dt.appendChild(sm); rest.forEach(function (x) { dt.appendChild(x); });
+        onder.insertBefore(dt, h); onder.removeChild(h);
+      });
+    } catch (e12) {}
     // alleen het belangrijkste staat open; hulp en uitleg zitten achter een klik
     try {
       Array.prototype.slice.call(onder.children).forEach(function (h) {
@@ -2236,6 +2247,7 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
       alle.appendChild(el("small", "", String(basis.length)));
       alle.onclick = function () { reset(["sub"]); }; chips.appendChild(alle);
       subs.forEach(function (s) {
+        if (!tel[s.naam] && st.sub !== s.naam) return;      // geen lege onderverdelingen tonen
         var c = el("button", "chip" + (st.sub === s.naam ? " actief" : ""), s.naam); c.type = "button";
         c.appendChild(el("small", "", String(tel[s.naam] || 0)));
         c.onclick = function () { st.sub = s.naam; st.max = PER; teken(); zetHash(false); naarLijst(); }; chips.appendChild(c);
