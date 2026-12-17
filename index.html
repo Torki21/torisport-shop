@@ -1,6 +1,17 @@
 <!doctype html>
 <html lang="nl-BE">
-<head><meta name="color-scheme" content="only light"><script>try{var nv=performance.getEntriesByType("navigation")[0];if(nv&&nv.type==="back_forward"){if(/^#(assortiment|retour|cadeaubon)/.test(location.hash))history.replaceState(null,"",location.pathname);history.scrollRestoration="manual";window.scrollTo(0,0);window.addEventListener("load",function(){[0,150,600].forEach(function(t){setTimeout(function(){window.scrollTo(0,0)},t)})})}}catch(e){}window.addEventListener("pageshow",function(ev){if(ev.persisted)location.replace(location.pathname)});</script><script>try{if(/[?&]aangemeld=1/.test(location.search)&&!location.hash&&JSON.parse(localStorage.getItem("ts-mand")||"[]").length===0)location.replace("account.html")}catch(e){}</script><meta name="supported-color-schemes" content="light"><meta name="darkreader-lock"><style>:root{color-scheme:only light}html{background:#FAF9F5;color-scheme:only light}</style>
+<head><base href="/"><meta name="color-scheme" content="only light"><script>try{var nv=performance.getEntriesByType("navigation")[0];if(nv&&nv.type==="back_forward"){if(/^#(assortiment|retour|cadeaubon)/.test(location.hash))history.replaceState(null,"",location.pathname);history.scrollRestoration="manual";window.scrollTo(0,0);window.addEventListener("load",function(){[0,150,600].forEach(function(t){setTimeout(function(){window.scrollTo(0,0)},t)})})}}catch(e){}window.addEventListener("pageshow",function(ev){if(ev.persisted)location.replace(location.pathname)});</script><script>try{if(/[?&]aangemeld=1/.test(location.search)&&!location.hash&&JSON.parse(localStorage.getItem("ts-mand")||"[]").length===0)location.replace("account.html")}catch(e){}</script><meta name="supported-color-schemes" content="light"><meta name="darkreader-lock"><style>:root{color-scheme:only light}html{background:#FAF9F5;color-scheme:only light}  /* ===== artikelpagina: uniforme lettergroottes ===== */
+  #artikelpagina { font-size:15px; }
+  #artikelpagina .dm-besch, #artikelpagina .dm-uitleg, #artikelpagina .dm-punten, #artikelpagina .dm-tabel, #artikelpagina .tip-blok ul, #artikelpagina .rk-mat, #artikelpagina .rk-blok details, #artikelpagina .gm-blok, #artikelpagina .gm-blok p, #artikelpagina .gm-blok td, #artikelpagina .gm-blok th, #artikelpagina .gm-fig figcaption { font-size:15px; line-height:1.6; }
+  #artikelpagina .dm-onder h4, #artikelpagina .rk-blok h4 { font-size:17px; margin:18px 0 10px; color:#134E3E; }
+  #artikelpagina .rk-blok h4 { margin-top:0; }
+  #artikelpagina .rk-t span { font-size:13px; } #artikelpagina .rk-t b { font-size:16px; font-weight:700; }
+  #artikelpagina .rk-pils i { font-size:13px; }
+  #artikelpagina .dm-vdet>summary, #artikelpagina .gm-blok>summary, #artikelpagina .rk-blok summary { font-size:15px; }
+  #artikelpagina .gm-rij { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+  #artikelpagina .gm-fig { margin:0; } #artikelpagina .gm-fig img { width:100%; max-height:260px; object-fit:contain; }
+  #artikelpagina .dm-onder { margin-top:6px; }
+</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Torisport – Tennismateriaal en service voor clubs, trainers en bespanners</title>
@@ -279,7 +290,7 @@
   .ap-pad { color:#4b5a54; font-size:14px; }
   .ap-wrap .dm-body { padding:10px 0 0; gap:34px; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); }
   .ap-wrap .dm-foto img.groot { height:460px; }
-  @media (min-width:901px){ .ap-wrap .dm-foto { position:sticky; top:calc(var(--hh,70px) + 14px); align-self:start; } }
+  .ap-wrap .dm-foto { position:static; align-self:start; }
   @media (max-width:900px){ .ap-wrap .dm-body { grid-template-columns:minmax(0,1fr); } .ap-wrap .dm-foto img.groot { height:300px; } }
   .kaart .sw-naam { display:none; }
   .rk-mat { margin:8px 0 2px; font-size:13.5px; color:#4b5a54; }
@@ -899,8 +910,9 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
   }
   function zetHash(vervang) {
     var h = hashVoor(st);
-    if (location.hash === h) return;
-    try { history[vervang ? "replaceState" : "pushState"](null, "", h); } catch (e) {}
+    var pad = /^\/artikel\//.test(location.pathname) ? "/" : location.pathname;
+    if (location.hash === h && pad === location.pathname) return;
+    try { history[vervang ? "replaceState" : "pushState"](null, "", pad + h); } catch (e) {}
   }
   function leesHash() {
     var raw = location.hash.replace(/^#/, "");
@@ -920,7 +932,9 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
   function ga(o) {
     o = o || {};
     st.cat = o.cat || ""; st.sub = o.sub || ""; st.q = o.q || ""; st.merk = ""; wisOpt(); st.max = PER; $("zoek").value = st.q;
-    megaBlok = Date.now() + 1500; sluitAlles(); teken(); zetHash(false); naarAssortiment();
+    megaBlok = Date.now() + 1500; sluitAlles();
+    if (!dm.hidden) { dm.hidden = true; document.body.classList.remove("artikel"); document.title = lijstTitel; }
+    teken(); zetHash(false); naarAssortiment();
   }
   function linkNaar(o, inhoud, cls) {
     var a = el("a", cls || ""); a.href = hashVoor(o);
@@ -1970,7 +1984,7 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
       var rk = p.racket, rb = el("div", "rk-blok"); rb.appendChild(el("h4", "", "Technische kenmerken van dit racket"));
       var pl = el("div", "rk-pils"); [rk.genre, (rk.niveau || []).join(" / "), (rk.type || []).join(" / "), rk.bespannen === true ? "Bespannen geleverd" : rk.bespannen === false ? "Onbespannen" : ""].forEach(function (x) { if (x) pl.appendChild(el("i", "", x)); }); rb.appendChild(pl);
       var gr = el("div", "rk-grid");
-      [["Gewicht", rk.gewicht_g ? rk.gewicht_g + " g" : ""], ["Materiaal", rk.materiaal || (rk.genre === "Volwassenen" ? "Grafiet (composiet)" : "")], ["Bladformaat", rk.kop_cm2 ? rk.kop_cm2 + " cm² (" + Math.round(rk.kop_cm2 / 6.4516) + " sq in)" : ""], ["Balans", rk.balans_cm ? String(rk.balans_cm).replace(".", ",") + " cm" : ""],
+      [["Gewicht", rk.gewicht_g ? rk.gewicht_g + " g" : ""], ["Materiaal", rk.materiaal || (rk.genre === "Volwassenen" ? "Grafiet" : "")], ["Bladformaat", rk.kop_cm2 ? rk.kop_cm2 + " cm² (" + Math.round(rk.kop_cm2 / 6.4516) + " sq in)" : ""], ["Balans", rk.balans_cm ? String(rk.balans_cm).replace(".", ",") + " cm" : ""],
        ["Juniormaat", rk.maat_inch ? rk.maat_inch + " inch" : ""], ["Leeftijd", rk.leeftijd ? rk.leeftijd + (rk.leeftijd_richtlijn ? " (richtlijn)" : "") : ""], ["Lengte kind", rk.lichaamslengte ? rk.lichaamslengte + (rk.leeftijd_richtlijn ? " (richtlijn)" : "") : ""],
        ["Lengte", rk.lengte_cm ? String(rk.lengte_cm).replace(".", ",") + " cm" : ""], ["Snarenpatroon", rk.patroon || ""], ["Stijfheid", rk.ra ? rk.ra + " RA" : ""], ["Swingweight", rk.swingweight ? String(rk.swingweight) : ""], ["Profiel", rk.profiel || ""]].forEach(function (x) {
         if (!x[1]) return; var t = el("div", "rk-t"); t.appendChild(el("span", "", x[0])); t.appendChild(el("b", "", x[1])); gr.appendChild(t); });
@@ -2180,10 +2194,19 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
         onder.appendChild(rij);
       }
     } catch (e) {}
+    // racket: de kenmerkentegels tonen al de technische gegevens; dubbele rijen weglaten
+    try {
+      if (p.racket) Array.prototype.slice.call(onder.children).forEach(function (h) {
+        if (h.tagName !== "H4" || !/^Technische gegevens/.test(h.textContent)) return;
+        var tb = h.nextElementSibling; if (!tb || tb.tagName !== "TABLE") return;
+        Array.prototype.slice.call(tb.querySelectorAll("tr")).forEach(function (tr) { var th = tr.querySelector("th,td"); if (th && /^(Gewicht|Materiaal|Bladformaat|Balans|Snarenpatroon|Profiel|Stijfheid|Swingweight|Lengte|Juniormaat|Leeftijd|Kleur|Kopgrootte|Speler|Niveau|Grip)/i.test(th.textContent.trim())) tr.parentNode.removeChild(tr); });
+        if (!tb.querySelector("tr")) { onder.removeChild(tb); onder.removeChild(h); }
+      });
+    } catch (e13) {}
     // kort en overzichtelijk: uitleg, kenmerken en tabellen zitten achter een klik
     try {
       Array.prototype.slice.call(onder.children).forEach(function (h) {
-        if (h.tagName !== "H4" || !/^(Technische gegevens|Wat betekent dit voor jou|Kenmerken|Spelersprofiel)/.test(h.textContent)) return;
+        if (h.tagName !== "H4" || !/^(Wat betekent dit voor jou|Kenmerken|Spelersprofiel)/.test(h.textContent)) return;
         var dt = el("details", "dm-vdet"), sm = el("summary", "", h.textContent), nx = h.nextElementSibling, rest = [];
         while (nx && /^(TABLE|P|UL|OL)$/.test(nx.tagName)) { rest.push(nx); nx = nx.nextElementSibling; }
         dt.appendChild(sm); rest.forEach(function (x) { dt.appendChild(x); });
@@ -2384,7 +2407,10 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
   function opHashWijziging() {
     if (!data.length) return;
     var pa = artUitAdres(); if (pa) { toonDetail(pa, 0, true); return; }
-    if (!dm.hidden) { toonLijstTerug(); return; }
+    if (!dm.hidden) {
+      if (/^#assortiment/.test(location.hash) && location.hash !== hashVoor(st)) { leesHash(); teken(); }
+      toonLijstTerug(); return;
+    }
     if (leesHash()) { teken(); naarAssortiment(); }
   }
   window.addEventListener("popstate", opHashWijziging);
