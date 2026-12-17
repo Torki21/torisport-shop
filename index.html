@@ -814,6 +814,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
   }
   function btwLabel() { return metBtw ? "incl. BTW" : "excl. BTW"; }
   var $ = function (id) { return document.getElementById(id); };
+  function ballenTitel(t) { return String(t).replace(/\bzakjes\b/gi, function (m) { return m[0] === "Z" ? "Polybags" : "polybags"; }).replace(/\b(zakje|zak)\b/gi, function (m) { return m[0] === "Z" ? "Polybag" : "polybag"; }).replace(/\b(vat|vaten|emmer)\b(?=\s*(?:van|met)?\s*\d)/gi, function (m) { return m[0] === "V" || m[0] === "E" ? "Ton" : "ton"; }).replace(/^Ton\s+(\d)/, "Ton van $1").replace(/^navulling\s+(\d+)\s+balle[n]?\b/i, "Polybag van $1 ballen"); }
   var data = [], IDX = {};
   var RF = [["genre", "f-genre", "Alle spelers", ["Volwassenen", "Junior"]], ["serie", "f-serie", "Alle reeksen (bv. Blade)", []], ["niveau", "f-niveau", "Alle niveaus", ["Beginner / Vrije tijd", "Gemiddeld", "Gevorderd", "Senior"]], ["rtype", "f-rtype", "Alle types", ["Power", "Spin", "Veelzijdigheid", "Controle"]],
     ["gewicht", "f-gewicht", "Alle gewichten", ["Licht (tot 280 g)", "Medium (281 tot 300 g)", "Zwaar (meer dan 300 g)"]], ["kop", "f-kop", "Alle bladformaten", ["Klein (tot 630 cm²)", "Medium (630 tot 660 cm²)", "Groot (meer dan 660 cm²)"]],
@@ -977,6 +978,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     if (khAan()) dl("Keuzehulp", "keuzehulp.html");
     dl("Racketmaat kind", "racketmaat.html");
     dl("Gripmaat kiezen", "gripmaat.html");
+    dl("Ballen kiezen", "ballenkeuze.html");
     var cb = dl("Cadeaubon", "#cadeaubon", "nav-bon"); cb.hidden = !bonInst.actief;
     function zetDD(o) { pn.hidden = !o; sb.setAttribute("aria-expanded", String(o)); if (o) sluitMega(); }
     sb.onclick = function (e) { e.stopPropagation(); zetDD(pn.hidden); };
@@ -1973,6 +1975,61 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
       });
       onder.appendChild(rij2);
     });
+    // ballen: in het kort (type, stuit, ondergrond, levensduur) + link naar de balkeuzegids
+    if (p.categorie === "Ballen" && p.bal) {
+      var bl = p.bal, so = bl.soorten || [], st0 = bl.stage || "", tx0 = (p.titel || "").toLowerCase(), r4 = [];
+      var typ, stuit, leven, doel;
+      if (/Stage 3/.test(st0)) { typ = "Stage 3 (rood)"; stuit = "Laag: ongeveer 75% trager dan een gewone bal"; leven = "Schuim: maanden. Lage druk: korter"; doel = "Kinderen van 5 tot 8 jaar, klein veld (ongeveer 11 m)"; }
+      else if (/Stage 2/.test(st0)) { typ = "Stage 2 (oranje)"; stuit = "Gemiddeld laag: ongeveer 50% trager dan een gewone bal"; leven = "Enkele weken bij regelmatig spelen"; doel = "Kinderen van 8 tot 10 jaar, middenveld (ongeveer 18 m)"; }
+      else if (/Stage 1/.test(st0)) { typ = "Stage 1 (groen)"; stuit = "Bijna zoals een gewone bal: ongeveer 25% trager"; leven = "Enkele weken bij regelmatig spelen"; doel = "Kinderen van 9 tot 10+ jaar, volledig veld"; }
+      else if (so.indexOf("Drukloos") > -1) { typ = "Drukloze bal"; stuit = "Constant, maar harder gevoel dan een drukbal"; leven = "Meerdere maanden regelmatig gebruik: de stuit blijft, enkel het vilt slijt"; doel = "Training en ballenmachines, niet voor wedstrijden"; }
+      else if (so.indexOf("Schuim") > -1) { typ = "Schuimbal"; stuit = "Laag en zacht"; leven = "Maanden"; doel = "Beginners en jonge kinderen"; }
+      else if (so.indexOf("Padel") > -1) { typ = "Padelbal"; stuit = "Ongeveer 135 tot 145 cm (valproef 254 cm)"; leven = "Enkele weken regelmatig spelen"; doel = "Padel"; }
+      else { typ = "Drukbal"; stuit = "135 tot 147 cm bij een valproef van 254 cm (ITF-norm): levendig, veel gevoel"; leven = "Wedstrijd: 1 tot 2 wedstrijden. Recreatief: enkele weken. Ongeopend blijft de druk lang behouden"; doel = "Volwassenen en jeugd vanaf ongeveer 10 jaar"; }
+      var ond = so.indexOf("Gravel (terre battue)") > -1 || /clay|gravel/.test(tx0) ? "Gravel (terre battue): vilt dat langer geel blijft" : /all.?court|hard/.test(tx0) || so.indexOf("Extra duty (hardcourt)") > -1 ? "Alle ondergronden, ook hardcourt (stevig vilt)" : "Alle ondergronden";
+      r4 = [["Type", typ], ["Stuit", stuit], ["Ondergrond", ond], ["Levensduur (richtlijn)", leven], ["Geschikt voor", doel]];
+      onder.appendChild(el("h4", "", "Deze bal in het kort"));
+      var tb4 = el("table", "dm-tabel"); r4.forEach(function (r) { var tr = el("tr"); tr.appendChild(el("td", "", r[0])); tr.appendChild(el("td", "", r[1])); tb4.appendChild(tr); });
+      onder.appendChild(tb4);
+      var bg = el("a", "knop donker", "Welke bal past bij mij?"); bg.href = "ballenkeuze.html"; bg.target = "_blank"; bg.rel = "noopener"; bg.style.margin = "12px 0 4px"; bg.style.display = "inline-block"; onder.appendChild(bg);
+    }
+    // ballen: een ballenmand voorstellen
+    if (p.categorie === "Ballen" && p.mand && p.mand.length) {
+      var ml = p.mand.map(function (m) { return productVan({ url: m.url }); }).filter(function (q) { return q; });
+      if (ml.length) {
+        onder.appendChild(el("h4", "", "Handig erbij: een ballenmand")); onder.appendChild(el("p", "klein-uitleg", "Veel ballen? Met een ballenmand verzamel en verplaats je ze zonder te bukken."));
+        var rij5 = el("div", "gel-rij");
+        ml.forEach(function (q) {
+          var k5 = el("button", "gel-kaart"); k5.type = "button";
+          if (q.foto) { var im5 = el("img"); im5.src = q.foto; im5.alt = ""; im5.loading = "lazy"; k5.appendChild(im5); }
+          k5.appendChild(el("span", "gel-t", q.titel)); k5.appendChild(el("b", "", "vanaf " + pV(q.varianten[0], "prijs")));
+          k5.onclick = function () { toonDetail(q); var d = $("dm-body"); if (d && d.parentNode) d.parentNode.scrollTop = 0; };
+          rij5.appendChild(k5);
+        });
+        onder.appendChild(rij5);
+      }
+    }
+    // ballen: liever een heel karton? (en omgekeerd: ook per koker of bipack)
+    [["karton", "Liever een heel karton?", "Per karton koop je gemakkelijker voor een club of training."], ["per_stuk", "Ook per koker of bipack", "Heb je minder nodig? Dit artikel is ook per stuk verkrijgbaar."]].forEach(function (g) {
+      var lst2 = (p[g[0]] || []).map(function (x) { return { x: x, q: productVan({ url: x.url }) }; }).filter(function (y) { return y.q && y.q !== p; });
+      if (!lst2.length) return;
+      onder.appendChild(el("h4", "", g[1])); onder.appendChild(el("p", "klein-uitleg", g[2]));
+      var rij3 = el("div", "gel-rij"), pn = function (q) { var v = q.varianten[0]; var x = metBtw ? v.prijs_incl : v.prijs; return x != null ? x : 0; }, ep = p.varianten[0];
+      lst2.forEach(function (y) {
+        var q = y.q, k3 = el("button", "gel-kaart"); k3.type = "button";
+        if (q.foto) { var im2 = el("img"); im2.src = q.foto; im2.alt = ""; im2.loading = "lazy"; k3.appendChild(im2); }
+        k3.appendChild(el("span", "gel-t", q.titel)); k3.appendChild(el("b", "", pV(q.varianten[0], "prijs")));
+        if (g[0] === "karton" && y.x.kokers) {
+          var pk = pn(q) / y.x.kokers, ps = pn(p);
+          var bp = /bipack/i.test(q.titel || ""), eh = bp ? "bipack" : "koker", tx = euro.format(pk) + " per " + eh;
+          if (/koker|tube/i.test(p.titel || "") && ps > 0 && pk < ps - 0.005) tx += " · " + Math.round((1 - pk / ps) * 100) + "% goedkoper";
+          k3.appendChild(el("span", "klein-uitleg", y.x.kokers + (bp ? " bipacks" : " kokers") + " van " + y.x.ballen + " ballen · " + tx));
+        }
+        k3.onclick = function () { toonDetail(q); var d = $("dm-body"); if (d && d.parentNode) d.parentNode.scrollTop = 0; };
+        rij3.appendChild(k3);
+      });
+      onder.appendChild(rij3);
+    });
     // tips van Torisport (richtlijnen, geen harde regels)
     var tips = [];
     if (sx0) {
@@ -2105,6 +2162,7 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
       if (st.q) { kr.appendChild(el("span", "", "›")); kr.appendChild(el("span", "nu", "Zoekopdracht: “" + st.q + "”")); }
       var wis = el("button", "wis", "Filters wissen"); wis.type = "button"; wis.onclick = function () { reset(["cat", "sub", "q", "merk"]); }; kr.appendChild(wis);
     }
+    try {      // een fout in de filters mag het tonen van de artikelen nooit blokkeren
     // merken
     var ms = {}; gefilterd(true, false).forEach(function (p) { if (p.merk) ms[p.merk] = 1; });
     var sm = $("merk"); sm.innerHTML = ""; var o0 = el("option", "", "Alle merken"); o0.value = ""; sm.appendChild(o0);
@@ -2117,6 +2175,10 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
       var sel = $(id), lijst = Object.keys(map);
       if (st[sleutel] && !map[st[sleutel]]) st[sleutel] = "";
       sel.innerHTML = ""; var o = el("option", "", leeg); o.value = ""; sel.appendChild(o);
+      if (sleutel === "verp") {       // eerst de soort (koker, bipack, polybag, ton, doos), dan het aantal
+        var VR = ["Koker", "Bipack", "Polybag", "Ton", "Doos"], rang = function (s) { var i = VR.indexOf(String(s).split(/[\s:(]/)[0]); return i < 0 ? 9 : i; }, getal = function (s) { var m = String(s).match(/\d+/); return m ? +m[0] : 0; };
+        lijst.sort(function (a, b) { return rang(a) - rang(b) || getal(a) - getal(b) || a.localeCompare(b); });
+      } else
       lijst.sort(function (a, b) { var x = parseFloat(a.replace(",", ".")), y = parseFloat(b.replace(",", ".")); return (isNaN(x) || isNaN(y)) ? a.localeCompare(b) : x - y; });
       lijst.forEach(function (w) { var op = el("option", "", w); op.value = w; sel.appendChild(op); });
       sel.value = st[sleutel]; sel.hidden = lijst.length < 2 && !st[sleutel];
@@ -2141,6 +2203,7 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
       sync();
     })();
     vulOpt("f-dikte", dk, "Alle diktes", "dikte"); vulOpt("f-kleur", kl, "Alle kleuren", "kleur"); vulOpt("f-verp", vp, "Alle verpakkingen", "verp");
+    } catch (eF) { try { console.error("filters", eF); } catch (e0) {} }
     // sortering: bij rackets standaard de nieuwste modellen eerst
     if (st.cat === "Rackets" && !sortGekozen && st.sort === "naam") st.sort = "nieuw";
     if (st.cat !== "Rackets" && st.sort === "nieuw") st.sort = "naam";
@@ -2215,6 +2278,7 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
     .then(function (res) {
       var inst = res[1] || {}; winkelToepassen(inst.winkel); var j = artikelenToepassen(res[0], inst.artikelen || {}).filter(function (p) { return !(/cadeau|geschenk|gift ?card/i.test(p.titel || "") && /tennispro/i.test(p.merk || "")); });   // de cadeaubon van tennispro is niet bruikbaar bij Torisport; we hebben een eigen prijzenToepassen(j, inst.prijsregels); OMSCHR = (inst.prijsregels && inst.prijsregels.omschrijving) || "auto";
       j.forEach(function (p) {      // dikte/kleur ontbreken soms als aparte optie: haal ze uit de variantnaam ("Beige / 1.25mm")
+        if (p.categorie === "Ballen" && p.titel) p.titel = ballenTitel(p.titel);
         if (p.categorie === "Snaren" && /^spoel\b/i.test(p.titel || "")) p.titel = String(p.titel).replace(/^spoel\b/i, "Rol");
         if (p.categorie !== "Snaren" || !p.varianten) return;
         p.varianten.forEach(function (v) {
