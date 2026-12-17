@@ -1957,13 +1957,16 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
       onder.appendChild(el("h4", "", p.categorie === "Rackets" && g[0] === "onderdelen" ? "Past bij dit racket: tubingset" : p.sub === "Sjablonen" && g[0] === "onderdelen" ? "Handig erbij: markeerstift" : /markeerstift/i.test(p.titel || "") && g[0] === "past_op" ? "Te gebruiken met een sjabloon" : g[1]));
       if (p.sub === "Sjablonen" && g[0] === "onderdelen") onder.appendChild(el("p", "klein-uitleg", "Leg het sjabloon op de snaren en kleur het logo in met een markeerstift. Zo breng je het logo van je merk aan op je snaarvlak."));
       if (p.categorie === "Rackets" && g[0] === "onderdelen") onder.appendChild(el("p", "klein-uitleg", "Tubings zijn de kleine buisjes in de snaargaten van het frame. Ze beschermen de snaren en gaan na verloop van tijd stuk. Je vervangt ze het best bij een nieuwe bespanning."));
-      var ul2 = el("ul", "koppel");
+      var rij2 = el("div", "gel-rij");
       lst.forEach(function (y) {
-        var li = el("li"), bt = el("button", "klein-link", y.q.titel); bt.type = "button";
-        bt.onclick = function () { toonDetail(y.q); try { links.scrollIntoView({ block: "start" }); } catch (e5) {} };
-        li.appendChild(bt); ul2.appendChild(li);
+        var q = y.q, k2 = el("button", "gel-kaart"); k2.type = "button";
+        if (q.foto) { var im = el("img"); im.src = q.foto; im.alt = ""; im.loading = "lazy"; k2.appendChild(im); }
+        k2.appendChild(el("span", "gel-t", q.titel));
+        try { k2.appendChild(el("b", "", "vanaf " + pV(q.varianten[0], "prijs"))); } catch (e6) {}
+        k2.onclick = function () { toonDetail(q); var d = $("dm-body"); if (d && d.parentNode) d.parentNode.scrollTop = 0; };
+        rij2.appendChild(k2);
       });
-      onder.appendChild(ul2);
+      onder.appendChild(rij2);
     });
     // tips van Torisport (richtlijnen, geen harde regels)
     var tips = [];
