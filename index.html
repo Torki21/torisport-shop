@@ -31,6 +31,10 @@
   #artikelpagina .dm-vdet:not(.tip-blok) { box-sizing:border-box; background:#f3f7f4; border:1px solid #cfe0d6; border-radius:16px; padding:12px 18px; margin:0 0 18px; }
   #artikelpagina .dm-vdet:not(.tip-blok)>summary { padding:2px 0; }
   #artikelpagina .tip-blok.dm-vdet>summary { padding:2px 0; }
+  #artikelpagina .rk-tech { margin:4px 0 10px; padding:12px 14px; background:#fff; border:1px solid #ecd9bb; border-radius:12px; }
+  #artikelpagina .rk-tech h5 { margin:0 0 6px; font-size:15px; color:#134E3E; }
+  #artikelpagina .rk-tech p { margin:4px 0; font-size:15px; line-height:1.55; } #artikelpagina .rk-tech b { color:#0C352A; }
+  #artikelpagina .rk-mlink { display:inline-block; margin:2px 0 8px; font-weight:700; color:#8a4b0b; font-size:15px; }
 </style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1044,6 +1048,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     if (khAan()) dl("Keuzehulp", "keuzehulp.html");
     dl("Racketmaat kind", "racketmaat.html");
     dl("Gripmaat kiezen", "gripmaat.html");
+    dl("Materialen rackets", "materialen.html");
     dl("Ballen kiezen", "ballenkeuze.html");
     var cb = dl("Cadeaubon", "#cadeaubon", "nav-bon"); cb.hidden = !bonInst.actief;
     function zetDD(o) { pn.hidden = !o; sb.setAttribute("aria-expanded", String(o)); if (o) sluitMega(); }
@@ -2010,6 +2015,12 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
         if (!x[1]) return; var t = el("div", "rk-t"); t.appendChild(el("span", "", x[0])); t.appendChild(el("b", "", x[1])); gr.appendChild(t); });
       if (gr.children.length) rb.appendChild(gr);
       if (rk.materiaal || rk.genre === "Volwassenen") rb.appendChild(el("p", "rk-mat", "Grafiet is licht en stijf: je krijgt veel kracht en controle bij een laag gewicht. Vezels in het frame (zoals glasvezel of basalt) dempen trillingen voor meer comfort."));
+      if (rk.techno && rk.techno.length) {
+        var tk = el("div", "rk-tech"); tk.appendChild(el("h5", "", "Materiaal en technologie van deze serie"));
+        rk.techno.forEach(function (t) { var tp = el("p", ""); tp.appendChild(el("b", "", t.naam + ": ")); tp.appendChild(document.createTextNode(t.uitleg || "")); tk.appendChild(tp); });
+        rb.appendChild(tk);
+      }
+      if (rk.genre !== "Junior") { var ml = el("a", "rk-mlink", "Alle materialen en technologieën uitgelegd \u2192"); ml.href = "materialen.html"; rb.appendChild(ml); }
       var dt = el("details"); dt.appendChild(el("summary", "", "Wat betekenen deze cijfers?")); var ul2 = el("ul");
       ["Gewicht: een lichter racket is wendbaarder, een zwaarder racket stabieler en geeft meer kracht bij de impact.", "Bladformaat: een groter slagvlak geeft meer kracht en vergeeft fouten beter, een kleiner slagvlak geeft meer controle.",
        "Balans: hoe hoger het getal in cm, hoe meer het gewicht naar de kop zit. Dat geeft meer kracht; een lagere balans geeft meer wendbaarheid.", "Snarenpatroon (bv. 16 x 19): een open patroon geeft meer spin en kracht, een gesloten patroon (bv. 18 x 20) meer controle.",
@@ -2203,15 +2214,15 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
       gel.forEach(function (q) { var sl = (q.titel || "").toLowerCase(); if (kies.length < 4 && !gezien[sl]) { gezien[sl] = 1; kies.push(q); } });
       if (kies.length) {
         onder.appendChild(el("h4", "", "Vergelijkbare artikelen"));
-        var rij = el("div", "gel-rij");
+        var gelRij = el("div", "gel-rij");
         kies.forEach(function (q) {
           var k2 = el("button", "gel-kaart"); k2.type = "button";
           if (q.foto) { var im = el("img"); im.src = q.foto; im.alt = ""; im.loading = "lazy"; k2.appendChild(im); }
           k2.appendChild(el("span", "gel-t", q.titel)); k2.appendChild(el("b", "", "vanaf " + pV(q.varianten[0], "prijs")));
           k2.onclick = function () { toonDetail(q); var d = $("dm-body"); if (d && d.parentNode) d.parentNode.scrollTop = 0; };
-          rij.appendChild(k2);
+          gelRij.appendChild(k2);
         });
-        onder.appendChild(rij);
+        onder.appendChild(gelRij);
       }
     } catch (e) {}
     // racket: de tabel met technische gegevens staat meteen onder de kenmerkentegels
