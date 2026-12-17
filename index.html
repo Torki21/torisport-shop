@@ -124,6 +124,8 @@
   .knop.rand { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.35); }
   .knop.rand.licht { color:var(--ink); border-color:rgba(23,32,29,.25); }
   .knop.klein { padding:8px 16px; font-size:13px; }
+  .knop.kk, .vm-open { display:block; width:100%; box-sizing:border-box; padding:0 14px !important; height:40px; line-height:36px; font-size:14px !important; font-weight:800; text-align:center; border-width:2px; border-style:solid; border-radius:999px; }
+  .knop.kk { border-color:var(--pd); }
 
   /* ---------- hero ---------- */
   .hero { background:var(--pd); color:var(--ivory); border-bottom:4px solid var(--volt);
@@ -1268,6 +1270,7 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
       else if (heeft(/driehoek|triangular/)) L.push(["Driehoekig", "Driehoekige vorm voor extra grip op de bal"]);
       else if (heeft(/(?<![a-z])(rough|ruw|ruwe|geribbeld|textured|textuur|twisted|gedraaid|spiraal|spiral|helix|sidewinder)(?![a-z])/)) L.push(["Ruw / gedraaid", "Ruw oppervlak dat in de bal grijpt: veel spin"]);
       else if (heeft(/(?<![a-z])(rond|ronde|round|smooth|glad|gladde)(?![a-z])/)) L.push(["Rond en glad", "Voorspelbare balvlucht en veel controle"]);
+      if (heeft(/multi.?mono|mono.?multi/)) L.push(["Multi-mono", "Meerdere dunne monofilamenten, samengesmolten tot één snaar: poly-gevoel met meer comfort (bv. Luxilon Element)"]);
       if (heeft(/co.?poly|copoly|soft poly/)) L.push(["Co-polyester", "Met elastische additieven: zachter voor de arm dan klassiek polyester"]);
     } else if (soort === "Multifilament") {
       if (heeft(/coating|gecoat|coated|beschermlaag|protective layer/)) L.push(["Met slijtvaste coating", "Beschermlaag rond de vezels: gaat langer mee"]);
@@ -1765,7 +1768,7 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
     var kanBestellen = BESTELBAAR_NIET.indexOf(p.categorie) < 0;
     var beperkt = el("div", "beperkt");
     function toonBeperkt() { var v = huidigeVariant(); beperkt.textContent = (v.op_voorraad && typeof v.voorraad === "number" && v.voorraad <= 5) ? "Nog maar " + v.voorraad + " op voorraad" : ""; }
-    var b = el("button", "knop klein donker", kanBestellen ? "In winkelmand" : "Offerte aanvragen"); b.type = "button";
+    var b = el("button", "knop klein donker kk", kanBestellen ? "In winkelmand" : "Offerte aanvragen"); b.type = "button";
     function bijwerken() { toonBeperkt(); if (!kanBestellen) return; var v = huidigeVariant(); b.disabled = !v.op_voorraad; b.hidden = !v.op_voorraad; b.textContent = "In winkelmand"; }
     b.onclick = function () {
       if (!kanBestellen) { offerte(); return; }
