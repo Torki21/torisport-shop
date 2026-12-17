@@ -18,3 +18,19 @@ export async function klantOphalen(env, email) {
   return s ? JSON.parse(s) : null;
 }
 export const klantBewaren = (env, k) => env.ORDERS.put("klant:" + k.email, JSON.stringify(k));
+
+// Gedeeld door de link (api/inloggen) en de code (api/code): maakt of vindt de klant en start de sessie.
+export async function meldAan(env, s, senderAbonnee) {
+  const { email, nieuwsbrief, terug: naar } = s;
+  let klant = await klantOphalen(env, email);
+  const nieuw = !klant;
+  if (nieuw) klant = { email, aangemaakt: new Date().toISOString(), bestellingen: [] };
+  if (nieuwsbrief) klant.nieuwsbrief = true;
+  await klantBewaren(env, klant);
+  if ((nieuw || nieuwsbrief) && !naar) {
+    await senderAbonnee(env, email, klant.naam || "", [env.SENDER_GROEP_KLANTEN, nieuwsbrief ? env.SENDER_GROEP_NIEUWSBRIEF : ""]);
+  }
+  const sess = hex(32);
+  await env.ORDERS.put("sess:" + sess, JSON.stringify({ email }), { expirationTtl: 60 * 60 * 24 * 30 });
+  return { naar, cookie: `ts_sessie=${sess}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${60 * 60 * 24 * 30}` };
+}

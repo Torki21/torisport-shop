@@ -370,3 +370,10 @@ De kleurfilter is verborgen bij Ballen (de stagefilter doet dat werk). De piepkl
 - Het filter **Alle stages** staat enkel bij Alle ballen en Stage 1, 2 en 3; bij dozen en kokers is het weg (alle ballen zijn daar volledige ballen).
 - **Kleuren** bij ballen komen uit de titel, de tags en de varianten; een stage-bal krijgt de kleur van zijn stage (rood, oranje, groen) en een gewone bal zonder kleurwoord is Geel.
 - Namen: in `vertalingen.csv` staan "drukhouder voor ballen" en "Restore Tennis Ball Saver Tourna" (nu "Ballendrukhouder ...").
+
+
+## Zoekmachines (SEO)
+- Elk artikel heeft een eigen adres: `/artikel/<naam>`. De server (`functions/artikel/[[h]].js`) zet er titel, beschrijving, canonical, Open Graph en structured data (Product, prijs incl. BTW, voorraad) in. De webshop toont het artikel daarna zoals gewoonlijk.
+- `/sitemap.xml` bevat de startpagina, de hulppagina's en alle artikelen (wordt automatisch opgebouwd uit de producten). `/robots.txt` sluit beheer, account, API en bedankpagina's uit.
+- Op een `*.pages.dev`-adres staat alles op **noindex**: pas op het eigen domein (www.torisport.be) laat de shop zich indexeren.
+- Na de domeinwissel: Google Search Console (domein verifiëren via een DNS-record bij Futurweb) en daar `https://www.torisport.be/sitemap.xml` indienen.

@@ -35,6 +35,16 @@
   #artikelpagina .rk-tech h5 { margin:0 0 6px; font-size:15px; color:#134E3E; }
   #artikelpagina .rk-tech p { margin:4px 0; font-size:15px; line-height:1.55; } #artikelpagina .rk-tech b { color:#0C352A; }
   #artikelpagina .rk-mlink { display:inline-block; margin:2px 0 8px; font-weight:700; color:#8a4b0b; font-size:15px; }
+  #artikelpagina .mat-blok { margin:0 0 18px; }
+  #artikelpagina .mat-blok h4 { margin:22px 0 10px; }
+  #artikelpagina .mat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; }
+  #artikelpagina .mat-kaart { background:#fff; border:1px solid var(--lijn); border-radius:14px; padding:14px 16px; }
+  #artikelpagina .mat-kaart h5 { margin:6px 0 6px; font-size:16px; color:#0C352A; }
+  #artikelpagina .mat-kaart p { margin:0 0 6px; font-size:15px; line-height:1.55; color:#33423c; }
+  #artikelpagina .mat-effect { background:#f3f7f4; border-radius:10px; padding:8px 10px; }
+  #artikelpagina .mat-effect b { color:#134E3E; }
+  #artikelpagina .mat-soort { display:inline-block; background:#f3e3c6; color:#6b4410; border-radius:999px; padding:2px 10px; font-size:12px; font-weight:800; }
+  #artikelpagina .mat-noot { margin:10px 0 0; font-size:14px; color:#4b5a54; } #artikelpagina .mat-noot a { font-weight:700; color:#8a4b0b; }
 </style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -2014,18 +2024,25 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
        ["Lengte", rk.lengte_cm ? String(rk.lengte_cm).replace(".", ",") + " cm" : ""], ["Snarenpatroon", rk.patroon || ""], ["Stijfheid", rk.ra ? rk.ra + " RA" : ""], ["Swingweight", rk.swingweight ? String(rk.swingweight) : ""], ["Profiel", rk.profiel || ""]].forEach(function (x) {
         if (!x[1]) return; var t = el("div", "rk-t"); t.appendChild(el("span", "", x[0])); t.appendChild(el("b", "", x[1])); gr.appendChild(t); });
       if (gr.children.length) rb.appendChild(gr);
-      if (rk.materiaal || rk.genre === "Volwassenen") rb.appendChild(el("p", "rk-mat", "Grafiet is licht en stijf: je krijgt veel kracht en controle bij een laag gewicht. Vezels in het frame (zoals glasvezel of basalt) dempen trillingen voor meer comfort."));
-      if (rk.techno && rk.techno.length) {
-        var tk = el("div", "rk-tech"); tk.appendChild(el("h5", "", "Materiaal en technologie van deze serie"));
-        rk.techno.forEach(function (t) { var tp = el("p", ""); tp.appendChild(el("b", "", t.naam + ": ")); tp.appendChild(document.createTextNode(t.uitleg || "")); tk.appendChild(tp); });
-        rb.appendChild(tk);
-      }
-      if (rk.genre !== "Junior") { var ml = el("a", "rk-mlink", "Alle materialen en technologieën uitgelegd \u2192"); ml.href = "materialen.html"; rb.appendChild(ml); }
       var dt = el("details"); dt.appendChild(el("summary", "", "Wat betekenen deze cijfers?")); var ul2 = el("ul");
       ["Gewicht: een lichter racket is wendbaarder, een zwaarder racket stabieler en geeft meer kracht bij de impact.", "Bladformaat: een groter slagvlak geeft meer kracht en vergeeft fouten beter, een kleiner slagvlak geeft meer controle.",
        "Balans: hoe hoger het getal in cm, hoe meer het gewicht naar de kop zit. Dat geeft meer kracht; een lagere balans geeft meer wendbaarheid.", "Snarenpatroon (bv. 16 x 19): een open patroon geeft meer spin en kracht, een gesloten patroon (bv. 18 x 20) meer controle.",
        "Materiaal: grafiet (koolstofvezel) is licht en stijf en geeft kracht en precisie. Aluminium, vooral in kinder- en instapracketten, is goedkoper en robuust, maar minder stijf en minder precies. Bijgemengde vezels zoals glasvezel, basalt of kevlar dempen trillingen en geven meer comfort.", "Stijfheid (RA): hoe hoger het getal, hoe stijver het frame. Stijver geeft meer kracht, minder stijf geeft meer comfort voor je arm.", "Swingweight: hoe zwaar het racket aanvoelt tijdens het zwaaien. Hoger is stabieler, lager is makkelijker te bewegen.", (rk.maat_inch ? "Juniormaat: de lengte van het racket in inch. Kies de maat op basis van de lengte van het kind, niet alleen de leeftijd. Leeftijd en lengte zijn richtlijnen: een kind dat tussen twee maten valt, kiest best de kleinere maat zodat het racket goed te controleren blijft." : ""), "Profiel: de dikte van het frame in mm. Een dikker profiel geeft meer kracht, een dunner profiel meer gevoel."].forEach(function (x) { if (x) ul2.appendChild(el("li", "", x)); });
       dt.appendChild(ul2); rb.appendChild(dt); onder.appendChild(rb);
+      if (rk.genre !== "Junior") {
+        var mb = el("section", "mat-blok"); mb.appendChild(el("h4", "", "Materiaal en technologie"));
+        var mg = el("div", "mat-grid"), lijstT = (rk.techno && rk.techno.length) ? rk.techno : [{ soort: "Materiaal", naam: "Grafiet (koolstofvezel)", uitleg: "Grafiet is licht en stijf. Vezels in het frame, zoals glasvezel of basalt, dempen trillingen.", effect: "Veel kracht en controle bij een laag gewicht." }];
+        lijstT.forEach(function (t) {
+          var kt = el("div", "mat-kaart"); kt.appendChild(el("span", "mat-soort", t.soort || "Technologie")); kt.appendChild(el("h5", "", t.naam));
+          if (t.uitleg) kt.appendChild(el("p", "", t.uitleg));
+          if (t.effect) { var ef = el("p", "mat-effect"); ef.appendChild(el("b", "", "Wat het voor jou doet: ")); ef.appendChild(document.createTextNode(t.effect)); kt.appendChild(ef); }
+          mg.appendChild(kt);
+        });
+        mb.appendChild(mg);
+        var mn = el("p", "mat-noot"); mn.appendChild(document.createTextNode((rk.techno && rk.techno.length ? "Technologie van deze serie, nagekeken bij de fabrikant. " : "Het exacte materiaal per model geeft de leverancier niet door. ") ));
+        var ml = el("a", "", "Alle materialen en technologieën uitgelegd \u2192"); ml.href = "materialen.html"; mn.appendChild(ml); mb.appendChild(mn);
+        onder.appendChild(mb);
+      }
       if (rk.genre !== "Junior") onder.appendChild(gripGids(p));
     }
     if (p.punten && p.punten.length) {
@@ -2225,12 +2242,11 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
         onder.appendChild(gelRij);
       }
     } catch (e) {}
-    // racket: de tabel met technische gegevens staat meteen onder de kenmerkentegels
+    // racket: de kenmerkentegels tonen al de technische gegevens; de tabel vervangen we door het blok Materiaal en technologie
     try {
       if (p.racket) Array.prototype.slice.call(onder.children).forEach(function (h) {
         if (h.tagName !== "H4" || !/^Technische gegevens/.test(h.textContent)) return;
-        var tb = h.nextElementSibling, rbk = onder.querySelector(".rk-blok"); if (!tb || !rbk) return;
-        var na = rbk.nextSibling; onder.insertBefore(h, na); onder.insertBefore(tb, na);
+        var tb = h.nextElementSibling; if (tb && tb.tagName === "TABLE") onder.removeChild(tb); onder.removeChild(h);
       });
     } catch (e13) {}
     // kort en overzichtelijk: uitleg, kenmerken en tabellen zitten achter een klik

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="nl-BE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light"><meta name="robots" content="noindex">
+<title>Mijn account – Torisport</title>
+<style>
+:root{--pd:#0C352A;--pg:#134E3E;--volt:#E2F707;--ivory:#FAF9F5;--ink:#17201D;--lijn:#d6dbd7;--zacht:#4b5a54;color-scheme:only light}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.5}
+header{background:var(--pd);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header img{height:34px;display:block}
+header a.t{white-space:nowrap;color:#fff;text-decoration:none;font-weight:700;font-size:14px;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 16px}
+main{max-width:920px;margin:0 auto;padding:22px 16px 60px}
+h1{margin:0 0 4px;color:var(--pg);font-size:28px}
+.sub{color:var(--zacht);margin:0 0 18px}
+nav.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;scrollbar-width:thin}
+nav.tabs button{flex:none;border:1.5px solid var(--lijn);background:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;color:var(--pg);cursor:pointer}
+nav.tabs button[aria-selected=true]{background:var(--pd);color:var(--volt);border-color:var(--pd)}
+.tel{font-weight:400;opacity:.8;margin-left:4px}
+.kaart{background:#fff;border:1px solid var(--lijn);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.kaart h2,.kaart h3{margin:0 0 8px;color:var(--pg);font-size:18px}
+.raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
+.tegel{background:#fff;border:1px solid var(--lijn);border-radius:16px;padding:14px 16px;text-decoration:none;color:inherit;display:block;cursor:pointer}
+.tegel b{display:block;font-size:26px;color:var(--pg);line-height:1.2}
+.tegel span{color:var(--zacht);font-size:13.5px}
+.tegel:hover{border-color:var(--pg)}
+.klein{color:var(--zacht);font-size:13.5px}
+.pil{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700;background:#e6efe9;color:var(--pg)}
+.pil.w{background:#fff3cd;color:#7a5b00}.pil.r{background:#f6dcdc;color:#8a2a2a}
+.rij{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px}
+td,th{padding:7px 6px;border-top:1px solid var(--lijn);text-align:left;vertical-align:top}
+td.r,th.r{text-align:right;white-space:nowrap}
+.knop{display:inline-block;background:var(--volt);color:var(--ink);border:0;border-radius:999px;padding:11px 22px;font:inherit;font-weight:800;text-decoration:none;cursor:pointer}
+.knop.d{background:var(--pd);color:var(--volt)}.knop.s{padding:8px 16px;font-size:14px}
+.knop.o{background:#fff;border:1.5px solid var(--pg);color:var(--pg)}
+.knop[disabled]{opacity:.55;cursor:default}
+details.best>summary{cursor:pointer;list-style:none}
+details.best>summary::-webkit-details-marker{display:none}
+details.best>summary:after{content:"▾";float:right;color:var(--zacht)}
+details.best[open]>summary:after{content:"▴"}
+form.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form.g label{display:block;font-weight:700;font-size:13.5px;margin-bottom:3px}
+form.g input,form.g select{width:100%;padding:10px;border:1px solid var(--lijn);border-radius:10px;font:inherit;background:var(--ivory)}
+form.g .vol{grid-column:1/-1}
+form.g label.vink{display:flex}.vink{display:flex;gap:8px;align-items:flex-start;font-weight:400!important}.vink input{width:auto;margin-top:4px}
+.melding{background:#e6efe9;border-radius:10px;padding:10px 12px;margin-top:10px}.fout{background:#f6dcdc;border-radius:10px;padding:10px 12px;margin-top:10px}
+.leeg{color:var(--zacht);padding:14px 0}
+@media(max-width:620px){header a.t{font-size:13px;padding:7px 12px}form.g{grid-template-columns:1fr}h1{font-size:24px}}
+</style></head><body>
+<header><a href="index.html" aria-label="Torisport"><img src="mail-logo.png" alt="Torisport"></a><a class="t" href="index.html">← Terug naar de shop</a></header>
+<main>
+<div id="laad">Even laden…</div>
+<div id="uit" hidden>
+  <h1>Mijn account</h1>
+  <p>Meld je aan om je bestellingen, retouren, cadeaubonnen en punten te bekijken.</p>
+  <p><a class="knop d" href="index.html?inloggen=1">Aanmelden</a></p>
+</div>
+<div id="in" hidden>
+  <h1 id="hallo">Mijn account</h1>
+  <p class="sub" id="wie"></p>
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+  <div id="paneel"></div>
+</div>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var euro=new Intl.NumberFormat("nl-BE",{style:"currency",currency:"EUR"});
+var dat=function(x){return x?new Date(x).toLocaleDateString("nl-BE"):""};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var A=null,I=null,tab="overzicht";
+var RST={aangevraagd:["Aangevraagd","w"],goedgekeurd:["Goedgekeurd: stuur je pakket terug",""],ontvangen:["Pakket ontvangen",""],afgewezen:["Niet aanvaard","r"],terugbetaald:["Terugbetaald",""],tegoed:["Tegoed toegekend",""]};
+var TABS=[["overzicht","Overzicht"],["bestellingen","Bestellingen"],["retouren","Retouren"],["bonnen","Cadeaubonnen en tegoed"],["punten","Spaarpunten"],["gegevens","Mijn gegevens"]];
+
+function laad(){
+  Promise.all([fetch("/api/account",{cache:"no-store"}),fetch("/api/ik",{cache:"no-store"})]).then(function(r){
+    if(r[0].status===401){$("laad").hidden=true;$("uit").hidden=false;return}
+    return Promise.all([r[0].json(),r[1].json()]).then(function(j){A=j[0];I=j[1];toon()});
+  }).catch(function(){$("laad").textContent="De gegevens konden niet geladen worden. Probeer opnieuw."});
+}
+function retouren(){var l=[];A.bestellingen.forEach(function(b){b.retouren.forEach(function(r){l.push(r)})});return l.sort(function(a,b){return (b.t||0)>(a.t||0)?1:-1})}
+function tegoed(){return I&&I.tegoed_cent||0}
+function bonSaldo(){return A.bonnen.reduce(function(s,b){return s+(b.geldig?b.saldo_cent:0)},0)}
+function toon(){
+  $("laad").hidden=true;$("in").hidden=false;
+  var n=(A.klant.naam||"").split(" ")[0];
+  $("hallo").textContent=n?"Hallo "+n:"Mijn account";
+  $("wie").textContent="Aangemeld als "+A.email+(A.aangemaakt?" · klant sinds "+dat(A.aangemaakt):"")+(I&&I.groepen&&I.groepen.length?" · "+I.groepen.join(", "):"");
+  var t=$("tabs");t.innerHTML="";
+  TABS.forEach(function(x){
+    var b=el("button","",x[1]);b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",String(tab===x[0]));
+    var c={bestellingen:A.bestellingen.length,retouren:retouren().length,bonnen:A.bonnen.length}[x[0]];if(c)b.appendChild(el("span","tel","("+c+")"));
+    b.onclick=function(){tab=x[0];try{history.replaceState(null,"","#"+tab)}catch(e){}toon()};t.appendChild(b);
+  });
+  var p=$("paneel");p.innerHTML="";
+  ({overzicht:pOverzicht,bestellingen:pBest,retouren:pRet,bonnen:pBon,punten:pPunt,gegevens:pGeg}[tab]||pOverzicht)(p);
+}
+function gaNaar(x){tab=x;try{history.replaceState(null,"","#"+x)}catch(e){}toon();window.scrollTo(0,0)}
+function tegel(k,w,o,x){var d=el("div","tegel");d.appendChild(el("b","",w));d.appendChild(el("span","",k+(o?" · "+o:"")));d.onclick=function(){gaNaar(x)};return d}
+function pOverzicht(p){
+  var r=el("div","raster");
+  r.appendChild(tegel("Bestellingen",String(A.bestellingen.length),A.bestellingen.length?"laatste: "+dat(A.bestellingen[0].datum):"nog geen","bestellingen"));
+  var open=retouren().filter(function(x){return x.status==="aangevraagd"||x.status==="goedgekeurd"}).length;
+  r.appendChild(tegel("Retouren",String(retouren().length),open?open+" lopend":"","retouren"));
+  r.appendChild(tegel("Tegoed",euro.format(tegoed()/100),"wordt automatisch afgetrokken","bonnen"));
+  r.appendChild(tegel("Cadeaubonnen",euro.format(bonSaldo()/100),A.bonnen.length+" bon(nen)","bonnen"));
+  if(I&&I.punten)r.appendChild(tegel("Spaarpunten",String(I.punten.beschikbaar),"= "+euro.format(I.punten.beschikbaar*I.punten.centPerPunt/100),"punten"));
+  p.appendChild(r);
+  if(A.bestellingen.length){var k=el("div","kaart");k.appendChild(el("h2","","Laatste bestelling"));bestelBlok(k,A.bestellingen[0],true);p.appendChild(k)}
+  var g=el("div","kaart");g.appendChild(el("h2","","Snel naar"));
+  [["Mijn gegevens aanpassen","gegevens"],["Een retour aanvragen","retour"],["Een cadeaubon kopen","bon"],["Verder winkelen","shop"]].forEach(function(x){
+    var a=el(x[1]==="gegevens"?"button":"a","knop o s",x[0]);a.style.margin="0 8px 8px 0";
+    if(x[1]==="gegevens"){a.type="button";a.onclick=function(){gaNaar("gegevens")}}else a.href=x[1]==="retour"?"index.html#retour":x[1]==="bon"?"index.html#cadeaubon":"index.html";
+    g.appendChild(a)});
+  p.appendChild(g);
+}
+function bestelBlok(k,o,open){
+  var kop=el("div","rij");kop.appendChild(el("strong","",o.ref));kop.appendChild(el("span","klein",dat(o.datum)+" · "+euro.format(o.totaal_cent/100)+" incl. BTW"));k.appendChild(kop);
+  var st=el("div","klein","Betaald"+(o.methode?" via "+o.methode:"")+" · "+(o.afhalen?"afhalen in de winkel":"verzending"));k.appendChild(st);
+  var tb=el("table"),tbd=el("tbody");
+  o.regels.forEach(function(r){var tr=el("tr");tr.appendChild(el("td","",r.aantal+" × "+r.titel+(r.variant&&r.variant!=="Default Title"?" ("+r.variant+")":"")));tr.appendChild(el("td","r",euro.format(r.aantal*r.stuk_cent/100)));tbd.appendChild(tr)});
+  [["Verzendkosten",o.verzending_cent],["Kortingscode",-o.korting_cent],["Cadeaubon",-o.bon_cent],["Tegoed",-o.tegoed_cent]].forEach(function(x){if(x[1]){var tr=el("tr");tr.appendChild(el("td","klein",x[0]));tr.appendChild(el("td","r klein",euro.format(x[1]/100)));tbd.appendChild(tr)}});
+  if(o.punten_gebruikt){var t2=el("tr");t2.appendChild(el("td","klein","Spaarpunten ingewisseld"));t2.appendChild(el("td","r klein",o.punten_gebruikt+" punten"));tbd.appendChild(t2)}
+  tb.appendChild(tbd);k.appendChild(tb);
+  o.retouren.forEach(function(r){var s=RST[r.status]||[r.status,""];var d=el("div","klein","Retour "+r.id+": ");d.style.marginTop="6px";var pl=el("span","pil "+s[1],s[0]);d.appendChild(pl);k.appendChild(d)});
+  var a=el("a","knop o s","Retour aanvragen");a.href="index.html#retour";a.style.marginTop="10px";k.appendChild(a);
+}
+function pBest(p){
+  if(!A.bestellingen.length){p.appendChild(el("p","leeg","Je hebt nog geen betaalde bestellingen."));return}
+  A.bestellingen.forEach(function(o,n){
+    var d=el("details","kaart best");if(n===0)d.open=true;
+    var s=el("summary");var r=el("div","rij");r.appendChild(el("strong","",o.ref));r.appendChild(el("span","klein",dat(o.datum)+" · "+euro.format(o.totaal_cent/100)));s.appendChild(r);d.appendChild(s);
+    var inh=el("div");bestelBlok(inh,o);d.appendChild(inh);p.appendChild(d);
+  });
+  p.appendChild(el("p","klein","Bestellingen blijven twee jaar zichtbaar in je account. Een factuur nodig? Mail ons met je bestelnummer."));
+}
+function pRet(p){
+  var l=retouren();
+  var a=el("a","knop d","Nieuwe retour aanvragen");a.href="index.html#retour";p.appendChild(a);
+  if(!l.length){p.appendChild(el("p","leeg","Je hebt nog geen retouren aangevraagd."));return}
+  l.forEach(function(r){
+    var k=el("div","kaart");var kop=el("div","rij");kop.appendChild(el("strong","","Retour "+r.id));kop.appendChild(el("span","klein",dat(r.t)+" · bestelling "+r.ref));k.appendChild(kop);
+    var s=RST[r.status]||[r.status,""];k.appendChild(el("span","pil "+s[1],s[0]));
+    if(r.bedrag_cent)k.appendChild(el("span","klein"," · "+euro.format(r.bedrag_cent/100)+(r.afhandeling==="tegoed"?" als tegoed":" terugbetaald")));
+    var u=el("ul");u.style.margin="8px 0 0";r.items.forEach(function(i){u.appendChild(el("li","",i.aantal+" × "+i.titel+(i.variant&&i.variant!=="Default Title"?" ("+i.variant+")":"")))});k.appendChild(u);
+    p.appendChild(k);
+  });
+}
+function pBon(p){
+  var k=el("div","kaart");k.appendChild(el("h2","","Tegoed: "+euro.format(tegoed()/100)));
+  k.appendChild(el("p","klein","Tegoed (bijvoorbeeld uit een retour) wordt bij je volgende bestelling automatisch afgetrokken."));
+  if(A.tegoed_historiek.length){var tb=el("table"),b=el("tbody");A.tegoed_historiek.forEach(function(x){var tr=el("tr");tr.appendChild(el("td","klein",dat(x.t)));tr.appendChild(el("td","",x.type==="tegoed"?"Tegoed toegekend":"Gebruikt bij "+x.ref));tr.appendChild(el("td","r",(x.type==="tegoed"?"+":"−")+euro.format(Math.abs(x.cent)/100)));b.appendChild(tr)});tb.appendChild(b);k.appendChild(tb)}
+  p.appendChild(k);
+  var c=el("div","kaart");c.appendChild(el("h2","","Cadeaubonnen"));
+  if(!A.bonnen.length)c.appendChild(el("p","leeg","Je hebt nog geen cadeaubonnen gekocht of gekregen."));
+  A.bonnen.forEach(function(b){
+    var r=el("div","rij");r.style.padding="8px 0";r.style.borderTop="1px solid var(--lijn)";
+    var l=el("div");l.appendChild(el("strong","",b.code));l.appendChild(el("div","klein",(b.rol==="gekocht"?"Gekocht":"Gekregen")+(b.naam?" voor "+b.naam:"")+" · "+(b.geldig?"geldig tot "+dat(b.vervalt):"verlopen op "+dat(b.vervalt))));r.appendChild(l);
+    var rr=el("div");rr.style.textAlign="right";rr.appendChild(el("strong","",euro.format(b.saldo_cent/100)));rr.appendChild(el("div","klein","van "+euro.format(b.bedrag_cent/100)));
+    var a=el("a","klein","Bon bekijken of afdrukken");a.href="bon.html?c="+encodeURIComponent(b.codeRuw);a.style.display="block";rr.appendChild(a);r.appendChild(rr);c.appendChild(r)});
+  var n=el("a","knop d s","Een cadeaubon kopen");n.href="index.html#cadeaubon";n.style.marginTop="12px";c.appendChild(n);
+  p.appendChild(c);
+}
+function pPunt(p){
+  var pt=I&&I.punten;var k=el("div","kaart");
+  if(!pt){k.appendChild(el("p","leeg","Het spaarpuntenprogramma is momenteel niet actief."));p.appendChild(k);return}
+  k.appendChild(el("h2","",pt.beschikbaar+" punten beschikbaar ("+euro.format(pt.beschikbaar*pt.centPerPunt/100)+")"));
+  if(pt.afwachting)k.appendChild(el("p","klein",pt.afwachting+" punten komen binnenkort beschikbaar (na "+pt.wachtDagen+" dagen)."));
+  if(pt.vervaltBinnenkort&&pt.eersteVerval)k.appendChild(el("p","klein",pt.vervaltBinnenkort+" punten vervallen op "+dat(pt.eersteVerval)+"."));
+  k.appendChild(el("p","klein","Inwisselen kan bij het afrekenen vanaf "+pt.minInwisselen+" punten, voor maximaal "+pt.maxPct+"% van je bestelling (excl. BTW)."+(pt.geldigMaanden?" Punten zijn "+pt.geldigMaanden+" maanden geldig.":"")));
+  if(pt.historiek&&pt.historiek.length){var tb=el("table"),b=el("tbody");pt.historiek.forEach(function(h){var tr=el("tr");tr.appendChild(el("td","klein",dat(h.t)));tr.appendChild(el("td","",h.type==="spaar"?"Gespaard bij "+h.ref:h.type==="inwissel"?"Ingewisseld bij "+h.ref:(h.reden||"Aanpassing")));tr.appendChild(el("td","r",(h.punten>0?"+":"")+h.punten));b.appendChild(tr)});tb.appendChild(b);k.appendChild(tb)}
+  p.appendChild(k);
+}
+function veld(f,id,lab,val,vol,type){var d=el("div",vol?"vol":"");var l=el("label","",lab);l.setAttribute("for",id);var i=el("input");i.id=id;i.name=id;i.value=val||"";if(type)i.type=type;d.appendChild(l);d.appendChild(i);f.appendChild(d)}
+function pGeg(p){
+  var k=el("div","kaart");k.appendChild(el("h2","","Mijn gegevens"));
+  k.appendChild(el("p","klein","Deze gegevens vullen we in bij je volgende bestelling. Je e-mailadres ("+A.email+") is je login en kan hier niet gewijzigd worden: mail ons als je een ander adres wil gebruiken."));
+  var f=el("form","g"),c=A.klant;
+  veld(f,"naam","Naam",c.naam);veld(f,"telefoon","Telefoon",c.telefoon,false,"tel");
+  veld(f,"bedrijf","Bedrijf (optioneel)",c.bedrijf);veld(f,"btwnr","BTW-nummer (optioneel)",c.btwnr);
+  veld(f,"straat","Straat en nummer",c.straat,true);veld(f,"postcode","Postcode",c.postcode);veld(f,"gemeente","Gemeente",c.gemeente);
+  var d=el("div","vol");var l=el("label","","Land");l.setAttribute("for","land");var s=el("select");s.id="land";["België","Nederland","Luxemburg","Frankrijk","Duitsland"].concat(c.land&&["België","Nederland","Luxemburg","Frankrijk","Duitsland"].indexOf(c.land)<0?[c.land]:[]).forEach(function(x){var o=el("option","",x);o.value=x;if(x===(c.land||"België"))o.selected=true;s.appendChild(o)});d.appendChild(l);d.appendChild(s);f.appendChild(d);
+  var n=el("label","vink vol");var cb=el("input");cb.type="checkbox";cb.id="nieuws";cb.checked=!!A.nieuwsbrief;n.appendChild(cb);n.appendChild(el("span","","Hou me op de hoogte van nieuws en aanbiedingen van Torisport. Uitschrijven kan altijd via de link onderaan elke nieuwsbrief."));f.appendChild(n);
+  var m=el("div","vol");var ok=el("button","knop d","Opslaan");ok.type="submit";m.appendChild(ok);var ms=el("div");ms.hidden=true;m.appendChild(ms);f.appendChild(m);
+  f.onsubmit=function(e){e.preventDefault();ok.disabled=true;ms.hidden=true;
+    var b={};["naam","telefoon","bedrijf","btwnr","straat","postcode","gemeente","land"].forEach(function(x){b[x]=$(x).value});b.nieuwsbrief=cb.checked;
+    fetch("/api/account",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json()}).then(function(j){
+      ok.disabled=false;ms.hidden=false;ms.className=j.ok?"melding":"fout";ms.textContent=j.ok?"Opgeslagen.":(j.fout||"Opslaan lukte niet.");if(j.ok){A.klant=Object.assign(A.klant,b);A.nieuwsbrief=b.nieuwsbrief}
+    }).catch(function(){ok.disabled=false;ms.hidden=false;ms.className="fout";ms.textContent="Opslaan lukte niet."});};
+  k.appendChild(f);p.appendChild(k);
+  var u=el("div","kaart");u.appendChild(el("h3","","Afmelden"));var b2=el("button","knop o s","Afmelden");b2.type="button";b2.onclick=function(){fetch("/api/uitloggen",{method:"POST"}).then(function(){location.href="index.html"})};u.appendChild(b2);
+  u.appendChild(el("p","klein","Je account of gegevens laten verwijderen? Mail ons via webshop@torisport.be, dan regelen we dat (zie ook onze privacyverklaring)."));p.appendChild(u);
+}
+var h=(location.hash||"").slice(1);if(TABS.some(function(x){return x[0]===h}))tab=h;
+window.addEventListener("hashchange",function(){var h2=(location.hash||"").slice(1);if(A&&h2!==tab&&TABS.some(function(x){return x[0]===h2})){tab=h2;toon()}});
+laad();
+})();
+</script></body></html>

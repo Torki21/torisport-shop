@@ -25,7 +25,7 @@ export function rekenMand(regels, producten, btwPercent = INSTELLINGEN.BTW_PERCE
   if (!Array.isArray(regels) || !regels.length) throw new Error("De winkelmand is leeg.");
   if (regels.length > INSTELLINGEN.MAX_REGELS) throw new Error("Te veel verschillende artikelen in de winkelmand.");
   const uit = [];
-  let subtotaal = 0, bonEx = 0, bonIncl = 0;
+  let subtotaal = 0, bonEx = 0, bonIncl = 0, lijnenIncl = 0, inclOnbekend = false;
   for (const r of regels) {
     if (r && (r.bon_cent != null || r.bon)) {          // cadeaubon
       const b = schoneBonRegel(r, W), aantal = Math.floor(Number(r.aantal));
@@ -48,6 +48,7 @@ export function rekenMand(regels, producten, btwPercent = INSTELLINGEN.BTW_PERCE
     const stuk = cent(v.prijs);      // marge en korting zitten al in v.prijs (zie _prijs.js)
     const totaal = stuk * aantal;
     subtotaal += totaal;
+    if (v.prijs_incl > 0) lijnenIncl += cent(v.prijs_incl) * aantal; else inclOnbekend = true;      // de prijs die de klant zag, incl. BTW
     uit.push({ sub: p.sub || "", merk: p.merk || "", titel: p.titel, variant: v.naam === "Default Title" ? "" : v.naam, sku: v.sku || "", url: p.url, aantal, stuk_cent: stuk, totaal_cent: totaal, categorie: p.categorie || "", korting: v.korting || 0 });
   }
   const digitaal = subtotaal === 0 && bonEx > 0;      // enkel cadeaubonnen: niets te verzenden
@@ -61,8 +62,13 @@ export function rekenMand(regels, producten, btwPercent = INSTELLINGEN.BTW_PERCE
   const verzending = geenVerz ? 0 : (gratis ? 0 : V.basis_cent) + toeslag;
   const pk = Math.max(0, Math.min(Math.round(puntenKortingCent) || 0, subtotaal - ck));
   const gewoonEx = subtotaal - ck - pk + verzending;
-  const btw = Math.round((gewoonEx * btwPercent) / 100) + Math.round((bonEx * BON_BTW) / 100);
+  let btw = Math.round((gewoonEx * btwPercent) / 100) + Math.round((bonEx * BON_BTW) / 100);
   const exBtw = gewoonEx + bonEx;
+  // Zonder korting aan het gewone tarief: het totaal incl. BTW is exact de prijzen die de klant zag (aantal x prijs incl.). De BTW is het verschil, zodat er nooit een cent afwijkt.
+  if (!inclOnbekend && btwPercent === INSTELLINGEN.BTW_PERCENT && ck === 0 && pk === 0) {
+    const verzI = Math.round(verzending * (1 + btwPercent / 100));
+    btw = (lijnenIncl + verzI + Math.round((bonEx * BON_BTW) / 100) + bonEx) - exBtw;
+  }
   const f = 1 + btwPercent / 100, verzIncl = Math.round(verzending * f), pkIncl = Math.round(pk * f), ckIncl = Math.round(ck * f);
   const totaalCent = exBtw + btw;
   const gewoonIncl = totaalCent - bonIncl;       // wat er van het totaal niet voor cadeaubonnen is
