@@ -241,7 +241,8 @@
 
   /* ---------- modal ---------- */
   .modal { position:fixed; inset:0; background:rgba(23,32,29,.6); z-index:50; display:flex; align-items:center; justify-content:center; padding:16px; }
-  .modal-in { background:#fff; border-radius:24px; width:100%; max-width:520px; max-height:92vh; overflow:auto; box-shadow:0 20px 60px rgba(0,0,0,.35); }
+  body:has(.modal:not([hidden])) { overflow:hidden; }
+  .modal-in { overscroll-behavior:contain; background:#fff; border-radius:24px; width:100%; max-width:520px; max-height:92vh; overflow:auto; box-shadow:0 20px 60px rgba(0,0,0,.35); }
   .modal-kop { background:var(--pd); color:var(--ivory); padding:16px 20px; display:flex; justify-content:space-between; align-items:center; gap:12px; position:sticky; top:0; }
   .modal-kop h3 { margin:0; font-size:17px; }
   .modal-kop button { background:rgba(255,255,255,.12); border:0; color:#fff; width:34px; height:34px; border-radius:50%; cursor:pointer; font-size:16px; }
@@ -1254,7 +1255,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     // enkel "Andere kleur"-namen? Dan zegt de lijst niets: toon alleen de foto's.
     if (p.varianten.every(function (v) { return /^Andere kleur/.test(v.naam) || /^Default/.test(v.naam); })) { sel.hidden = true; sel.style.display = "none"; sws.classList.add("groot"); }
     // snaren met één dikte: de kleurplaatjes volstaan, de lijst ("Beige / 1.25mm") is dubbel; toon enkel de gekozen kleur
-    else if (p.categorie === "Snaren" && p.varianten.every(function (v) { return v.kleur; }) && !(function () { var d = {}; p.varianten.forEach(function (v) { if (v.dikte) d[v.dikte] = 1; }); return Object.keys(d).length > 1; })()) {
+    else if ((p.varianten.length === fotoSet.length && p.varianten.every(function (v) { return v.foto; })) || (p.categorie === "Snaren" && p.varianten.every(function (v) { return v.kleur; }) && !(function () { var d = {}; p.varianten.forEach(function (v) { if (v.dikte) d[v.dikte] = 1; }); return Object.keys(d).length > 1; })())) {
       sel.hidden = true; sel.style.display = "none";
       var kl = el("div", "sw-naam"); var tonen = function () { var c = huidig(); kl.textContent = "Kleur: " + (c.kleur || c.naam) + (c.op_voorraad ? "" : " (niet op voorraad)"); };
       sel.addEventListener("change", tonen); tonen(); sws.appendChild(kl); sws.style.alignItems = "center";
@@ -2053,6 +2054,7 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
       }
     } catch (e) {}
     body.appendChild(onder); dm.hidden = false; $("dm-sluit").focus();
+    try { var mi = dm.querySelector(".modal-in"); mi.scrollTop = 0; $("dm-body").scrollTop = 0; requestAnimationFrame(function () { mi.scrollTop = 0; }); } catch (e7) {}
   }
   function reset(velden) {
     if (velden.indexOf("cat") > -1) st.cat = "";
@@ -2213,6 +2215,7 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
     .then(function (res) {
       var inst = res[1] || {}; winkelToepassen(inst.winkel); var j = artikelenToepassen(res[0], inst.artikelen || {}).filter(function (p) { return !(/cadeau|geschenk|gift ?card/i.test(p.titel || "") && /tennispro/i.test(p.merk || "")); });   // de cadeaubon van tennispro is niet bruikbaar bij Torisport; we hebben een eigen prijzenToepassen(j, inst.prijsregels); OMSCHR = (inst.prijsregels && inst.prijsregels.omschrijving) || "auto";
       j.forEach(function (p) {      // dikte/kleur ontbreken soms als aparte optie: haal ze uit de variantnaam ("Beige / 1.25mm")
+        if (p.categorie === "Snaren" && /^spoel\b/i.test(p.titel || "")) p.titel = String(p.titel).replace(/^spoel\b/i, "Rol");
         if (p.categorie !== "Snaren" || !p.varianten) return;
         p.varianten.forEach(function (v) {
           if (v.dikte) return;
