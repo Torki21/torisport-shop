@@ -441,6 +441,10 @@
   .fout{margin-top:12px;padding:10px 14px;border-radius:12px;background:#fdecea;color:#7f1d1d;font-size:14px}
   .vink{display:flex;gap:8px;align-items:flex-start;font-weight:500;font-size:13px;margin:14px 0 0}
   .vink input{width:auto;margin-top:3px}
+  .btwkop{display:none;border:1px solid #c9cfc6;border-radius:999px;padding:2px;background:#fff;flex:none}
+  .btwkop button{border:0;background:transparent;color:#17201D;border-radius:999px;padding:6px 11px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .btwkop button[aria-pressed="true"]{background:#134E3E;color:#E2F707}
+  @media (min-width:1280px){ .btwkop{display:inline-flex} body .btwkeuze{display:none} }
   .btwkeuze{display:flex;align-items:center;gap:6px;margin:0 0 14px;font-size:13px;font-weight:700;flex-wrap:wrap}
   .btwkeuze button{border:1px solid #c9cfc6;background:#fff;color:#17201D;border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}
   .btwkeuze button[aria-pressed="true"]{background:#134E3E;border-color:#134E3E;color:#E2F707}
@@ -505,6 +509,7 @@
         <input id="hzoek" type="search" placeholder="Zoek product, merk of ref…" autocomplete="off" aria-label="Zoeken in het assortiment" aria-controls="sug" aria-expanded="false">
         <div class="sug" id="sug" hidden></div>
       </div>
+      <div class="btwkop" role="group" aria-label="Prijzen tonen"><button type="button" id="hbtw-ex" aria-pressed="true">Excl. BTW</button><button type="button" id="hbtw-in" aria-pressed="false">Incl. BTW</button></div>
       <button class="knop klein" data-advies="Algemene offerte of advies"><span class="lang">Offerte of advies</span><span class="kort">Offerte</span></button>
       <button class="knop klein rand" id="accountknop" type="button"><span class="lang" id="acc-t">Aanmelden</span><span class="kort" id="acc-k">Inloggen</span></button>
       <button class="knop klein rand mandknop" id="mandknop" type="button" aria-label="Winkelmand"><span class="lang">Winkelmand</span><span class="kort">Mand</span> <span class="n leeg" id="mandn">0</span></button>
@@ -884,6 +889,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
       var a = aanp[p.url]; if (!a) return true; if (a.verbergen) return false;
       ["titel", "merk", "beschrijving", "punten", "specs", "categorie", "sub"].forEach(function (v) { if (a[v] !== undefined && a[v] !== null) p[v] = a[v]; });
       if (a.beschrijving) p._eigenBesch = true;
+      if (Array.isArray(a.fotos)) { p.fotos = a.fotos.slice(); p.foto = p.fotos[0] || ""; }
       if (a.sub === "") p.sub = null; return true;
     });
   }
@@ -2508,13 +2514,13 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
     var gekozen = null; try { gekozen = localStorage.getItem("ts-btw"); } catch (e) {}
     if (!gekozen && w.standaardBtw === "incl") { metBtw = true; zetBtwKnoppen(); }
   }
-  function zetBtwKnoppen() { $("btw-ex").setAttribute("aria-pressed", String(!metBtw)); $("btw-in").setAttribute("aria-pressed", String(metBtw)); }
+  function zetBtwKnoppen() { $("hbtw-ex").setAttribute("aria-pressed", String(!metBtw)); $("hbtw-in").setAttribute("aria-pressed", String(metBtw)); $("btw-ex").setAttribute("aria-pressed", String(!metBtw)); $("btw-in").setAttribute("aria-pressed", String(metBtw)); }
   function kiesBtw(m) {
     metBtw = m; try { localStorage.setItem("ts-btw", m ? "incl" : "excl"); } catch (e) {}
     zetBtwKnoppen(); if (data.length) teken();
     if (!$("mandmodal").hidden && !$("mm-stap1").hidden) tekenMand();
   }
-  $("btw-ex").onclick = function () { kiesBtw(false); }; $("btw-in").onclick = function () { kiesBtw(true); }; zetBtwKnoppen();
+  $("hbtw-ex").onclick = function () { kiesBtw(false); }; $("hbtw-in").onclick = function () { kiesBtw(true); }; $("btw-ex").onclick = function () { kiesBtw(false); }; $("btw-in").onclick = function () { kiesBtw(true); }; zetBtwKnoppen();
   $("zoek").oninput = function () { st.q = this.value; st.max = PER; teken(); zetHash(true); };
   $("merk").onchange = function () { st.merk = this.value; st.max = PER; teken(); naarLijst(); };
   RF.forEach(function (f) { $(f[1]).onchange = function () { st[f[0]] = this.value; st.max = PER; teken(); naarLijst(); }; });
