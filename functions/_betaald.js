@@ -9,6 +9,7 @@ import { laadBon, bewaarBon, maakBon, toonCode } from "./_bonnen.js";
 import { telGebruik } from "./_codes.js";
 import { stuurBonnen } from "./_bonmail.js";
 import { voegToeAanRegister } from "./_statistiek.js";
+import { kenBonusToe } from "./_marketing.js";
 
 // Alles wat moet gebeuren zodra een bestelling betaald is (via Mollie, of volledig met cadeaubon/tegoed).
 export async function verwerkBetaald(env, origin, o, methode, id) {
@@ -40,6 +41,7 @@ export async function verwerkBetaald(env, origin, o, methode, id) {
   } catch (e) {}
   await env.ORDERS.put(ref, JSON.stringify(o), { expirationTtl: 60 * 60 * 24 * 365 });
   try { await voegToeAanRegister(env, [o]); } catch (e) {}          // statistieken (blijven bewaard)
+  try { await kenBonusToe(env, origin, o); } catch (e) {}            // omzetbonus (enkel als je die aanzette in het beheer)
 
   // --- mail aan jou (de eigenaar) ---
   const rij = (n, v) => `<tr><td style="padding:2px 14px 2px 0;color:#5b6660;white-space:nowrap;vertical-align:top">${n}</td><td style="padding:2px 0">${v}</td></tr>`;
@@ -51,12 +53,14 @@ export async function verwerkBetaald(env, origin, o, methode, id) {
   const btwTekst = btw.verlegd
     ? `<strong>BTW verlegd (0%)</strong> – levering binnen de EU.<br>BTW-nummer ${esc(btw.btwnr)} geldig in VIES${btw.vies && btw.vies.naam ? ": " + esc(btw.vies.naam) : ""}${btw.vies && btw.vies.adres ? "<br>" + esc(btw.vies.adres).replace(/\n/g, "<br>") : ""}<br><span style="color:#5b6660">Bewaar het bewijs van verzending naar het buitenland.</span>`
     : `${btw.percent != null ? btw.percent : INSTELLINGEN.BTW_PERCENT}% BTW aangerekend${btw.nota ? "<br><span style=\"color:#5b6660\">" + esc(btw.nota) + "</span>" : ""}`;
+  const iscaLijst = o.regels.filter((r) => !r.bon && r.sku).map((r) => `${r.sku}\t${r.aantal}\t${(r.merk ? r.merk + " " : "") + r.titel + (r.variant ? " (" + r.variant + ")" : "")}`);
   const link = `${origin}/bevestig.html?ref=${encodeURIComponent(ref)}&t=${o.bevestig_token}`;
   const htmlEigenaar = mailHtml(origin, {
     voorbeeld: `Nieuwe betaalde bestelling ${ref} van ${k.naam}`,
     titel: "Nieuwe betaalde bestelling",
-    inhoud: refHtml(ref) + para("Geef deze bestelling in via ISCA. Controleer eerst of alle artikelen beschikbaar zijn.") +
+    inhoud: refHtml(ref) + para("Geef deze bestelling in via ISCA. Controleer eerst of alle artikelen beschikbaar zijn. Noteer het webshopnummer " + ref + " als referentie/opmerking in ISCA, en vul daarna het ISCA-ordernummer in bij deze bestelling in het beheer, zodat je ze later snel terugvindt.") + knop("Open de bestelling in het beheer", origin + "/beheer.html#bestelling=" + encodeURIComponent(ref)) +
       blok("Artikelen", bestelTabel(o, euroTekst, true)) +
+      (iscaLijst.length ? blok("Kopieer naar ISCA (referentie, aantal, omschrijving)", `<pre style="margin:0;padding:10px 12px;background:#f3f1ea;border-radius:8px;font:13px/1.6 Consolas,Menlo,monospace;color:#17201D;white-space:pre-wrap;word-break:break-word">${esc(iscaLijst.join("\n"))}</pre>` + para("Selecteer de regels en plak ze in ISCA: de kolommen staan gescheiden met een tab.")) : "") +
       blok("Klant", klantTabel) +
       (o.digitaal ? blok("Geen verzending", para("Deze bestelling bevat enkel cadeaubon(nen). Ze zijn automatisch per mail verstuurd.")) : o.afhalen ? blok("AFHALEN IN DE WINKEL", para("De klant haalt deze bestelling zelf af. Er is geen verzending. Zet de bestelling klaar en stuur daarna de melding 'klaar voor afhaling' (knop hieronder).")) : blok("Leveradres", adresHtml(k))) +
       (o.bonnen && o.bonnen.length ? blok("Cadeaubonnen aangemaakt", o.bonnen.map((b) => esc(toonCode(b.code)) + " – " + esc(euroTekst(b.cent)) + " – naar " + esc(b.naar)).join("<br>")) : "") +

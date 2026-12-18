@@ -12,6 +12,7 @@ import { behandelRetour, retourenVoorBeheer } from "../_retour.js";
 import { SLEUTEL_PUNTEN, laadPuntenInst, schoonPuntenInst, laadGrootboek, bewaarGrootboek, saldo, historiek } from "../_punten.js";
 import { SLEUTEL_PARTNERINST, laadAanvragen, bewaarAanvragen, beoordeel, laadPartnerInst, keurGoed } from "../_partner.js";
 import { klantOphalen, klantBewaren } from "../_auth.js";
+import { slapendeKlanten, stuurTerugwin, laadBonus, bewaarBonus } from "../_marketing.js";
 import { geweigerd, beschrijf, schrijfLog, logAanmelding, teamBeheer, mag, NODIG, RECHTEN } from "../_team.js";
 import { groepenVan, beheerderSessie, laadArtikelAanpassingen, laadGroepen, schoonPrijsregels, schoonArtikelen, schoonGroepen, SLEUTEL_PRIJS, SLEUTEL_ARTIKELEN, SLEUTEL_GROEPEN } from "../_beheer.js";
 
@@ -108,7 +109,7 @@ async function verwerkPost({ request, env }) {
       const r = await stuurMailDetail(env, naar, "Testmail van de Torisport-webshop", "Dit is een testmail. Als je dit leest, werkt het versturen van mails vanuit je webshop.", html);
       return json({ ok: r.ok, status: r.status || 0, fout: r.fout || "", van: env.SENDER_VAN || "" });
     }
-    if (body.bestellingen) { const r = await bestellingenBeheer(env, request, body.bestellingen); return json(r, r.fout ? 400 : 200); }
+    if (body.bestellingen) { const r = await bestellingenBeheer(env, request, body.bestellingen); return json(r, r.fout || r.waarschuwing ? 400 : 200); }
     if (body.foto) {
       const m = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+\/=]+)$/.exec(String(body.foto.data || ""));
       if (!m) return json({ fout: "Dit bestand is geen geldige afbeelding (jpg, png of webp)." }, 400);
@@ -147,6 +148,8 @@ async function verwerkPost({ request, env }) {
       if (!t.ok) return json({ ok: false, vergrendeld: true, ingesteld: true, fout: t.fout || "" });
       if (q.actie === "status") return json({ ok: true, ingesteld: !!t.ingesteld });
       return json(q.actie === "herbouw" ? await herbouwStap(env, q.cursor) : { ok: true, ingesteld: !!t.ingesteld, ...(await statistiekData(env)) }); }
+    if (body.terugwin) { const q = body.terugwin; if (q.actie === "stuur") { const r = await stuurTerugwin(env, new URL(request.url).origin, q); return json(r, r.fout ? 400 : 200); } return json(await slapendeKlanten(env, q.maanden)); }
+    if (body.bonus) { if (body.bonus.actie === "bewaar") await bewaarBonus(env, body.bonus.bonus); return json({ ok: true, bonus: await laadBonus(env) }); }
     if (body.tegoeden) return json({ ok: true, ...(await tegoedOverzicht(env)) });
     if (body.bon) { const r = await behandelBon(env, await laadWinkel(env), body.bon); return json(r, r.fout ? 400 : 200); }
     if (body.partnerinst) await env.ORDERS.put(SLEUTEL_PARTNERINST, JSON.stringify({ automatisch: !!body.partnerinst.automatisch }));

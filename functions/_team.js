@@ -4,7 +4,7 @@ export const SLEUTEL_TEAM = "beheer:team", SLEUTEL_LOG = "beheer:log";
 export const RECHTEN = [
   ["best", "Bestellingen"], ["klant", "Klanten"], ["art", "Artikelen"], ["ret", "Retouren"], ["aanv", "Partneraanvragen"],
   ["kort", "Kortingen en marge"], ["bon", "Cadeaubonnen en codes"], ["pnt", "Spaarpunten"], ["teg", "Tegoeden"], ["grp", "Klantgroepen"],
-  ["stat", "Statistieken"], ["win", "Website-instellingen"]
+  ["stat", "Statistieken"], ["mkt", "Terugwin en bonus"], ["win", "Website-instellingen"]
 ];
 const GELDIG = RECHTEN.map((r) => r[0]);
 const MAILRE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -24,7 +24,7 @@ export function schoonTeam(lijst) {
 export const NODIG = {
   mailtest: ["win"], bestellingen: ["best"], foto: ["art", "kort", "win", "best", "ret"], groepklant: ["klant", "grp"], sendersync: ["grp"],
   mail: ["best", "klant", "ret"], klanten: ["klant", "best"], winkel: ["win"], codes: ["bon"], statistiek: ["stat"], tegoeden: ["teg"], bon: ["bon"],
-  partnerinst: ["aanv"], retour: ["ret"], punten: ["pnt"], puntenklant: ["pnt", "klant"], aanvraag: ["aanv"], prijsregels: ["kort"], artikelen: ["art"], groepen: ["grp"]
+  partnerinst: ["aanv"], terugwin: ["mkt"], bonus: ["mkt"], retour: ["ret"], punten: ["pnt"], puntenklant: ["pnt", "klant"], aanvraag: ["aanv"], prijsregels: ["kort"], artikelen: ["art"], groepen: ["grp"]
 };
 export const mag = (b, r) => !!(b && (b.eigenaar || (b.rechten || []).includes(r)));
 export const magEen = (b, lijst) => lijst.some((r) => mag(b, r));
@@ -41,11 +41,21 @@ const kort = (x, n = 80) => String(x == null ? "" : x).slice(0, n);
 export function beschrijf(body) {
   const u = [];
   if (body.mailtest) u.push(["Testmail", "naar " + kort(body.mailtest.naar, 60)]);
-  if (body.bestellingen && !["lijst", "recent", "detail"].includes(body.bestellingen.actie)) u.push(["Bestelling", kort(body.bestellingen.actie) + " " + kort(body.bestellingen.ref, 24)]);
+  if (body.bestellingen && !["lijst", "recent", "detail"].includes(body.bestellingen.actie)) {
+    const q = body.bestellingen, N = { isca: "ingegeven in ISCA", centrale: "doorgestuurd naar centrale", verzonden: "verzonden", klaar: "klaar voor afhaling", afgehaald: "afgehaald" };
+    if (q.actie === "stap") u.push(["Bestelling " + kort(q.ref, 24), (N[q.stap] || kort(q.stap)) + (q.aan ? (q.toch ? " (zonder ISCA-ordernummer!)" : "") : " (teruggezet)") + (q.aan && q.mail ? " + mail klant" : "") + (q.stap === "verzonden" && q.aan && q.track ? ", " + kort(q.vervoerder, 10) + " " + kort(q.track, 30) : "")]);
+    else if (q.actie === "track") u.push(["Bestelling " + kort(q.ref, 24), "tracking toegevoegd: " + kort(q.vervoerder, 10) + " " + kort(q.track, 30) + (q.mail ? " + mail klant" : "")]);
+    else if (q.actie === "feedback_status") u.push(["Bestelling " + kort(q.ref, 24), "reactie op tevredenheidsmail: " + (q.antwoord ? "geantwoord " : "") + (q.review ? "review geschreven" : "")]);
+    else if (q.actie === "isca_nummers") u.push(["Bestelling " + kort(q.ref, 24), "ISCA-ordernummer " + (kort(q.order, 40) || "(leeg)") + ", factuurnummer " + (kort(q.factuur, 40) || "(leeg)")]);
+    else if (q.actie === "feedback") u.push(["Bestelling " + kort(q.ref, 24), "tevredenheidsmail gestuurd"]);
+    else u.push(["Bestelling", kort(q.actie) + " " + kort(q.ref, 24)]);
+  }
   if (body.groepklant) u.push(["Klantgroep", (body.groepklant.aan ? "toegevoegd: " : "verwijderd: ") + kort(body.groepklant.email, 60) + " > " + kort(body.groepklant.groep, 40)]);
   if (body.sendersync && !body.sendersync.cursor) u.push(["Sender.net", "synchronisatie gestart"]);
   if (body.mail && ["stuur", "notitie_toevoegen", "notitie_wis"].includes(body.mail.actie)) u.push(["Klantmail/notitie", kort(body.mail.actie) + " " + kort(body.mail.email, 60)]);
   if (body.klanten && ["nieuw", "bewaar"].includes(body.klanten.actie)) u.push(["Klant", (body.klanten.actie === "nieuw" ? "nieuw: " : "aangepast: ") + kort(body.klanten.email, 60)]);
+  if (body.terugwin && body.terugwin.actie === "stuur") u.push(["Terugwin-mail", (Array.isArray(body.terugwin.emails) ? body.terugwin.emails.length : 0) + " klanten gemaild"]);
+  if (body.bonus && body.bonus.actie === "bewaar") u.push(["Omzetbonus", "instellingen gewijzigd" + (body.bonus.bonus && body.bonus.bonus.actief ? " (actief)" : " (uit)")]);
   if (body.winkel) u.push(["Website-instellingen", "gewijzigd"]);
   if (body.codes) u.push(["Kortingscodes", "gewijzigd (" + (Array.isArray(body.codes) ? body.codes.length : 0) + " codes)"]);
   if (body.statistiek && body.statistiek.actie === "instellen") u.push(["Statistieken", "toegangscode gewijzigd"]);

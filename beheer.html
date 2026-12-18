@@ -121,7 +121,7 @@ main{max-width:1320px}
   <div id="app" hidden>
     <h1>Beheer van de webshop</h1>
     <p class="sub">Wijzigingen staan meteen live op de site nadat je op Bewaren klikt. Prijzen en voorraad blijven die van tennispro.</p>
-    <div class="tabs" role="tablist"><button role="tab" id="t-kort" aria-selected="true">Kortingen en marge</button><button role="tab" id="t-art" aria-selected="false">Artikelen</button><button role="tab" id="t-grp" aria-selected="false">Klantgroepen</button><button role="tab" id="t-ret" aria-selected="false">Retouren <span id="ret-n"></span></button><button role="tab" id="t-pnt" aria-selected="false">Spaarpunten</button><button role="tab" id="t-win" aria-selected="false">Website-instellingen</button><button role="tab" id="t-bon" aria-selected="false">Cadeaubonnen en codes</button><button role="tab" id="t-stat" aria-selected="false">Statistieken</button><button role="tab" id="t-teg" aria-selected="false">Tegoeden</button><button role="tab" id="t-aanv" aria-selected="false">Partneraanvragen <span id="aanv-n"></span></button><button role="tab" id="t-team" aria-selected="false">Team</button></div>
+    <div class="tabs" role="tablist"><button role="tab" id="t-kort" aria-selected="true">Kortingen en marge</button><button role="tab" id="t-art" aria-selected="false">Artikelen</button><button role="tab" id="t-grp" aria-selected="false">Klantgroepen</button><button role="tab" id="t-ret" aria-selected="false">Retouren <span id="ret-n"></span></button><button role="tab" id="t-pnt" aria-selected="false">Spaarpunten</button><button role="tab" id="t-win" aria-selected="false">Website-instellingen</button><button role="tab" id="t-bon" aria-selected="false">Cadeaubonnen en codes</button><button role="tab" id="t-stat" aria-selected="false">Statistieken</button><button role="tab" id="t-teg" aria-selected="false">Tegoeden</button><button role="tab" id="t-aanv" aria-selected="false">Partneraanvragen <span id="aanv-n"></span></button><button role="tab" id="t-team" aria-selected="false">Team</button><button role="tab" id="t-mkt" aria-selected="false">Terugwin en bonus</button></div>
 
     <section id="p-home">
       <div class="kpi-rij" id="home-kpi"></div>
@@ -132,7 +132,7 @@ main{max-width:1320px}
       <div class="twee-kol" id="home-lijsten"></div>
     </section>
     <section id="p-best" hidden>
-      <div class="werkbalk"><input type="text" id="b-zoek" placeholder="Zoek op referentie (TS-…) of e-mailadres" aria-label="Zoeken"><button class="knop donker" id="b-zoekknop" type="button">Zoeken</button><span class="zacht" id="b-tel"></span></div>
+      <div class="werkbalk"><input type="text" id="b-zoek" placeholder="Zoek op TS-nummer, ISCA-order, factuurnummer, naam of e-mail" aria-label="Zoeken"><select id="b-filter" aria-label="Opvolging" style="max-width:260px"><option value="">Alle bestellingen</option><option value="isca">Nog in ISCA te geven</option><option value="centrale">Nog naar centrale door te sturen</option><option value="verzenden">Nog te verzenden</option><option value="afhalen">Af te halen in de winkel</option><option value="geenisca">⚠ ISCA-ordernummer ontbreekt</option><option value="geenfactuur">⚠ Factuurnummer ontbreekt</option><option value="feedback">Tevredenheidsmail mogelijk</option></select><button class="knop donker" id="b-zoekknop" type="button">Zoeken</button><span class="zacht" id="b-tel"></span></div>
       <div class="kaart" style="padding:0;overflow:auto"><table class="rsp"><thead><tr><th>Bestelling</th><th>Datum</th><th>Klant</th><th class="rechts">Totaal</th><th>Status</th></tr></thead><tbody id="b-rijen"></tbody></table></div>
       <p><button class="knop rand" id="b-meer" type="button" hidden>Meer laden</button></p>
     </section>
@@ -284,6 +284,12 @@ main{max-width:1320px}
       <div id="st-inhoud"></div>
     </section>
 
+    <section id="p-mkt" hidden>
+      <h3>Terugwin en bonus</h3>
+      <p class="sub">Bedank trouwe klanten met een omzetbonus en haal klanten die al een tijd niet meer bestelden terug.</p>
+      <div id="mk-inhoud"></div>
+    </section>
+
     <section id="p-team" hidden>
       <h3>Team en activiteit</h3>
       <p class="sub">Voeg medewerkers toe en vink aan waar ze bij mogen. Ze melden zich aan op deze pagina met hun e-mailadres (ze krijgen een code per mail). Hieronder zie je wie wat deed.</p>
@@ -363,6 +369,7 @@ main{max-width:1320px}
 
 <script src="beheer-statistiek.js" defer></script>
 <script src="beheer-team.js" defer></script>
+<script src="beheer-mkt.js" defer></script>
 <script>
 (function () {
 var $ = function (i) { return document.getElementById(i); };
@@ -411,15 +418,15 @@ function laad() {
     takken.sort();
     takken.forEach(function (t) { var o = el("option", "", t); o.value = t; $("cat").appendChild(o); });
     vulSubFilter(); vulMerkFilter();
-    toonApp(); bouwLayout(); kiesTab("home"); tekenKortingen(); tekenLijst(); retTeller(); aanvTeller(); tekenHome(); if (location.hash === "#retouren" || location.hash === "#scan") { kiesTab("ret"); tekenRetouren(); if (location.hash === "#scan") $("ret-scan").focus(); } aanvTeller(); if (location.hash === "#aanvragen") { kiesTab("aanv"); tekenAanvragen(); }
+    toonApp(); bouwLayout(); kiesTab("home"); (function () { var m = /^#bestelling=(TS-\d{8}-[A-Z0-9]{5})$/.exec(location.hash); if (m && magOnd("best")) { kiesTab("best"); tekenBest(true); toonBestelling(m[1]); } })(); tekenKortingen(); tekenLijst(); retTeller(); aanvTeller(); tekenHome(); if (location.hash === "#retouren" || location.hash === "#scan") { kiesTab("ret"); tekenRetouren(); if (location.hash === "#scan") $("ret-scan").focus(); } aanvTeller(); if (location.hash === "#aanvragen") { kiesTab("aanv"); tekenAanvragen(); }
   }).catch(function () { toonInlog("Het beheer kon niet geladen worden. Probeer opnieuw."); });
 }
 
 
 // ---------- indeling: zijmenu ----------
-var PAGINAS = { home: "Mijn webshop", best: "Bestellingen", klant: "Klanten", art: "Artikelen", ret: "Retouren", aanv: "Partneraanvragen", kort: "Kortingen en marge", bon: "Cadeaubonnen en codes", pnt: "Spaarpunten", teg: "Tegoeden", grp: "Klantgroepen", stat: "Statistieken", win: "Website-instellingen", team: "Team en activiteit" };
+var PAGINAS = { home: "Mijn webshop", best: "Bestellingen", klant: "Klanten", art: "Artikelen", ret: "Retouren", aanv: "Partneraanvragen", kort: "Kortingen en marge", bon: "Cadeaubonnen en codes", pnt: "Spaarpunten", teg: "Tegoeden", grp: "Klantgroepen", stat: "Statistieken", win: "Website-instellingen", team: "Team en activiteit", mkt: "Terugwin en bonus" };
 var MENUS = [["", [["home", "home", "Overzicht"]]], ["Webshop", [["best", "best", "Bestellingen"], ["klant", "klant", "Klanten"], ["art", "art", "Artikelen"], ["ret", "ret", "Retouren"], ["aanv", "aanv", "Partneraanvragen"]]],
-  ["Marketing", [["kort", "kort", "Kortingen en marge"], ["bon", "bon", "Cadeaubonnen en codes"], ["pnt", "pnt", "Spaarpunten"], ["teg", "teg", "Tegoeden"], ["grp", "grp", "Klantgroepen"]]],
+  ["Marketing", [["kort", "kort", "Kortingen en marge"], ["bon", "bon", "Cadeaubonnen en codes"], ["pnt", "pnt", "Spaarpunten"], ["teg", "teg", "Tegoeden"], ["grp", "grp", "Klantgroepen"], ["mkt", "pnt", "Terugwin en bonus"]]],
   ["Inzicht en instellingen", [["stat", "stat", "Statistieken"], ["win", "win", "Website-instellingen"], ["team", "klant", "Team en activiteit"]]]];
 var ICONEN = {"home": "M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6", "best": "M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2", "klant": "M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z", "art": "M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4", "ret": "M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6", "aanv": "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z", "kort": "M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z", "bon": "M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7", "pnt": "M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z", "teg": "M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z", "grp": "M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10", "stat": "M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z", "win": "M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065zM15 12a3 3 0 11-6 0 3 3 0 016 0z"};
 function ico(k, kl) { var n = "http://www.w3.org/2000/svg", sv = document.createElementNS(n, "svg"); sv.setAttribute("viewBox", "0 0 24 24"); sv.setAttribute("fill", "none"); sv.setAttribute("stroke", "currentColor"); sv.setAttribute("stroke-width", "1.75"); sv.setAttribute("stroke-linecap", "round"); sv.setAttribute("stroke-linejoin", "round"); sv.setAttribute("class", kl || "ico"); sv.setAttribute("aria-hidden", "true"); (ICONEN[k] || "").split(/(?=M)/).forEach(function (d) { if (!d) return; var pa = document.createElementNS(n, "path"); pa.setAttribute("d", d); sv.appendChild(pa); }); return sv; }
@@ -458,8 +465,10 @@ function euro(c) { return "€ " + ((c || 0) / 100).toFixed(2).replace(".", ",")
 function datum(t) { try { var d = new Date(t); return d.toLocaleDateString("nl-BE", { day: "2-digit", month: "2-digit", year: "numeric" }) + " " + d.toLocaleTimeString("nl-BE", { hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } }
 function pill(st) { var k = { "Nieuw": "nieuw", "Verwerkt": "verwerkt", "Klaar voor afhaling": "klaar", "Verzonden": "verzonden", "Afgehaald": "afgehaald", "Wacht op betaling": "wacht", "Geannuleerd": "geannuleerd" }[st] || ""; return el("span", "pill " + k, st); }
 function bestRij(o) {
-  var tr = el("tr", "klik"); tr.appendChild(el("td", "", o.ref)); tr.appendChild(el("td", "", datum(o.t))); tr.appendChild(el("td", "", (o.naam || o.email) + (o.afhalen ? " (afhalen)" : "")));
-  tr.appendChild(el("td", "rechts", euro(o.totaal_cent))); var td = el("td"); td.appendChild(pill(o.status)); tr.appendChild(td); tr.onclick = function () { toonBestelling(o.ref); }; return tr;
+  var tr = el("tr", "klik"); var tdr = el("td", "", o.ref); if (o.isca_order || o.isca_factuur) { var si = el("div", "zacht", "ISCA " + (o.isca_order || "?") + (o.isca_factuur ? " · F " + o.isca_factuur : "")); si.style.cssText = "font-size:11px"; tdr.appendChild(si); } else if (o.betaald && o.stap && (o.stap.isca || o.stap.verzonden)) { var sw = el("div", "", "⚠ geen ISCA-nr"); sw.style.cssText = "font-size:11px;color:#b45309;font-weight:700"; tdr.appendChild(sw); } tr.appendChild(tdr); tr.appendChild(el("td", "", datum(o.t))); tr.appendChild(el("td", "", (o.naam || o.email) + (o.afhalen ? " (afhalen)" : "")));
+  tr.appendChild(el("td", "rechts", euro(o.totaal_cent))); var td = el("td"); td.appendChild(pill(o.status));
+  if (o.stap && o.betaald && o.status !== "Geannuleerd") { var sp = el("div", "zacht", [["ISCA", o.stap.isca], ["Centrale", o.stap.centrale], [o.afhalen ? "Afgehaald" : "Verzonden", o.stap.verzonden]].map(function (x) { return x[0] + (x[1] ? " ✓" : " –"); }).join("  ")); sp.style.cssText = "font-size:11px;margin-top:3px;white-space:nowrap"; td.appendChild(sp); }
+  tr.appendChild(td); tr.onclick = function () { toonBestelling(o.ref); }; return tr;
 }
 function tekenHome() {
   var nb = navBadges(), kp = $("home-kpi"); kp.innerHTML = "";
@@ -538,15 +547,103 @@ var bVan = 0;
 function tekenBest(nieuw) {
   if (nieuw) { bVan = 0; $("b-rijen").innerHTML = ""; }
   $("b-meer").hidden = true; $("b-tel").textContent = "Laden…";
-  api({ bestellingen: { actie: "lijst", q: $("b-zoek").value, van: bVan } }).then(function (j) {
+  api({ bestellingen: { actie: "lijst", q: $("b-zoek").value, van: bVan, filter: $("b-filter").value } }).then(function (j) {
     if (!j.ok) { $("b-tel").textContent = j.fout || "Mislukt."; return; }
     j.bestellingen.forEach(function (o) { $("b-rijen").appendChild(bestRij(o)); });
     $("b-tel").textContent = j.totaal + (j.totaal === 1 ? " bestelling" : " bestellingen"); bVan = j.volgende; $("b-meer").hidden = !j.volgende;
     if (!j.totaal) $("b-rijen").appendChild(Object.assign(el("tr"), { innerHTML: "<td colspan=5 class='zacht'>Geen bestellingen gevonden.</td>" }));
   }).catch(function () { $("b-tel").textContent = "Laden mislukt."; });
 }
-$("b-zoekknop").onclick = function () { tekenBest(true); }; $("b-zoek").onkeydown = function (e) { if (e.key === "Enter") tekenBest(true); }; $("b-meer").onclick = function () { tekenBest(false); };
+$("b-filter").onchange = function () { tekenBest(true); }; $("b-zoekknop").onclick = function () { tekenBest(true); }; $("b-zoek").onkeydown = function (e) { if (e.key === "Enter") tekenBest(true); }; $("b-meer").onclick = function () { tekenBest(false); };
 function sluitPaneel() { var o = $("bpaneel"); if (o) o.remove(); }
+// ---------- opvolging van een bestelling: wat is al gebeurd, wat weet de klant ----------
+function opvolging(b, o, fb, ref) {
+  var kaart = el("div", "kaart"); kaart.appendChild(el("strong", "", "Opvolging"));
+  var uitleg = el("div", "zacht", "Vink af wat gebeurd is. Interne stappen sturen niets naar de klant; bij de stappen met een mailvakje bepaal je zelf of de klant een bericht krijgt."); kaart.appendChild(uitleg);
+  // ISCA-nummers
+  if (o.betaald && !o.geannuleerd_op) {
+    var nb = el("div"); nb.style.cssText = "background:" + (o.isca_order ? "#eef5f1" : "#fff7ec") + ";border:1px solid " + (o.isca_order ? "#cfe1d6" : "#f0d3a5") + ";border-radius:12px;padding:12px;margin:10px 0";
+    var h1 = el("div"); h1.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;align-items:center"; h1.appendChild(el("b", "", "Noteer in ISCA als referentie: " + ref));
+    var kr = el("button", "knop rand", "Kopieer"); kr.type = "button"; kr.style.cssText = "padding:4px 14px"; kr.onclick = function () { if (navigator.clipboard) navigator.clipboard.writeText(ref).then(function () { kr.textContent = "Gekopieerd"; }); }; h1.appendChild(kr); nb.appendChild(h1);
+    var g = el("div"); g.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px";
+    var d1 = el("div"); d1.appendChild(el("label", "", "ISCA-ordernummer")); var i1 = el("input"); i1.type = "text"; i1.value = o.isca_order || ""; i1.placeholder = "bv. 2026-01234"; d1.appendChild(i1);
+    var d2 = el("div"); d2.appendChild(el("label", "", "ISCA-factuurnummer (later)")); var i2 = el("input"); i2.type = "text"; i2.value = o.isca_factuur || ""; i2.placeholder = "bv. F2026-00567"; d2.appendChild(i2);
+    g.appendChild(d1); g.appendChild(d2); nb.appendChild(g);
+    var bn = el("button", "knop donker", "Nummers bewaren"); bn.type = "button"; bn.style.marginTop = "8px"; bn.onclick = function () { bn.disabled = true; stuur({ actie: "isca_nummers", order: i1.value, factuur: i2.value }).then(function (r) { if (r && (r.fout || r.waarschuwing)) bn.disabled = false; }); }; nb.appendChild(bn);
+    if (!o.isca_order) { var wn = el("div", "zacht", "⚠ Nog geen ISCA-ordernummer genoteerd. Vul het in zodra je de bestelling in ISCA hebt ingegeven."); wn.style.cssText = "color:#b45309;margin-top:6px"; nb.appendChild(wn); }
+    else if ((o.verzonden_op || o.afgehaald_op) && !o.isca_factuur) { var wf = el("div", "zacht", "Vergeet het factuurnummer niet zodra de factuur in ISCA bestaat."); wf.style.marginTop = "6px"; nb.appendChild(wf); }
+    kaart.appendChild(nb);
+  }
+  if (!o.betaald || o.geannuleerd_op) { kaart.appendChild(el("p", "zacht", o.geannuleerd_op ? "Deze bestelling is geannuleerd." : "De opvolging start zodra de bestelling betaald is.")); b.appendChild(kaart); return; }
+  var msg = el("p", "melding"); msg.style.margin = "8px 0 0";
+  function klaar(r) { if (r.waarschuwing) return; if (r.fout) { msg.className = "melding fout"; msg.textContent = r.fout; return; } toonBestelling(ref); if (!$("p-best").hidden) tekenBest(true); if (!$("p-home").hidden) tekenHome(); }
+  function stuur(q) { msg.className = "melding"; msg.textContent = "Bezig…"; q.ref = ref; return api({ bestellingen: q }).then(function (r) { if (r.waarschuwing) { if (window.confirm(r.waarschuwing)) { q.toch = true; return stuur(q); } msg.textContent = ""; toonBestelling(ref); return r; } klaar(r); return r; }).catch(function () { msg.className = "melding fout"; msg.textContent = "Dat is niet gelukt."; }); }
+  function stap(naam, vink, tekst, intern) {
+    var r = el("div"); r.style.cssText = "display:grid;grid-template-columns:24px 1fr;gap:8px;padding:10px 0;border-top:1px solid #ecebe4";
+    var c = el("input"); c.type = "checkbox"; c.checked = !!vink; c.style.cssText = "width:20px;height:20px;margin-top:2px"; r.appendChild(c);
+    var d = el("div"), t = el("div"); t.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;align-items:center"; t.appendChild(el("b", "", naam));
+    var tag = el("span", "pill", intern ? "intern" : "klant krijgt mail"); tag.style.cssText = "font-size:11px;" + (intern ? "" : "background:#fff1e0;color:#b45309"); if (intern !== null) t.appendChild(tag); d.appendChild(t);
+    if (tekst) { var z = el("div", "zacht", tekst); z.style.marginTop = "2px"; d.appendChild(z); }
+    r.appendChild(d); kaart.appendChild(r); return { rij: r, vink: c, d: d };
+  }
+  function wanneer(t, door) { return t ? "✓ " + datum(t) + (door ? " door " + door : "") : ""; }
+  var r1 = stap("Bestelling ontvangen en betaald", true, "Automatisch. De klant kreeg een mail dat de betaling ontvangen is.", false); r1.vink.disabled = true;
+  var r2 = stap("Ingegeven in ISCA", !!o.verwerkt_op, wanneer(o.verwerkt_op, o.isca_door) || "Nog niet ingegeven.", true);
+  r2.vink.onchange = function () { stuur({ actie: "stap", stap: "isca", aan: r2.vink.checked }); };
+  var r3 = stap("Doorgestuurd naar het centraal magazijn", !!o.centrale_op, wanneer(o.centrale_op, o.centrale_door) || "Gebeurt meestal samen met ISCA.", true);
+  r3.vink.onchange = function () { stuur({ actie: "stap", stap: "centrale", aan: r3.vink.checked }); };
+  if (!o.afhalen) {
+    var r4 = stap("Verzonden", !!o.verzonden_op, o.verzonden_op ? wanneer(o.verzonden_op, o.verzonden_door) + (o.verzonden_mail_op ? " · klant verwittigd per mail" : " · klant niet gemaild") : "Vul de vervoerder en het trackingnummer in, en vink aan of de klant een mail krijgt.", false);
+    if (o.verzonden_op) {
+      if (o.vervoerder || o.track) { var inf = el("div"); inf.style.marginTop = "4px"; inf.appendChild(document.createTextNode((o.vervoerder ? o.vervoerder + " " : "") + (o.track && !/^https?:/i.test(o.track) ? o.track + " " : ""))); if (o.track_url || /^https?:/i.test(o.track || "")) { var a = el("a", "", "Volg pakket"); a.href = o.track_url || o.track; a.target = "_blank"; a.rel = "noopener"; inf.appendChild(a); } r4.d.appendChild(inf); }
+      r4.vink.onchange = function () { stuur({ actie: "stap", stap: "verzonden", aan: false }); };
+      var tf = el("div"); tf.style.cssText = "margin-top:10px;padding-top:8px;border-top:1px dashed #d8d6cc"; tf.appendChild(el("div", "zacht", o.track ? "Trackinginfo aanpassen of opnieuw naar de klant sturen:" : "Nog geen tracking? Voeg ze later toe en stuur ze naar de klant:"));
+      var tg = el("div"); tg.style.cssText = "display:grid;grid-template-columns:130px 1fr;gap:8px;margin-top:6px;max-width:520px";
+      var ts = el("select"); ["UPS", "DPD", "GLS", "Bpost", "Andere"].forEach(function (v) { var op = el("option", "", v); op.value = v; ts.appendChild(op); }); ts.value = o.vervoerder || "UPS";
+      var tn = el("input"); tn.type = "text"; tn.placeholder = "Trackingnummer of link"; tn.value = o.track || ""; tg.appendChild(ts); tg.appendChild(tn); tf.appendChild(tg);
+      var tl = el("label", "vink"); tl.style.margin = "8px 0 4px"; var tc = el("input"); tc.type = "checkbox"; tc.checked = true; tl.appendChild(tc); tl.appendChild(el("span", "", "Stuur de klant een mail met de volglink" + (o.track_mail_op ? " (er ging al een tracking-mail uit)" : ""))); tf.appendChild(tl);
+      var tk = el("button", "knop donker", o.track ? "Tracking bewaren" : "Tracking toevoegen"); tk.type = "button"; tk.onclick = function () { tk.disabled = true; stuur({ actie: "track", vervoerder: ts.value, track: tn.value, mail: tc.checked }).then(function (r) { if (r && r.fout) tk.disabled = false; }); }; tf.appendChild(tk); r4.d.appendChild(tf);
+    } else {
+      var f = el("div"); f.style.cssText = "display:grid;grid-template-columns:130px 1fr;gap:8px;margin-top:8px;max-width:520px";
+      var sel = el("select"); ["UPS", "DPD", "GLS", "Bpost", "Andere"].forEach(function (v) { var op = el("option", "", v); op.value = v; sel.appendChild(op); });
+      try { var lv = localStorage.getItem("ts-vervoerder"); if (lv) sel.value = lv; } catch (e) {}
+      var nr = el("input"); nr.type = "text"; nr.placeholder = "Trackingnummer (bv. 1Z999AA10123456784) of link"; f.appendChild(sel); f.appendChild(nr); r4.d.appendChild(f);
+      var ml = el("label", "vink"); ml.style.margin = "8px 0 4px"; var mc = el("input"); mc.type = "checkbox"; mc.checked = true; ml.appendChild(mc); ml.appendChild(el("span", "", "Stuur de klant een mail “je bestelling is onderweg” (met volglink)")); r4.d.appendChild(ml);
+      var kn4 = el("button", "knop donker", "Markeer als verzonden"); kn4.type = "button"; r4.d.appendChild(kn4);
+      sel.onchange = function () { try { localStorage.setItem("ts-vervoerder", sel.value); } catch (e) {} };
+      function verzend() { kn4.disabled = true; r4.vink.disabled = true; stuur({ actie: "stap", stap: "verzonden", aan: true, vervoerder: sel.value, track: nr.value, mail: mc.checked }).then(function (r) { if (r && r.fout) { kn4.disabled = false; r4.vink.disabled = false; r4.vink.checked = false; } }); }
+      kn4.onclick = verzend; r4.vink.onchange = function () { if (r4.vink.checked) { if (!nr.value.trim() && mc.checked && !window.confirm("Geen trackingnummer ingevuld. Toch verzenden en de klant mailen?")) { r4.vink.checked = false; return; } verzend(); } };
+    }
+  } else {
+    var r5 = stap("Klaar voor afhaling", !!o.klaar_verstuurd_op, o.klaar_verstuurd_op ? wanneer(o.klaar_verstuurd_op, o.klaar_door) + (o.klaar_zonder_mail ? " · klant niet gemaild" : " · klant verwittigd per mail") : "Meld de klant dat de bestelling klaarligt in de winkel.", false);
+    if (o.klaar_verstuurd_op) { r5.vink.onchange = function () { stuur({ actie: "stap", stap: "klaar", aan: false }); }; }
+    else {
+      var ml2 = el("label", "vink"); ml2.style.margin = "8px 0 4px"; var mc2 = el("input"); mc2.type = "checkbox"; mc2.checked = true; ml2.appendChild(mc2); ml2.appendChild(el("span", "", "Stuur de klant een mail “ligt klaar om af te halen”")); r5.d.appendChild(ml2);
+      var kn5 = el("button", "knop donker", "Markeer als klaar"); kn5.type = "button"; r5.d.appendChild(kn5);
+      function klaarMelden() { kn5.disabled = true; stuur({ actie: "stap", stap: "klaar", aan: true, mail: mc2.checked }).then(function (r) { if (r && r.fout) { kn5.disabled = false; r5.vink.checked = false; } }); }
+      kn5.onclick = klaarMelden; r5.vink.onchange = function () { if (r5.vink.checked) klaarMelden(); };
+    }
+    var r6 = stap("Afgehaald door de klant", !!o.afgehaald_op, wanneer(o.afgehaald_op, o.afgehaald_door) || "Vink aan zodra de klant ze meenam.", true);
+    r6.vink.onchange = function () { stuur({ actie: "stap", stap: "afgehaald", aan: r6.vink.checked }); };
+  }
+  // tevredenheidsmail
+  if (o.verzonden_op || o.afgehaald_op) {
+    var r7 = stap("Tevredenheidsmail", !!o.feedback_mail_op, o.feedback_mail_op ? wanneer(o.feedback_mail_op, o.feedback_door) + " · klant gemaild" : "Vraag een paar dagen na levering of alles goed was. Bij een klant die dat al kreeg wordt het afgeraden.", false); r7.vink.disabled = true;
+    if (o.feedback_mail_op) {
+      var fr = el("div"); fr.style.cssText = "margin-top:8px;padding-top:8px;border-top:1px dashed #d8d6cc"; fr.appendChild(el("div", "zacht", "Hoe reageerde de klant? Noteer het hier (de site ziet zelf niet of een mail gelezen werd of een review geschreven is)."));
+      function vk2(tekst, aan, tijd) { var l = el("label", "vink"); l.style.margin = "6px 0"; var c = el("input"); c.type = "checkbox"; c.checked = aan; l.appendChild(c); l.appendChild(el("span", "", tekst + (aan && tijd ? " (" + datum(tijd) + ")" : ""))); fr.appendChild(l); return c; }
+      var c1 = vk2("Klant heeft geantwoord", !!o.feedback_antwoord_op, o.feedback_antwoord_op), c2 = vk2("Klant schreef een review", !!o.feedback_review_op, o.feedback_review_op);
+      var fn = el("input"); fn.type = "text"; fn.placeholder = "Korte notitie (bv. tevreden, wil sneller leveren)"; fn.value = o.feedback_notitie || ""; fr.appendChild(fn);
+      var fk = el("button", "knop rand", "Reactie bewaren"); fk.type = "button"; fk.style.marginTop = "6px"; fk.onclick = function () { fk.disabled = true; stuur({ actie: "feedback_status", antwoord: c1.checked, review: c2.checked, notitie: fn.value }).then(function (r) { if (r && r.fout) fk.disabled = false; }); }; fr.appendChild(fk); r7.d.appendChild(fr);
+    }
+    if (!o.feedback_mail_op) {
+      if (fb.afraden) { var w = el("div", "zacht", "⚠ " + fb.reden); w.style.cssText = "color:#a33a22;margin-top:4px"; r7.d.appendChild(w); }
+      var kn7 = el("button", "knop " + (fb.afraden ? "rand" : "donker"), fb.afraden ? "Toch tevredenheidsmail sturen" : "Tevredenheidsmail sturen"); kn7.type = "button"; kn7.style.marginTop = "6px";
+      kn7.onclick = function () { kn7.disabled = true; stuur({ actie: "feedback", toch: !!fb.afraden }).then(function (r) { if (r && (r.fout || r.waarschuwing)) kn7.disabled = false; }); }; r7.d.appendChild(kn7);
+    }
+  }
+  kaart.appendChild(msg); b.appendChild(kaart);
+}
 function toonBestelling(ref) {
   sluitPaneel(); var ov = el("div", "paneel"); ov.id = "bpaneel"; ov.onclick = function (e) { if (e.target === ov) sluitPaneel(); };
   var b = el("div", "paneel-in"); ov.appendChild(b); document.body.appendChild(ov); b.appendChild(el("p", "zacht", "Laden…"));
@@ -567,21 +664,18 @@ function toonBestelling(ref) {
     som("Verzending", o.verzending_cent); som("Korting", o.codekorting_cent ? -o.codekorting_cent : 0); som("Spaarpunten", o.puntenkorting_cent ? -o.puntenkorting_cent : 0); som("BTW", o.btw_cent);
     var tt = el("tr"); tt.style.fontWeight = "800"; tt.appendChild(el("td", "", "Totaal")); tt.appendChild(el("td")); tt.appendChild(el("td")); tt.appendChild(el("td", "rechts", euro(o.totaal_cent))); bd.appendChild(tt);
     tb.appendChild(bd); tw.appendChild(tb); b.appendChild(tw);
+    var kp = el("div"); kp.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"; var kpm = el("span", "zacht", "");
+    function kopieer(tekst, naam) { function klaar() { kpm.textContent = naam + " gekopieerd."; } if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tekst).then(klaar, function () { kpm.textContent = "Kopiëren lukte niet."; }); else kpm.textContent = "Kopiëren lukte niet."; }
+    var k1 = el("button", "knop rand", "Kopieer artikelen voor ISCA"); k1.type = "button"; k1.onclick = function () { kopieer((o.regels || []).filter(function (r) { return !r.bon && r.sku; }).map(function (r) { return r.sku + "\t" + r.aantal + "\t" + (r.merk ? r.merk + " " : "") + r.titel + (r.variant ? " (" + r.variant + ")" : ""); }).join("\n"), "Artikelen"); };
+    var k2 = el("button", "knop rand", "Kopieer klant en leveradres"); k2.type = "button"; k2.onclick = function () { kopieer([k.bedrijf, k.naam, o.afhalen ? "AFHALEN IN DE WINKEL" : k.straat, o.afhalen ? "" : ((k.postcode || "") + " " + (k.gemeente || "")).trim(), o.afhalen ? "" : k.land, k.telefoon ? "Tel: " + k.telefoon : "", k.email, (k.btwnr || (o.btw && o.btw.btwnr)) ? "BTW: " + (k.btwnr || o.btw.btwnr) : ""].filter(Boolean).join("\n"), "Klantgegevens"); };
+    kp.appendChild(k1); kp.appendChild(k2); kp.appendChild(kpm); b.appendChild(kp);
+    opvolging(b, o, j.feedback || {}, ref);
     b.appendChild(el("label", "", "Interne notitie")); var nt = el("textarea"); nt.value = o.notitie_beheer || ""; nt.style.minHeight = "60px"; b.appendChild(nt);
     var melding2 = el("p", "melding"); function doe(q, ok) { melding2.className = "melding"; melding2.textContent = "Bezig…"; q.ref = ref; api({ bestellingen: q }).then(function (r) { if (r.fout) { melding2.className = "melding fout"; melding2.textContent = r.fout; return; } melding2.className = "melding ok"; melding2.textContent = ok || "Bewaard."; setTimeout(function () { sluitPaneel(); if (!$("p-best").hidden) tekenBest(true); if (!$("p-home").hidden) tekenHome(); }, 600); }); }
     var ac = el("div", "acties");
     function kn(t, c, f) { var z = el("button", "knop " + c, t); z.type = "button"; z.onclick = f; ac.appendChild(z); }
     kn("Notitie bewaren", "rand", function () { doe({ actie: "notitie", notitie: nt.value }); });
-    if (o.betaald && !o.geannuleerd_op) {
-      if (!o.verwerkt_op) kn("Markeer als verwerkt", "donker", function () { doe({ actie: "verwerkt" }); });
-      if (o.afhalen) { if (!o.afgehaald_op) kn("Markeer als afgehaald", "donker", function () { doe({ actie: "afgehaald" }); }); }
-    }
     b.appendChild(ac);
-    if (o.betaald && !o.geannuleerd_op && !o.afhalen && !o.verzonden_op) {
-      var vz = el("div", "kaart"); vz.appendChild(el("label", "", "Verzenden: track & trace-link of nummer (optioneel)")); var tr2 = el("input"); tr2.type = "text"; tr2.placeholder = "https://… of nummer"; vz.appendChild(tr2);
-      var vk = el("label", "vink"); var cb = el("input"); cb.type = "checkbox"; cb.checked = true; vk.appendChild(cb); vk.appendChild(document.createTextNode("Stuur de klant een mail dat de bestelling onderweg is")); vz.appendChild(vk);
-      var vb = el("button", "knop donker", "Markeer als verzonden"); vb.type = "button"; vb.onclick = function () { doe({ actie: "verzonden", track: tr2.value, mail: cb.checked }, "Verzonden en gemaild."); }; vz.appendChild(vb); b.appendChild(vz);
-    }
     var ac2 = el("div", "acties");
     if (o.geannuleerd_op) { var h = el("button", "knop rand", "Annulering ongedaan maken"); h.type = "button"; h.onclick = function () { doe({ actie: "herstel" }); }; ac2.appendChild(h); }
     else if (o.verzonden_op || o.afgehaald_op) { var h2 = el("button", "knop rand", "Status terugzetten"); h2.type = "button"; h2.onclick = function () { doe({ actie: "herstel" }); }; ac2.appendChild(h2); }
@@ -719,6 +813,7 @@ $("t-aanv").onclick = function () { kiesTab("aanv"); tekenAanvragen(); };
 $("t-win").onclick = function () { kiesTab("win"); tekenWinkel(); };
 $("t-stat").onclick = function () { kiesTab("stat"); tekenStatistiek(); };
 $("t-teg").onclick = function () { kiesTab("teg"); tekenTegoeden(); };
+$("t-mkt").onclick = function () { kiesTab("mkt"); if (window.tekenMkt) window.tekenMkt(); };
 $("t-team").onclick = function () { kiesTab("team"); if (window.tekenTeam) window.tekenTeam(); };
 $("t-bon").onclick = function () { kiesTab("bon"); tekenBonnen(); tekenCodes(); };
 

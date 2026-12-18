@@ -105,6 +105,7 @@ function pOverzicht(p){
   r.appendChild(tegel("Cadeaubonnen",euro.format(bonSaldo()/100),A.bonnen.length+" bon(nen)","bonnen"));
   if(I&&I.punten)r.appendChild(tegel("Spaarpunten",String(I.punten.beschikbaar),"= "+euro.format(I.punten.beschikbaar*I.punten.centPerPunt/100),"punten"));
   p.appendChild(r);
+  voordeelKaart(p);bonusKaart(p);
   if(A.bestellingen.length){var k=el("div","kaart");k.appendChild(el("h2","","Laatste bestelling"));bestelBlok(k,A.bestellingen[0],true);p.appendChild(k)}
   var g=el("div","kaart");g.appendChild(el("h2","","Snel naar"));
   [["Mijn gegevens aanpassen","gegevens"],["Een retour aanvragen","retour"],["Een cadeaubon kopen","bon"],["Verder winkelen","shop"]].forEach(function(x){
@@ -112,6 +113,24 @@ function pOverzicht(p){
     if(x[1]==="gegevens"){a.type="button";a.onclick=function(){gaNaar("gegevens")}}else a.href=x[1]==="retour"?"index.html#retour":x[1]==="bon"?"index.html#cadeaubon":"index.html";
     g.appendChild(a)});
   p.appendChild(g);
+}
+function voordeelKaart(p){
+  var b=A.besparing;if(!b||!b.bestellingen||!b.totaal_cent)return;
+  var k=el("div","kaart");k.appendChild(el("h2","","Jouw voordeel"));
+  k.appendChild(el("p","klein","Zo veel bespaarde je al bij Torisport (op je laatste "+b.bestellingen+" bestelling"+(b.bestellingen===1?"":"en")+", bedragen incl. BTW)."));
+  var big=el("div","","Totaal bespaard: "+euro.format(b.totaal_cent/100));big.style.cssText="font-weight:800;font-size:26px;line-height:1.2;color:#0C352A;margin:8px 0 10px";k.appendChild(big);
+  [["Acties en kortingen op artikelen",b.actie_cent],["Kortingscodes",b.code_cent],["Spaarpunten ingewisseld",b.punten_cent],["Gratis verzending",b.verzending_cent]].forEach(function(x){if(!x[1])return;var r=el("div","rij");r.style.cssText="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid #ecebe4";r.appendChild(el("span","",x[0]));r.appendChild(el("b","",euro.format(x[1]/100)));k.appendChild(r)});
+  p.appendChild(k);
+}
+function bonusKaart(p){
+  var b=A.bonus;if(!b||!b.actief)return;
+  var k=el("div","kaart");k.appendChild(el("h2","","Jouw omzetbonus "+b.jaar));
+  k.appendChild(el("p","klein","Bestel je dit jaar meer, dan krijg je een bonus als tegoed. Dat wordt automatisch afgetrokken bij je volgende bestelling. De omzet telt artikelen excl. BTW, zonder cadeaubonnen."));
+  var max=b.tiers[b.tiers.length-1].vanaf_cent,pct=Math.min(100,Math.round(b.omzet_cent/max*100));
+  var bar=el("div");bar.style.cssText="background:#ecebe4;border-radius:99px;height:14px;overflow:hidden;margin:12px 0 6px";var i=el("i");i.style.cssText="display:block;height:100%;background:#134E3E;width:"+pct+"%";bar.appendChild(i);k.appendChild(bar);
+  k.appendChild(el("div","klein","Tot nu toe: "+euro.format(b.omzet_cent/100)+" dit jaar"));
+  b.tiers.forEach(function(t){var r=el("div","rij");r.style.cssText="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid #ecebe4";r.appendChild(el("span","","Vanaf "+euro.format(t.vanaf_cent/100)+": "+euro.format(t.bonus_cent/100)+" bonus"));r.appendChild(el("b","",t.uitgekeerd?"✓ ontvangen":t.behaald?"wordt uitgekeerd":"nog "+euro.format((t.vanaf_cent-b.omzet_cent)/100)));k.appendChild(r)});
+  p.appendChild(k);
 }
 function bestelBlok(k,o,open){
   var kop=el("div","rij");kop.appendChild(el("strong","",o.ref));kop.appendChild(el("span","klein",dat(o.datum)+" · "+euro.format(o.totaal_cent/100)+" incl. BTW"));k.appendChild(kop);

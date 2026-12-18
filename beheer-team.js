@@ -1,6 +1,6 @@
 /* Team en activiteit in het beheer: medewerkers toevoegen met rechten per onderdeel, en een log van wie wat deed. */
 (function () {
-  var RECHTEN = [["best", "Bestellingen"], ["klant", "Klanten"], ["art", "Artikelen"], ["ret", "Retouren"], ["aanv", "Partneraanvragen"], ["kort", "Kortingen en marge"], ["bon", "Cadeaubonnen en codes"], ["pnt", "Spaarpunten"], ["teg", "Tegoeden"], ["grp", "Klantgroepen"], ["stat", "Statistieken"], ["win", "Website-instellingen"]];
+  var RECHTEN = [["best", "Bestellingen"], ["klant", "Klanten"], ["art", "Artikelen"], ["ret", "Retouren"], ["aanv", "Partneraanvragen"], ["kort", "Kortingen en marge"], ["bon", "Cadeaubonnen en codes"], ["pnt", "Spaarpunten"], ["teg", "Tegoeden"], ["grp", "Klantgroepen"], ["stat", "Statistieken"], ["mkt", "Terugwin en bonus"], ["win", "Website-instellingen"]];
   var T = { team: [], log: [], email: "", zoek: "", limiet: 100, totaal: 0 };
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function e$(i) { return document.getElementById(i); }
