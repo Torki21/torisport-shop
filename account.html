@@ -68,7 +68,7 @@ var euro=new Intl.NumberFormat("nl-BE",{style:"currency",currency:"EUR"});
 var dat=function(x){return x?new Date(x).toLocaleDateString("nl-BE"):""};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 var A=null,I=null,tab="overzicht";
-var RST={aangevraagd:["Aangevraagd","w"],goedgekeurd:["Goedgekeurd: stuur je pakket terug",""],ontvangen:["Pakket ontvangen",""],afgewezen:["Niet aanvaard","r"],terugbetaald:["Terugbetaald",""],tegoed:["Tegoed toegekend",""]};
+var RST={aangevraagd:["Aangevraagd","w"],goedgekeurd:["Goedgekeurd: stuur je pakket terug",""],ontvangen:["Pakket ontvangen",""],afgewezen:["Niet aanvaard","r"],terugbetaald:["Terugbetaald",""],tegoed:["Tegoed toegekend",""],omgeruild:["Omgeruild",""]};
 var TABS=[["overzicht","Overzicht"],["bestellingen","Bestellingen"],["retouren","Retouren"],["bonnen","Cadeaubonnen en tegoed"],["punten","Spaarpunten"],["gegevens","Mijn gegevens"]];
 
 function laad(){
