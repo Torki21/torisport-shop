@@ -230,6 +230,8 @@ footer a{color:var(--pg);font-weight:700}
       ["Snarenpatroon", pat, w === "controle" ? 25 : w === "kracht" ? 80 : 52],
       ["Stijfheid", "RA " + ra1 + " – " + ra2, Math.max(8, Math.min(92, (ra1 - 52) * 4.5))]
     ];
+    var NVW = { beg: "Beginner / Vrije tijd", club: "Gemiddeld", gev: "Gevorderd" };
+    var shopLink = "index.html#assortiment/rackets?niveau=" + encodeURIComponent(NVW[st.niv]) + "&gew=" + g1 + "-" + g2 + "&kop=" + h1 + "-" + h2;
     var UIT = { beg: "Een vergevingsgezind racket met een ruim blad helpt je techniek en timing rustig opbouwen.", club: "Een veelzijdig racket dat vlot meebeweegt in rally's, verdediging en aanval.", gev: "Je hebt al techniek en zoekt stabiliteit, balgevoel en sturing bij hogere balsnelheden." };
     var h = '<h3>' + n.naam + (w === "kracht" ? " – focus op kracht" : w === "controle" ? " – focus op controle" : "") + '</h3>' +
       '<p class="sub">' + (arm ? "Met aandacht voor een soepeler frame (lagere RA) om je arm te ontlasten. " : "") + UIT[st.niv] + '</p>';
@@ -237,7 +239,7 @@ footer a{color:var(--pg);font-weight:700}
       h += '<div class="rij"><b>' + r[0] + '</b><div class="schaal" aria-hidden="true"><i style="left:' + Math.max(6, Math.min(94, r[2])) + '%"></i></div><span class="w">' + r[1] + '</span></div>';
     });
     h += '<div class="legenda" aria-hidden="true"><span>◄ controle</span><span>kracht ►</span></div>' +
-      '<div class="acties"><a class="knop" href="index.html#assortiment/rackets">Toon rackets</a><a class="knop rand" href="keuzehulp.html">Persoonlijk advies</a></div>';
+      '<div class="acties"><a class="knop" href="' + shopLink + '">Toon rackets</a><a class="knop rand" href="keuzehulp.html">Persoonlijk advies</a></div>';
     $("profiel").innerHTML = h;
   }
   function koppel(id, sleutel) {
