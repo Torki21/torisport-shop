@@ -1,6 +1,7 @@
 // Beheer: bestellingen en klanten bekijken en opvolgen (alles zit in KV: sleutels "TS-…" en "klant:…").
 import { klantOphalen } from "./_auth.js";
 import { stuurMail } from "./_helpers.js";
+import { mailHtml, para } from "./_mail.js";
 
 const REF = /^TS-\d{8}-[A-Z0-9]{5}$/;
 export function bestelStatus(o) {
@@ -34,9 +35,9 @@ export async function bestellingenBeheer(env, request, q) {
     return { ok: true, bestellingen: orders, totaal: refs.length, volgende: van + 30 < refs.length ? van + 30 : 0 };
   }
   if (q.actie === "recent") {
-    const refs = (await alleRefs(env)).slice(0, 8);
+    const refs = (await alleRefs(env)).slice(0, 25);
     const orders = (await Promise.all(refs.map((r) => laad(env, r)))).filter(Boolean).map(samenvatting);
-    return { ok: true, bestellingen: orders, nieuw: orders.filter((o) => o.status === "Nieuw").length };
+    return { ok: true, bestellingen: orders.slice(0, 8), nieuw: orders.filter((o) => o.status === "Nieuw").length };
   }
   const ref = String(q.ref || "");
   if (!REF.test(ref)) return { fout: "Onbekende bestelling." };
@@ -65,6 +66,35 @@ export async function bestellingenBeheer(env, request, q) {
   else return { fout: "Onbekende actie." };
   await env.ORDERS.put(ref, JSON.stringify(o), { expirationTtl: 60 * 60 * 24 * 730 });
   return { ok: true, bestelling: samenvatting(o) };
+}
+
+// Mailen met een klant vanuit het beheer (via Sender.net) en het logboek van verstuurde mails.
+export async function mailBeheer(env, request, q) {
+  const email = String(q.email || "").trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { fout: "Geen geldig e-mailadres." };
+  if (q.actie === "log") { let l = []; try { l = JSON.parse((await env.ORDERS.get("maillog:" + email)) || "[]"); } catch (e) {} return { ok: true, mails: l }; }
+  if (q.actie === "notities" || q.actie === "notitie_toevoegen" || q.actie === "notitie_wis") {
+    const sl = "klantnotities:" + email; let l = [];
+    try { l = JSON.parse((await env.ORDERS.get(sl)) || "[]"); } catch (e) {}
+    if (q.actie === "notitie_toevoegen") {
+      const tekst = String(q.tekst || "").trim().slice(0, 1500);
+      if (!tekst) return { fout: "Typ eerst een notitie." };
+      l.unshift({ id: Date.now().toString(36), t: new Date().toISOString(), tekst }); l = l.slice(0, 100);
+      await env.ORDERS.put(sl, JSON.stringify(l));
+    } else if (q.actie === "notitie_wis") {
+      l = l.filter((x) => x.id !== String(q.id)); await env.ORDERS.put(sl, JSON.stringify(l));
+    }
+    return { ok: true, notities: l };
+  }
+  if (q.actie === "stuur") {
+    const onderwerp = String(q.onderwerp || "").trim().slice(0, 160), tekst = String(q.tekst || "").trim().slice(0, 6000);
+    if (!onderwerp || !tekst) return { fout: "Vul een onderwerp en een bericht in." };
+    const origin = new URL(request.url).origin;
+    const html = mailHtml(origin, { voorbeeld: onderwerp, titel: onderwerp, inhoud: para(tekst) + para("Antwoorden kan gewoon op deze mail.\n\nTorisport") });
+    const ok = await stuurMail(env, email, onderwerp, tekst + "\n\nAntwoorden kan gewoon op deze mail.\nTorisport", html);
+    return ok ? { ok: true } : { fout: "De mail kon niet verstuurd worden. Controleer de Sender-instellingen." };
+  }
+  return { fout: "Onbekende actie." };
 }
 
 export async function klantenBeheer(env, q) {

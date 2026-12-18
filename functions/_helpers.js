@@ -77,6 +77,16 @@ export function rekenMand(regels, producten, btwPercent = INSTELLINGEN.BTW_PERCE
     regels: uit, subtotaal_cent: subtotaal + bonEx, codekorting_cent: ck, puntenkorting_cent: pk, verzending_cent: verzending, btw_cent: btw, totaal_cent: totaalCent };
 }
 
+// Elke verstuurde mail wordt per ontvanger bewaard (laatste 60), zodat je in het beheer ziet wat de klant ontving.
+async function logMail(env, naar, onderwerp, tekst, ok) {
+  try {
+    if (!env.ORDERS) return;
+    const sl = "maillog:" + String(naar).trim().toLowerCase(), oud = JSON.parse((await env.ORDERS.get(sl)) || "[]");
+    const ref = (/TS-\d{8}-[A-Z0-9]{5}/.exec(onderwerp + " " + tekst) || [""])[0];
+    oud.unshift({ t: new Date().toISOString(), onderwerp: String(onderwerp).slice(0, 160), tekst: String(tekst).slice(0, 2500), ok: !!ok, ref });
+    await env.ORDERS.put(sl, JSON.stringify(oud.slice(0, 60)), { expirationTtl: 60 * 60 * 24 * 730 });
+  } catch (e) {}
+}
 export async function stuurMail(env, naar, onderwerp, tekst, htmlOpmaak) { return (await stuurMailDetail(env, naar, onderwerp, tekst, htmlOpmaak)).ok; }
 export async function stuurMailDetail(env, naar, onderwerp, tekst, htmlOpmaak) {
   if (!env.SENDER_TOKEN) return { ok: false, fout: "De variabele SENDER_TOKEN ontbreekt in Cloudflare (Settings > Variables and Secrets)." };
@@ -91,6 +101,7 @@ export async function stuurMailDetail(env, naar, onderwerp, tekst, htmlOpmaak) {
   });
   const antw = await r.text().catch(() => "");
   if (!r.ok) console.error("Sender.net mail mislukt", r.status, antw.slice(0, 400));
+  await logMail(env, naar, onderwerp, tekst, r.ok);
   return { ok: r.ok, status: r.status, fout: r.ok ? "" : "Sender.net weigerde de mail (" + r.status + "): " + antw.slice(0, 300) };
 }
 

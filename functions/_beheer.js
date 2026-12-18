@@ -44,6 +44,7 @@ export function pasArtikelenToe(producten, aanp) {
     const q = { ...p };
     for (const veld of ["titel", "beschrijving", "punten", "specs", "categorie", "sub"]) if (a[veld] !== undefined && a[veld] !== null) q[veld] = a[veld];
     if (a.sub === "") q.sub = null;
+    if (Array.isArray(a.fotos)) { q.fotos = a.fotos.slice(); q.foto = q.fotos[0] || ""; }
     uit.push(q);
   }
   return uit;
@@ -76,6 +77,7 @@ export function schoonArtikelen(a) {
     if (v.merk != null) o.merk = tekst(v.merk, 60);
     if (v.categorie != null) o.categorie = tekst(v.categorie, 60);
     if (v.sub != null) o.sub = tekst(v.sub, 80);
+    if (Array.isArray(v.fotos)) o.fotos = v.fotos.map((x) => String(x || "").trim()).filter((x) => /^https:\/\/[^\s"<>]{5,500}$/.test(x) || /^\/api\/foto\/[a-f0-9]{16}$/.test(x)).slice(0, 12);
     if (v.verbergen) o.verbergen = true;
     if (Object.keys(o).length) uit[url] = o;
   }

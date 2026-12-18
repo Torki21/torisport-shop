@@ -1,4 +1,4 @@
-import { bestellingenBeheer, klantenBeheer } from "../_bestellingen.js";
+import { bestellingenBeheer, klantenBeheer, mailBeheer } from "../_bestellingen.js";
 import { json, stuurMailDetail } from "../_helpers.js";
 import { SLEUTEL_CODES, laadCodes, schoonCodes, laadGebruik } from "../_codes.js";
 import { tegoedOverzicht } from "../_tegoed.js";
@@ -88,6 +88,16 @@ export async function onRequestPost({ request, env }) {
       return json({ ok: r.ok, status: r.status || 0, fout: r.fout || "", van: env.SENDER_VAN || "" });
     }
     if (body.bestellingen) { const r = await bestellingenBeheer(env, request, body.bestellingen); return json(r, r.fout ? 400 : 200); }
+    if (body.foto) {
+      const m = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+\/=]+)$/.exec(String(body.foto.data || ""));
+      if (!m) return json({ fout: "Dit bestand is geen geldige afbeelding (jpg, png of webp)." }, 400);
+      const bytes = Uint8Array.from(atob(m[2]), (c) => c.charCodeAt(0));
+      if (bytes.length > 2_000_000) return json({ fout: "De afbeelding is te groot (max 2 MB na verkleinen)." }, 400);
+      const id = Array.from(crypto.getRandomValues(new Uint8Array(8))).map((x) => x.toString(16).padStart(2, "0")).join("");
+      await env.ORDERS.put("foto:" + id, bytes, { metadata: { type: m[1] } });
+      return json({ ok: true, url: "/api/foto/" + id });
+    }
+    if (body.mail) { const r = await mailBeheer(env, request, body.mail); return json(r, r.fout ? 400 : 200); }
     if (body.klanten) { const r = await klantenBeheer(env, body.klanten); return json(r, r.fout ? 400 : 200); }
     if (body.winkel) { const w = schoonWinkel(body.winkel); await env.ORDERS.put(SLEUTEL_WINKEL, JSON.stringify(w)); return json({ ok: true, winkel: w }); }
     if (body.codes) { const c = schoonCodes(body.codes); await env.ORDERS.put(SLEUTEL_CODES, JSON.stringify(c)); return json({ ok: true, codes: await codesMetGebruik(env) }); }
