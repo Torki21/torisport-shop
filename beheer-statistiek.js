@@ -1,6 +1,6 @@
 /* Statistieken in het beheer: omzet, bestellingen, artikelen, klanten, retouren. Rekent in de browser op het register van betaalde bestellingen. */
 (function () {
-  var ST = { data: null, per: "30", van: null, tot: null, sort: "omzet", zoekA: "", zoekK: "", groep: "", klant: "", meerA: 25, meerK: 25 };
+  var ST = { code: (function () { try { return sessionStorage.getItem("ts-statcode") || ""; } catch (e) { return ""; } })(), ingesteld: false, data: null, per: "30", van: null, tot: null, sort: "omzet", zoekA: "", zoekK: "", groep: "", klant: "", meerA: 25, meerK: 25 };
   var DAG = 864e5, NL_DAG = ["zo", "ma", "di", "wo", "do", "vr", "za"];
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function e$(i) { return document.getElementById(i); }
@@ -46,12 +46,17 @@
   function agg(orders, retouren, van, tot, alleOrders) {
     var A = { n: 0, incl: 0, ex: 0, btw: 0, verz: 0, kort: 0, ck: 0, pk: 0, bonnen: 0, stuks: 0, art: {}, kl: {}, cat: {}, merk: {}, kt: {}, land: {}, meth: {}, dag: {}, wd: [0, 0, 0, 0, 0, 0, 0], uur: [], afh: 0, verzonden: 0, gebruiktBon: 0, gebruiktTeg: 0, codes: {}, lijst: [], zend: 0, zB: 0, zBc: 0, zG: 0, toe: 0, zLand: {}, retN: 0, retBedrag: 0, retRedenen: {}, retItems: {}, nieuw: 0, terug: 0, verlegd: 0 };
     for (var u = 0; u < 24; u++) A.uur.push(0);
+    A.sub = {}; A.catN = {}; A.mt = {}; A.mol = 0; A.molN = 0; A.retCat = {}; A.artP = 0;
     var eerste = {}; (alleOrders || orders).forEach(function (o) { if (o.mail && (!eerste[o.mail] || o.t < eerste[o.mail])) eerste[o.mail] = o.t; });
     orders.forEach(function (o) {
       if (o.t < van || o.t > tot) return;
       A.n++; A.incl += o.tot; A.ex += o.tot - o.btw; A.btw += o.btw; A.verz += o.verz; A.ck += o.ck; A.pk += o.pk; A.kort += o.ck + o.pk; A.gebruiktBon += o.bon; A.gebruiktTeg += o.teg;
       if (o.afh) A.afh++; else A.verzonden++;
       if (!o.afh && o.r.some(function (x) { return !x.b; })) { A.zend++; if (o.verz > 0) { A.zB++; A.zBc += o.verz; } else A.zG++; A.toe += o.toe || 0; var zl = o.land || "onbekend"; A.zLand[zl] = (A.zLand[zl] || 0) + 1; } if (o.verl) A.verlegd++;
+      var viaMollie = o.mol > 0 && !/^(cadeaubon|tegoed)/i.test(o.m || ""), mn = o.m || "onbekend";
+      var mm = A.mt[mn] = A.mt[mn] || { n: 0, c: 0, mol: 0, mollie: viaMollie }; mm.n++; mm.c += o.tot; if (viaMollie) { mm.mol += o.mol; A.mol += o.mol; A.molN++; }
+      var catSeen = {};
+      o.r.forEach(function (r) { if (r.b) return; var c0 = r.c || "Overig"; if (!catSeen[c0]) { catSeen[c0] = 1; A.catN[c0] = (A.catN[c0] || 0) + 1; } var u0 = r.u || "Overig", sc = A.sub[c0] = A.sub[c0] || {}, su = sc[u0] = sc[u0] || { a: 0, p: 0 }; su.a += r.a; su.p += r.p; A.artP += r.p; });
       var d = new Date(o.t); A.wd[d.getDay()]++; A.uur[d.getHours()]++;
       var dk = dagStart(o.t); A.dag[dk] = (A.dag[dk] || 0) + o.tot;
       var kt = o.kt || "onbekend"; A.kt[kt] = A.kt[kt] || { n: 0, c: 0 }; A.kt[kt].n++; A.kt[kt].c += o.tot;
@@ -76,7 +81,7 @@
       var t = r.afgehandeld || r.t; if (r.status === "afgewezen" || t < van || t > tot) return;
       A.retN++; A.retBedrag += (r.status === "terugbetaald" || r.status === "tegoed") ? r.bedrag_cent : 0;
       var rd = r.reden || "Niet opgegeven"; A.retRedenen[rd] = (A.retRedenen[rd] || 0) + 1;
-      r.items.forEach(function (i) { var k = i.s || i.t; A.retItems[k] = (A.retItems[k] || 0) + i.a; if (A.art[k]) A.art[k].ret += i.a; });
+      r.items.forEach(function (i) { var k = i.s || i.t; A.retItems[k] = (A.retItems[k] || 0) + i.a; if (A.art[k]) { A.art[k].ret += i.a; var rc = A.art[k].c || "Overig"; A.retCat[rc] = (A.retCat[rc] || 0) + i.a; } });
     });
     return A;
   }
@@ -163,6 +168,91 @@
     var lb = lijstVan(A.zLand, function (x) { return x; }); if (lb.length > 1) { var h = el("div", "zacht", "Zendingen per land"); h.style.marginTop = "12px"; k.appendChild(h); k.appendChild(balken(lb, function (r) { return r.w + "×"; }, 6)); }
     return k;
   }
+
+  // ---------- financieel overzicht, betalingen (Mollie) en categorieën in detail ----------
+  var TARIEF_STD = { "iDEAL": [0.32, 0], "Bancontact": [0.39, 0], "Creditcard": [0.25, 1.8], "Apple Pay": [0.25, 1.8], "PayPal": [0.35, 0], "Overschrijving": [0.35, 0] };
+  function tarieven() { var t = {}; try { t = JSON.parse(localStorage.getItem("ts-mollie-tarief") || "{}") || {}; } catch (e) {} return t; }
+  function tariefVan(m, t) { var x = t[m] || TARIEF_STD[m] || [0.35, 0]; return { vast: Number(x[0]) || 0, pct: Number(x[1]) || 0 }; }
+  function mollieKost(A) { var t = tarieven(), tot = 0, per = {}; Object.keys(A.mt).forEach(function (m) { var x = A.mt[m]; if (!x.mollie) return; var r = tariefVan(m, t), k = Math.round(x.n * r.vast * 100 + x.mol * r.pct / 100); per[m] = k; tot += k; }); return { tot: tot, per: per }; }
+  function zendKost(A) { var c = 0; try { c = Math.round(parseFloat(String(localStorage.getItem("ts-zendkost") || "").replace(",", ".")) * 100) || 0; } catch (e) {} return c * (A.zend || 0); }
+  function stapel(delen, titel) {
+    var w = el("div"); w.style.margin = "10px 0 4px"; var tot = delen.reduce(function (a, d) { return a + Math.max(0, d.w); }, 0) || 1;
+    var bar = el("div"); bar.style.cssText = "display:flex;height:26px;border-radius:8px;overflow:hidden;background:#ecebe4"; bar.setAttribute("role", "img"); bar.setAttribute("aria-label", titel);
+    delen.forEach(function (d) { if (d.w <= 0) return; var s = el("i"); s.style.cssText = "display:block;height:100%;background:" + d.k + ";width:" + (d.w / tot * 100) + "%"; s.title = d.n + ": " + eur(d.w) + " (" + pct(d.w, tot) + "%)"; bar.appendChild(s); });
+    w.appendChild(bar);
+    var lg = el("div"); lg.style.cssText = "display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:13px";
+    delen.forEach(function (d) { if (d.w <= 0) return; var x = el("span"); var p = el("i"); p.style.cssText = "display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:" + d.k; x.appendChild(p); x.appendChild(document.createTextNode(d.n + " " + eur(d.w) + " (" + pct(d.w, tot) + "%)")); lg.appendChild(x); });
+    w.appendChild(lg); return w;
+  }
+  function financieel(A) {
+    var k = kaart("Financieel overzicht", "Van het bedrag dat klanten betaalden tot wat er overblijft. Mollie-kosten zijn een schatting met de tarieven hieronder; transportkost komt uit je invoer bij Transport."), mk = mollieKost(A), zk = zendKost(A);
+    var artikelen = A.artP, kort = A.kort, verz = A.verz, bon = A.bonnen, rest = A.ex - artikelen + kort - verz - bon;
+    k.appendChild(stapel([{ n: "Artikelen (excl. BTW)", w: artikelen - kort, k: "#134E3E" }, { n: "Verzending (excl. BTW)", w: verz, k: "#c6d90a" }, { n: "Cadeaubonnen", w: bon, k: "#6aa38f" }, { n: "BTW", w: A.btw, k: "#c9c5b4" }], "Waaruit het totaal bestaat"));
+    var rijen = [
+      tr([{ v: "Totaal betaald door klanten (incl. BTW)", b: 1 }, { v: eur(A.incl), r: 1, b: 1 }, { v: "alle " + A.n + " betaalde bestellingen", r: 1 }], "tr-totaal"),
+      tr(["   BTW", { v: "− " + eur(A.btw), r: 1 }, { v: "wordt doorgestort", r: 1 }]),
+      tr([{ v: "Omzet excl. BTW", b: 1 }, { v: eur(A.ex), r: 1, b: 1 }, { v: "", r: 1 }]),
+      tr(["   Artikelen vóór korting", { v: eur(artikelen), r: 1 }, { v: A.stuks + " stuks", r: 1 }]),
+      tr(["   Kortingen (codes en spaarpunten)", { v: "− " + eur(kort), r: 1 }, { v: eur(A.ck) + " codes · " + eur(A.pk) + " punten", r: 1 }]),
+      tr(["   Verzending aangerekend", { v: "+ " + eur(verz), r: 1 }, { v: A.zB + " betaalde · " + A.zG + " gratis zendingen", r: 1 }]),
+      tr(["   Cadeaubonnen verkocht", { v: "+ " + eur(bon), r: 1 }, { v: "geen echte omzet: je moet de bon nog leveren", r: 1 }])
+    ];
+    if (Math.abs(rest) > 5) rijen.push(tr(["   Afrondingen en overige", { v: (rest >= 0 ? "+ " : "− ") + eur(Math.abs(rest)), r: 1 }, { v: "", r: 1 }]));
+    rijen.push(tr([{ v: "Via Mollie ontvangen (incl. BTW)", b: 1 }, { v: eur(A.mol), r: 1, b: 1 }, { v: A.molN + " betalingen", r: 1 }], "tr-totaal"));
+    rijen.push(tr(["   Betaald met cadeaubon", { v: eur(A.gebruiktBon), r: 1 }, { v: "geen Mollie-kost", r: 1 }]));
+    rijen.push(tr(["   Betaald met tegoed", { v: eur(A.gebruiktTeg), r: 1 }, { v: "geen Mollie-kost", r: 1 }]));
+    rijen.push(tr(["   Geschatte Mollie-kosten", { v: "− " + eur(mk.tot), r: 1 }, { v: A.mol ? (mk.tot / A.mol * 100).toFixed(2).replace(".", ",") + "% van wat via Mollie binnenkwam" : "", r: 1 }]));
+    rijen.push(tr([{ v: "Netto via Mollie (schatting)", b: 1 }, { v: eur(A.mol - mk.tot), r: 1, b: 1 }, { v: "wat op je rekening komt, vóór terugbetalingen", r: 1 }], "tr-totaal"));
+    rijen.push(tr(["   Transportkost (jouw invoer)", { v: zk ? "− " + eur(zk) : "niet ingevuld", r: 1 }, { v: zk ? A.zend + " zendingen" : "vul de kost per zending in bij Transport", r: 1 }]));
+    rijen.push(tr(["   Terugbetaald voor retouren", { v: "− " + eur(A.retBedrag), r: 1 }, { v: A.retN + " retouren", r: 1 }]));
+    k.appendChild(tabel([{ t: "" }, { t: "Bedrag", r: 1 }, { t: "Toelichting", r: 1 }], rijen));
+    var n = el("p", "zacht", "Inkoopprijzen staan niet in de webshop, dus de marge op de artikelen is hier niet berekend. Het uiteindelijke resultaat is dus de omzet excl. BTW min je inkoop, Mollie-kosten en transport."); n.style.marginTop = "10px"; k.appendChild(n);
+    return k;
+  }
+  function betalingen(A) {
+    var k = kaart("Betalingen en Mollie", "Alle bestellingen van de webshop zijn vooraf online betaald: via Mollie, of (deels) met cadeaubon of tegoed. Alleen het Mollie-deel kost transactiekosten. Afhalingen in de winkel zijn dus ook eerst online betaald."), t = tarieven(), mk = mollieKost(A);
+    k.appendChild(stapel([{ n: "Via Mollie", w: A.mol, k: "#134E3E" }, { n: "Cadeaubon", w: A.gebruiktBon, k: "#c6d90a" }, { n: "Tegoed", w: A.gebruiktTeg, k: "#6aa38f" }], "Hoe er betaald werd"));
+    var namen = Object.keys(A.mt).sort(function (a, b) { return A.mt[b].c - A.mt[a].c; }), rijen = [];
+    namen.forEach(function (m) {
+      var x = A.mt[m], kost = mk.per[m] || 0;
+      rijen.push(tr([{ v: m, b: 1 }, { v: x.n, r: 1 }, { v: eur(x.c), r: 1 }, { v: pct(x.n, A.n) + "%", r: 1 }, { v: x.mollie ? eur(x.mol) : "-", r: 1 }, { v: x.mollie ? eur(kost) : "geen kost", r: 1 }, { v: x.mollie && x.n ? eur(kost / x.n) : "-", r: 1 }]));
+    });
+    rijen.push(tr([{ v: "Totaal", b: 1 }, { v: A.n, r: 1, b: 1 }, { v: eur(A.incl), r: 1, b: 1 }, { v: "100%", r: 1 }, { v: eur(A.mol), r: 1, b: 1 }, { v: eur(mk.tot), r: 1, b: 1 }, { v: A.molN ? eur(mk.tot / A.molN) : "-", r: 1 }], "tr-totaal"));
+    k.appendChild(tabel([{ t: "Methode" }, { t: "Aantal", r: 1 }, { t: "Totaal bestelling", r: 1 }, { t: "Aandeel", r: 1 }, { t: "Via Mollie", r: 1 }, { t: "Kost (schatting)", r: 1 }, { t: "Per betaling", r: 1 }], rijen));
+    var h = el("div", "zacht", "Tarieven per betaalmethode (pas aan volgens je Mollie-contract, zie Mollie > Instellingen > Tarieven)"); h.style.margin = "14px 0 6px"; k.appendChild(h);
+    var g = el("div"); g.style.cssText = "display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px";
+    Object.keys(A.mt).filter(function (m) { return A.mt[m].mollie; }).forEach(function (m) {
+      var r = tariefVan(m, t), box = el("div"); box.style.cssText = "border:1px solid #e2e0d8;border-radius:12px;padding:8px 10px;font-size:13px";
+      box.appendChild(el("b", "", m)); var l = el("div"); l.style.cssText = "display:flex;gap:6px;align-items:center;margin-top:4px";
+      var a = el("input"), b = el("input"); [a, b].forEach(function (i) { i.type = "text"; i.setAttribute("inputmode", "decimal"); i.style.cssText = "width:78px;padding:6px 8px;min-width:0"; });
+      a.value = String(r.vast).replace(".", ","); b.value = String(r.pct).replace(".", ",");
+      function bewaar() { var o = tarieven(); o[m] = [parseFloat(String(a.value).replace(",", ".")) || 0, parseFloat(String(b.value).replace(",", ".")) || 0]; try { localStorage.setItem("ts-mollie-tarief", JSON.stringify(o)); } catch (e) {} teken(); }
+      a.onchange = bewaar; b.onchange = bewaar;
+      l.appendChild(document.createTextNode("€")); l.appendChild(a); l.appendChild(document.createTextNode("+")); l.appendChild(b); l.appendChild(document.createTextNode("%")); box.appendChild(l); g.appendChild(box);
+    });
+    k.appendChild(g);
+    var n = el("p", "zacht", "Startwaarden zijn voorbeeldtarieven. De echte kost kan afwijken (bv. verschillende kaarttypes, Bancontact en bank-apps, terugbetalingen). Het exacte bedrag per uitbetaling vind je in je Mollie-dashboard onder Afrekeningen."); n.style.marginTop = "10px"; k.appendChild(n);
+    var bo = el("button", "knop rand", "Betalingen exporteren (CSV)"); bo.type = "button"; bo.style.marginTop = "8px";
+    bo.onclick = function () { var rows = [["Methode", "Aantal", "Totaal incl BTW", "Via Mollie", "Geschatte kost"]]; namen.forEach(function (m) { var x = A.mt[m]; rows.push([m, x.n, (x.c / 100).toFixed(2), (x.mol / 100).toFixed(2), ((mk.per[m] || 0) / 100).toFixed(2)]); }); csv("betalingen.csv", rows); }; k.appendChild(bo);
+    return k;
+  }
+  function categorieDetail(A, B) {
+    var k = kaart("Categorieën in detail", "Omzet excl. BTW van de artikelen, per categorie en subcategorie. Klik op een categorie om de subcategorieën te zien."), cats = lijstVan(A.cat, function (x) { return x.p; }), tot = cats.reduce(function (a, c) { return a + c.w; }, 0), rijen = [], totA = 0, totR = 0;
+    cats.forEach(function (c) {
+      var vorig = B && B.cat[c.n] ? B.cat[c.n].p : 0, dv = B ? (vorig ? verschil(c.w, vorig) : null) : null, ret = A.retCat[c.n] || 0; totA += c.o.a; totR += ret;
+      var hoofd = tr([{ v: "▸ " + c.n, b: 1 }, { v: eur(c.w), r: 1, b: 1 }, { v: pct(c.w, tot) + "%", r: 1 }, { v: c.o.a, r: 1 }, { v: A.catN[c.n] || 0, r: 1 }, { v: eur(c.o.a ? c.w / c.o.a : 0), r: 1 }, { v: ret ? ret + " (" + pct(ret, c.o.a) + "%)" : "-", r: 1 }, { v: dv == null ? (B ? "nieuw" : "") : (dv > 0 ? "▲ +" : dv < 0 ? "▼ " : "= ") + dv + "%", r: 1 }], "tr-cat");
+      hoofd.style.cursor = "pointer"; rijen.push(hoofd);
+      var subs = A.sub[c.n] || {}, lijst = Object.keys(subs).map(function (u) { return { n: u, o: subs[u] }; }).sort(function (a, b) { return b.o.p - a.o.p; }), kind = [];
+      lijst.forEach(function (u) { var r = tr([{ v: "     " + u.n }, { v: eur(u.o.p), r: 1 }, { v: pct(u.o.p, c.w) + "% van " + c.n, r: 1 }, { v: u.o.a, r: 1 }, { v: "", r: 1 }, { v: eur(u.o.a ? u.o.p / u.o.a : 0), r: 1 }, { v: "", r: 1 }, { v: "", r: 1 }], "tr-sub"); r.style.display = "none"; r.style.background = "#faf9f5"; kind.push(r); rijen.push(r); });
+      hoofd.onclick = function () { var open = kind.length && kind[0].style.display === "none"; kind.forEach(function (r) { r.style.display = open ? "" : "none"; }); hoofd.firstChild.textContent = (open ? "▾ " : "▸ ") + c.n; };
+    });
+    rijen.push(tr([{ v: "Totaal", b: 1 }, { v: eur(tot), r: 1, b: 1 }, { v: "100%", r: 1 }, { v: totA, r: 1, b: 1 }, { v: A.n, r: 1 }, { v: eur(totA ? tot / totA : 0), r: 1 }, { v: totR ? totR + " (" + pct(totR, totA) + "%)" : "-", r: 1 }, { v: "", r: 1 }], "tr-totaal"));
+    k.appendChild(balken(cats, function (r) { return eur0(r.w); }, 12));
+    k.appendChild(tabel([{ t: "Categorie" }, { t: "Omzet excl. BTW", r: 1 }, { t: "Aandeel", r: 1 }, { t: "Stuks", r: 1 }, { t: "Bestellingen", r: 1 }, { t: "Gem. per stuk", r: 1 }, { t: "Retour (stuks)", r: 1 }, { t: "vs vorige periode", r: 1 }], rijen));
+    var bo = el("button", "knop rand", "Categorieën exporteren (CSV)"); bo.type = "button"; bo.style.marginTop = "8px";
+    bo.onclick = function () { var rows = [["Categorie", "Subcategorie", "Omzet excl BTW", "Stuks"]]; cats.forEach(function (c) { rows.push([c.n, "", (c.w / 100).toFixed(2), c.o.a]); var s = A.sub[c.n] || {}; Object.keys(s).forEach(function (u) { rows.push([c.n, u, (s[u].p / 100).toFixed(2), s[u].a]); }); }); csv("categorieen.csv", rows); }; k.appendChild(bo);
+    return k;
+  }
   function artikelen(A) {
     var k = kaart("Artikelen", "Verkochte artikelen, zonder cadeaubonnen. Omzet is excl. BTW en voor kortingen op de bestelling."), lijst = Object.keys(A.art).map(function (x) { return A.art[x]; });
     var rij = el("div", "rij"); var z = el("input"); z.type = "search"; z.placeholder = "Zoek artikel, merk of categorie"; z.value = ST.zoekA; z.oninput = function () { ST.zoekA = z.value; ST.meerA = 25; teken(true); }; rij.appendChild(z);
@@ -226,7 +316,7 @@
     if (!D) return;
     if (!D.orders.length) {
       var k0 = kaart("Nog geen gegevens", "Nieuwe betaalde bestellingen komen automatisch in de statistieken. Wil je ook de bestellingen van het afgelopen jaar toevoegen? Klik hieronder, dat duurt even.");
-      var b = el("button", "knop", "Bestaande bestellingen toevoegen"); b.type = "button"; b.style.marginTop = "10px"; b.onclick = herbouw; k0.appendChild(b); root.appendChild(k0); return;
+      var b = el("button", "knop", "Bestaande bestellingen toevoegen"); b.type = "button"; b.style.marginTop = "10px"; b.onclick = herbouw; k0.appendChild(b); root.appendChild(k0); root.appendChild(codeKaart()); return;
     }
     var alle = gefilterd(D.orders), refs = {}; alle.forEach(function (o) { refs[o.ref] = 1; });
     var ret = (ST.groep || ST.klant) ? D.retouren.filter(function (r) { return refs[r.ref]; }) : D.retouren;
@@ -244,7 +334,7 @@
     tg.appendChild(tegel("Artikelen verkocht", String(A.stuks), v(A.stuks, B && B.stuks))); tg.appendChild(tegel("Klanten", String(Object.keys(A.kl).length), A.nieuw + " nieuw · " + A.terug + " terugkerend"));
     tg.appendChild(tegel("Verzendkosten aangerekend", eur(A.verz), A.afh + " afhaling · " + A.verzonden + " verzending")); tg.appendChild(tegel("Kortingen gegeven", eur(A.kort), eur(A.ck) + " codes · " + eur(A.pk) + " punten"));
     tg.appendChild(tegel("Retouren", String(A.retN), A.n ? pct(A.retN, A.n) + "% van de bestellingen · " + eur(A.retBedrag) : "-", 0)); tg.appendChild(tegel("Cadeaubonnen verkocht", eur(A.bonnen), "tegoed/bon gebruikt: " + eur(A.gebruiktBon + A.gebruiktTeg)));
-    root.appendChild(tg); root.appendChild(grafiek(A, p)); root.appendChild(transport(A));
+    root.appendChild(tg); root.appendChild(grafiek(A, p)); root.appendChild(financieel(A)); root.appendChild(betalingen(A)); root.appendChild(categorieDetail(A, B)); root.appendChild(transport(A));
     var g = el("div"); g.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px";
     var k1 = kaart("Per categorie", "Artikelomzet excl. BTW"); k1.appendChild(balken(lijstVan(A.cat, function (x) { return x.p; }), function (r) { return eur0(r.w); }, 10)); g.appendChild(k1);
     var k2 = kaart("Top merken", "Artikelomzet excl. BTW"); k2.appendChild(balken(lijstVan(A.merk, function (x) { return x.p; }), function (r) { return eur0(r.w); }, 10)); g.appendChild(k2);
@@ -260,16 +350,50 @@
     root.appendChild(g); root.appendChild(artikelen(A)); if (!ST.groep) root.appendChild(groepenKaart(A)); root.appendChild(klanten(A));
     var ex = el("div", "kaart"); var bo = el("button", "knop rand", "Alle bestellingen in deze periode exporteren (CSV)"); bo.type = "button"; bo.onclick = function () { csv("bestellingen.csv", [["Datum", "Bestelling", "Klant", "E-mail", "Type", "Land", "Totaal incl. BTW", "BTW", "Verzending", "Korting code", "Korting punten", "Betaalmethode", "Afhalen", "Artikelen"]].concat(A.lijst.map(function (o) { return [inputDatum(o.t), o.ref, o.naam, o.mail, o.kt, o.land, (o.tot / 100).toFixed(2), (o.btw / 100).toFixed(2), (o.verz / 100).toFixed(2), (o.ck / 100).toFixed(2), (o.pk / 100).toFixed(2), o.m, o.afh ? "ja" : "nee", o.r.map(function (x) { return x.a + "× " + x.t; }).join(" | ")]; })));
     }; ex.appendChild(bo); root.appendChild(ex);
+    root.appendChild(codeKaart());
     var vet = el("p", "zacht", "De statistieken bevatten alle betaalde bestellingen sinds ze in dit register staan (" + D.orders.length + " in totaal, de oudste van " + dat(Math.min.apply(null, D.orders.map(function (o) { return o.t; }))) + "). Een onbetaalde of afgebroken bestelling telt niet mee."); root.appendChild(vet);
   }
 
-  function api(q) { return fetch("/api/beheer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ statistiek: q }) }).then(function (r) { return r.json(); }); }
+  function api(q) { q = Object.assign({ code: ST.code || "" }, q); return fetch("/api/beheer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ statistiek: q }) }).then(function (r) { return r.json(); }); }
   function herbouw() {
     var s = e$("st-status"); s.textContent = "Bestellingen toevoegen… even geduld."; var teller = 0;
     function stap(cursor) { return api({ actie: "herbouw", cursor: cursor }).then(function (j) { if (!j.ok) { s.textContent = j.fout || "Dat is niet gelukt."; return; } teller += j.verwerkt; s.textContent = "Bezig… " + teller + " bestellingen toegevoegd."; if (!j.klaar) return stap(j.cursor); s.textContent = "Klaar: " + j.totaal + " bestellingen in de statistieken."; return laad(); }); }
     stap("").catch(function () { s.textContent = "Dat is niet gelukt. Probeer het opnieuw."; });
   }
-  function laad() { e$("st-status").textContent = ST.data ? "" : "Laden…"; return api({}).then(function (j) { if (!j.ok) { e$("st-status").textContent = j.fout || "Laden is niet gelukt."; return; } ST.data = j; if (e$("st-status").textContent === "Laden…") e$("st-status").textContent = ""; teken(); }).catch(function () { e$("st-status").textContent = "Laden is niet gelukt."; }); }
+
+  // ---------- toegangscode ----------
+  function toonBediening(aan) {
+    ["st-per", "st-filters", "st-eigen"].forEach(function (id) { var x = e$(id); if (x) x.style.display = aan ? "" : "none"; });
+    var b = e$("st-vernieuw"); if (b && b.parentNode) b.parentNode.style.display = aan ? "" : "none";
+    if (aan) syncBediening();
+  }
+  function bewaarCode(c) { ST.code = c; try { if (c) sessionStorage.setItem("ts-statcode", c); else sessionStorage.removeItem("ts-statcode"); } catch (e) {} }
+  function vergrendel(fout) {
+    ST.data = null; toonBediening(false); e$("st-status").textContent = ""; var root = e$("st-inhoud"); root.textContent = "";
+    var k = kaart("Statistieken zijn beveiligd", "Geef de toegangscode in om de statistieken te zien."); k.style.maxWidth = "420px";
+    var i = el("input"); i.type = "password"; i.autocomplete = "off"; i.placeholder = "Toegangscode"; i.style.marginTop = "10px";
+    var m = el("p", "zacht", fout || ""); m.style.color = "#a33a22"; m.style.minHeight = "1.2em";
+    var b = el("button", "knop", "Openen"); b.type = "button";
+    function ga() { bewaarCode(i.value); b.disabled = true; laad().then(function () { b.disabled = false; }); }
+    b.onclick = ga; i.onkeydown = function (e) { if (e.key === "Enter") ga(); };
+    k.appendChild(i); k.appendChild(m); k.appendChild(b); root.appendChild(k); bewaarCode(""); setTimeout(function () { i.focus(); }, 50);
+  }
+  function codeKaart() {
+    var k = kaart("Toegangscode", ST.ingesteld ? "De statistieken zijn beveiligd met een code. Je kan ze wijzigen of de beveiliging weghalen." : "Beveilig de statistieken met een code. Zonder de code kan niemand ze openen, ook niet als iemand anders in het beheer zit."), g = el("div", "rij"); g.style.marginTop = "8px";
+    var d = el("div"); d.appendChild(el("label", "", ST.ingesteld ? "Nieuwe code (leeg laten om de beveiliging weg te halen)" : "Kies een code (minstens 4 tekens)")); var n = el("input"); n.type = "password"; n.autocomplete = "new-password"; d.appendChild(n); g.appendChild(d);
+    var m = el("p", "zacht", ""); var b = el("button", "knop rand", ST.ingesteld ? "Code opslaan" : "Code instellen"); b.type = "button"; b.style.marginTop = "8px";
+    b.onclick = function () {
+      var nieuw = n.value.trim(); if (ST.ingesteld && !nieuw && !window.confirm("Beveiliging weghalen?")) return;
+      b.disabled = true; api({ actie: "instellen", nieuw: nieuw }).then(function (j) {
+        b.disabled = false; if (!j.ok) { m.textContent = j.fout || "Dat is niet gelukt."; m.style.color = "#a33a22"; return; }
+        bewaarCode(nieuw); ST.ingesteld = !!j.ingesteld; m.style.color = "#1f7a4d"; m.textContent = j.ingesteld ? "De code is ingesteld." : "De beveiliging is weggehaald."; n.value = ""; b.textContent = ST.ingesteld ? "Code opslaan" : "Code instellen";
+      }).catch(function () { b.disabled = false; m.textContent = "Dat is niet gelukt."; });
+    };
+    k.appendChild(g); k.appendChild(b); k.appendChild(m);
+    if (ST.ingesteld) { var v = el("button", "knop rand", "Statistieken nu vergrendelen"); v.type = "button"; v.style.cssText = "margin-top:8px;margin-left:8px"; v.onclick = function () { bewaarCode(""); vergrendel(""); }; k.appendChild(v); }
+    return k;
+  }
+  function laad() { e$("st-status").textContent = ST.data ? "" : "Laden…"; return api({}).then(function (j) { if (j.vergrendeld) { vergrendel(j.fout); return; } toonBediening(true); ST.ingesteld = !!j.ingesteld; if (!j.ok) { e$("st-status").textContent = j.fout || "Laden is niet gelukt."; return; } ST.data = j; if (e$("st-status").textContent === "Laden…") e$("st-status").textContent = ""; teken(); }).catch(function () { e$("st-status").textContent = "Laden is niet gelukt."; }); }
 
   function syncBediening() {
     var s = e$("st-groep"), z = e$("st-klantzoek"); if (s) { vulGroepen(); s.value = ST.groep; } if (z) z.value = ST.klant;

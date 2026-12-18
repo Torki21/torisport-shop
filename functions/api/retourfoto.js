@@ -7,7 +7,7 @@ const MAX_FOTOS = 8, MAX_TEKENS = 900000;
 
 async function toegang(env, request) {
   const b = await beheerderSessie(env, request);
-  return b && b.mag;
+  return b && b.mag && (b.eigenaar || b.rechten.includes("ret") || b.rechten.includes("best"));
 }
 
 export async function onRequestGet({ request, env }) {

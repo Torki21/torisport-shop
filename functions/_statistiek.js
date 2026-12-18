@@ -38,3 +38,36 @@ export async function herbouwStap(env, cursor) {
   const totaal = gevonden.length ? await voegToeAanRegister(env, gevonden) : (await laadRegister(env)).length;
   return { ok: true, verwerkt: gevonden.length, totaal, cursor: r.list_complete ? "" : (r.cursor || ""), klaar: !!r.list_complete || !r.cursor };
 }
+
+// ---- Toegangscode voor de statistieken (apart van de gewone beheer-login) ----
+// Bewaard als PBKDF2-hash in KV; na 5 foute pogingen is de toegang 15 minuten geblokkeerd.
+const SLEUTEL_CODE = "beheer:statcode", SLEUTEL_POGING = "beheer:statpogingen";
+const hexVan = (buf) => Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+async function hashCode(code, zout) {
+  const sl = await crypto.subtle.importKey("raw", new TextEncoder().encode(String(code)), "PBKDF2", false, ["deriveBits"]);
+  return hexVan(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: new TextEncoder().encode(zout), iterations: 100000 }, sl, 256));
+}
+const gelijk = (a, b) => { if (a.length !== b.length) return false; let r = 0; for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i); return r === 0; };
+export async function statCodeIngesteld(env) { return !!(await env.ORDERS.get(SLEUTEL_CODE)); }
+// Geeft { ok:true } als er geen code is ingesteld of de code klopt; anders { ok:false, fout, vergrendeld:true }.
+export async function statToegang(env, code) {
+  const opgeslagen = await env.ORDERS.get(SLEUTEL_CODE);
+  if (!opgeslagen) return { ok: true, ingesteld: false };
+  let p = { n: 0, tot: 0 }; try { p = JSON.parse((await env.ORDERS.get(SLEUTEL_POGING)) || "") || p; } catch (e) {}
+  if (p.tot && p.tot > Date.now()) return { ok: false, ingesteld: true, vergrendeld: true, fout: "Te veel foute pogingen. Probeer het over " + Math.ceil((p.tot - Date.now()) / 60000) + " minuten opnieuw." };
+  const c = JSON.parse(opgeslagen);
+  if (code && gelijk(await hashCode(code, c.zout), c.hash)) { if (p.n) await env.ORDERS.delete(SLEUTEL_POGING); return { ok: true, ingesteld: true }; }
+  const n = (p.tot && p.tot <= Date.now() ? 0 : p.n || 0) + 1;
+  await env.ORDERS.put(SLEUTEL_POGING, JSON.stringify(n >= 5 ? { n: 0, tot: Date.now() + 15 * 60000 } : { n, tot: 0 }), { expirationTtl: 3600 });
+  return { ok: false, ingesteld: true, vergrendeld: true, fout: code ? "Die code klopt niet." : "" };
+}
+// Code instellen, wijzigen (huidige code nodig) of verwijderen (nieuwe code leeg).
+export async function statCodeInstellen(env, huidig, nieuw) {
+  const t = await statToegang(env, huidig); if (!t.ok) return t;
+  nieuw = String(nieuw || "").trim();
+  if (!nieuw) { await env.ORDERS.delete(SLEUTEL_CODE); return { ok: true, ingesteld: false }; }
+  if (nieuw.length < 4 || nieuw.length > 64) return { ok: false, fout: "Kies een code van minstens 4 tekens." };
+  const zout = hexVan(crypto.getRandomValues(new Uint8Array(16)));
+  await env.ORDERS.put(SLEUTEL_CODE, JSON.stringify({ zout, hash: await hashCode(nieuw, zout) }));
+  return { ok: true, ingesteld: true };
+}

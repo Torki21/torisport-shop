@@ -228,6 +228,7 @@
   .kiesbalk .tabs, .kiesbalk .chips { flex-wrap:wrap; justify-content:center; overflow:visible; margin:0; padding:2px; }
   .kiesbalk .chips { margin-top:10px; }
   .kiesbalk .chips[hidden] { display:none; }
+  .kiesbalk .tab.terug { background:transparent; border-style:dashed; color:var(--p,#134E3E); font-weight:700; }
   #assortiment, #grid, #kiesbalk { scroll-margin-top:calc(var(--hh,70px) + 8px); }
   .filterknop { position:fixed; left:0; right:0; top:var(--hh,70px); z-index:27; display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; background:rgba(255,255,255,.97); backdrop-filter:blur(6px); color:var(--pd); border:0; border-bottom:1px solid var(--lijn); padding:8px 16px; font:600 14px inherit; font-family:inherit; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.08); text-align:center; } .filterknop b { font-weight:800; } .filterknop span { background:var(--pd); color:var(--volt,#E2F707); border-radius:999px; padding:5px 12px; font-weight:700; font-size:13px; white-space:nowrap; }
   .filterknop[hidden] { display:none; }
@@ -465,6 +466,7 @@
   @media (min-width:1440px) and (max-width:1599px){ .zoekwrap{width:120px} .nav-item{padding:9px 5px;font-size:12.5px} header.top .wrap.rij{gap:8px} }
   @media (max-width:760px){ #accountknop{display:none} header.top .rechts{gap:6px} }
 .rk-blok{background:#fbf6ee;border:1px solid #ecd9bb;border-radius:16px;padding:14px 16px;margin-bottom:16px}.rk-blok h4{margin:0 0 10px}
+.rk-profiel{margin:14px 0 4px;padding:14px 16px;border:1px solid var(--lijn,#E2E0D8);border-radius:16px;background:#fff}.rk-profiel h4{margin:0 0 8px}.rkp-rij{display:grid;grid-template-columns:104px minmax(0,1fr) 84px;gap:10px;align-items:center;padding:5px 0;font-size:13.5px}.rkp-rij b{text-align:right}.rkp-schaal{position:relative;height:8px;border-radius:99px;background:linear-gradient(90deg,#1b6a8f,#d9d6c8 50%,#c2571a)}.rkp-schaal i{position:absolute;top:-5px;width:18px;height:18px;border-radius:50%;background:#E2F707;border:3px solid #0C352A;transform:translateX(-50%)}.rkp-leg{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;margin-top:8px;color:#4b5a54}.rkp-leg span:first-child{color:#1b6a8f}.rkp-leg span:last-child{color:#c2571a}.rkp-tekst{margin:8px 0 0;font-size:13px;color:#4b5a54}@media(max-width:520px){.rkp-rij{grid-template-columns:92px minmax(0,1fr) 70px}}
 .rk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin-bottom:10px}.rk-t{background:#fff;border:1px solid #ecd9bb;border-radius:12px;padding:9px 11px}
 .rk-t span{display:block;font-size:12px;color:#5b5648}.rk-t b{font-size:17px;line-height:1.25}.rk-pils{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.rk-pils i{font-style:normal;background:#f3e3c6;color:#6b4410;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
 .gm-blok{background:#f3f7f4;border:1px solid #cfe0d6;border-radius:16px;padding:12px 16px;margin:-4px 0 16px}.gm-blok>summary{cursor:pointer;font-weight:800;color:#0C352A}
@@ -845,7 +847,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     { naam: "Rackets",           cls: "b-rac",  tekst: "Tennisrackets van alle grote merken, met alle technische kenmerken.", product: true },
     { naam: "Ballen",           cls: "b-bal",  tekst: "Tennisballen per merk, type en verpakking.",     product: true },
     { naam: "Snaren",            cls: "b-sna",  tekst: "Snaren op rol of per set, van alle grote merken.", product: true },
-    { naam: "Accessoires",       cls: "b-acc",  tekst: "Grips, overgrips, trillingsdempers, tubings en tape.", product: true },
+    { naam: "Accessoires",       cls: "b-acc",  tekst: "Grips, overgrips, dempers, tubings, tape, drinkflessen en herstel.", product: true },
     { naam: "Bespanmachines",    cls: "b-mach", tekst: "Machines voor clubs en winkels. Vraag advies.",   product: true },
     { naam: "Ballenmachines",    cls: "b-mach", tekst: "Ballenmachines voor training. Vraag advies.",     product: true }
   ];
@@ -856,7 +858,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     { naam: "Rackets",           cats: ["Rackets"], tekst: "Tennisrackets per merk, niveau en type." },
     { naam: "Ballen",            cats: ["Ballen"], tekst: "Tennisballen voor clubs en trainers." },
     { naam: "Snaren",            cats: ["Snaren"], tekst: "Snaren per set of op rol." },
-    { naam: "Accessoires",       cats: ["Accessoires"], tekst: "Grips, overgrips, dempers, tubings en tape." },
+    { naam: "Accessoires",       cats: ["Accessoires"], tekst: "Grips, overgrips, dempers, tubings, tape, drinkflessen en herstel." },
     { naam: "Machines",          cats: ["Bespanmachines", "Ballenmachines"], tekst: "Bespan- en ballenmachines. Vraag advies of een offerte." }
   ];
   var PER = CFG.PER_PAGINA;
@@ -874,9 +876,9 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     lijst.forEach(function (k) {
       if (k.actief === false || !(Number(k.percent) > 0)) return;
       if (k.groep && (G || []).indexOf(k.groep) < 0) return;
-      if (k.categorie && k.categorie !== p.categorie) return;
-      if (k.sub && k.sub !== p.sub) return;
-      if (k.merk && String(k.merk).toLowerCase() !== String(p.merk || "").toLowerCase()) return;
+      function inL(val, x) { var l = [].concat(val || []).filter(Boolean); return !l.length || l.indexOf(x) > -1; }
+      if (!inL(k.categorie, p.categorie) || !inL(k.sub, p.sub)) return;
+      var mk = [].concat(k.merk || []).filter(Boolean).map(function (x) { return String(x).toLowerCase(); }); if (mk.length && mk.indexOf(String(p.merk || "").toLowerCase()) < 0) return;
       if (k.refs && k.refs.length && k.refs.map(function (x) { return String(x).toLowerCase(); }).indexOf(String(v.sku || "").toLowerCase()) < 0) return;
       if (k.van && dag < k.van) return; if (k.tot && dag > k.tot) return;
       if (Number(k.percent) > best) { best = Math.min(Number(k.percent), 90); v._actie = k.label || "Actie"; }
@@ -1062,6 +1064,31 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     megaEl.appendChild(inn); megaEl.hidden = false; openMenu = m.naam;
     document.querySelectorAll(".nav-item[aria-haspopup]").forEach(function (b) { b.setAttribute("aria-expanded", b === knop ? "true" : "false"); });
   }
+  // Service: zelfde uitklapmenu als de assortimentsmenu's (titel links, links in twee kolommen, knoppen rechts)
+  function openService(knop) {
+    megaEl.innerHTML = "";
+    var inn = el("div", "wrap mega-in");
+    var k = el("div", "mega-kop"); k.appendChild(el("h3", "", "Service")); k.appendChild(el("p", "", "Bespanning, keuzehulpen en handige hulpmiddelen om de juiste keuze te maken.")); inn.appendChild(k);
+    var ul = el("ul", "mega-lijst");
+    function it(t, h, kort) { var li = el("li"), a = el("a", ""); a.href = h; a.appendChild(document.createTextNode(t)); if (kort) a.appendChild(el("small", "", kort)); a.onclick = sluitMega; li.appendChild(a); ul.appendChild(li); }
+    it("Bespanservice", "#bespanning", "Laten bespannen");
+    if (khInst.snaren) it("Snarenhulp", "snarenhulp.html", "Vind je snaar");
+    it("Snaar kiezen", "snarengids.html", "Soort, dikte, spanning");
+    if (khAan()) it("Keuzehulp", "keuzehulp.html", "Machines");
+    it("Racket kiezen", "racketgids.html", "Uitleg + profiel");
+    it("Racketmaat kind", "racketmaat.html", "Juiste maat");
+    it("Gripmaat kiezen", "gripmaat.html", "Meet je hand");
+    it("Ballen kiezen", "ballenkeuze.html", "Welke bal");
+    if (bonInst.actief) it("Cadeaubon", "#cadeaubon", "Geef een bon");
+    inn.appendChild(ul);
+    var ac = el("div", "mega-actie");
+    var be = el("a", "knop klein donker", "Bespanservice aanvragen \u2192"); be.href = "#bespanning"; be.onclick = sluitMega; ac.appendChild(be);
+    var adv = el("button", "knop klein rand licht", "Vraag advies"); adv.type = "button";
+    adv.onclick = function () { sluitMega(); open({ titel: "Advies of offerte aanvragen", onderwerp: "Algemeen advies" }); };
+    ac.appendChild(adv); inn.appendChild(ac);
+    megaEl.appendChild(inn); megaEl.hidden = false; openMenu = "Service";
+    document.querySelectorAll(".nav-item[aria-haspopup]").forEach(function (b) { b.setAttribute("aria-expanded", b === knop ? "true" : "false"); });
+  }
   function bouwNav() {
     var nav = $("hoofdnav"); nav.innerHTML = "";
     MENU.forEach(function (m) {
@@ -1072,22 +1099,10 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
       b.addEventListener("mouseenter", function () { if (Date.now() < megaBlok) return; if (window.matchMedia("(hover: hover)").matches) openMega(m, b); });
       nav.appendChild(b);
     });
-    var dd = el("div", "nav-dd"), sb = el("button", "nav-item", "Service ▾"); sb.type = "button"; sb.setAttribute("aria-haspopup", "true"); sb.setAttribute("aria-expanded", "false");
-    var pn = el("div", "nav-dd-lijst"); pn.hidden = true;
-    function dl(t, h, id) { var x = el("a", "", t); x.href = h; if (id) x.id = id; x.onclick = function () { pn.hidden = true; sb.setAttribute("aria-expanded", "false"); }; pn.appendChild(x); return x; }
-    dl("Bespanservice", "#bespanning");
-    if (khInst.snaren) dl("Snarenhulp", "snarenhulp.html");
-    if (khAan()) dl("Keuzehulp", "keuzehulp.html");
-    dl("Racketmaat kind", "racketmaat.html");
-    dl("Gripmaat kiezen", "gripmaat.html");
-    dl("Ballen kiezen", "ballenkeuze.html");
-    var cb = dl("Cadeaubon", "#cadeaubon", "nav-bon"); cb.hidden = !bonInst.actief;
-    function zetDD(o) { pn.hidden = !o; sb.setAttribute("aria-expanded", String(o)); if (o) sluitMega(); }
-    sb.onclick = function (e) { e.stopPropagation(); zetDD(pn.hidden); };
-    dd.addEventListener("mouseenter", function () { if (window.matchMedia("(hover: hover)").matches) zetDD(true); });
-    dd.addEventListener("mouseleave", function () { zetDD(false); });
-    document.addEventListener("click", function (e) { if (!dd.contains(e.target)) zetDD(false); });
-    dd.appendChild(sb); dd.appendChild(pn); nav.appendChild(dd);
+    var sb = el("button", "nav-item", "Service ▾"); sb.type = "button"; sb.setAttribute("aria-haspopup", "true"); sb.setAttribute("aria-expanded", "false");
+    sb.onclick = function (e) { e.stopPropagation(); openService(sb); };
+    sb.addEventListener("mouseenter", function () { if (Date.now() < megaBlok) return; if (window.matchMedia("(hover: hover)").matches) openService(sb); });
+    nav.appendChild(sb);
   }
   kop.addEventListener("mouseleave", function () { sluitTimer = setTimeout(sluitMega, 250); });
   kop.addEventListener("mouseenter", function () { clearTimeout(sluitTimer); });
@@ -1112,7 +1127,7 @@ document.querySelectorAll("[data-mail]").forEach(function (e) { e.href = "mailto
     inn.appendChild(el("h3", "", "Service"));
     var ul = el("ul", "mob-lijst"), li = el("li"), a = el("a", "", "Bespanservice"); a.href = "#bespanning"; a.onclick = sluitMob;
     li.appendChild(a); ul.appendChild(li);
-    if (khInst.snaren) { var ls = el("li"), as_ = el("a", "", "Snarenhulp"); as_.href = "snarenhulp.html"; ls.appendChild(as_); ul.appendChild(ls); } if (khAan()) { var lk = el("li"), ak = el("a", "", "Keuzehulp"); ak.href = "keuzehulp.html"; lk.appendChild(ak); ul.appendChild(lk); } var lr = el("li"), ar = el("a", "", "Racketmaat kind"); ar.href = "racketmaat.html"; lr.appendChild(ar); ul.appendChild(lr); var lg = el("li"), ag = el("a", "", "Gripmaat kiezen"); ag.href = "gripmaat.html"; lg.appendChild(ag); ul.appendChild(lg);
+    if (khInst.snaren) { var ls = el("li"), as_ = el("a", "", "Snarenhulp"); as_.href = "snarenhulp.html"; ls.appendChild(as_); ul.appendChild(ls); } if (khAan()) { var lk = el("li"), ak = el("a", "", "Keuzehulp"); ak.href = "keuzehulp.html"; lk.appendChild(ak); ul.appendChild(lk); } [["Racket kiezen", "racketgids.html"], ["Snaar kiezen", "snarengids.html"]].forEach(function (x) { var l0 = el("li"), a0 = el("a", "", x[0]); a0.href = x[1]; l0.appendChild(a0); ul.appendChild(l0); }); var lr = el("li"), ar = el("a", "", "Racketmaat kind"); ar.href = "racketmaat.html"; lr.appendChild(ar); ul.appendChild(lr); var lg = el("li"), ag = el("a", "", "Gripmaat kiezen"); ag.href = "gripmaat.html"; lg.appendChild(ag); ul.appendChild(lg);
     if (bonInst.actief) { var lb = el("li"), ab = el("a", "", "Cadeaubon"); ab.href = "#cadeaubon"; lb.appendChild(ab); ul.appendChild(lb); }
     var li2 = el("li"), a2 = el("a", "", "Partner worden (club, trainer, bespanner)"); a2.href = "partner.html"; li2.appendChild(a2); ul.appendChild(li2); inn.appendChild(ul);
     var acc = el("button", "knop", gebruiker.ingelogd ? "Mijn account" : "Aanmelden om te bestellen"); acc.type = "button"; acc.id = "mob-acc"; acc.style.marginRight = "8px";
@@ -1405,6 +1420,28 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
       if (heeft(/(?<![a-z])(textured|textuur|geprofileerd|ruw|ruwe|rough|geribbeld)(?![a-z])/)) L.push(["Geprofileerd", "Ruwe buitenkant voor meer spin met multifilamentcomfort"]);
     }
     return L;
+  }
+  // Kracht of controle in één oogopslag: elk bekend kenmerk krijgt een stip op een schaal van controle (links) tot kracht (rechts).
+  function rkProfiel(rk) {
+    var n = function (x) { var v = parseFloat(String(x == null ? "" : x).replace(",", ".")); return isFinite(v) ? v : null; };
+    var klem = function (v) { return Math.max(6, Math.min(94, v)); };
+    var rijen = [], pm = String(rk.patroon || "").match(/(\d{2})\s*[x×]\s*(\d{2})/i);
+    if (n(rk.gewicht_g)) rijen.push(["Gewicht", rk.gewicht_g + " g", klem((n(rk.gewicht_g) - 250) / 0.9)]);
+    if (n(rk.kop_cm2)) rijen.push(["Bladgrootte", rk.kop_cm2 + " cm²", klem((n(rk.kop_cm2) - 600) / 1.1)]);
+    if (n(rk.balans_cm)) rijen.push(["Balans", String(rk.balans_cm).replace(".", ",") + " cm", klem((n(rk.balans_cm) - 30) / 0.05)]);
+    if (pm) rijen.push(["Snarenpatroon", pm[1] + "×" + pm[2], klem(78 - (parseInt(pm[1], 10) * parseInt(pm[2], 10) - 300) * 0.9)]);
+    if (n(rk.ra)) rijen.push(["Stijfheid", rk.ra + " RA", klem((n(rk.ra) - 55) * 5)]);
+    if (rijen.length < 3) return null;
+    var gem = rijen.reduce(function (t, r) { return t + r[2]; }, 0) / rijen.length;
+    var tekst = gem < 40 ? "Eerder een controleracket: precies en stabiel voor wie zelf vaart maakt." : gem > 60 ? "Eerder een krachtracket: helpt je met vaart en vergeeft meer." : "Een evenwichtig allroundracket.";
+    var w = el("div", "rk-profiel"); w.appendChild(el("h4", "", "Kracht of controle?"));
+    rijen.forEach(function (r) {
+      var rij = el("div", "rkp-rij"); rij.appendChild(el("span", "", r[0]));
+      var sc = el("div", "rkp-schaal"); var st_ = el("i"); st_.style.left = r[2] + "%"; sc.appendChild(st_); rij.appendChild(sc); rij.appendChild(el("b", "", r[1])); w.appendChild(rij);
+    });
+    var lg = el("div", "rkp-leg"); lg.appendChild(el("span", "", "\u25C4 controle")); lg.appendChild(el("span", "", "kracht \u25BA")); w.appendChild(lg);
+    w.appendChild(el("p", "rkp-tekst", tekst + " Richtlijn op basis van de cijfers: speelgevoel blijft persoonlijk."));
+    return w;
   }
   function gripGids(p) {
     var NS = "http://www.w3.org/2000/svg";
@@ -2055,7 +2092,7 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
         nn.appendChild(el("b", "", "Nadelen")); var u2 = el("ul"); sx.n.forEach(function (t) { u2.appendChild(el("li", "", t)); }); nn.appendChild(u2);
         vn.appendChild(vv); vn.appendChild(nn); sb.appendChild(vn);
       }
-      var sl = el("a", "knop donker", "Weet je niet welke snaar, dikte of spanning past? Start de snarenhulp"); sl.href = "snarenhulp.html"; sb.appendChild(sl); var sl2 = el("a", "", "Verschil tussen de snaarsoorten? Bekijk de uitleg \u2192"); sl2.href = "snarenhulp.html#soorten"; sl2.className = "sn-soortlink"; onder._soortLink = sl2;
+      var sl = el("a", "knop donker", "Weet je niet welke snaar, dikte of spanning past? Start de snarenhulp"); sl.href = "snarenhulp.html"; sb.appendChild(sl); var sl2 = el("a", "", "Verschil tussen de snaarsoorten? Bekijk de uitleg \u2192"); sl2.href = "snarengids.html"; sl2.className = "sn-soortlink"; onder._soortLink = sl2;
       onder.appendChild(sb);
     }
     if (p.racket) {
@@ -2067,10 +2104,12 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
        ["Lengte", rk.lengte_cm ? String(rk.lengte_cm).replace(".", ",") + " cm" : ""], ["Snarenpatroon", rk.patroon || ""], ["Stijfheid", rk.ra ? rk.ra + " RA" : ""], ["Swingweight", rk.swingweight ? String(rk.swingweight) : ""], ["Profiel", rk.profiel || ""]].forEach(function (x) {
         if (!x[1]) return; var t = el("div", "rk-t"); t.appendChild(el("span", "", x[0])); t.appendChild(el("b", "", x[1])); gr.appendChild(t); });
       if (gr.children.length) rb.appendChild(gr);
+      if (rk.genre !== "Junior") { var pf = rkProfiel(rk); if (pf) rb.appendChild(pf); }
       var dt = el("details"); dt.appendChild(el("summary", "", "Wat betekenen deze cijfers?")); var ul2 = el("ul");
       ["Gewicht: een lichter racket is wendbaarder, een zwaarder racket stabieler en geeft meer kracht bij de impact.", "Bladformaat: een groter slagvlak geeft meer kracht en vergeeft fouten beter, een kleiner slagvlak geeft meer controle.",
        "Balans: hoe hoger het getal in cm, hoe meer het gewicht naar de kop zit. Dat geeft meer kracht; een lagere balans geeft meer wendbaarheid.", "Snarenpatroon (bv. 16 x 19): een open patroon geeft meer spin en kracht, een gesloten patroon (bv. 18 x 20) meer controle.", "Stijfheid (RA): hoe hoger het getal, hoe stijver het frame. Stijver geeft meer kracht, minder stijf geeft meer comfort voor je arm.", "Swingweight: hoe zwaar het racket aanvoelt tijdens het zwaaien. Hoger is stabieler, lager is makkelijker te bewegen.", (rk.maat_inch ? "Juniormaat: de lengte van het racket in inch. Kies de maat op basis van de lengte van het kind, niet alleen de leeftijd. Leeftijd en lengte zijn richtlijnen: een kind dat tussen twee maten valt, kiest best de kleinere maat zodat het racket goed te controleren blijft." : ""), "Profiel: de dikte van het frame in mm. Een dikker profiel geeft meer kracht, een dunner profiel meer gevoel."].forEach(function (x) { if (x) ul2.appendChild(el("li", "", x)); });
       dt.appendChild(ul2); rb.appendChild(dt); onder.appendChild(rb);
+      var gl2 = el("a", "knop donker", "Alle kenmerken uitgelegd: hoe kies je een racket?"); gl2.href = "racketgids.html"; gl2.target = "_blank"; gl2.rel = "noopener"; gl2.style.display = "inline-block"; gl2.style.margin = "4px 0 12px"; onder.appendChild(gl2);
       if (rk.genre !== "Junior") onder.appendChild(gripGids(p));
     }
     if (p.punten && p.punten.length) {
@@ -2378,10 +2417,18 @@ function structuurLabels(p, soort) {      // vorm en opbouw, enkel als dat duide
     var aanwezig = {}; data.forEach(function (p) { aanwezig[p.categorie] = 1; });
     var namen = TAKKEN.filter(function (t) { return aanwezig[t.naam]; }).map(function (t) { return t.naam; });
     var tabs = $("tabs"); tabs.innerHTML = "";
-    [""].concat(namen).forEach(function (c) {
+    // Is er een categorie gekozen, dan tonen we enkel die keuze (met een knop terug naar alle categorieën): zo blijven alleen de relevante opties over
+    var toonTabs = st.cat ? [st.cat] : [""].concat(namen);
+    if (st.cat) {
+      var terug = el("button", "tab terug", "\u2190 Alle categorie\u00EBn"); terug.type = "button";
+      terug.onclick = function () { st.cat = ""; st.sub = ""; st.merk = ""; wisOpt(); st.max = PER; teken(); zetHash(false); };
+      tabs.appendChild(terug);
+    }
+    toonTabs.forEach(function (c) {
       var t = el("button", "tab" + (st.cat === c ? " actief" : ""), c || "Alles");
       t.type = "button"; t.setAttribute("role", "tab"); t.setAttribute("aria-selected", st.cat === c);
-      t.onclick = function () { st.cat = c; st.sub = ""; st.merk = ""; wisOpt(); st.max = PER; teken(); zetHash(false); };
+      if (st.cat === c && c) t.title = "Klik om terug te gaan naar alle categorie\u00EBn";
+      t.onclick = function () { st.cat = (st.cat === c ? "" : c); st.sub = ""; st.merk = ""; wisOpt(); st.max = PER; teken(); zetHash(false); };
       tabs.appendChild(t);
     });
     // subcategorieën

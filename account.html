@@ -176,7 +176,7 @@ function pGeg(p){
   k.appendChild(el("p","klein","Deze gegevens vullen we in bij je volgende bestelling. Je e-mailadres ("+A.email+") is je login en kan hier niet gewijzigd worden: mail ons als je een ander adres wil gebruiken."));
   var f=el("form","g"),c=A.klant;
   veld(f,"naam","Naam",c.naam);veld(f,"telefoon","Telefoon",c.telefoon,false,"tel");
-  veld(f,"bedrijf","Bedrijf (optioneel)",c.bedrijf);veld(f,"btwnr","BTW-nummer (optioneel)",c.btwnr);
+  veld(f,"bedrijf","Bedrijf (optioneel)",c.bedrijf);veld(f,"btwnr","BTW-nummer (optioneel), bv. BE0657785605 of NL123456789B01",c.btwnr);
   veld(f,"straat","Straat en nummer",c.straat,true);veld(f,"postcode","Postcode",c.postcode);veld(f,"gemeente","Gemeente",c.gemeente);
   var d=el("div","vol");var l=el("label","","Land");l.setAttribute("for","land");var s=el("select");s.id="land";["België","Nederland","Luxemburg","Frankrijk","Duitsland"].concat(c.land&&["België","Nederland","Luxemburg","Frankrijk","Duitsland"].indexOf(c.land)<0?[c.land]:[]).forEach(function(x){var o=el("option","",x);o.value=x;if(x===(c.land||"België"))o.selected=true;s.appendChild(o)});d.appendChild(l);d.appendChild(s);f.appendChild(d);
   var n=el("label","vink vol");var cb=el("input");cb.type="checkbox";cb.id="nieuws";cb.checked=!!A.nieuwsbrief;n.appendChild(cb);n.appendChild(el("span","","Hou me op de hoogte van nieuws en aanbiedingen van Torisport. Uitschrijven kan altijd via de link onderaan elke nieuwsbrief."));f.appendChild(n);

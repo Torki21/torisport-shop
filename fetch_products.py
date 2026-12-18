@@ -368,6 +368,9 @@ def uitgesloten(p):
     if not any(x in t for x in UITSLUITEN):
         return False
     titel = (p.get("title") or "").lower()
+    # Tennisbanken en scheidsrechtersstoelen: een label 'padel' of 'squash' (zelfde bank voor meerdere sporten) mag ze niet weghalen
+    if re.search(r"tennisbank|zitbank|spelersbank|scheidsrecht|(?<![a-zà-ÿ])bank(?![a-zà-ÿ])|zitting", titel) and not any(x in titel for x in UITSLUITEN):
+        return False
     if re.search(r"bespan|stringing|(?<![a-z])cb[ -]?\d|trommel|machine|stringmeter|klem|alene|priem|voeding|tang|schaar|beitel|boor|handleiding|snaar", titel) \
             and not any(x in titel for x in ("padel", "pickleball", "squash")) and not ("badminton" in titel and "tennis" not in titel):
         return False
@@ -437,6 +440,11 @@ TITEL_GEEN_SNAAR = ["racket", "raquette", "machine", "bespanapparaat", "bespanta
 BAL_MAND_WOORDEN = ["mand", "trolley", "ballenkar", "cart", "ophaler", "ballenbuis", "rapper", "houder", "verzamel", "wieltjes", "container", "capaciteit", "hoes", "kanon", "machine", "werper"]
 
 
+# Drinkflessen en gezondheid/herstel: ook herkend aan de titel, zodat een hernoemde collectie bij tennispro niets verandert
+FLES_RE = re.compile(r"drinkfles|waterfles|sportfles|(?<![a-zà-ÿ])bidon(?![a-zà-ÿ])|(?<![a-zà-ÿ])gourde(?![a-zà-ÿ])|dop met rietje|rietjesdop|(?:waterdrop|nike|babolat|head|yonex|tecnifibre)\b.*(?:fles|bottle)")
+GEZONDHEID_RE = re.compile(r"enkelbandage|enkelbrace|kniebrace|knieband|knieschijfband|patellabrace|elleboogband|elleboogbeschermer|anti[- ]?epicondylitis|tennis elbow|polsbrace|polsbandje|wrist\b|thumb guard|duimbrace|bandage|brace\b|orthese|(?<![a-zà-ÿ])zolen?(?![a-zà-ÿ])|inlegzool|inlegzolen|sorbothane|hakpad|gel pads?|koude spray|koudespray|spray de froid|kompres|compress|warmte-koude|arnica|balsem|baume|(?:tweede ?huid|tweedehuid)\s*pleister|pleister|strapping|zonnecr[eè]me|creme solaire|sunscreen|massage|kinesio|tape voor|herstel|ice pack|coldpack|hotpack")
+
+
 def titel_plek(p):
     """(tak, sub) als de titel zelf duidelijk zegt waar het artikel hoort, anders None. Rackets en machines worden hier niet verplaatst."""
     titel = (p.get("title") or "").lower().strip()
@@ -444,6 +452,10 @@ def titel_plek(p):
         return None
     if TITEL_SNAAR.search(titel) and not any(x in titel + " " for x in TITEL_GEEN_SNAAR) and not any(x in titel for x in UITSLUITEN):
         return "Snaren", ("Snaren op rol" if re.search(r"spoel|bobine|\b(?:100|200)\s?m(?:eter)?\b|(?<![a-zà-ÿ])rol\b", titel) else "Snaren per set")
+    if FLES_RE.search(titel) and not re.search(r"bespan|snaar|grip|racket|(?<![a-zà-ÿ])bal(?:len)?(?![a-zà-ÿ])", titel):
+        return "Accessoires", "Drinkflessen"
+    if GEZONDHEID_RE.search(titel) and not re.search(r"bespan|snaar|overgrip|basisgrip|racket|tubing|schoen", titel):
+        return "Accessoires", "Gezondheid & herstel"
     # bekers en trofeeën voor toernooien (bv. "Beker Cp5232 C 22Cm") zijn geen drinkbekers
     if re.search(r"(?<![a-zà-ÿ])beker\s+[a-z]{1,3}\s?\d|trofee|trofeeën|trophy|(?<![a-zà-ÿ])coupe(?![a-zà-ÿ])|(?<![a-zà-ÿ])beker\b.*\d\s?cm|\bhars(?:en)?\b.*(?:trofee|beeld)", titel) and not re.search(r"bidon|drink|koffie|thermo|reis", titel):
         return "Trainersmateriaal", "Medailles & prijzen"
@@ -1213,6 +1225,9 @@ COLLECTIE_REGELS = [
     (["ballenmachine", "ballenkanon", "lance-balles", "ball machine", "balwerper"], "Ballenmachines", None),
     (["bespanmachine", "bespanmachines", "machines a corder", "machine a corder", "machines à corder", "machine à corder", "stringing machine", "bespangereedschap", "bespantang"],
      "Bespanmachines", None),
+    # Gezondheid en drinkflessen. De naam bij tennispro is deels Frans ('Parafarmacie'): wij tonen 'Gezondheid & herstel'
+    (["parafarmacie", "parapharmacie", "gezondheid", "herstel", "blessure", "sante", "santé"], "Accessoires", "Gezondheid & herstel"),
+    (["tennisfles", "tennisflessen", "tennisbidon", "tennisbidons", "drinkfles", "drinkflessen", "waterfles", "bidon", "gourde"], "Accessoires", "Drinkflessen"),
     # Accessoires voor rackets: de subcollecties van tennispro
     (["overgrip"], "Accessoires", "Overgrips"),
     (["trillingsdemper", "vibrastop"], "Accessoires", "Trillingsdempers"),
@@ -1247,6 +1262,10 @@ def geen_assortiment(p):
     if BOEK_RE.search(t_zt):
         return True          # boeken, schriften en dergelijke (vaak Franstalig) komen niet op de site
     titel_l = (p.get("title") or "").lower()
+    if re.search(r"f[eé]d[eé]ration fran[cç]aise|(?<![a-zà-ÿ])fft(?![a-zà-ÿ])|ligue de|roland[- ]garros collection", titel_l):
+        return True          # specifiek Frans (federatie, ligue): niet voor onze klanten
+    if (GEZONDHEID_RE.search(titel_l) or FLES_RE.search(titel_l)) and not re.search(r"schoen|racket|bespan|snaar", titel_l):
+        return False         # braces, zolen, kompressen en drinkflessen horen wel bij ons (o.a. 'Polsbandje' is geen kleding)
     if re.match(r"\s*(?:aanbrengen|plaatsen|installatie) van (?:de |het |een )?\w+", titel_l):
         return True          # dienst/uitleg van tennispro (bv. 'Aanbrengen van de Overgrip'): niet in de shop
     if KLEDING_RE.search(titel_l) and not re.search(r"grip|snaar|string|bespan", titel_l):
@@ -2024,6 +2043,8 @@ SUB_DOEL = {
     "Beschermtape": "om de rand van je racketkop te beschermen tegen krassen en slagen",
     "Verzorging & onderhoud": "om je materiaal langer in goede staat te houden",
     "Merchandise": "als leuk aandenken of cadeau voor tennisspelers",
+    "Drinkflessen": "om op de baan en onderweg voldoende te blijven drinken",
+    "Gezondheid & herstel": "om gewrichten te ondersteunen, blessures te helpen voorkomen en sneller te herstellen",
     "Trillingsdempers": "om trillingen van de snaren te dempen en het gevoel te verbeteren",
     "Tubings, grommets & bumpers": "om de snaarenrand van je racket te beschermen en te herstellen",
     "Accessoires & onderdelen": "om je bespanmachine of bespangereedschap aan te vullen of te herstellen",
@@ -2173,7 +2194,7 @@ RACKET_VERSLAG = []
 OVERGRIP_IDS = set()
 
 MAX_PER_COLLECTIE = 600
-VASTE_COLLECTIES = [("stoelen-banken-tennisbaan", "Stoelen / Banken"), ("tennisbespanmachines", "Tennisbespanmachines"), ("bespanmachines", "Bespanmachines"), ("tennisrackets", "Tennisrackets"), ("rackets", "Rackets"), ("bespanmachines-tennis", "Bespanmachines tennis"), ("tennis-bespanmachines", "Tennis bespanmachines"), ("machines-a-corder", "Machines à corder")]
+VASTE_COLLECTIES = [("stoelen-banken-tennisbaan", "Stoelen / Banken"), ("tennisflessen", "Drinkflessen"), ("parafarmacie", "Gezondheid & herstel"), ("tennisbespanmachines", "Tennisbespanmachines"), ("bespanmachines", "Bespanmachines"), ("tennisrackets", "Tennisrackets"), ("rackets", "Rackets"), ("bespanmachines-tennis", "Bespanmachines tennis"), ("tennis-bespanmachines", "Tennis bespanmachines"), ("machines-a-corder", "Machines à corder")]
 
 
 def collecties():
@@ -2308,6 +2329,10 @@ def collectie_stap(alle, items, teller, verslag):
             verslag.append(f"  ! Tijdbudget bereikt: collectie {c.get('title')} en de volgende zijn overgeslagen (volgende run).")
             continue
         handles, objecten = collectie_handles(c["handle"])
+        if not handles:
+            import difflib
+            kand = difflib.get_close_matches(c["handle"], [x.get("handle") or "" for x in cols if x is not c], n=3, cutoff=0.5)
+            verslag.append(f"  ! LET OP: collectie {c.get('title')} ({c['handle']}) geeft geen artikelen. Hernoemd of verwijderd bij tennispro? Mogelijk nieuwe naam: {', '.join(kand) or 'onbekend'}")
         nieuw_h = [h for h in handles if h not in per_handle and h not in objecten]
         extra, mislukt = haal_extra(nieuw_h, BUDGET_COLLECTIES) if nieuw_h else ([], 0)
         for p in extra:
@@ -2321,6 +2346,7 @@ def collectie_stap(alle, items, teller, verslag):
             if not p or not p.get("variants"):
                 continue
             if uitgesloten(p) or geen_assortiment(p):
+                verslag.append(f"    ! overgeslagen uit {c.get('handle')}: {p.get('title')} ({h}) - uitgesloten of geen assortiment")
                 continue
             if tak != "Rackets" and is_racket(p):
                 continue          # rackets horen enkel bij Rackets, nooit bij accessoires, snaren e.d.
@@ -2888,6 +2914,85 @@ def koppel_tubings(lijst):
     return lijst
 
 
+# ---------- controle tegen tennispro.fr ----------
+# Enkel een verslag (onderaan niet-ingedeeld.txt): niets wordt toegevoegd. Boeken en specifiek Franse artikelen worden niet meegeteld.
+FR_SPECIFIEK_RE = re.compile(r"(?<![a-zà-ÿ])(?:fft|ligue|comité|comite|équipe de france|equipe de france|fran[cç]ais|fran[cç]aise|en france|livre|livres|cahier|manuel|guide|dvd|formation|stage de|abonnement|carte cadeau)(?![a-zà-ÿ])", re.I)
+
+
+def _fr_producten():
+    resultaat, pagina = [], 1
+    while pagina <= 40:
+        r = None
+        for poging in range(6):
+            time.sleep(PAUZE_API)
+            r = requests.get("https://www.tennispro.fr/products.json", params={"limit": 250, "page": pagina}, headers=HEADERS, timeout=30)
+            if r.status_code in (429, 503):
+                time.sleep(wacht_tijd(r, poging))
+                continue
+            break
+        r.raise_for_status()
+        lijst = r.json().get("products", [])
+        if not lijst:
+            break
+        resultaat.extend(lijst)
+        if len(lijst) < 250:
+            break
+        pagina += 1
+    return resultaat
+
+
+def fr_controle(lijst):
+    """Vergelijkt onze artikelen met tennispro.fr (op artikelnummer) en schrijft het verslag onderaan niet-ingedeeld.txt. Geen enkele wijziging aan products.json."""
+    regels = []
+    try:
+        fr = _fr_producten()
+    except Exception as e:
+        regels.append(f"tennispro.fr ophalen mislukt: {e}")
+        fr = []
+    onze_sku = set()
+    for it in lijst:
+        for v in it.get("varianten") or []:
+            if v.get("sku"):
+                onze_sku.add(str(v["sku"]).strip().lower())
+    totaal = overgeslagen_fr = gekoppeld = 0
+    ontbreekt, boeken_frans, ongekoppeld_nl = [], [], []
+    for p in fr:
+        skus = {str(v.get("sku") or "").strip().lower() for v in p.get("variants") or []} - {""}
+        titel = p.get("title") or ""
+        zt = " ".join([titel, p.get("product_type") or "", p.get("handle") or "", " ".join(p.get("tags") or [])])
+        if BOEK_RE.search(zt.lower()) or FR_SPECIFIEK_RE.search(titel):
+            boeken_frans.append(f"{titel} | {p.get('handle')}")
+            continue
+        if uitgesloten(p) or geen_assortiment(p):
+            overgeslagen_fr += 1
+            continue
+        totaal += 1
+        if not skus:
+            continue
+        if skus & onze_sku:
+            gekoppeld += 1
+        else:
+            prijs_fr = (p.get("variants") or [{}])[0].get("price")
+            ontbreekt.append(f"{titel} | {p.get('vendor') or '-'} | {p.get('product_type') or '-'} | {prijs_fr} EUR | {', '.join(sorted(skus)[:3])} | https://www.tennispro.fr/products/{p.get('handle')}")
+    fr_sku = {str(v.get("sku") or "").strip().lower() for p in fr for v in p.get("variants") or []}
+    for it in lijst:
+        sk = {str(v.get("sku") or "").strip().lower() for v in it.get("varianten") or []} - {""}
+        if fr and sk and not (sk & fr_sku):
+            ongekoppeld_nl.append(f"{it.get('titel')} | {it.get('categorie')} / {it.get('sub')} | {', '.join(sorted(sk)[:3])}")
+    regels += [f"Controle tegen tennispro.fr ({time.strftime('%Y-%m-%d %H:%M')})",
+               f"Artikelen op .fr (zonder boeken, Franse specials en uitgesloten sporten): {totaal}",
+               f"Daarvan ook bij ons (zelfde artikelnummer): {gekoppeld}",
+               f"Op .fr maar NIET bij ons: {len(ontbreekt)}",
+               f"Bij ons maar niet op .fr gevonden (artikelnummer): {len(ongekoppeld_nl)}",
+               f"Niet meegeteld: {len(boeken_frans)} boeken of Franse specials, {overgeslagen_fr} uitgesloten (padel, kleding, rackets, ...)",
+               "", "=== OP .FR, NIET BIJ ONS (titel | merk | type | prijs fr | artikelnummer | link) ==="] + sorted(ontbreekt) + \
+              ["", "=== BIJ ONS, NIET OP .FR (titel | indeling | artikelnummer) ==="] + sorted(ongekoppeld_nl) + \
+              ["", "=== OVERGESLAGEN: BOEKEN EN FRANSE SPECIALS ==="] + sorted(boeken_frans)
+    with open("niet-ingedeeld.txt", "a", encoding="utf-8") as f:
+        f.write("\n\n=== CONTROLE TEGEN TENNISPRO.FR ===\n" + "\n".join(regels))
+    print(f"FR-controle: {len(ontbreekt)} artikelen enkel op .fr, {len(ongekoppeld_nl)} enkel bij ons", flush=True)
+
+
 def main():
     if "--licht" in sys.argv:
         return licht_update()
@@ -3011,6 +3116,11 @@ def main():
     lijst = koppel_ballenmanden(lijst)
     lijst = koppel_tubings(lijst)
     lijst = verrijk_juniorrackets(lijst)
+    if os.environ.get("TORI_FR_CONTROLE", "1") == "1" and SHOP.endswith(".nl"):
+        try:
+            fr_controle(lijst)
+        except Exception as e:
+            print(f"FR-controle mislukt: {e}", flush=True)
     try:
         with open("niet-ingedeeld.txt", "a", encoding="utf-8") as f:
             f.write("\n\n=== RACKETS ===\n" + "\n".join(RACKET_VERSLAG))

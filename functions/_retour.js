@@ -187,6 +187,22 @@ export async function behandelRetour(env, request, q) {
     // herinnering aan jou voor de boekhouding
     await stuurMail(env, env.MAIL_NAAR || d.email, "Retour " + r.id + " afgehandeld: maak een creditnota in ISCA",
       "Retour " + r.id + " (bestelling " + r.ref + ") is afgehandeld als " + r.status + " voor " + euroTekst(bedrag) + ". Maak een creditnota in ISCA.", null);
+  } else if (q.actie === "omruilen" && ["goedgekeurd", "aangevraagd", "ontvangen"].includes(r.status)) {
+    // Omruiling: de klant krijgt een ander artikel in de plaats, er wordt niets terugbetaald. Een prijsverschil naar de klant toe wordt tegoed; bijbetalen regel je zelf met de klant.
+    const nieuw = String(q.nieuw || "").replace(/[\u0000-\u001f]+/g, " ").trim().slice(0, 200);
+    if (!nieuw) return { fout: "Vul in welk artikel de klant in de plaats krijgt." };
+    const verschil = Math.round(Number(q.verschil_cent) || 0);
+    if (Math.abs(verschil) > 500000) return { fout: "Dat prijsverschil is niet geldig." };
+    if (verschil < 0) { const t = await laadTegoed(env, r.email); t.entries.push({ type: "tegoed", cent: -verschil, ref: r.ref, retour: r.id, t: Date.now() }); await bewaarTegoed(env, r.email, t); }
+    r.status = "omgeruild"; r.afhandeling = "omruiling"; r.bedrag_cent = 0; r.afgehandeld = Date.now();
+    r.omruil = { nieuw, verschil_cent: verschil, t: Date.now(), notitie: String(q.notitie || "").slice(0, 500) };
+    await mailKlant(env, origin, r, "Je omruiling " + r.id, "We ruilen je artikel om",
+      para("Beste " + r.naam + ",") + para("We hebben je retour " + r.id + " (bestelling " + r.ref + ") ontvangen. We ruilen het om voor: " + nieuw + ".") +
+      (verschil < 0 ? para("Het artikel dat je kreeg is goedkoper: het verschil van " + euroTekst(-verschil) + " (incl. BTW) staat als tegoed in je account en wordt bij je volgende bestelling automatisch afgetrokken.")
+        : verschil > 0 ? para("Het nieuwe artikel is " + euroTekst(verschil) + " (incl. BTW) duurder. We nemen contact met je op voor de bijbetaling, of antwoord gerust op deze mail.") : "") +
+      (r.omruil.notitie ? para(r.omruil.notitie) : "") + para("We sturen je nieuwe artikel zo snel mogelijk op. Je krijgt een mail met de zendingsinfo."));
+    await stuurMail(env, env.MAIL_NAAR || d.email, "Omruiling " + r.id + ": nieuw artikel versturen en documenten in ISCA",
+      "Omruiling " + r.id + " (bestelling " + r.ref + ") voor " + r.email + ".\nNieuw artikel: " + nieuw + "\nPrijsverschil: " + (verschil ? euroTekst(Math.abs(verschil)) + (verschil < 0 ? " tegoed aan klant" : " bij te betalen door klant") : "geen") + "\nVergeet niet: verzenden, en een creditnota + nieuwe factuur (of omruilnota) in ISCA.", null);
   } else return { fout: "Deze actie kan nu niet." };
   await bewaarRetouren(env, lijst);
   return { ok: true, retouren: lijst };

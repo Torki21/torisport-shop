@@ -16,14 +16,16 @@ export function vandaag() {
   return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Brussels" }).format(new Date());   // jjjj-mm-dd
 }
 
+// Een korting mag voor meerdere categorieën, subcategorieën of merken gelden (lijst). Een enkele tekst (oudere instelling) blijft werken.
+const inLijst = (val, x) => { const l = (Array.isArray(val) ? val : [val]).filter(Boolean); return !l.length || l.includes(x); };
 export function kortingVoor(regels, p, v, groepen = [], dag = vandaag()) {
   let best = 0;
   for (const k of regels.kortingen || []) {
     if (k.actief === false || !(Number(k.percent) > 0)) continue;
     if (k.groep && !groepen.includes(k.groep)) continue;      // enkel voor leden van die klantgroep
-    if (k.categorie && k.categorie !== p.categorie) continue;
-    if (k.sub && k.sub !== p.sub) continue;
-    if (k.merk && String(k.merk).toLowerCase() !== String(p.merk || "").toLowerCase()) continue;
+    if (!inLijst(k.categorie, p.categorie)) continue;
+    if (!inLijst(k.sub, p.sub)) continue;
+    { const mk = (Array.isArray(k.merk) ? k.merk : [k.merk]).filter(Boolean).map((x) => String(x).toLowerCase()); if (mk.length && !mk.includes(String(p.merk || "").toLowerCase())) continue; }
     if (Array.isArray(k.refs) && k.refs.length && !k.refs.map((x) => String(x).toLowerCase()).includes(String(v.sku || "").toLowerCase())) continue;
     if (k.van && dag < k.van) continue;
     if (k.tot && dag > k.tot) continue;

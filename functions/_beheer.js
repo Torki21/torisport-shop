@@ -1,5 +1,6 @@
 // Beheer: instellingen die de eigenaar op de website zelf bewaart (in KV): kortingen/marge en aanpassingen per artikel.
 import { sessie } from "./_auth.js";
+import { laadTeam, RECHTEN } from "./_team.js";
 
 export const SLEUTEL_PRIJS = "beheer:prijsregels";
 export const SLEUTEL_ARTIKELEN = "beheer:artikelen";
@@ -11,7 +12,11 @@ export function beheerders(env) {
 export async function beheerderSessie(env, request) {
   const s = await sessie(env, request);
   if (!s) return { ingelogd: false, mag: false };
-  return { ingelogd: true, email: s.email, mag: beheerders(env).includes(String(s.email).toLowerCase()) };
+  const email = String(s.email).toLowerCase();
+  if (beheerders(env).includes(email)) return { ingelogd: true, email, mag: true, eigenaar: true, rechten: RECHTEN.map((r) => r[0]), naam: "" };
+  const m = (await laadTeam(env)).find((x) => x.email === email && x.actief !== false);
+  if (m) return { ingelogd: true, email, mag: true, eigenaar: false, rechten: m.rechten || [], naam: m.naam || "" };
+  return { ingelogd: true, email, mag: false };
 }
 
 async function kvJson(env, sleutel) {
@@ -51,6 +56,8 @@ export function pasArtikelenToe(producten, aanp) {
 }
 
 const tekst = (x, n) => String(x == null ? "" : x).trim().slice(0, n);
+// Lijst van teksten (meerdere categorieën, subcategorieën of merken). Een enkele tekst wordt een lijst van één.
+const lijstTekst = (x, n, max) => (Array.isArray(x) ? x : x ? [x] : []).map((y) => tekst(y, n)).filter(Boolean).slice(0, max);
 export function schoonPrijsregels(r) {
   const uit = { marge: Math.min(5, Math.max(0.5, Number(r && r.marge) || 1)), omschrijving: ["nooit", "altijd", "auto"].includes(r && r.omschrijving) ? r.omschrijving : "auto", kortingen: [] };
   for (const k of ((r && r.kortingen) || []).slice(0, 50)) {
@@ -58,7 +65,7 @@ export function schoonPrijsregels(r) {
     const datum = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(String(d || "")) ? String(d) : "");
     uit.kortingen.push({
       label: tekst(k.label, 60) || "Actie", percent, actief: k.actief !== false,
-      categorie: tekst(k.categorie, 60), sub: tekst(k.sub, 80), merk: tekst(k.merk, 60), groep: tekst(k.groep, 40),
+      categorie: lijstTekst(k.categorie, 60, 40), sub: lijstTekst(k.sub, 80, 80), merk: lijstTekst(k.merk, 60, 40), groep: tekst(k.groep, 40),
       refs: (Array.isArray(k.refs) ? k.refs : String(k.refs || "").split(/[,;\n]+/)).map((x) => tekst(x, 60)).filter(Boolean).slice(0, 200),
       van: datum(k.van), tot: datum(k.tot)
     });

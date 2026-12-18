@@ -1,7 +1,8 @@
 // Beheer: bestellingen en klanten bekijken en opvolgen (alles zit in KV: sleutels "TS-…" en "klant:…").
-import { klantOphalen } from "./_auth.js";
+import { klantOphalen, klantBewaren } from "./_auth.js";
 import { stuurMail } from "./_helpers.js";
-import { mailHtml, para } from "./_mail.js";
+import { mailHtml, para, knop } from "./_mail.js";
+import { controleerBtw } from "./_btw.js";
 
 const REF = /^TS-\d{8}-[A-Z0-9]{5}$/;
 export function bestelStatus(o) {
@@ -54,7 +55,10 @@ export async function bestellingenBeheer(env, request, q) {
     const track = String(q.track || "").trim().slice(0, 300); o.track = track;
     if (q.mail && o.klant && o.klant.email) {
       const tekst = `Goed nieuws: je bestelling ${o.ref} is onderweg.\n\n` + (track ? `Volg je pakket: ${track}\n\n` : "") + "Vragen? Antwoord gerust op deze mail.\n\nTorisport";
-      const ok = await stuurMail(env, o.klant.email, `Je bestelling ${o.ref} is verzonden`, tekst, null);
+      const origin = new URL(request.url).origin, naam = (o.klant.naam || "").split(/\s+/)[0] || "";
+      const html = mailHtml(origin, { voorbeeld: `Je bestelling ${o.ref} is onderweg`, titel: "Je bestelling is onderweg",
+        inhoud: para((naam ? "Dag " + naam + "," : "Dag,")) + para(`Goed nieuws: je bestelling ${o.ref} is onderweg.`) + (/^https?:\/\//i.test(track) ? knop("Volg je pakket", track) : (track ? para("Trackinginfo: " + track) : "")) + para("Vragen? Antwoord gerust op deze mail.\n\nTorisport") });
+      const ok = await stuurMail(env, o.klant.email, `Je bestelling ${o.ref} is verzonden`, tekst, html);
       if (!ok) return { fout: "De mail kon niet verstuurd worden. De bestelling is niet aangepast." };
       o.verzonden_mail_op = nu;
     }
@@ -97,7 +101,44 @@ export async function mailBeheer(env, request, q) {
   return { fout: "Onbekende actie." };
 }
 
+const klantVelden = (x) => {
+  const t = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u001f]+/g, " ").trim().slice(0, n);
+  const vn = t(x.voornaam, 60), an = t(x.achternaam, 80);
+  const o = { naam: vn || an ? (vn + " " + an).trim() : t(x.naam, 120), bedrijf: t(x.bedrijf, 120), btwnr: t(x.btwnr, 30), telefoon: t(x.telefoon, 30), straat: t(x.straat, 120), postcode: t(x.postcode, 12), gemeente: t(x.gemeente, 120), land: t(x.land, 40) || "België" };
+  if (vn || an) { o.voornaam = vn; o.achternaam = an; }
+  if (typeof x.nieuwsbrief === "boolean") o.nieuwsbrief = x.nieuwsbrief;
+  return o;
+};
+// Controleert het BTW-nummer in VIES en past de gegevens aan. Ongeldig nummer: niet bewaren, tenzij het beheer "toch bewaren" kiest.
+async function btwBehandel(env, f, q) {
+  if (!f.btwnr) { f.btw_status = ""; return { ok: true }; }
+  const c = await controleerBtw(env, f.land, f.btwnr);
+  if (c.status === "ongeldig" && !q.negeer_btw) return { fout: c.nota, btw_ongeldig: true, btw: c };
+  if (c.btwnr) f.btwnr = c.btwnr;
+  if (c.status === "geldig" && !f.bedrijf && c.naam && c.naam !== "---") f.bedrijf = c.naam;
+  f.btw_status = c.status; f.btw_gecontroleerd = Date.now();
+  return { ok: true, btw: c };
+}
 export async function klantenBeheer(env, q) {
+  if (q.actie === "btwcheck") return { ok: true, btw: await controleerBtw(env, String(q.land || "België"), q.btwnr) };
+  if (q.actie === "nieuw") {           // klant zelf toevoegen (bv. een klant uit de winkel of een club)
+    const email = String(q.email || "").trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { fout: "Geef een geldig e-mailadres." };
+    if (await klantOphalen(env, email)) return { fout: "Deze klant bestaat al. Zoek hem op in de lijst.", bestaat: true };
+    const f = klantVelden(q.gegevens || {}), b = await btwBehandel(env, f, q); if (b.fout) return b;
+    const k = { email, aangemaakt: new Date().toISOString(), bestellingen: [], door_beheer: true, ...f };
+    await klantBewaren(env, k);
+    return { ok: true, klant: k, btw: b.btw };
+  }
+  if (q.actie === "bewaar") {          // gegevens van een klant aanpassen (het e-mailadres blijft hetzelfde: daarmee herkennen we de klant)
+    const email = String(q.email || "").trim().toLowerCase(), k = await klantOphalen(env, email);
+    if (!k) return { fout: "Klant niet gevonden." };
+    const f = klantVelden(q.gegevens || {}), b = await btwBehandel(env, f, q); if (b.fout) return b;
+    Object.assign(k, f);
+    if (!f.voornaam && !f.achternaam) { delete k.voornaam; delete k.achternaam; }
+    await klantBewaren(env, k);
+    return { ok: true, klant: k, btw: b.btw };
+  }
   if (q.actie === "detail") {
     const email = String(q.email || "").trim().toLowerCase(), k = await klantOphalen(env, email);
     if (!k) return { fout: "Klant niet gevonden." };

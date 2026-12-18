@@ -29,6 +29,20 @@ async function vies(env, cc, nr) {
   } finally { clearTimeout(t); }
 }
 
+// Controle van een BTW-nummer voor het beheer (Belgische en Nederlandse klanten, of een ander EU-land via de landcode in het nummer).
+export async function controleerBtw(env, land, ruw) {
+  if (!String(ruw || "").trim()) return { status: "leeg" };
+  const code = INSTELLINGEN.LANDEN[land] || "BE";
+  const n = normaliseerBtw(ruw, code);
+  if (!n || n.ongeldig) return { status: "ongeldig", nota: "Dit BTW-nummer heeft geen geldig formaat." };
+  if (n.cc === "BE" && /^\d{9}$/.test(n.nr)) n.nr = "0" + n.nr;           // oude Belgische nummers van 9 cijfers
+  const v = await vies(env, n.cc, n.nr), uit = { status: v.status, btwnr: n.cc + n.nr, cc: n.cc, naam: v.naam || "", adres: v.adres || "", landKlopt: n.cc === code };
+  uit.nota = v.status === "geldig" ? `Geldig in VIES${v.naam && v.naam !== "---" ? ": " + v.naam : ""}.` + (uit.landKlopt ? "" : ` Let op: dit nummer is van ${n.cc}, niet van ${land}.`)
+    : v.status === "ongeldig" ? `Het BTW-nummer ${uit.btwnr} bestaat niet in VIES (het BTW-register van de EU).`
+    : "VIES is nu niet bereikbaar: het nummer kon niet gecontroleerd worden. Probeer het later opnieuw.";
+  return uit;
+}
+
 // Bepaalt het BTW-tarief voor een levering:
 //  - levering in België: altijd het gewone tarief
 //  - levering in een ander EU-land aan een bedrijf met een geldig BTW-nummer van dat land: BTW verlegd (0%)

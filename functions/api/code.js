@@ -1,5 +1,6 @@
 import { json, senderAbonnee } from "../_helpers.js";
 import { schoonEmail, meldAan } from "../_auth.js";
+import { senderSyncKlant } from "../_sendergroepen.js";
 
 // Aanmelden met de code van 6 cijfers uit de mail (alternatief voor de link).
 export async function onRequestPost({ request, env }) {
@@ -21,6 +22,7 @@ export async function onRequestPost({ request, env }) {
     if (!l) return json({ fout: "Deze code is verlopen. Vraag een nieuwe aan." }, 400);
     await env.ORDERS.delete("login:" + c.token);
     const { naar, cookie } = await meldAan(env, JSON.parse(l), senderAbonnee);
+    await senderSyncKlant(env, email);
     return new Response(JSON.stringify({ ok: true, naar: naar || "/?aangemeld=1" }), { headers: { "Content-Type": "application/json", "Set-Cookie": cookie } });
   } catch (e) {
     return json({ fout: "Er ging iets mis." }, 400);

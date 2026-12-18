@@ -23,7 +23,7 @@ export async function onRequestGet({ request, env }) {
   if (url.searchParams.get("bon")) {
     const r = (await laadRetouren(env)).find((x) => x.id === url.searchParams.get("bon"));
     const t = url.searchParams.get("t") || "";
-    if (!r || !r.bon || t.length < 16 || t !== r.bon || !["goedgekeurd", "ontvangen", "terugbetaald", "tegoed"].includes(r.status)) return json({ fout: "Retourbon niet gevonden." }, 404);
+    if (!r || !r.bon || t.length < 16 || t !== r.bon || !["goedgekeurd", "ontvangen", "terugbetaald", "tegoed", "omgeruild"].includes(r.status)) return json({ fout: "Retourbon niet gevonden." }, 404);
     const d = afgeleid();
     return json({ id: r.id, ref: r.ref, naam: r.naam, items: r.items.map((i) => ({ aantal: i.aantal, titel: i.titel, variant: i.variant, sku: i.sku })),
       adres: RETOUR.adres || d.volledigeNaam + ", " + d.adres, bedrijf: d.volledigeNaam, label: RETOUR.labelUrl || "", kosten: d.retourtekst,

@@ -1,15 +1,19 @@
+import { senderVoegToe, senderVerwijder, senderVerschil, senderSyncStap } from "../_sendergroepen.js";
 import { bestellingenBeheer, klantenBeheer, mailBeheer } from "../_bestellingen.js";
 import { json, stuurMailDetail } from "../_helpers.js";
+import { mailHtml, para } from "../_mail.js";
 import { SLEUTEL_CODES, laadCodes, schoonCodes, laadGebruik } from "../_codes.js";
 import { tegoedOverzicht } from "../_tegoed.js";
-import { statistiekData, herbouwStap } from "../_statistiek.js";
+import { statistiekData, herbouwStap, statToegang, statCodeInstellen } from "../_statistiek.js";
 import { laadBon, bewaarBon, maakBon, bonSaldo, bonGeldig, toonCode, normCode } from "../_bonnen.js";
 import { SLEUTEL_WINKEL, laadWinkel, schoonWinkel } from "../_winkel.js";
 import { laadPrijsregels } from "../_prijs.js";
 import { behandelRetour, retourenVoorBeheer } from "../_retour.js";
 import { SLEUTEL_PUNTEN, laadPuntenInst, schoonPuntenInst, laadGrootboek, bewaarGrootboek, saldo, historiek } from "../_punten.js";
 import { SLEUTEL_PARTNERINST, laadAanvragen, bewaarAanvragen, beoordeel, laadPartnerInst, keurGoed } from "../_partner.js";
-import { beheerderSessie, laadArtikelAanpassingen, laadGroepen, schoonPrijsregels, schoonArtikelen, schoonGroepen, SLEUTEL_PRIJS, SLEUTEL_ARTIKELEN, SLEUTEL_GROEPEN } from "../_beheer.js";
+import { klantOphalen, klantBewaren } from "../_auth.js";
+import { geweigerd, beschrijf, schrijfLog, logAanmelding, teamBeheer, mag, NODIG, RECHTEN } from "../_team.js";
+import { groepenVan, beheerderSessie, laadArtikelAanpassingen, laadGroepen, schoonPrijsregels, schoonArtikelen, schoonGroepen, SLEUTEL_PRIJS, SLEUTEL_ARTIKELEN, SLEUTEL_GROEPEN } from "../_beheer.js";
 
 // Behandelt één partneraanvraag: goedkeuren (e-mail in groep zetten + mail), afwijzen of verwijderen.
 async function behandelAanvraag(env, request, q) {
@@ -73,18 +77,35 @@ export async function onRequestGet({ request, env }) {
   if (!b.ingelogd) return json({ fout: "Meld je aan.", aanmelden: true }, 401);
   if (!b.mag) return json({ fout: "Dit e-mailadres heeft geen toegang tot het beheer.", email: b.email }, 403);
   const origin = new URL(request.url).origin;
-  return json({ email: b.email, prijsregels: await laadPrijsregels(env, origin), artikelen: await laadArtikelAanpassingen(env), groepen: await laadGroepen(env), aanvragen: (await laadAanvragen(env)).map(metVoorstel), partnerinst: await laadPartnerInst(env), punten: await laadPuntenInst(env), retouren: await retourenVoorBeheer(env), winkel: await laadWinkel(env), codes: await codesMetGebruik(env) });
+  await logAanmelding(env, b);
+  const m = (...r) => r.some((x) => mag(b, x));
+  return json({ email: b.email, naam: b.naam || "", eigenaar: !!b.eigenaar, rechten: b.rechten, afzender: env.SENDER_VAN || "",
+    prijsregels: m("kort", "art") ? await laadPrijsregels(env, origin) : { marge: 1, kortingen: [] }, artikelen: m("art", "kort") ? await laadArtikelAanpassingen(env) : {},
+    groepen: m("grp", "klant", "stat", "kort") ? await laadGroepen(env) : [], aanvragen: m("aanv") ? (await laadAanvragen(env)).map(metVoorstel) : [], partnerinst: m("aanv") ? await laadPartnerInst(env) : {},
+    punten: m("pnt") ? await laadPuntenInst(env) : { regels: [] }, retouren: m("ret") ? await retourenVoorBeheer(env) : [], winkel: m("win", "best") ? await laadWinkel(env) : null, codes: m("bon") ? await codesMetGebruik(env) : [] });
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(ctx) {
+  const kloon = ctx.request.clone(), r = await verwerkPost(ctx);
+  if (r.status < 400) {                       // enkel geslaagde wijzigingen komen in het activiteitenlog
+    try { const b = await beheerderSessie(ctx.env, ctx.request), body = await kloon.json(); if (b.mag && !body.team) await schrijfLog(ctx.env, b, beschrijf(body)); } catch (e) {}
+  }
+  return r;
+}
+async function verwerkPost({ request, env }) {
   try {
     const b = await beheerderSessie(env, request);
     if (!b.mag) return json({ fout: "Geen toegang." }, 403);
     const body = await request.json();
+    const wie = geweigerd(b, body);
+    if (wie) return json({ fout: "Je hebt hier geen toegang toe." + (wie === "team" ? "" : ""), geenToegang: true }, 403);
+    if (body.team) { const r = await teamBeheer(env, b, body.team); if (r.ok && body.team.actie === "bewaar") await schrijfLog(env, b, beschrijf(body)); return json(r, r.fout ? 403 : 200); }
     if (body.mailtest) {
       const naar = String(body.mailtest.naar || "").trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(naar)) return json({ fout: "Geef een geldig e-mailadres." }, 400);
-      const r = await stuurMailDetail(env, naar, "Testmail van de Torisport-webshop", "Dit is een testmail. Als je dit leest, werkt het versturen van mails.", null);
+      const origin = new URL(request.url).origin;
+      const html = mailHtml(origin, { voorbeeld: "Het versturen van mails werkt", titel: "Testmail van Torisport", inhoud: para("Dit is een testmail.") + para("Als je dit leest, werkt het versturen van mails vanuit je webshop. Alle mails aan klanten (bevestigingen, aanmeldcodes, retouren, verzending) zien er zo uit, in de huisstijl van Torisport.") + para("Verstuurd via Sender.net" + (env.SENDER_VAN ? " vanaf " + env.SENDER_VAN : "") + ".") });
+      const r = await stuurMailDetail(env, naar, "Testmail van de Torisport-webshop", "Dit is een testmail. Als je dit leest, werkt het versturen van mails vanuit je webshop.", html);
       return json({ ok: r.ok, status: r.status || 0, fout: r.fout || "", van: env.SENDER_VAN || "" });
     }
     if (body.bestellingen) { const r = await bestellingenBeheer(env, request, body.bestellingen); return json(r, r.fout ? 400 : 200); }
@@ -97,11 +118,35 @@ export async function onRequestPost({ request, env }) {
       await env.ORDERS.put("foto:" + id, bytes, { metadata: { type: m[1] } });
       return json({ ok: true, url: "/api/foto/" + id });
     }
+    if (body.groepklant) {          // één klant in een groep zetten of eruit halen (vanaf de klantfiche)
+      const q = body.groepklant, email = String(q.email || "").trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ fout: "Geef een geldig e-mailadres." }, 400);
+      const g = await laadGroepen(env), gr = g.find((x) => x.naam === String(q.groep || ""));
+      if (!gr) return json({ fout: "Deze groep bestaat niet meer. Vernieuw de pagina." }, 400);
+      const rest = (gr.emails || []).filter((x) => String(x).toLowerCase() !== email);
+      gr.emails = q.aan ? [...rest, email] : rest;
+      await env.ORDERS.put(SLEUTEL_GROEPEN, JSON.stringify(schoonGroepen(g)));
+      const nieuweLijst = await laadGroepen(env);
+      let sender = "uit";          // ook in Sender.net bijwerken (lukt dat niet, dan blijft de wijziging in de webshop gewoon bewaard)
+      if (env.SENDER_TOKEN) {
+        const kl = await klantOphalen(env, email), res = q.aan ? await senderVoegToe(env, email, (kl && (kl.naam || kl.bedrijf)) || "", gr.naam) : await senderVerwijder(env, email, gr.naam);
+        sender = res.ok ? "ok" : (res.fout || "mislukt");
+        if (res.ok && kl) { kl.sender_sync = groepenVan(nieuweLijst, email).join("|"); await klantBewaren(env, kl); }
+      }
+      return json({ ok: true, groepen: nieuweLijst, sender });
+    }
+    if (body.sendersync) { const r = await senderSyncStap(env, body.sendersync.cursor); return json(r, r.fout ? 400 : 200); }
     if (body.mail) { const r = await mailBeheer(env, request, body.mail); return json(r, r.fout ? 400 : 200); }
     if (body.klanten) { const r = await klantenBeheer(env, body.klanten); return json(r, r.fout ? 400 : 200); }
     if (body.winkel) { const w = schoonWinkel(body.winkel); await env.ORDERS.put(SLEUTEL_WINKEL, JSON.stringify(w)); return json({ ok: true, winkel: w }); }
     if (body.codes) { const c = schoonCodes(body.codes); await env.ORDERS.put(SLEUTEL_CODES, JSON.stringify(c)); return json({ ok: true, codes: await codesMetGebruik(env) }); }
-    if (body.statistiek) { const q = body.statistiek; return json(q.actie === "herbouw" ? await herbouwStap(env, q.cursor) : { ok: true, ...(await statistiekData(env)) }); }
+    if (body.statistiek) {
+      const q = body.statistiek;
+      if (q.actie === "instellen") { const r = await statCodeInstellen(env, q.code, q.nieuw); return json(r, r.ok ? 200 : 403); }
+      const t = await statToegang(env, q.code);
+      if (!t.ok) return json({ ok: false, vergrendeld: true, ingesteld: true, fout: t.fout || "" });
+      if (q.actie === "status") return json({ ok: true, ingesteld: !!t.ingesteld });
+      return json(q.actie === "herbouw" ? await herbouwStap(env, q.cursor) : { ok: true, ingesteld: !!t.ingesteld, ...(await statistiekData(env)) }); }
     if (body.tegoeden) return json({ ok: true, ...(await tegoedOverzicht(env)) });
     if (body.bon) { const r = await behandelBon(env, await laadWinkel(env), body.bon); return json(r, r.fout ? 400 : 200); }
     if (body.partnerinst) await env.ORDERS.put(SLEUTEL_PARTNERINST, JSON.stringify({ automatisch: !!body.partnerinst.automatisch }));
@@ -123,8 +168,9 @@ export async function onRequestPost({ request, env }) {
     if (body.aanvraag) { const r = await behandelAanvraag(env, request, body.aanvraag); return json(r, r.fout ? 400 : 200); }
     if (body.prijsregels) await env.ORDERS.put(SLEUTEL_PRIJS, JSON.stringify(schoonPrijsregels(body.prijsregels)));
     if (body.artikelen) await env.ORDERS.put(SLEUTEL_ARTIKELEN, JSON.stringify(schoonArtikelen(body.artikelen)));
-    if (body.groepen) await env.ORDERS.put(SLEUTEL_GROEPEN, JSON.stringify(schoonGroepen(body.groepen)));
-    return json({ ok: true });
+    let senderRes = null;
+    if (body.groepen) { const oud = await laadGroepen(env), nieuw = schoonGroepen(body.groepen); await env.ORDERS.put(SLEUTEL_GROEPEN, JSON.stringify(nieuw)); senderRes = await senderVerschil(env, oud, nieuw); }
+    return json({ ok: true, sender: senderRes });
   } catch (e) {
     return json({ fout: "Bewaren is niet gelukt." }, 400);
   }
