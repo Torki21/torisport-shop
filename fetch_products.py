@@ -474,7 +474,7 @@ def titel_plek(p):
     if re.search(r"(?<![a-zà-ÿ])haring(?:en)?(?![a-zà-ÿ])|lijnnagel|nagels voor lijn", titel):
         return "Terreinmateriaal", "Lijnen"
     # banken en zitbanken voor op de tennisbaan
-    if re.search(r"tennisbank|zitbank|spelersbank|bankje|(?<![a-zà-ÿ])bank(?![a-zà-ÿ])\s*(?:\d|voor|met|van)|(?:witte|groene|houten|aluminium|kunststof)\s+(?:tennis)?bank(?![a-zà-ÿ])", titel) and not re.search(r"bankschroef|bankstel|powerbank|racket|snaar|bespan", titel):
+    if re.search(r"tennisbank|zitbank|spelersbank|bankje|(?<![a-zà-ÿ])(?:bank|banc)(?![a-zà-ÿ])|(?:witte|groene|houten|aluminium|kunststof)\s+(?:tennis)?bank(?![a-zà-ÿ])", titel) and not re.search(r"bankschroef|bankstel|powerbank|werkbank|bankkaart|bankrekening|racket|snaar|bespan|bal(?:len)?\b", titel):
         return "Terreinmateriaal", "Stoelen & banken"
     # tennisnetten die niet "tennisnet" heten, en vervangnetten
     if re.search(r"^(?:vervangend(?:e)?\s+|reserve\s+)?net(?:ten)?\s+(?:model|toernooi|club|competition|voor een|\d|van)|^vervangend(?:e)?\s+net(?![a-zà-ÿ])|^(?:vervang|reserve)net(?:ten)?(?![a-zà-ÿ])|^net\s+model", titel) and not re.search(r"ballenmachine|bespan|racket|snaar|adapter|bal(?:len)?\s", titel):
