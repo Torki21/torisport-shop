@@ -244,7 +244,7 @@ EXTRA_NEGEREN = ["adidas", "nike", "bjorn-borg", "lotto", "boxer", "slip", "tank
                  "tas", "dames", "heren", "meisjes", "jongens", "racket", "raquette", "zweetband", "zweetbandje", "kleding", "mini-tennis-set"]
 MAX_EXTRA = 1600
 # Eerst de zeldzame, belangrijke artikelen ophalen (machines, ballenmanden, ...), pas daarna de grote groepen.
-PRIORITEIT_0 = ["machine", "kanon", "balwerp", "tutor", "ecannon", "mand", "cart", "trolley-voor", "trolley-met", "scheidsrecht",
+PRIORITEIT_0 = ["machine", "kanon", "balwerp", "tutor", "ecannon", "mand", "cart", "trolley-voor", "trolley-met", "scheidsrecht", "bank", "stoel", "zitting",
                 "radar", "scorebord", "sleepnet", "veegnet", "kegel", "ladder", "hoepel"]
 PRIORITEIT_1 = ["overgrip", "grip", "demper", "tubing", "jonc", "tape", "loodband", "spoel", "ballen"]
 
@@ -2322,7 +2322,8 @@ def collectie_stap(alle, items, teller, verslag):
         gekozen.append((c, plek))
     # eerst de algemene collecties, daarna de specifieke (die winnen); binnen elk deel eerst de machines en de rest, de rackets-collecties helemaal achteraan
     # (rackets komen al uit de productlijst), zodat een tijdbudget nooit de bespan- en ballenmachines of accessoires afsnijdt
-    gekozen.sort(key=lambda x: (x[1][1] is not None, x[1][0] == "Rackets", x[1][0] not in ("Bespanmachines", "Ballenmachines")))
+    # de ruim 100 racketcollecties (per merk, niveau, enz.) kosten het meeste tijd en komen helemaal achteraan: de rackets zelf komen al uit de productlijst
+    gekozen.sort(key=lambda x: (x[1][0] == "Rackets", x[1][1] is not None, x[1][0] not in ("Bespanmachines", "Ballenmachines")))
     for c, plek in gekozen:
         tak, sub, _ = plek
         if verstreken() > BUDGET_COLLECTIES:
